@@ -325,10 +325,14 @@ def send(text):
             time.sleep(int((r.json().get('parameters') or {}).get('retry_after', 5)) + 1)
             continue
         if r.status_code >= 500:
-            return None   # delivery uncertain: never retry, to avoid duplicates
-        log('telegram send refused', r.status_code)
-        return None
-    return None
+            return 'uncertain'   # delivery uncertain: never retry, to avoid duplicates
+        try:
+            why = r.json().get('description', '')[:80]
+        except Exception:
+            why = ''
+        log('telegram send refused', r.status_code, why)
+        return 'refused'
+    return 'refused'
 
 
 # ---------- one loop ----------
@@ -388,9 +392,13 @@ def process(raw_items, st, labels, md):
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
             mid = send(text)
+            if mid == 'refused':   # bot token or chat id wrong: keep the item for later and stop sending this loop
+                st['seen'].pop(x['h'], None)
+                log('sending stopped: Telegram refused the bot token or chat id')
+                break
+            if mid == 'uncertain':
+                log('delivery uncertain', x['src']); continue
             rec['message_id'] = mid
-            if mid is None:
-                log('not sent', x['src']); continue
         else:
             drafts = []
             try:
