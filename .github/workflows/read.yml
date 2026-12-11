@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'   # every 15 min, just before GWN's :14/:29/:44/:59 cycle
   workflow_dispatch:
+  push:
+    paths: ['channels.txt', 'reader.py', '.github/workflows/**']
 permissions:
   contents: write
 concurrency:
