@@ -1,0 +1,33 @@
+name: breaking-desk
+on:
+  schedule:
+    - cron: '0 * * * *'      # a new 55-minute job every hour; inside it, sources are checked every 2 minutes
+  workflow_dispatch:
+  push:
+    paths: ['desk.py', 'sources.json', 'desk_mode.txt', '.github/workflows/desk.yml']
+permissions:
+  contents: write
+concurrency:
+  group: telegram-session     # only one job may use the Telegram login at a time
+  cancel-in-progress: false
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install telethon==1.46.0 feedparser requests
+      - run: |
+          git config user.name "naya-desk"
+          git config user.email "naya-desk@users.noreply.github.com"
+      - run: python desk.py
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

@@ -1,0 +1,22 @@
+{
+  "_note": "Breaking-desk sources. 'label' is used only to make sure the outlet is NOT named in the alert (wire style). Telegram channels come from channels.txt.",
+  "rss": [
+    {"short": "IRNA", "label": "إرنا", "url": "https://ar.irna.ir/rss"},
+    {"short": "Al-Masaa Press", "label": "المساء برس", "url": "https://masa-press.net/feed/"},
+    {"short": "Jerusalem Post", "label": "جيروزاليم بوست", "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx"},
+    {"short": "White House", "label": "البيت الأبيض", "url": "https://www.whitehouse.gov/news/feed/"},
+    {"short": "Washington Post", "label": "واشنطن بوست", "url": "https://feeds.washingtonpost.com/rss/world"},
+    {"short": "UN News", "label": "أخبار الأمم المتحدة", "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml"},
+    {"short": "Ynet", "label": "واي نت", "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml"},
+    {"short": "Maariv", "label": "معاريف", "url": "https://www.maariv.co.il/Rss/RssChadashot"},
+    {"short": "Walla", "label": "والا", "url": "https://rss.walla.co.il/feed/1"},
+    {"short": "Al Jadeed", "label": "الجديد", "url": "https://www.aljadeed.tv/Rss/latest-news/ar"}
+  ],
+  "telegram_labels": {
+    "almanarnews": "المنار",
+    "farsna": "فارس",
+    "presstv": "برس تي في",
+    "lebanondebate": "ليبانون ديبايت"
+  },
+  "telegram_skip": ["idfarabic"]
+}

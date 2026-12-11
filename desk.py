@@ -1,0 +1,427 @@
+"""NAYA fast breaking desk (runs in GitHub Actions).
+
+Every LOOP_S seconds, for up to RUN_MIN minutes per job:
+  1. reads the public Telegram channels (owner's account, read-only) and the RSS feeds,
+  2. keeps items under MAX_AGE_MIN minutes old that were not seen before,
+  3. Claude: classify -> write (wire style) -> deterministic checks -> fact-check (one rewrite allowed),
+  4. sends passing alerts to the owner's chat with the NAYA bot (mode ON) or saves them as drafts (mode TEST).
+Also rewrites feeds/<channel>.xml so GWN's Apps Script keeps working.
+
+Mode: desk_mode.txt = ON | TEST | OFF. Posting window: 12:00-24:00 New York time.
+Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+No secret is ever printed.
+"""
+import asyncio, datetime as dt, hashlib, html, json, os, re, subprocess, time
+from email.utils import format_datetime
+from zoneinfo import ZoneInfo
+
+import feedparser, requests
+from telethon import TelegramClient
+from telethon.sessions import StringSession
+
+RUN_MIN = 55            # one job runs this long, then the next scheduled job takes over
+LOOP_S = 120            # check every 2 minutes
+MAX_AGE_MIN = 60        # fresh news only
+MAX_PER_LOOP = 8
+MIN_IMPORTANCE = 3
+RECENT_H = 12           # duplicate window
+MODEL = 'claude-haiku-5-5'
+NY = ZoneInfo('America/New_York')
+STATE = 'state/desk_state.json'
+DRAFTS = 'state/drafts.json'
+SIGN = '@GlobeWireNews'
+
+
+def log(*a):
+    print(dt.datetime.now(NY).strftime('%H:%M:%S'), *a, flush=True)
+
+
+def mode():
+    try:
+        return open('desk_mode.txt').read().strip().upper()
+    except Exception:
+        return 'TEST'
+
+
+def in_window(now=None):
+    return (now or dt.datetime.now(NY)).hour >= 12
+
+
+def h(s):
+    return hashlib.md5(s.encode('utf-8')).hexdigest()
+
+
+def clean(s):
+    s = re.sub(r'<[^>]+>', ' ', html.unescape(str(s or '')))
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+# ---------- state ----------
+def load_state():
+    try:
+        st = json.load(open(STATE, encoding='utf-8'))
+    except Exception:
+        st = {}
+    st.setdefault('seen', {})
+    st.setdefault('published', [])
+    cutoff = time.time() - 48 * 3600
+    st['seen'] = {k: v for k, v in st['seen'].items() if v > cutoff}
+    st['published'] = [p for p in st['published'] if p['t'] > time.time() - 7 * 86400]
+    return st
+
+
+def save_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+
+
+def git_save(msg):
+    subprocess.run('git add -A state feeds', shell=True)
+    if subprocess.run('git diff --cached --quiet', shell=True).returncode == 0:
+        return
+    subprocess.run(['git', 'commit', '-qm', msg])
+    for _ in range(3):
+        if subprocess.run('git pull -q --rebase origin main && git push -q origin HEAD:main', shell=True).returncode == 0:
+            return
+        time.sleep(3)
+    log('push failed (will retry next loop)')
+
+
+# ---------- collect ----------
+def rss_feed_xml(name, title, items):
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
+           f'<title>{html.escape(title)}</title>', f'<link>https://t.me/{name}</link>',
+           f'<description>Public Telegram channel @{name}</description>']
+    for it in items:
+        out += ['<item>', f'<title>{html.escape(it["title"])}</title>', f'<link>{it["link"]}</link>',
+                f'<guid>{it["link"]}</guid>', f'<pubDate>{format_datetime(it["date"])}</pubDate>',
+                f'<description>{html.escape(it["text"])}</description>', '</item>']
+    out.append('</channel></rss>')
+    return '\n'.join(out)
+
+
+async def read_telegram(client, names):
+    items, status = [], {}
+    cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
+    for name in names:
+        try:
+            ent = await client.get_entity(name)
+            got = []
+            async for m in client.iter_messages(ent, limit=20):
+                text = (m.message or '').strip()
+                if not text or m.date < cutoff:
+                    continue
+                got.append({'title': text.split('\n', 1)[0][:200], 'text': text[:3000],
+                            'link': f'https://t.me/{name}/{m.id}', 'date': m.date})
+            with open(f'feeds/{name}.xml', 'w', encoding='utf-8') as f:
+                f.write(rss_feed_xml(name, getattr(ent, 'title', name), got))
+            status[name] = {'ok': True, 'title': getattr(ent, 'title', ''), 'items': len(got)}
+            for g in got:
+                items.append({'src': name, 'kind': 'telegram', **g})
+        except Exception as e:
+            status[name] = {'ok': False, 'error': type(e).__name__}
+        await asyncio.sleep(0.5)
+    save_json('feeds/status.json', {'updated': dt.datetime.now(dt.timezone.utc).isoformat(), 'channels': status})
+    return items
+
+
+def read_rss(sources):
+    items = []
+    for s in sources:
+        try:
+            r = requests.get(s['url'], timeout=20, headers={'User-Agent': 'Mozilla/5.0 (NAYA news reader)'})
+            if r.status_code != 200:
+                continue
+            for e in feedparser.parse(r.content).entries[:30]:
+                t = e.get('published_parsed') or e.get('updated_parsed')
+                if not t:
+                    continue
+                d = dt.datetime(*t[:6], tzinfo=dt.timezone.utc)
+                items.append({'src': s['short'], 'kind': 'rss', 'title': clean(e.get('title'))[:300],
+                              'text': clean(e.get('summary') or e.get('description'))[:900],
+                              'link': e.get('link') or '', 'date': d})
+        except Exception:
+            pass
+    return items
+
+
+# ---------- text helpers (ported from GWN) ----------
+AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+WORD_NUM = {'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
+            'eleven': 11, 'twelve': 12, 'dozen': 12, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50,
+            'hundred': 100, 'thousand': 1000, 'million': 1000000}
+
+
+def numbers(s):
+    w = str(s or '').translate(AR_DIGITS)
+    w = re.sub(r'(\d),(?=\d{3})', r'\1', w)
+    return set(re.findall(r'\d{2,}', w))
+
+
+def source_numbers(s):
+    n = numbers(s)
+    for word, v in WORD_NUM.items():
+        if re.search(r'\b' + word + r's?\b', str(s).lower()):
+            n.add(str(v))
+    return n
+
+
+def latin_run(s):
+    t = re.sub(r'\([^)]{0,200}\)', ' ', s)
+    return re.search(r"(?:[A-Za-z][A-Za-z'’\-]*[\s,.;:\"“”]+){8,}", t) is not None
+
+
+def tokens(title):
+    words = re.sub(r'[^\w\s]', ' ', str(title).lower()).split()
+    return {w for w in words if len(w) >= 3}
+
+
+def jaccard(a, b):
+    if not a or not b:
+        return 0
+    return len(a & b) / len(a | b)
+
+
+def parse_json(raw):
+    raw = str(raw or '')
+    m = re.search(r'\{[\s\S]*\}', raw)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except Exception:
+        return None
+
+
+# ---------- Claude ----------
+def claude(system, user, max_tokens):
+    key = os.environ['ANTHROPIC_API_KEY'].strip()
+    body = {'model': MODEL, 'max_tokens': max_tokens, 'system': system, 'messages': [{'role': 'user', 'content': user}]}
+    for attempt in range(3):
+        r = requests.post('https://api.anthropic.com/v1/messages', json=body, timeout=90,
+                          headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+        if r.status_code == 200:
+            j = r.json()
+            return ''.join(c.get('text', '') for c in j.get('content', []) if c.get('type') == 'text')
+        if r.status_code in (429, 529) or r.status_code >= 500:
+            time.sleep(5 * (attempt + 1))
+            continue
+        raise RuntimeError(f'Claude API {r.status_code}')
+    raise RuntimeError('Claude API unavailable')
+
+
+def classify(items, recent_keys):
+    system = '\n'.join([
+        'You are the breaking-news editor of an Arabic political news service focused on the Middle East and world politics.',
+        'For each item give importance 1-5: 5 = region-wide significance; 3 = clear, newsworthy political, military, security or diplomatic development;',
+        '1-2 = analysis, opinion, features, interviews, background, sports, culture, routine notices, ceremonial statements, or anything old.',
+        'event_key: 3-6 lowercase English words naming the event; reuse a RECENT EVENT KEY exactly when it is the same event.',
+        'Judge newsworthiness only; never favour or penalise a source or side.',
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"..."}]} with one entry per item.'])
+    user = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
+        f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
+    raw = claude(system, user, 600 + 130 * len(items))
+    j = parse_json(raw)
+    rows = (j or {}).get('items') or []
+    if not rows:   # salvage complete objects from a cut-off reply
+        for o in re.findall(r'\{[^{}]*"id"[^{}]*\}', raw):
+            try:
+                rows.append(json.loads(o))
+            except Exception:
+                pass
+    out = {}
+    for r in rows:
+        try:
+            k = int(re.sub(r'\D', '', str(r.get('id', '')))) - 1
+        except ValueError:
+            continue
+        if 0 <= k < len(items):
+            out[k] = {'importance': float(r.get('importance') or 0), 'key': str(r.get('event_key') or '').lower().strip()[:80]}
+    return out
+
+
+WRITE_SYSTEM = '\n'.join([
+    'You write urgent news alerts in Modern Standard Arabic for an independent, neutral political news service.',
+    'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
+    'Wire-agency style: NEVER name the media outlet that carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
+    "A claim by a government, army, armed group, official or party is written in the actor's name, wire style: start the headline with the actor and a colon, "
+    'e.g. الجيش الإيراني: إسقاط مسيّرة أمريكية فوق هرمز — never as established fact without the actor. Unconfirmed reports keep their caution (e.g. أنباء عن ...). '
+    'Verified events (votes, official decisions, appointments) are written directly.',
+    'Neutral wording only: no loaded, partisan or emotive terms in your own voice.',
+    'Return ONLY JSON: {"headline":"strong Arabic breaking headline, max 14 words","body":"empty, or 1 to 2 short Arabic sentences (max 40 words) only if they add an important detail from the source"}',
+    'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
+
+CHECK_SYSTEM = '\n'.join([
+    'You are the fact-checker of a neutral Arabic news service. Compare the ARABIC ALERT with the SOURCE, claim by claim.',
+    'FAIL if the alert adds anything not in the source, changes a number, name, place, time or who said what, states a claim by a government, army or armed group as fact,',
+    'turns an unconfirmed report into a confirmed fact, overstates or understates, or uses loaded or partisan wording in its own voice. Otherwise PASS.',
+    'House style is wire-agency style: the alert deliberately does NOT name the media outlet. That is correct, not a missing attribution. '
+    'A claim by a government, army, armed group or official must carry the actor (e.g. "الجيش الإيراني: ..."); verified events may be stated directly.',
+    'Return ONLY JSON: {"verdict":"PASS|FAIL","issues":"max 25 words, English"}'])
+
+
+def write(x, fix=None):
+    user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
+    if fix:
+        user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
+    j = parse_json(claude(WRITE_SYSTEM, user, 3000))
+    if not j or j.get('hold') or not j.get('headline'):
+        return None
+    c = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(s or ''))).strip()
+    body = c(j.get('body'))
+    return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
+
+
+def validate(x, ar, label):
+    bad = []
+    if not ar.startswith('🔴 عاجل | '):
+        bad.append('wrong header')
+    if label and label in ar:
+        bad.append('names the media outlet')
+    if re.search(r'https?://|www\.|#', ar):
+        bad.append('URL or hashtag')
+    if len(ar) > 900:
+        bad.append('too long')
+    if latin_run(ar):
+        bad.append('English commentary')
+    src = source_numbers(x['title'] + ' ' + x['text'])
+    bad += ['number not in source: ' + n for n in numbers(ar) if n not in src]
+    return bad
+
+
+def check(x, ar):
+    user = f'SOURCE ({x["src"]}):\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}\n\nARABIC ALERT:\n{ar}'
+    j = parse_json(claude(CHECK_SYSTEM, user, 1200))
+    if not j or not j.get('verdict'):
+        return False, 'no verdict'
+    v = str(j['verdict']).upper()
+    return v == 'PASS', v + (' — ' + str(j.get('issues'))[:200] if j.get('issues') else '')
+
+
+def send(text):
+    tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
+    for _ in range(3):
+        r = requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', timeout=30,
+                          data={'chat_id': chat, 'text': text, 'disable_web_page_preview': 'true'})
+        if r.status_code == 200 and r.json().get('ok'):
+            return r.json()['result']['message_id']
+        if r.status_code == 429:
+            time.sleep(int((r.json().get('parameters') or {}).get('retry_after', 5)) + 1)
+            continue
+        if r.status_code >= 500:
+            return None   # delivery uncertain: never retry, to avoid duplicates
+        log('telegram send refused', r.status_code)
+        return None
+    return None
+
+
+# ---------- one loop ----------
+def process(raw_items, st, labels, md):
+    now = dt.datetime.now(dt.timezone.utc)
+    fresh = []
+    for x in raw_items:
+        k = h(x['link'] or (x['src'] + x['title']))
+        age = (now - x['date']).total_seconds() / 60
+        if k in st['seen'] or age > MAX_AGE_MIN or age < -60:
+            continue
+        x['h'] = k
+        fresh.append(x)
+    fresh.sort(key=lambda x: x['date'], reverse=True)
+    fresh = fresh[:25]
+    if not fresh:
+        return 0
+    recent = [p for p in st['published'] if p['t'] > time.time() - RECENT_H * 3600]
+    keys = [p['key'] for p in recent if p.get('key')]
+    titles = [set(p['tok']) for p in recent]
+    try:
+        cls = classify(fresh, keys)
+    except Exception as e:
+        log('classify failed:', type(e).__name__)
+        return 0   # items stay unseen: retried next loop
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: -p[1]['importance'])
+    sent = 0
+    for x, c in ranked:
+        tt = tokens(x['title'])
+        if c['importance'] < MIN_IMPORTANCE:
+            st['seen'][x['h']] = time.time(); continue
+        if (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
+            st['seen'][x['h']] = time.time(); continue
+        if sent >= MAX_PER_LOOP:
+            continue   # not marked seen: considered next loop
+        st['seen'][x['h']] = time.time()
+        label = labels.get(x['src'], '')
+        try:
+            ar = write(x)
+            if not ar or validate(x, ar, label):
+                log('drop', x['src'], 'writer/validate'); continue
+            ok, note = check(x, ar)
+            if not ok and note.startswith('FAIL'):
+                ar2 = write(x, note[7:])
+                if ar2 and not validate(x, ar2, label):
+                    ok2, note2 = check(x, ar2)
+                    if ok2:
+                        ar, ok, note = ar2, True, note2 + ' (after rewrite)'
+            if not ok:
+                log('hold', x['src'], note[:120]); continue
+        except Exception as e:
+            log('error', x['src'], type(e).__name__); continue
+        keys.append(c['key']); titles.append(tt)
+        text = ar + '\n\n' + SIGN
+        rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
+        if md == 'ON':
+            mid = send(text)
+            rec['message_id'] = mid
+            if mid is None:
+                log('not sent', x['src']); continue
+        else:
+            drafts = []
+            try:
+                drafts = json.load(open(DRAFTS, encoding='utf-8'))
+            except Exception:
+                pass
+            drafts = ([{'time': dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M'), 'source': x['src'], 'link': x['link'],
+                        'importance': c['importance'], 'check': note, 'alert': text}] + drafts)[:60]
+            save_json(DRAFTS, drafts)
+        st['published'].append(rec)
+        sent += 1
+        log(('SENT' if md == 'ON' else 'DRAFT'), x['src'], '|', ar.split('\n')[0][:90])
+    return sent
+
+
+async def main():
+    src = json.load(open('sources.json', encoding='utf-8'))
+    names = [l.strip().lstrip('@') for l in open('channels.txt', encoding='utf-8') if l.strip() and not l.startswith('#')]
+    labels = {r['short']: r['label'] for r in src['rss']}
+    labels.update(src.get('telegram_labels', {}))
+    sess = ''.join(os.environ['TG_SESSION'].split())
+    a, b = os.environ['TG_API_ID'].strip(), os.environ['TG_API_HASH'].strip()
+    if not a.isdigit() and b.isdigit():
+        a, b = b, a
+    client = TelegramClient(StringSession(sess), int(a), b)
+    await client.connect()
+    if not await client.is_user_authorized():
+        raise SystemExit('Telegram session is not authorized')
+    start = time.time()
+    st = load_state()
+    while time.time() - start < RUN_MIN * 60:
+        t0 = time.time()
+        md = mode()
+        items = await read_telegram(client, names)
+        n = 0
+        if md != 'OFF' and in_window():
+            items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + read_rss(src['rss'])
+            n = process(items, st, labels, md)
+        save_json(STATE, st)
+        git_save(f'desk: {md} {n} new')
+        log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s')
+        await asyncio.sleep(max(5, LOOP_S - (time.time() - t0)))
+    await client.disconnect()
+
+
+try:
+    asyncio.run(main())
+except SystemExit as e:
+    print(f'::error::{e}'); raise
+except Exception as e:
+    print(f'::error::{type(e).__name__}: {str(e)[:200]}'); raise

@@ -1,14 +1,10 @@
 name: read-telegram
 on:
-  schedule:
-    - cron: '7,22,37,52 * * * *'   # every 15 min, just before GWN's :14/:29/:44/:59 cycle
   workflow_dispatch:
-  push:
-    paths: ['channels.txt', 'reader.py', '.github/workflows/**']
 permissions:
   contents: write
 concurrency:
-  group: read-telegram
+  group: telegram-session   # the breaking desk now refreshes the feeds every 2 minutes
   cancel-in-progress: false
 jobs:
   read:
