@@ -32,8 +32,14 @@ DRAFTS = 'state/drafts.json'
 SIGN = '@GlobeWireNews'
 
 
+LOGBUF = []
+
+
 def log(*a):
-    print(dt.datetime.now(NY).strftime('%H:%M:%S'), *a, flush=True)
+    line = dt.datetime.now(NY).strftime('%H:%M:%S') + ' ' + ' '.join(str(x) for x in a)
+    print(line, flush=True)
+    LOGBUF.append(line)
+    del LOGBUF[:-150]
 
 
 def mode():
@@ -329,6 +335,7 @@ def process(raw_items, st, labels, md):
         fresh.append(x)
     fresh.sort(key=lambda x: x['date'], reverse=True)
     fresh = fresh[:25]
+    log(f'collected {len(raw_items)} | fresh & unseen {len(fresh)}')
     if not fresh:
         return 0
     recent = [p for p in st['published'] if p['t'] > time.time() - RECENT_H * 3600]
@@ -337,8 +344,9 @@ def process(raw_items, st, labels, md):
     try:
         cls = classify(fresh, keys)
     except Exception as e:
-        log('classify failed:', type(e).__name__)
+        log('classify failed:', type(e).__name__, str(e)[:80])
         return 0   # items stay unseen: retried next loop
+    log(f'classified {len(cls)}/{len(fresh)} | importance: ' + ','.join(str(int(c["importance"])) for c in cls.values()))
     ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: -p[1]['importance'])
     sent = 0
     for x, c in ranked:
@@ -413,6 +421,7 @@ async def main():
             items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + read_rss(src['rss'])
             n = process(items, st, labels, md)
         save_json(STATE, st)
+        save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
         git_save(f'desk: {md} {n} new')
         log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s')
         await asyncio.sleep(max(5, LOOP_S - (time.time() - t0)))
