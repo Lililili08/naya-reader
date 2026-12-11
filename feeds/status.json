@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:25:25.902265+00:00",
+ "updated": "2026-12-11T18:33:23.006368+00:00",
  "channels": {
   "almanarnews": {
    "ok": true,
@@ -9,7 +9,7 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 17
+   "items": 18
   },
   "presstv": {
    "ok": true,
@@ -24,6 +24,31 @@
   "haaretzcom": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "unewsagency": {
+   "ok": false,
+   "error": "ValueError"
+  },
+  "unews_agency": {
+   "ok": true,
+   "title": "خبرگزاری یونیوز",
+   "items": 0
+  },
+  "unewspress": {
+   "ok": false,
+   "error": "ValueError"
+  },
+  "unewsleb": {
+   "ok": false,
+   "error": "ValueError"
+  },
+  "unews_lb": {
+   "ok": false,
+   "error": "ValueError"
+  },
+  "unewsnews": {
+   "ok": false,
+   "error": "ValueError"
   }
  }
 }
