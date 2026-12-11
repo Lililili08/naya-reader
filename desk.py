@@ -83,12 +83,17 @@ def save_json(path, obj):
 
 
 def git_save(msg):
-    subprocess.run('git add -A state feeds', shell=True)
-    if subprocess.run('git diff --cached --quiet', shell=True).returncode == 0:
-        return
-    subprocess.run(['git', 'commit', '-qm', msg])
+    # The desk is the only writer of state/ and feeds/: rebuild the commit on top of the latest remote,
+    # so a code change pushed meanwhile can never block or be reverted by this push.
     for _ in range(3):
-        if subprocess.run('git pull -q --rebase origin main && git push -q origin HEAD:main', shell=True).returncode == 0:
+        subprocess.run('git rebase --abort', shell=True, capture_output=True)
+        if subprocess.run('git fetch -q origin main && git reset -q --mixed origin/main', shell=True).returncode != 0:
+            time.sleep(3); continue
+        subprocess.run('git add -A state feeds', shell=True)
+        if subprocess.run('git diff --cached --quiet', shell=True).returncode == 0:
+            return
+        subprocess.run(['git', 'commit', '-qm', msg])
+        if subprocess.run('git push -q origin HEAD:main', shell=True).returncode == 0:
             return
         time.sleep(3)
     log('push failed (will retry next loop)')
