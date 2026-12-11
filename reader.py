@@ -32,8 +32,18 @@ def rss(name, title, items):
 async def main():
     names = [l.strip().lstrip('@') for l in open('channels.txt', encoding='utf-8')
              if l.strip() and not l.startswith('#')]
-    client = TelegramClient(StringSession(os.environ['TG_SESSION']),
-                            int(os.environ['TG_API_ID']), os.environ['TG_API_HASH'])
+    sess = ''.join(os.environ.get('TG_SESSION', '').split())   # drop spaces/newlines from pasting
+    a, b = os.environ.get('TG_API_ID', '').strip(), os.environ.get('TG_API_HASH', '').strip()
+    if not a.isdigit() and b.isdigit():   # the two values were saved the other way round
+        a, b = b, a
+    if not a.isdigit():
+        raise SystemExit('TG_API_ID must be the api_id number from my.telegram.org/apps')
+    print(f'session length {len(sess)}, starts with a digit: {sess[:1].isdigit()}')  # no secret printed
+    try:
+        session = StringSession(sess)
+    except Exception:
+        raise SystemExit('TG_SESSION is not a valid session key - paste the content of naya_session.txt again')
+    client = TelegramClient(session, int(a), b)
     await client.connect()
     if not await client.is_user_authorized():
         raise SystemExit('Session is not authorized - run naya_login.py again.')
