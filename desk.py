@@ -218,7 +218,11 @@ def claude(system, user, max_tokens):
         if r.status_code in (429, 529) or r.status_code >= 500:
             time.sleep(5 * (attempt + 1))
             continue
-        raise RuntimeError(f'Claude API {r.status_code}')
+        try:
+            err = (r.json().get('error') or {}).get('message', '')[:160]
+        except Exception:
+            err = ''
+        raise RuntimeError(f'Claude API {r.status_code}: {err}')
     raise RuntimeError('Claude API unavailable')
 
 
