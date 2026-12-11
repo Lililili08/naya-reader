@@ -38,7 +38,7 @@ async def main():
         a, b = b, a
     if not a.isdigit():
         raise SystemExit('TG_API_ID must be the api_id number from my.telegram.org/apps')
-    print(f'session length {len(sess)}, starts with a digit: {sess[:1].isdigit()}')  # no secret printed
+    print(f'::notice::session length {len(sess)}, starts with a digit: {sess[:1].isdigit()}; api_id digits: {len(a)}; api_hash length: {len(b)}')  # no secret printed
     try:
         session = StringSession(sess)
     except Exception:
@@ -74,4 +74,9 @@ async def main():
     print(json.dumps(status, ensure_ascii=False))
 
 
-asyncio.run(main())
+try:
+    asyncio.run(main())
+except SystemExit as e:
+    print(f'::error::{e}'); raise
+except Exception as e:  # show the reason on the public run page (no secrets in it)
+    print(f'::error::{type(e).__name__}: {str(e)[:200]}'); raise
