@@ -9,7 +9,7 @@ permissions:
   contents: write
 concurrency:
   group: telegram-session     # only one job may use the Telegram login at a time
-  cancel-in-progress: false
+  cancel-in-progress: true    # a newer run (hourly or after a change) replaces the running one
 jobs:
   desk:
     runs-on: ubuntu-latest
