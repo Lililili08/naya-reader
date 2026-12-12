@@ -401,6 +401,7 @@ async def process(raw_items, st, labels, md, client):
         if c['importance'] < MIN_IMPORTANCE:
             st['seen'][x['h']] = time.time(); continue
         if (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
+            log('duplicate', x['src'], int(c['importance']), c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
         if sent >= MAX_PER_LOOP:
             continue   # not marked seen: considered next loop
