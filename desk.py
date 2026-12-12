@@ -124,7 +124,7 @@ async def read_telegram(client, names):
                 if not text or m.date < cutoff:
                     continue
                 got.append({'title': text.split('\n', 1)[0][:200], 'text': text[:3000],
-                            'link': f'https://t.me/{name}/{m.id}', 'date': m.date})
+                            'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
             with open(f'feeds/{name}.xml', 'w', encoding='utf-8') as f:
                 f.write(rss_feed_xml(name, getattr(ent, 'title', name), got))
             status[name] = {'ok': True, 'title': getattr(ent, 'title', ''), 'items': len(got)}
@@ -335,8 +335,42 @@ def send(text):
     return 'refused'
 
 
+MAX_MEDIA_BYTES = 49 * 1024 * 1024   # Telegram bot upload limit is 50 MB
+
+
+async def send_with_media(client, x, text):
+    """Owner 2026-12-12: attach the original photo/video (as published, untouched) when the post has one."""
+    m = x.get('msg')
+    kind = None
+    if m is not None and m.media is not None:
+        if getattr(m, 'video', None) is not None:
+            kind = 'video'
+        elif getattr(m, 'photo', None) is not None:
+            kind = 'photo'
+    if kind and len(text) <= 1024:
+        try:
+            size = getattr(m.file, 'size', 0) or 0
+            if size and size <= MAX_MEDIA_BYTES:
+                data = await client.download_media(m, file=bytes)
+                tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
+                method, field, fname = ('sendVideo', 'video', 'video.mp4') if kind == 'video' else ('sendPhoto', 'photo', 'photo.jpg')
+                payload = {'chat_id': chat, 'caption': text}
+                if kind == 'video':
+                    payload['supports_streaming'] = 'true'
+                r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=payload,
+                                  files={field: (fname, data)}, timeout=180)
+                if r.status_code == 200 and r.json().get('ok'):
+                    return r.json()['result']['message_id']
+                if r.status_code >= 500:
+                    return 'uncertain'
+                log('media send refused', r.status_code, 'falling back to text')
+        except Exception as e:
+            log('media failed', type(e).__name__, 'falling back to text')
+    return send(text)
+
+
 # ---------- one loop ----------
-def process(raw_items, st, labels, md):
+async def process(raw_items, st, labels, md, client):
     now = dt.datetime.now(dt.timezone.utc)
     fresh = []
     for x in raw_items:
@@ -391,7 +425,7 @@ def process(raw_items, st, labels, md):
         text = ar + '\n\n' + SIGN
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
-            mid = send(text)
+            mid = await send_with_media(client, x, text)
             if mid == 'refused':   # bot token or chat id wrong: keep the item for later and stop sending this loop
                 st['seen'].pop(x['h'], None)
                 log('sending stopped: Telegram refused the bot token or chat id')
@@ -436,7 +470,7 @@ async def main():
         n = 0
         if md != 'OFF' and in_window():
             items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + read_rss(src['rss'])
-            n = process(items, st, labels, md)
+            n = await process(items, st, labels, md, client)
         save_json(STATE, st)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
         git_save(f'desk: {md} {n} new')
