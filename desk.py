@@ -503,6 +503,13 @@ def start_next_job():
         r = requests.post(f'https://api.github.com/repos/{repo}/actions/workflows/desk.yml/dispatches', timeout=20,
                           headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'}, json={'ref': 'main'})
         log('next job requested', r.status_code)
+        try:
+            hist = json.load(open('state/chain.json', encoding='utf-8'))
+        except Exception:
+            hist = []
+        hist = (hist + [{'at': dt.datetime.now(NY).strftime('%m-%d %H:%M'), 'status': r.status_code, 'msg': r.text[:120]}])[-30:]
+        save_json('state/chain.json', hist)
+        git_save('desk: next job requested')
     except Exception as e:
         log('next job request failed', type(e).__name__)
 
