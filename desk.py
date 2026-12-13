@@ -19,8 +19,8 @@ import feedparser, requests
 from telethon import TelegramClient
 from telethon.sessions import StringSession
 
-RUN_MIN = 55            # one job runs this long, then the next scheduled job takes over
-LOOP_S = 120            # check every 2 minutes
+RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
+LOOP_S = 60             # check every minute
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 MIN_IMPORTANCE = 3
@@ -229,8 +229,9 @@ def claude(system, user, max_tokens):
 def classify(items, recent_keys):
     system = '\n'.join([
         'You are the breaking-news editor of an Arabic political news service focused on the Middle East and world politics.',
-        'For each item give importance 1-5: 5 = region-wide significance; 3 = clear, newsworthy political, military, security or diplomatic development;',
-        '1-2 = analysis, opinion, features, interviews, background, sports, culture, routine notices, ceremonial statements, or anything old.',
+        'For each item give importance 1-5: 5 = region-wide significance (wars, strikes, major attacks, leaders, governments, straits, ceasefires);',
+        '4 = important political, military, security or diplomatic development; 3 = clear, newsworthy development that matters to Arab readers following the Middle East and world politics;',
+        '1-2 = analysis, opinion, features, interviews, background, sports, culture, economy notices, routine or ceremonial statements, minor domestic news of distant countries, religious-community internal affairs, anything old.',
         'event_key: 3-6 lowercase English words naming the event; reuse a RECENT EVENT KEY exactly when it is the same event.',
         'Judge newsworthiness only; never favour or penalise a source or side.',
         'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"..."}]} with one entry per item.'])
@@ -478,6 +479,20 @@ async def main():
         log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s')
         await asyncio.sleep(max(5, LOOP_S - (time.time() - t0)))
     await client.disconnect()
+    start_next_job()
+
+
+def start_next_job():
+    """Chain the next 50-minute job right away, so coverage never waits for GitHub's (often late) schedule."""
+    tok, repo = os.environ.get('GITHUB_TOKEN', ''), os.environ.get('GITHUB_REPOSITORY', '')
+    if not tok or not repo:
+        return
+    try:
+        r = requests.post(f'https://api.github.com/repos/{repo}/actions/workflows/desk.yml/dispatches', timeout=20,
+                          headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'}, json={'ref': 'main'})
+        log('next job requested', r.status_code)
+    except Exception as e:
+        log('next job request failed', type(e).__name__)
 
 
 try:
