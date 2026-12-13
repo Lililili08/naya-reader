@@ -265,7 +265,8 @@ WRITE_SYSTEM = '\n'.join([
     'e.g. الجيش الإيراني: إسقاط مسيّرة أمريكية فوق هرمز — never as established fact without the actor. Unconfirmed reports keep their caution (e.g. أنباء عن ...). '
     'Verified events (votes, official decisions, appointments) are written directly.',
     'Neutral wording only: no loaded, partisan or emotive terms in your own voice.',
-    'Return ONLY JSON: {"headline":"strong Arabic breaking headline, max 14 words","body":"empty, or 1 to 2 short Arabic sentences (max 40 words) only if they add an important detail from the source"}',
+    'Style: professional Arabic news-agency wire (like the Arabic services of the big agencies): headline in active voice, the news first, concrete (who, what, where), no filler, no exclamation, no rhetorical or emotive words; body adds the key detail in one or two tight sentences.',
+    'Return ONLY JSON: {"headline":"strong Arabic news headline, max 14 words","body":"empty, or 1 to 2 short Arabic sentences (max 40 words) only if they add an important detail from the source"}',
     'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
 
 CHECK_SYSTEM = '\n'.join([
@@ -315,11 +316,22 @@ def check(x, ar):
     return v == 'PASS', v + (' — ' + str(j.get('issues'))[:200] if j.get('issues') else '')
 
 
+def to_html(ar, importance):
+    """Owner 2026-12-13: bold professional headline. '🔴 عاجل' only for importance 4-5."""
+    head, _, body = ar.partition('\n\n')
+    head = head.replace('🔴 عاجل | ', '', 1).strip()
+    esc = lambda t: html.escape(t, quote=False)
+    out = ('<b>🔴 عاجل | ' if importance >= 4 else '<b>') + esc(head) + '</b>'
+    if body.strip():
+        out += '\n\n' + esc(body.strip())
+    return out + '\n\n' + SIGN
+
+
 def send(text):
     tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
     for _ in range(3):
         r = requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', timeout=30,
-                          data={'chat_id': chat, 'text': text, 'disable_web_page_preview': 'true'})
+                          data={'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
         if r.status_code == 200 and r.json().get('ok'):
             return r.json()['result']['message_id']
         if r.status_code == 429:
@@ -355,7 +367,7 @@ async def send_with_media(client, x, text):
                 data = await client.download_media(m, file=bytes)
                 tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
                 method, field, fname = ('sendVideo', 'video', 'video.mp4') if kind == 'video' else ('sendPhoto', 'photo', 'photo.jpg')
-                payload = {'chat_id': chat, 'caption': text}
+                payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML'}
                 if kind == 'video':
                     payload['supports_streaming'] = 'true'
                 r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=payload,
@@ -424,7 +436,7 @@ async def process(raw_items, st, labels, md, client):
         except Exception as e:
             log('error', x['src'], type(e).__name__); continue
         keys.append(c['key']); titles.append(tt)
-        text = ar + '\n\n' + SIGN
+        text = to_html(ar, c['importance'])
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
