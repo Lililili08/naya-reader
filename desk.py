@@ -20,7 +20,7 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
-LOOP_S = 60             # check every minute
+LOOP_S = 30             # check every 30 seconds
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 MIN_IMPORTANCE = 3
@@ -119,7 +119,7 @@ async def read_telegram(client, names):
         try:
             ent = await client.get_entity(name)
             got = []
-            async for m in client.iter_messages(ent, limit=20):
+            async for m in client.iter_messages(ent, limit=12):
                 text = (m.message or '').strip()
                 if not text or m.date < cutoff:
                     continue
@@ -132,29 +132,34 @@ async def read_telegram(client, names):
                 items.append({'src': name, 'kind': 'telegram', **g})
         except Exception as e:
             status[name] = {'ok': False, 'error': type(e).__name__}
-        await asyncio.sleep(0.5)
+        await asyncio.sleep(0.2)
     save_json('feeds/status.json', {'updated': dt.datetime.now(dt.timezone.utc).isoformat(), 'channels': status})
     return items
 
 
 def read_rss(sources):
-    items = []
-    for s in sources:
+    """All feeds at the same time (owner 2026-12-13: speed)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(src):
+        out = []
         try:
-            r = requests.get(s['url'], timeout=20, headers={'User-Agent': 'Mozilla/5.0 (NAYA news reader)'})
+            r = requests.get(src['url'], timeout=12, headers={'User-Agent': 'Mozilla/5.0 (NAYA news reader)'})
             if r.status_code != 200:
-                continue
+                return out
             for e in feedparser.parse(r.content).entries[:30]:
                 t = e.get('published_parsed') or e.get('updated_parsed')
                 if not t:
                     continue
                 d = dt.datetime(*t[:6], tzinfo=dt.timezone.utc)
-                items.append({'src': s['short'], 'kind': 'rss', 'title': clean(e.get('title'))[:300],
-                              'text': clean(e.get('summary') or e.get('description'))[:900],
-                              'link': e.get('link') or '', 'date': d})
+                out.append({'src': src['short'], 'kind': 'rss', 'title': clean(e.get('title'))[:300],
+                            'text': clean(e.get('summary') or e.get('description'))[:900],
+                            'link': e.get('link') or '', 'date': d})
         except Exception:
             pass
-    return items
+        return out
+    with ThreadPoolExecutor(max_workers=len(sources) or 1) as ex:
+        return [it for lst in ex.map(one, sources) for it in lst]
 
 
 # ---------- text helpers (ported from GWN) ----------
@@ -408,7 +413,8 @@ async def process(raw_items, st, labels, md, client):
         return 0   # items stay unseen: retried next loop
     log(f'classified {len(cls)}/{len(fresh)} | importance: ' + ','.join(str(int(c["importance"])) for c in cls.values()))
     ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: -p[1]['importance'])
-    sent = 0
+    # 1) choose what to write (dedupe in order of importance)
+    chosen = []
     for x, c in ranked:
         tt = tokens(x['title'])
         if c['importance'] < MIN_IMPORTANCE:
@@ -416,26 +422,38 @@ async def process(raw_items, st, labels, md, client):
         if (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
-        if sent >= MAX_PER_LOOP:
+        if len(chosen) >= MAX_PER_LOOP:
             continue   # not marked seen: considered next loop
         st['seen'][x['h']] = time.time()
+        keys.append(c['key']); titles.append(tt)
+        chosen.append((x, c, tt))
+
+    # 2) write + check all chosen items at the same time (owner 2026-12-13: speed)
+    def compose(x):
         label = labels.get(x['src'], '')
         try:
             ar = write(x)
             if not ar or validate(x, ar, label):
-                log('drop', x['src'], 'writer/validate'); continue
+                return None, 'writer/validate'
             ok, note = check(x, ar)
             if not ok and note.startswith('FAIL'):
                 ar2 = write(x, note[7:])
                 if ar2 and not validate(x, ar2, label):
                     ok2, note2 = check(x, ar2)
                     if ok2:
-                        ar, ok, note = ar2, True, note2 + ' (after rewrite)'
-            if not ok:
-                log('hold', x['src'], note[:120]); continue
+                        return ar2, note2 + ' (after rewrite)'
+            return (ar, note) if ok else (None, note)
         except Exception as e:
-            log('error', x['src'], type(e).__name__); continue
-        keys.append(c['key']); titles.append(tt)
+            return None, 'error ' + type(e).__name__
+    results = await asyncio.gather(*[asyncio.to_thread(compose, x) for x, c, tt in chosen])
+
+    # 3) send in order of importance
+    sent = 0
+    for (x, c, tt), (ar, note) in zip(chosen, results):
+        if not ar:
+            log('hold', x['src'], str(note)[:120])
+            if c['key'] in keys: keys.remove(c['key'])
+            continue
         text = to_html(ar, c['importance'])
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
