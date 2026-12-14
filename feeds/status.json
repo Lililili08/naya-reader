@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T04:19:11.342768+00:00",
+ "updated": "2026-12-14T04:20:00.278715+00:00",
  "channels": {
   "almanarnews": {
    "ok": true,
@@ -51,10 +51,6 @@
    "title": "ynet חדשות",
    "items": 12
   },
-  "wafanews": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "WAFAgency": {
    "ok": true,
    "title": "وكالة وفا",
@@ -74,10 +70,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
-  },
-  "Shehabagency": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "idfofficial": {
    "ok": true,
@@ -119,45 +111,15 @@
    "title": "Минобороны России",
    "items": 11
   },
-  "rtarabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "sputnikarabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "NATO": {
-   "ok": false,
-   "error": "ValueError"
-  },
-  "ShehabAgency": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "gazaalannet": {
    "ok": true,
    "title": "غزة الآن - Gaza Now",
    "items": 10
   },
-  "eyeonpalestine": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "palinfoar": {
-   "ok": true,
-   "title": "",
-   "items": 0
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 12
-  },
-  "ukrainenowenglish": {
-   "ok": true,
-   "title": "Ukraine NOW [English]",
-   "items": 0
   },
   "tass_world": {
    "ok": true,
@@ -168,28 +130,6 @@
    "ok": true,
    "title": "MoD Russia",
    "items": 10
-  },
-  "RTarabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "BNONews": {
-   "ok": true,
-   "title": "BNO News",
-   "items": 0
-  },
-  "Faytuks": {
-   "ok": true,
-   "title": "خبر محرمانه",
-   "items": 0
-  },
-  "nato": {
-   "ok": false,
-   "error": "ValueError"
-  },
-  "NATO_official": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   }
  }
 }
