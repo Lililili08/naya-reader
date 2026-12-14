@@ -50,7 +50,7 @@ def mode():
 
 
 def in_window(now=None):
-    return (now or dt.datetime.now(NY)).hour >= 12
+    return True   # owner 2026-12-13 23:14: news around the clock, no pause (was 12 PM - 12 AM New York)
 
 
 def h(s):
