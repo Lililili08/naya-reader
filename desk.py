@@ -231,16 +231,17 @@ def claude(system, user, max_tokens):
     raise RuntimeError('Claude API unavailable')
 
 
-def classify(items, recent_keys):
+def classify(items, recent_keys, recent_heads=()):
     system = '\n'.join([
         'You are the breaking-news editor of an Arabic political news service focused on the Middle East and world politics.',
         'For each item give importance 1-5: 5 = region-wide significance (wars, strikes, major attacks, leaders, governments, straits, ceasefires);',
         '4 = important political, military, security or diplomatic development; 3 = clear, newsworthy development that matters to Arab readers following the Middle East and world politics;',
         '1-2 = analysis, opinion, features, interviews, background, sports, culture, economy notices, routine or ceremonial statements, minor domestic news of distant countries, religious-community internal affairs, anything old.',
         'event_key: 3-6 lowercase English words naming the event; reuse a RECENT EVENT KEY exactly when it is the same event.',
+        'If an item reports an event that is ALREADY PUBLISHED (same event, even in another language, from another outlet, or reported hours later), reuse that published key exactly, unless the item adds a major new development (e.g. new casualties figure, official confirmation, a new step).',
         'Judge newsworthiness only; never favour or penalise a source or side.',
         'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"..."}]} with one entry per item.'])
-    user = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
+    user = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
     j = parse_json(raw)
@@ -271,7 +272,8 @@ WRITE_SYSTEM = '\n'.join([
     'Verified events (votes, official decisions, appointments) are written directly.',
     'Neutral wording only: no loaded, partisan or emotive terms in your own voice.',
     'Style: professional Arabic news-agency wire (like the Arabic services of the big agencies): headline in active voice, the news first, concrete (who, what, where), no filler, no exclamation, no rhetorical or emotive words; body adds the key detail in one or two tight sentences.',
-    'Return ONLY JSON: {"headline":"strong Arabic news headline, max 14 words","body":"empty, or 1 to 2 short Arabic sentences (max 40 words) only if they add an important detail from the source"}',
+    'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
+    'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
     'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
 
 CHECK_SYSTEM = '\n'.join([
@@ -407,7 +409,8 @@ async def process(raw_items, st, labels, md, client):
     keys = [p['key'] for p in recent if p.get('key')]
     titles = [set(p['tok']) for p in recent]
     try:
-        cls = classify(fresh, keys)
+        heads = [f"{p.get('key','')} | {re.sub('<[^>]+>', '', p['text']).split(chr(10))[0][:140]}" for p in recent][-60:]
+        cls = classify(fresh, keys, heads)
     except Exception as e:
         log('classify failed:', type(e).__name__, str(e)[:80])
         return 0   # items stay unseen: retried next loop
