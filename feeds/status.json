@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-15T20:15:42.301639+00:00",
+ "updated": "2026-12-15T20:16:02.472572+00:00",
  "channels": {
-  "lebanondebate": {
+  "idfarabic": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "IDFArabic",
+   "items": 0
   },
   "farsna": {
    "ok": true,
@@ -16,39 +16,24 @@
    "title": "Press TV",
    "items": 10
   },
-  "idfarabic": {
+  "lebanondebate": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
   },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
-   "items": 0
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
    "items": 0
   },
   "N12LIVE": {
@@ -56,29 +41,44 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "V_Zelenskiy_official": {
+  "kann_news": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 2
+   "title": "חדשות קאן",
+   "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
   },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 12
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 2
+  },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 12
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "tass_agency": {
@@ -91,44 +91,45 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 12
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 9
-  },
-  "MID_Russia": {
-   "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
   },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "IRIMFA_EN": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 12
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
   },
+  "IRIMFA_EN": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "IRIMFA": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "kremlin_ru": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "MID_Russia": {
+   "ok": true,
+   "title": "МИД России 🇷🇺",
+   "items": 4
   },
-  "KremlinRussia_E": {
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 9
+  },
+  "kremlin_ru": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
@@ -136,14 +137,17 @@
    "ok": false,
    "error": "ValueError"
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 9
+  "KremlinRussia_E": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "CENTCOM": {
    "ok": false,
    "error": "ValueError"
+  },
+  "SecDef": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "StateDept": {
    "ok": false,
@@ -154,19 +158,15 @@
    "title": "",
    "items": 0
   },
-  "SecDef": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 12
   },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 12
   }
  }
 }
