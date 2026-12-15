@@ -1,45 +1,47 @@
 {
  "IRNA": {
   "url": "https://ar.irna.ir/rss",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 25,
+  "newest_age_min": 26,
   "status": "ok",
   "fails_in_row": 0
  },
  "Al-Masaa Press": {
   "url": "https://masa-press.net/feed/",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
  "Jerusalem Post": {
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
-  "checked": "12-15 16:15",
+  "checked": "12-15 16:25",
   "access": "summary",
-  "status": "broken",
-  "error": "ReadTimeout",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 26,
+  "newest_age_min": 42,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 71,
+  "newest_age_min": 72,
   "status": "ok",
   "fails_in_row": 0
  },
  "Washington Post": {
   "url": "https://feeds.washingtonpost.com/rss/world",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 15,
@@ -49,7 +51,7 @@
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -59,17 +61,17 @@
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 20,
@@ -79,27 +81,27 @@
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 147,
+  "newest_age_min": 148,
   "status": "ok",
   "fails_in_row": 0
  },
  "Al Jadeed": {
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 41,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
  "Guardian Middle East": {
   "url": "https://www.theguardian.com/world/middleeast/rss",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 20,
@@ -109,7 +111,7 @@
  },
  "Guardian Ukraine": {
   "url": "https://www.theguardian.com/world/ukraine/rss",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 20,
@@ -119,7 +121,7 @@
  },
  "Guardian World": {
   "url": "https://www.theguardian.com/world/rss",
-  "checked": "12-15 16:24",
+  "checked": "12-15 16:25",
   "access": "summary",
   "http": 200,
   "items": 45,
