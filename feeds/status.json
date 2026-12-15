@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:18:35.732753+00:00",
+ "updated": "2026-12-15T20:18:55.836689+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,11 +11,6 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 11
   },
-  "presstv": {
-   "ok": true,
-   "title": "Press TV",
-   "items": 10
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -26,10 +21,20 @@
    "title": "خبرگزاری فارس",
    "items": 12
   },
+  "presstv": {
+   "ok": true,
+   "title": "Press TV",
+   "items": 10
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 12
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -41,20 +46,15 @@
    "title": "ynet חדשות",
    "items": 12
   },
-  "N12LIVE": {
+  "SafaPs": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "وكالة صفا",
    "items": 12
   },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
   },
   "idfofficial": {
    "ok": true,
@@ -76,20 +76,25 @@
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
    "items": 9
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 12
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
    "items": 11
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 9
   },
   "mod_russia": {
    "ok": true,
@@ -100,11 +105,6 @@
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 9
   },
   "mod_russia_en": {
    "ok": true,
@@ -124,11 +124,6 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 9
-  },
   "kremlin_ru": {
    "ok": false,
    "error": "UsernameInvalidError"
@@ -144,6 +139,11 @@
   "CENTCOM": {
    "ok": false,
    "error": "ValueError"
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 9
   },
   "StateDept": {
    "ok": false,
