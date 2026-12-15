@@ -1,9 +1,3 @@
-GN AP|https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en
-GN Reuters|https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en
-GN CNN|https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en
-GN robots|https://news.google.com/robots.txt
-GDELT doc rss|https://api.gdeltproject.org/api/v2/doc/doc?query=(israel OR gaza OR iran OR lebanon OR ukraine OR russia OR nato) sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=50&sort=datedesc
-GDELT robots|https://api.gdeltproject.org/robots.txt
-Congress.gov API (no key)|https://api.congress.gov/v3/congressional-record?format=json
-GovInfo API (no key)|https://api.govinfo.gov/collections
-CNN robots|https://www.cnn.com/robots.txt
+CNN robots full|https://www.cnn.com/robots.txt
+CNN news sitemap|https://www.cnn.com/sitemap/news.xml
+GDELT doc rss retry|https://api.gdeltproject.org/api/v2/doc/doc?query=(israel OR gaza OR iran OR lebanon OR ukraine OR russia OR nato) sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=50&sort=datedesc
