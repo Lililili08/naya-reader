@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-15T20:24:45.691436+00:00",
+ "updated": "2026-12-15T20:25:05.701098+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -25,6 +20,11 @@
    "ok": true,
    "title": "Press TV",
    "items": 10
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -46,15 +46,15 @@
    "title": "ynet חדשות",
    "items": 12
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "idfofficial": {
    "ok": true,
@@ -66,20 +66,15 @@
    "title": "Zelenskiy / Official",
    "items": 2
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 6
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "ukrinform_news": {
+  "GeneralStaffZSU": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
+   "title": "Генеральний штаб ЗСУ",
+   "items": 6
   },
   "tass_agency": {
    "ok": true,
@@ -91,15 +86,15 @@
    "title": "РИА Новости",
    "items": 11
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 12
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 12
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 9
   },
   "tass_world": {
    "ok": true,
@@ -120,6 +115,16 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 9
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 9
+  },
   "IRIMFA": {
    "ok": false,
    "error": "UsernameInvalidError"
@@ -131,11 +136,6 @@
   "KremlinRussia_E": {
    "ok": false,
    "error": "UsernameInvalidError"
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 9
   },
   "UN_News_Arabic": {
    "ok": false,
