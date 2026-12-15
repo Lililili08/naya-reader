@@ -1,10 +1,15 @@
 {
- "updated": "2026-12-15T23:16:31.130880+00:00",
+ "updated": "2026-12-15T23:16:50.910870+00:00",
  "channels": {
-  "idfarabic": {
+  "lebanondebate": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 12
   },
   "presstv": {
    "ok": true,
@@ -16,15 +21,10 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 6
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "IDFArabic",
+   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -41,6 +41,11 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -50,11 +55,6 @@
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
   },
   "idfofficial": {
    "ok": true,
@@ -91,11 +91,6 @@
    "title": "РИА Новости",
    "items": 12
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 12
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -106,6 +101,16 @@
    "title": "Ukraine NOW",
    "items": 11
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 12
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
+  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
@@ -115,11 +120,6 @@
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 9
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
