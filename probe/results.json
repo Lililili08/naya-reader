@@ -1,56 +1,28 @@
 [
  {
-  "name": "GN AP",
-  "url": "https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en",
-  "http": 200,
-  "items": 100,
-  "newest_utc": "2026-12-15T17:29:00",
-  "min_age_min": 13,
-  "under_60min": 1,
-  "src_tags": [
-   "https://apnews.com"
-  ],
-  "sample": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh, and other Mideast new || Billionaire Warren Buffett leaves money for his family and all the longtime employees at h || The US spent $3.9B on private immigrant detention centers. State oversight could suffer - "
- },
- {
-  "name": "GN Reuters",
-  "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en",
-  "http": 200,
-  "items": 100,
-  "newest_utc": "2026-12-15T18:08:35",
-  "min_age_min": 27,
-  "under_60min": 3,
-  "src_tags": [
-   "https://www.reuters.com"
-  ],
-  "sample": "Russian firm used AI to lure foreign men to fight in Ukraine, AI companies say - Reuters || UK described Trump as 'more 'angry bird' than 'lame duck'' in memo, the Times reports - Re || Trump says he will talk to China's Xi about potential guardrails for AI - Reuters"
- },
- {
-  "name": "GN CNN",
-  "url": "https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en",
-  "http": 200,
-  "items": 100,
-  "newest_utc": "2026-12-15T17:53:34",
-  "min_age_min": 33,
-  "under_60min": 2,
-  "src_tags": [
-   "https://www.cnn.com"
-  ],
-  "sample": "Exclusive: Kushner, Witkoff refuse to say whether Russia illegally invaded Ukraine - CNN || FDA grants first approval to multicancer test for people 50 and older - CNN || Russia and Ukraine begin the biggest prisoner swap of the war - CNN"
- },
- {
-  "name": "GN robots",
-  "url": "https://news.google.com/robots.txt",
+  "name": "CNN robots full",
+  "url": "https://www.cnn.com/robots.txt",
   "http": 200,
   "items": 0,
   "newest_utc": "",
   "min_age_min": null,
   "under_60min": 0,
   "src_tags": [],
-  "sample": "User-agent: * Disallow: / Allow: /$ Allow: /? Allow: /home$ Allow: /home? Allow: /home/ Allow: /nwshp$ Allow: /topics/ Allow: /publications/ Allow: /stories/ Allow: /swg/ Allow: /about$ Allow: /about? Allow: /about/ User-agent: Googlebot Disallow: / Allow: /$ Allow: /? Allow: /home$ Allow: /home? Allow: /home/ Allow: /swg/js/v1/swg-basic.js User-agent: CCBot User-agent: GPTBot User-agent: ChatGPT-User User-agent: PerplexityBot User-agent: anthropic-ai User-agent: ClaudeBot User-agent: Claude-Web Disallow: / "
+  "sample": "Sitemap: https://www.cnn.com/sitemap/news.xml Sitemap: https://www.cnn.com/sitemap/article/cnn-underscored.xml Sitemap: https://www.cnn.com/sitemap/section/cnn-underscored.xml Sitemap: https://www.cnn.com/sitemap/section/politics.xml Sitemap: https://www.cnn.com/sitemap/article/opinions.xml Sitemap: https://www.cnn.com/sitemap/article.xml Sitemap: https://www.cnn.com/sitemap/section.xml Sitemap: https://www.cnn.com/sitemap/video.xml Sitemap: https://www.cnn.com/sitemap/gallery.xml Sitemap: https://www.cnn.com/sitemap/markets/stocks.xml Sitemap: https://www.cnn.com/sitemap/live-story.xml Sitemap: https://www.cnn.com/sitemap/election-center/politics.xml Sitemap: https://www.cnn.com/sitemap/tve.xml User-agent: AI2Bot User-agent: Ai2Bot-Dolma User-agent: AliyunSecBot User-agent: Amazonbot User-agent: amzn-searchbot User-agent: amzn-user User-agent: anthropic-ai User-agent: Applebot-Extended User-agent: Archive.org_bot User-agent: AwarioRssBot User-agent: AwarioSmartBot User-agent: Brightbot 1.0 User-agent: Bytespider User-agent: CCBot User-agent: ChatGPT-User User-agent: ClaudeBot User-agent: Claude-SearchBot User-agent: Claude-User User-agent: Claude-Web User-agent: cohere-ai User-agent: cohere-training-data-crawler User-agent: Crawlspace User-agent: DataForSeoBot User-agent: Diffbot User-agent: Diffbot-User User-agent: DuckAssistBot User-agent: EchoboxBot User-agent: Exabot User-agent: ExaSearchBot User-agent: ExaUser User-agent: FacebookBot User-agent: Firecrawl User-agent: FirecrawlAgent User-agent: FriendlyCrawler User-agent: GPTBot User-agent: GoogleOther User-agent: GoogleOther-Image User-agent: GoogleOther-Video User-Agent: IAB-Tech-Lab User-agent: iaskspider/2.0 User-agent: ICC-Crawler User-agent: img2dataset User-agent: ISSCyberRiskCrawler User-agent: ImagesiftBot User-agent: Kangaroo Bot User-agent: magpie-crawler User-agent: MistralAI-user User-agent: MyCentralAIScraperBot User-agent: NewsNow User-agent: news-please User-agent: NimbleCrawler User-agent: OAI-SearchBot User-agent: omgili User-agent: omgilibot User-agent: PanguBot User-agent: Panscient User-agent: PiplBot User-agent: PerplexityBot User-agent: Perplexity-User User-agent: PetalBot User-agent: Poseidon Research Crawler User-agent: QuillBot User-agent: quillbot.com User-agent: Quora-Bot User-agent: SBIntuitionsBot User-agent: Scrapy User-agent: SeekrBot User-agent: SemrushBot-OCOB User-agent: SemrushBot-SWA User-agent: SeznamHomepageCrawler User-agent: ShapBot User-agent: Shap-User User-agent: Sidetrade indexer bot User-agent: TaraGroup Intelligence Bot User-agent: TavilyBot User-agent: Timpibot User-agent: TurnitinBot User-agent: VelenPublicWebCrawler User-agent: ViennaTinyBot User-agent: Webzio-Extended User-agent: YandexAdditional User-agent: YandexAdditionalBot User-agent: YouBot Disallow: / User-agent: * Allow: /partners/ipad/live-video.json Disallow: /*.jsx$ Disallow: *.jsx$ Disallow: /*.jsx/ Disallow: *.jsx? Disallow: /ads/ Disallow: /aol/ Disallow: /api/ Disallow: /beta/"
  },
  {
-  "name": "GDELT doc rss",
+  "name": "CNN news sitemap",
+  "url": "https://www.cnn.com/sitemap/news.xml",
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\" xmlns:news=\"http://www.google.com/schemas/sitemap-news/0.9\" xmlns:video=\"http://www.google.com/schemas/sitemap-video/1.1\" xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> <url> <loc>https://www.cnn.com/2026/12/15/politics/jared-kushner-steve-witkoff-russia-ukraine</loc> <lastmod>2026-12-15T19:33:09.495000+00:00</lastmod> <news:news> <news:publication> <news:name>CNN</news:name> <news:language>en</news:language> </news:publication> <news:publication_date>2026-12-15T17:53:34.527Z</news:publication_date> <news:title>Exclusive: Kushner, Witkoff refuse to say whether Russia illegally invaded Ukraine</news:title> </news:news> <image:image> <image:loc>https://media.cnn.com/api/v1/images/stellar/prod/still-23246060-1904554-378-still.jpg?c=original&amp;q=w_1200</image:loc> </image:image> </url> <url> <loc>https://www.cnn.com/2026/12/14/world/live-news/g20-summit-miami-trump-doral</loc> <lastmod>2026-12-15T19:32:07.411000+00:00</lastmod> <news:news> <news:publication> <news:name>CNN</news:name> <news:language>en</news:language> </news:publication> <news:publication_date>2026-12-14T10:35:22.348Z</news:publication_date> <news:title>Trump defends efforts to foster close relationship with Xi ahead of their G20 meeting</news:title> </news:news> <image:image> <image:loc>https://media.cnn.com/api/v1/images/stellar/prod/2026-12-14t234033z-1257719180-rc2z7paaju9g-rtrmadp-3-g20-summit.JPG?c=original&amp;q=w_1200</image:loc> </image:image> </url> <url> <loc>https://www.cnn.com/2026/12/15/media/cnbc-becky-quick-warren-buffett-trust-fund</loc> <lastmod>2026-12-15T19:29:47.701000+00:00</lastmod> <news:news> <news:publication> <news:name>CNN</news:name> <news:language>en</news:language> </news:publication> <news:publication_date>2026-12-15T19:29:47.701Z</news:publication_date> <news:title>Why CNBC’s Becky Quick had to turn down Warren Buffett’s highly unusual gift</news:title> </news:news> <image:image> <image:loc>https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-1541102972.jpg?c=original&amp;q=w_1200</image:loc> </image:image> </url> <url> <loc>https://www.cnn.com/2026/12/15/us/christa-pike-hearing</loc> <lastmod>2026-12-15T19:16:27.160000+00:00</lastmod> <news:news> <news:publication> <news:name>CNN</news:name> <news:language>en</news:language> </news:publication> <news:publication_date>2026-12-15T08:00:21.231Z</news:publication_date> <news:title>Christa Pike survived a botched execution. Now her lawyers and Tennessee are fighting over who g"
+ },
+ {
+  "name": "GDELT doc rss retry",
   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel OR gaza OR iran OR lebanon OR ukraine OR russia OR nato) sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=50&sort=datedesc",
   "http": 429,
   "items": 0,
@@ -59,49 +31,5 @@
   "under_60min": 0,
   "src_tags": [],
   "sample": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-todays-media-trends-newsletter-briefings/. "
- },
- {
-  "name": "GDELT robots",
-  "url": "https://api.gdeltproject.org/robots.txt",
-  "http": 404,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> </body></html> "
- },
- {
-  "name": "Congress.gov API (no key)",
-  "url": "https://api.congress.gov/v3/congressional-record?format=json",
-  "http": 403,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": "{ \"error\": { \"code\": \"API_KEY_MISSING\", \"message\": \"No api_key was supplied. Get one at https://api.congress.gov:443\" } }"
- },
- {
-  "name": "GovInfo API (no key)",
-  "url": "https://api.govinfo.gov/collections",
-  "http": 401,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": "{ \"error\": { \"code\": \"API_KEY_MISSING\", \"message\": \"No api_key was supplied. Get one at https://www.govinfo.gov/api-signup\" } }"
- },
- {
-  "name": "CNN robots",
-  "url": "https://www.cnn.com/robots.txt",
-  "http": 200,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": "Sitemap: https://www.cnn.com/sitemap/news.xml Sitemap: https://www.cnn.com/sitemap/article/cnn-underscored.xml Sitemap: https://www.cnn.com/sitemap/section/cnn-underscored.xml Sitemap: https://www.cnn.com/sitemap/section/politics.xml Sitemap: https://www.cnn.com/sitemap/article/opinions.xml Sitemap: https://www.cnn.com/sitemap/article.xml Sitemap: https://www.cnn.com/sitemap/section.xml Sitemap: https://www.cnn.com/sitemap/video.xml Sitemap: https://www.cnn.com/sitemap/gallery.xml Sitemap: https://www.cnn.com/sitemap/markets/stocks.xml Sitemap: https://www.cnn.com/sitemap/live-story.xml Sitema"
  }
 ]
