@@ -1,106 +1,107 @@
 [
  {
-  "name": "Guardian world",
-  "url": "https://www.theguardian.com/world/rss",
+  "name": "GN AP",
+  "url": "https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en",
   "http": 200,
-  "items": 45,
-  "newest_utc": "2026-12-15T05:00:12",
-  "sample": "Survivors struggle to find help as sexual violence surges in DRC, doctors report || Morocco appoints first ambassador to Israel to deepen ties"
+  "items": 100,
+  "newest_utc": "2026-12-15T17:29:00",
+  "min_age_min": 13,
+  "under_60min": 1,
+  "src_tags": [
+   "https://apnews.com"
+  ],
+  "sample": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh, and other Mideast new || Billionaire Warren Buffett leaves money for his family and all the longtime employees at h || The US spent $3.9B on private immigrant detention centers. State oversight could suffer - "
  },
  {
-  "name": "Guardian Middle East",
-  "url": "https://www.theguardian.com/world/middleeast/rss",
+  "name": "GN Reuters",
+  "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en",
   "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-15T17:13:39",
-  "sample": "New Israeli foreign minister promises to crack down on militant Israeli extremis || NHS doctor ‘failed’ by UK visa rules as wife remains stuck in Gaza"
+  "items": 100,
+  "newest_utc": "2026-12-15T18:08:35",
+  "min_age_min": 27,
+  "under_60min": 3,
+  "src_tags": [
+   "https://www.reuters.com"
+  ],
+  "sample": "Russian firm used AI to lure foreign men to fight in Ukraine, AI companies say - Reuters || UK described Trump as 'more 'angry bird' than 'lame duck'' in memo, the Times reports - Re || Trump says he will talk to China's Xi about potential guardrails for AI - Reuters"
  },
  {
-  "name": "Guardian Ukraine",
-  "url": "https://www.theguardian.com/world/ukraine/rss",
+  "name": "GN CNN",
+  "url": "https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en",
   "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-15T13:55:35",
-  "sample": "Russia and Ukraine to exchange record 3,400 prisoners over two days || Trump scrambles to get G20 summit back on track after Lavrov controversy"
+  "items": 100,
+  "newest_utc": "2026-12-15T17:53:34",
+  "min_age_min": 33,
+  "under_60min": 2,
+  "src_tags": [
+   "https://www.cnn.com"
+  ],
+  "sample": "Exclusive: Kushner, Witkoff refuse to say whether Russia illegally invaded Ukraine - CNN || FDA grants first approval to multicancer test for people 50 and older - CNN || Russia and Ukraine begin the biggest prisoner swap of the war - CNN"
  },
  {
-  "name": "CNN latest",
-  "url": "http://rss.cnn.com/rss/cnn_latest.rss",
+  "name": "GN robots",
+  "url": "https://news.google.com/robots.txt",
   "http": 200,
-  "items": 30,
-  "newest_utc": "2024-08-22T11:50:27",
-  "sample": "Today's news in 10 minutes || A mom with a license plate that reads 'PB4WEGO' wins a battle with the state to "
- },
- {
-  "name": "CNN world",
-  "url": "http://rss.cnn.com/rss/edition_world.rss",
-  "http": 200,
-  "items": 29,
-  "newest_utc": "2023-04-14T20:00:28",
-  "sample": "Markets digest bank earnings after recent turmoil || Still haven't filed your taxes? Here's what you need to know"
- },
- {
-  "name": "CNN top",
-  "url": "http://rss.cnn.com/rss/cnn_topstories.rss",
-  "http": 200,
-  "items": 69,
-  "newest_utc": "2023-04-19T12:44:51",
-  "sample": "Some on-air claims about Dominion Voting Systems were false, Fox News acknowledg || Dominion still has pending lawsuits against election deniers such as Rudy Giulia"
- },
- {
-  "name": "AP index rss",
-  "url": "https://apnews.com/index.rss",
-  "http": 403,
   "items": 0,
   "newest_utc": "",
-  "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm"
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "User-agent: * Disallow: / Allow: /$ Allow: /? Allow: /home$ Allow: /home? Allow: /home/ Allow: /nwshp$ Allow: /topics/ Allow: /publications/ Allow: /stories/ Allow: /swg/ Allow: /about$ Allow: /about? Allow: /about/ User-agent: Googlebot Disallow: / Allow: /$ Allow: /? Allow: /home$ Allow: /home? Allow: /home/ Allow: /swg/js/v1/swg-basic.js User-agent: CCBot User-agent: GPTBot User-agent: ChatGPT-User User-agent: PerplexityBot User-agent: anthropic-ai User-agent: ClaudeBot User-agent: Claude-Web Disallow: / "
  },
  {
-  "name": "AP world hub rss",
-  "url": "https://apnews.com/world-news.rss",
-  "http": 403,
+  "name": "GDELT doc rss",
+  "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel OR gaza OR iran OR lebanon OR ukraine OR russia OR nato) sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=50&sort=datedesc",
+  "http": 429,
   "items": 0,
   "newest_utc": "",
-  "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm"
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-todays-media-trends-newsletter-briefings/. "
  },
  {
-  "name": "AP top news hub",
-  "url": "https://apnews.com/hub/ap-top-news",
-  "http": 403,
-  "items": 0,
-  "newest_utc": "",
-  "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm"
- },
- {
-  "name": "Reuters news sitemap",
-  "url": "https://www.reuters.com/arc/outboundfeeds/news-sitemap/?outputType=xml",
-  "http": 401,
-  "items": 0,
-  "newest_utc": "",
-  "sample": "<html lang=\"en\"><head><title>reuters.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0"
- },
- {
-  "name": "Reuters world",
-  "url": "https://www.reuters.com/world/",
-  "http": 401,
-  "items": 0,
-  "newest_utc": "",
-  "sample": "<html lang=\"en\"><head><title>reuters.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0"
- },
- {
-  "name": "C-SPAN rss",
-  "url": "https://www.c-span.org/rss/",
-  "http": 410,
-  "items": 0,
-  "newest_utc": "",
-  "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\"> <html><head> <title>410 Gone<"
- },
- {
-  "name": "C-SPAN video rss",
-  "url": "https://www.c-span.org/feeds/video/",
+  "name": "GDELT robots",
+  "url": "https://api.gdeltproject.org/robots.txt",
   "http": 404,
   "items": 0,
   "newest_utc": "",
-  "sample": "<!DOCTYPE html> <html lang='en-us' class='no-js'> <head> <!-- Global site tag (gtag."
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> </body></html> "
+ },
+ {
+  "name": "Congress.gov API (no key)",
+  "url": "https://api.congress.gov/v3/congressional-record?format=json",
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "{ \"error\": { \"code\": \"API_KEY_MISSING\", \"message\": \"No api_key was supplied. Get one at https://api.congress.gov:443\" } }"
+ },
+ {
+  "name": "GovInfo API (no key)",
+  "url": "https://api.govinfo.gov/collections",
+  "http": 401,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "{ \"error\": { \"code\": \"API_KEY_MISSING\", \"message\": \"No api_key was supplied. Get one at https://www.govinfo.gov/api-signup\" } }"
+ },
+ {
+  "name": "CNN robots",
+  "url": "https://www.cnn.com/robots.txt",
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "Sitemap: https://www.cnn.com/sitemap/news.xml Sitemap: https://www.cnn.com/sitemap/article/cnn-underscored.xml Sitemap: https://www.cnn.com/sitemap/section/cnn-underscored.xml Sitemap: https://www.cnn.com/sitemap/section/politics.xml Sitemap: https://www.cnn.com/sitemap/article/opinions.xml Sitemap: https://www.cnn.com/sitemap/article.xml Sitemap: https://www.cnn.com/sitemap/section.xml Sitemap: https://www.cnn.com/sitemap/video.xml Sitemap: https://www.cnn.com/sitemap/gallery.xml Sitemap: https://www.cnn.com/sitemap/markets/stocks.xml Sitemap: https://www.cnn.com/sitemap/live-story.xml Sitema"
  }
 ]
