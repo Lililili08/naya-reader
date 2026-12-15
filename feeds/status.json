@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-15T20:10:29.287926+00:00",
+ "updated": "2026-12-15T20:10:49.257484+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 12
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
   },
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ليبانون ديبايت",
    "items": 12
   },
   "presstv": {
@@ -46,6 +46,11 @@
    "title": "ynet חדשות",
    "items": 12
   },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -55,11 +60,6 @@
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -76,11 +76,6 @@
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
@@ -90,6 +85,11 @@
    "ok": true,
    "title": "РИА Новости",
    "items": 11
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 12
   },
   "mod_russia": {
    "ok": true,
@@ -106,24 +106,24 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "MID_Russia": {
-   "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 11
-  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 9
   },
+  "MID_Russia": {
+   "ok": true,
+   "title": "МИД России 🇷🇺",
+   "items": 4
+  },
   "IRIMFA_EN": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 11
   },
   "IRIMFA": {
    "ok": false,
@@ -137,11 +137,11 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "CENTCOM": {
+  "UN_News_Arabic": {
    "ok": false,
    "error": "ValueError"
   },
-  "UN_News_Arabic": {
+  "CENTCOM": {
    "ok": false,
    "error": "ValueError"
   },
