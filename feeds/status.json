@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-15T20:26:45.735274+00:00",
+ "updated": "2026-12-15T20:27:05.730624+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -11,20 +16,15 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 11
   },
-  "presstv": {
-   "ok": true,
-   "title": "Press TV",
-   "items": 10
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 12
   },
-  "lebanondebate": {
+  "presstv": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "Press TV",
+   "items": 10
   },
   "i24news_AR": {
    "ok": true,
@@ -41,11 +41,6 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -55,6 +50,11 @@
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 12
   },
   "idfofficial": {
    "ok": true,
@@ -101,20 +101,25 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "MID_Russia": {
-   "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
   },
+  "MID_Russia": {
+   "ok": true,
+   "title": "МИД России 🇷🇺",
+   "items": 4
+  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 9
   },
   "IRIMFA_EN": {
    "ok": false,
@@ -132,11 +137,6 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 9
-  },
   "UN_News_Arabic": {
    "ok": false,
    "error": "ValueError"
@@ -145,11 +145,11 @@
    "ok": false,
    "error": "ValueError"
   },
-  "SecDef": {
+  "StateDept": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "StateDept": {
+  "SecDef": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
