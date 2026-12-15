@@ -20,7 +20,7 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
-LOOP_S = 30             # check every 30 seconds
+LOOP_S = 20             # check every 20 seconds (owner 2026-12-15: 30-60 s detection target)
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 MIN_IMPORTANCE = 3
@@ -113,26 +113,32 @@ def rss_feed_xml(name, title, items):
 
 
 async def read_telegram(client, names):
+    """Reads all channels concurrently (at most 6 requests at a time, well inside Telegram's limits)."""
     items, status = [], {}
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
-    for name in names:
-        try:
-            ent = await client.get_entity(name)
-            got = []
-            async for m in client.iter_messages(ent, limit=12):
-                text = (m.message or '').strip()
-                if not text or m.date < cutoff:
-                    continue
-                got.append({'title': text.split('\n', 1)[0][:200], 'text': text[:3000],
-                            'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
-            with open(f'feeds/{name}.xml', 'w', encoding='utf-8') as f:
-                f.write(rss_feed_xml(name, getattr(ent, 'title', name), got))
-            status[name] = {'ok': True, 'title': getattr(ent, 'title', ''), 'items': len(got)}
-            for g in got:
-                items.append({'src': name, 'kind': 'telegram', **g})
-        except Exception as e:
-            status[name] = {'ok': False, 'error': type(e).__name__}
-        await asyncio.sleep(0.2)
+    sem = asyncio.Semaphore(6)
+
+    async def one(name):
+        async with sem:
+            try:
+                ent = await client.get_entity(name)
+                got = []
+                async for m in client.iter_messages(ent, limit=12):
+                    text = (m.message or '').strip()
+                    if not text or m.date < cutoff:
+                        continue
+                    got.append({'title': text.split('\n', 1)[0][:200], 'text': text[:3000],
+                                'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
+                with open(f'feeds/{name}.xml', 'w', encoding='utf-8') as f:
+                    f.write(rss_feed_xml(name, getattr(ent, 'title', name), got))
+                status[name] = {'ok': True, 'title': getattr(ent, 'title', ''), 'items': len(got)}
+                for g in got:
+                    items.append({'src': name, 'kind': 'telegram', **g})
+            except Exception as e:
+                status[name] = {'ok': False, 'error': type(e).__name__}
+                if type(e).__name__ == 'FloodWaitError':
+                    log('telegram asked to slow down', name, getattr(e, 'seconds', ''))
+    await asyncio.gather(*[one(n) for n in names])
     save_json('feeds/status.json', {'updated': dt.datetime.now(dt.timezone.utc).isoformat(), 'channels': status})
     return items
 
@@ -274,6 +280,8 @@ def claude(system, user, max_tokens):
 def classify(items, recent_keys, recent_heads=()):
     system = '\n'.join([
         'You are the breaking-news editor of an Arabic political news service focused on the Middle East and world politics.',
+        'TOP PRIORITY (owner): wars and military developments; major political/diplomatic developments; ceasefires, peace talks, sanctions; major international emergencies; urgent government announcements;',
+        'and NEW important statements by: the US president/White House, presidents and prime ministers, Middle East leaders, foreign and defense ministers, Pentagon/CENTCOM, UN/Security Council, NATO, EU, military and government spokespersons. Such statements are importance 4-5 when they say something new and significant; repeated, routine or ceremonial lines are 1-2.',
         'For each item give importance 1-5: 5 = region-wide significance (wars, strikes, major attacks, leaders, governments, straits, ceasefires);',
         '4 = important political, military, security or diplomatic development; 3 = clear, newsworthy development that matters to Arab readers following the Middle East and world politics;',
         '1-2 = analysis, opinion, features, interviews, background, sports, culture, economy notices, routine or ceremonial statements, minor domestic news of distant countries, religious-community internal affairs, anything old.',
@@ -314,6 +322,7 @@ WRITE_SYSTEM = '\n'.join([
     'e.g. الجيش الإيراني: إسقاط مسيّرة أمريكية فوق هرمز — never as established fact without the actor. Unconfirmed reports keep their caution (e.g. أنباء عن ...). '
     'Verified events (votes, official decisions, appointments) are written directly.',
     'Neutral wording only: no loaded, partisan or emotive terms in your own voice.',
+    'Statements: headline = "<speaker title or name>: <the important statement>" (e.g. "ترامب: ...", "وزير الخارجية الإيراني: ...", "القيادة المركزية الأمريكية: ..."). Translate faithfully, keep the speaker\'s meaning, never invent or merge quotes; use quotation marks only for words the source quotes.',
     'Style: professional Arabic news-agency wire (like the Arabic services of the big agencies): headline in active voice, the news first, concrete (who, what, where), no filler, no exclamation, no rhetorical or emotive words; body adds the key detail in one or two tight sentences.',
     'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
     'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
@@ -454,7 +463,8 @@ async def send_with_media(client, x, text):
     return send(text)
 
 
-GROUP_HOLD_S = 150          # wait up to 2.5 min to collect more lines from the same official
+GROUP_STATEMENTS = False    # owner 2026-12-15: publish each important statement separately, immediately
+GROUP_HOLD_S = 150          # (only used if GROUP_STATEMENTS is True)
 PENDING = {}                # speaker -> {'first': ts, 'items': [...], 'imp': max importance, 'key': event key}
 PENDING_IDS = set()
 
@@ -497,6 +507,7 @@ async def flush_groups(st, labels, md, client, force=False):
     return sent
 
 
+FIRST_SEEN = {}      # item hash -> first time this desk saw it (latency measurement)
 KEY_SOURCES = {}     # event key -> {outlet: last seen time}; used to corroborate headline-only items
 
 
@@ -513,7 +524,9 @@ def log_published(x, rec):
     except Exception:
         logp = []
     logp.append({'posted': dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M:%S'), 'source': x.get('outlet') or x['src'],
-                 'source_published_utc': x['date'].strftime('%Y-%m-%d %H:%M'), 'access': x.get('access', 'telegram' if x.get('msg') is not None or str(x.get('link', '')).startswith('https://t.me/') else 'summary'),
+                 'source_published_utc': x['date'].strftime('%Y-%m-%d %H:%M:%S'),
+                 'detect_latency_s': round(x.get('detected', time.time()) - x['date'].timestamp()),
+                 'publish_latency_s': round(time.time() - x['date'].timestamp()), 'access': x.get('access', 'telegram' if x.get('msg') is not None or str(x.get('link', '')).startswith('https://t.me/') else 'summary'),
                  'link': x.get('link', ''), 'headline': re.sub('<[^>]+>', '', rec['text']).split('\n')[0]})
     save_json('state/published_log.json', logp[-300:])
 
@@ -528,6 +541,7 @@ async def process(raw_items, st, labels, md, client):
         if k in st['seen'] or k in PENDING_IDS or age > MAX_AGE_MIN or age < -60:
             continue
         x['h'] = k
+        x.setdefault('detected', FIRST_SEEN.setdefault(k, time.time()))
         fresh.append(x)
     fresh.sort(key=lambda x: x['date'], reverse=True)
     fresh = fresh[:25]
@@ -554,7 +568,7 @@ async def process(raw_items, st, labels, md, client):
         tt = tokens(x['title'])
         if c['importance'] < MIN_IMPORTANCE:
             st['seen'][x['h']] = time.time(); continue
-        if c.get('speaker') and c['speaker'] in PENDING:
+        if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
             pass   # same official still talking: goes into the pending group below
         elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
@@ -562,7 +576,7 @@ async def process(raw_items, st, labels, md, client):
         if x.get('access') == 'headline' and not corroborated(c['key'], x.get('outlet') or x['src']):
             log('uncorroborated headline-only', x['src'], c['key'][:40])
             st['seen'][x['h']] = time.time(); continue
-        if c.get('speaker'):   # statement by an official: collect lines for one combined post
+        if GROUP_STATEMENTS and c.get('speaker'):   # statement by an official: collect lines for one combined post
             g = PENDING.setdefault(c['speaker'], {'first': time.time(), 'items': [], 'imp': 0, 'key': c['key']})
             g['items'].append(x); g['imp'] = max(g['imp'], c['importance']); PENDING_IDS.add(x['h'])
             continue
@@ -598,7 +612,7 @@ async def process(raw_items, st, labels, md, client):
             log('hold', x['src'], str(note)[:120])
             if c['key'] in keys: keys.remove(c['key'])
             continue
-        text = to_html(ar, c['importance'])
+        text = to_html(ar, 5 if c.get('speaker') else c['importance'])
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
