@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-15T20:17:55.892359+00:00",
+ "updated": "2026-12-15T20:18:15.786166+00:00",
  "channels": {
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ليبانون ديبايت",
    "items": 12
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "presstv": {
-   "ok": true,
-   "title": "Press TV",
-   "items": 10
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
   },
-  "lebanondebate": {
+  "farsna": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "خبرگزاری فارس",
    "items": 12
+  },
+  "presstv": {
+   "ok": true,
+   "title": "Press TV",
+   "items": 10
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -36,25 +36,25 @@
    "title": "المملكة",
    "items": 0
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
+  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 12
   },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
   },
   "idfofficial": {
    "ok": true,
@@ -66,20 +66,15 @@
    "title": "Zelenskiy / Official",
    "items": 2
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 6
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "ukrinform_news": {
+  "GeneralStaffZSU": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
+   "title": "Генеральний штаб ЗСУ",
+   "items": 6
   },
   "tass_agency": {
    "ok": true,
@@ -91,15 +86,20 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "UkraineNow": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 9
+   "title": "Укрінформ | Новини України",
+   "items": 12
   },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 12
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 9
   },
   "tass_world": {
    "ok": true,
@@ -137,11 +137,11 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "CENTCOM": {
+  "UN_News_Arabic": {
    "ok": false,
    "error": "ValueError"
   },
-  "UN_News_Arabic": {
+  "CENTCOM": {
    "ok": false,
    "error": "ValueError"
   },
