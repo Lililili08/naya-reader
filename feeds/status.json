@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T22:08:36.300348+00:00",
+ "updated": "2026-12-15T22:08:56.416573+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,6 +11,11 @@
    "title": "خبرگزاری فارس",
    "items": 12
   },
+  "presstv": {
+   "ok": true,
+   "title": "Press TV",
+   "items": 11
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -20,11 +25,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
-  },
-  "presstv": {
-   "ok": true,
-   "title": "Press TV",
-   "items": 11
   },
   "i24news_AR": {
    "ok": true,
@@ -41,15 +41,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -76,14 +76,14 @@
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 12
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 12
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
    "items": 12
   },
   "rian_ru": {
@@ -91,9 +91,9 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "tass_world": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Минобороны России",
    "items": 12
   },
   "UkraineNow": {
@@ -101,9 +101,9 @@
    "title": "Ukraine NOW",
    "items": 11
   },
-  "mod_russia": {
+  "tass_world": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "ТАСС / Мир",
    "items": 12
   },
   "mod_russia_en": {
