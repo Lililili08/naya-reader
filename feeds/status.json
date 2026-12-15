@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-15T20:08:00.813769+00:00",
+ "updated": "2026-12-15T20:08:20.837077+00:00",
  "channels": {
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -20,6 +15,11 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 12
   },
   "presstv": {
    "ok": true,
@@ -41,15 +41,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -61,11 +61,6 @@
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
@@ -75,6 +70,11 @@
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 6
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 12
   },
   "tass_agency": {
    "ok": true,
@@ -91,11 +91,6 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 12
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -106,23 +101,28 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "MID_Russia": {
+  "tass_world": {
    "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 11
+   "title": "ТАСС / Мир",
+   "items": 12
   },
   "IRIMFA_EN": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "MID_Russia": {
+   "ok": true,
+   "title": "МИД России 🇷🇺",
+   "items": 4
+  },
   "IRIMFA": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 11
   },
   "kremlin_ru": {
    "ok": false,
