@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 665,
+  "newest_age_min": 666,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 12,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 153,
+  "newest_age_min": 154,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -149,27 +149,7 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-15 18:03",
-  "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 102,
-  "status": "ok",
-  "fails_in_row": 0
- },
- "Kremlin": {
-  "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-15 18:03",
-  "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 514,
-  "status": "ok",
-  "fails_in_row": 0
- },
- "UK FCDO": {
-  "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-15 18:02",
+  "checked": "12-15 18:05",
   "access": "summary",
   "http": 200,
   "items": 20,
@@ -177,13 +157,33 @@
   "status": "ok",
   "fails_in_row": 0
  },
- "UK PM": {
-  "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-15 18:02",
+ "Kremlin": {
+  "url": "http://en.kremlin.ru/events/president/news/feed",
+  "checked": "12-15 18:05",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 860,
+  "newest_age_min": 516,
+  "status": "ok",
+  "fails_in_row": 0
+ },
+ "UK FCDO": {
+  "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+  "checked": "12-15 18:05",
+  "access": "summary",
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 107,
+  "status": "ok",
+  "fails_in_row": 0
+ },
+ "UK PM": {
+  "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
+  "checked": "12-15 18:05",
+  "access": "summary",
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 863,
   "status": "ok",
   "fails_in_row": 0
  },
