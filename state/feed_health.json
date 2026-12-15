@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 706,
+  "newest_age_min": 707,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 29,
+  "newest_age_min": 30,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -131,12 +131,11 @@
  },
  "GDELT": {
   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel%20OR%20gaza%20OR%20iran%20OR%20lebanon%20OR%20syria%20OR%20yemen%20OR%20ukraine%20OR%20russia%20OR%20nato)%20sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=75&sort=datedesc",
-  "checked": "12-15 18:26",
+  "checked": "12-15 18:46",
   "access": "headline",
-  "http": 200,
-  "items": 0,
-  "status": "broken",
-  "fails_in_row": 2
+  "http": 429,
+  "status": "rate-limited",
+  "fails_in_row": 3
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
