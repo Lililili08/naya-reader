@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-15T20:21:35.973052+00:00",
+ "updated": "2026-12-15T20:21:55.835192+00:00",
  "channels": {
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 11
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -20,6 +15,11 @@
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 12
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 11
   },
   "presstv": {
    "ok": true,
@@ -41,15 +41,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -91,6 +91,11 @@
    "title": "РИА Новости",
    "items": 11
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 12
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -101,10 +106,10 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "mod_russia": {
+  "MID_Russia": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 12
+   "title": "МИД России 🇷🇺",
+   "items": 4
   },
   "mod_russia_en": {
    "ok": true,
@@ -123,10 +128,10 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "MID_Russia": {
+  "MFARussia": {
    "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
+   "title": "Russian MFA 🇷🇺",
+   "items": 9
   },
   "KremlinRussia_E": {
    "ok": false,
@@ -139,11 +144,6 @@
   "CENTCOM": {
    "ok": false,
    "error": "ValueError"
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 9
   },
   "StateDept": {
    "ok": false,
