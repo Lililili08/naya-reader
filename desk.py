@@ -240,7 +240,9 @@ def classify(items, recent_keys, recent_heads=()):
         'event_key: 3-6 lowercase English words naming the event; reuse a RECENT EVENT KEY exactly when it is the same event.',
         'If an item reports an event that is ALREADY PUBLISHED (same event, even in another language, from another outlet, or reported hours later), reuse that published key exactly, unless the item adds a major new development (e.g. new casualties figure, official confirmation, a new step).',
         'Judge newsworthiness only; never favour or penalise a source or side.',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"..."}]} with one entry per item.'])
+        'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
+        'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":""}]} with one entry per item.'])
     user = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
@@ -259,7 +261,8 @@ def classify(items, recent_keys, recent_heads=()):
         except ValueError:
             continue
         if 0 <= k < len(items):
-            out[k] = {'importance': float(r.get('importance') or 0), 'key': str(r.get('event_key') or '').lower().strip()[:80]}
+            out[k] = {'importance': float(r.get('importance') or 0), 'key': str(r.get('event_key') or '').lower().strip()[:80],
+                      'speaker': str(r.get('speaker') or '').lower().strip()[:40]}
     return out
 
 
@@ -295,6 +298,25 @@ def write(x, fix=None):
     c = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(s or ''))).strip()
     body = c(j.get('body'))
     return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
+
+
+GROUP_SYSTEM_EXTRA = '\n'.join([
+    'The SOURCE contains SEVERAL statements by the SAME official, posted within minutes (owner 2026-12-14: one post per speaker).',
+    'Write ONE post: headline = the official, a colon, and the most important statement (max 14 words).',
+    'Body = the other important statements as short lines, each starting with "▪️ " (max 6 lines, each max 20 words), most important first; skip repeats and trivia.',
+    'Return ONLY JSON: {"headline":"...","body":"▪️ ...\\n▪️ ..."}'])
+
+
+def write_group(items):
+    x = {'src': items[0]['src'], 'date': items[0]['date'], 'title': items[0]['title'],
+         'text': '\n---\n'.join(f"[{i['src']}] {i['title']}\n{i['text'][:600]}" for i in items)}
+    j = parse_json(claude(WRITE_SYSTEM + '\n' + GROUP_SYSTEM_EXTRA,
+                          f'SOURCE (several posts):\n{x["text"]}', 3000))
+    if not j or j.get('hold') or not j.get('headline'):
+        return None, x
+    c = lambda t: re.sub(r'[ \t]+', ' ', re.sub(r'[*_#`]', '', str(t or ''))).strip()
+    lines = [c(l) for l in str(j.get('body') or '').split('\n') if c(l)]
+    return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + '\n'.join(lines) if lines else ''), x
 
 
 def validate(x, ar, label):
@@ -389,6 +411,48 @@ async def send_with_media(client, x, text):
     return send(text)
 
 
+GROUP_HOLD_S = 150          # wait up to 2.5 min to collect more lines from the same official
+PENDING = {}                # speaker -> {'first': ts, 'items': [...], 'imp': max importance, 'key': event key}
+PENDING_IDS = set()
+
+
+async def flush_groups(st, labels, md, client, force=False):
+    sent = 0
+    for sp in list(PENDING):
+        g = PENDING[sp]
+        if not force and time.time() - g['first'] < GROUP_HOLD_S and len(g['items']) < 6:
+            continue
+        del PENDING[sp]
+        items = sorted(g['items'], key=lambda i: i['date'])
+        for i in items:
+            st['seen'][i['h']] = time.time(); PENDING_IDS.discard(i['h'])
+        if len(items) == 1:
+            x = items[0]; label = labels.get(x['src'], '')
+            ar = write(x)
+            if not ar or validate(x, ar, label):
+                log('hold', x['src'], 'single statement'); continue
+            ok, note = check(x, ar)
+        else:
+            ar, x = write_group(items)
+            if not ar or validate(x, ar, ''):
+                log('hold group', sp, len(items)); continue
+            ok, note = check(x, ar)
+        if not ok:
+            log('hold group', sp, note[:100]); continue
+        text = to_html(ar, g['imp'])
+        tt = tokens(items[0]['title'])
+        rec = {'t': time.time(), 'key': g['key'], 'tok': sorted(tt), 'src': items[0]['src'], 'link': items[0]['link'], 'text': text}
+        if md == 'ON':
+            mid = await send_with_media(client, items[0], text)
+            if mid in ('refused', 'uncertain'):
+                log('group not sent', sp, mid); continue
+            rec['message_id'] = mid
+        st['published'].append(rec)
+        sent += 1
+        log('SENT group' if md == 'ON' else 'DRAFT group', sp, len(items), '|', ar.split('\n')[0][:80])
+    return sent
+
+
 # ---------- one loop ----------
 async def process(raw_items, st, labels, md, client):
     now = dt.datetime.now(dt.timezone.utc)
@@ -396,7 +460,7 @@ async def process(raw_items, st, labels, md, client):
     for x in raw_items:
         k = h(x['link'] or (x['src'] + x['title']))
         age = (now - x['date']).total_seconds() / 60
-        if k in st['seen'] or age > MAX_AGE_MIN or age < -60:
+        if k in st['seen'] or k in PENDING_IDS or age > MAX_AGE_MIN or age < -60:
             continue
         x['h'] = k
         fresh.append(x)
@@ -422,9 +486,15 @@ async def process(raw_items, st, labels, md, client):
         tt = tokens(x['title'])
         if c['importance'] < MIN_IMPORTANCE:
             st['seen'][x['h']] = time.time(); continue
-        if (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
+        if c.get('speaker') and c['speaker'] in PENDING:
+            pass   # same official still talking: goes into the pending group below
+        elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
+        if c.get('speaker'):   # statement by an official: collect lines for one combined post
+            g = PENDING.setdefault(c['speaker'], {'first': time.time(), 'items': [], 'imp': 0, 'key': c['key']})
+            g['items'].append(x); g['imp'] = max(g['imp'], c['importance']); PENDING_IDS.add(x['h'])
+            continue
         if len(chosen) >= MAX_PER_LOOP:
             continue   # not marked seen: considered next loop
         st['seen'][x['h']] = time.time()
@@ -506,11 +576,17 @@ async def main():
         if md != 'OFF' and in_window():
             items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + read_rss(src['rss'])
             n = await process(items, st, labels, md, client)
+            n += await flush_groups(st, labels, md, client)
         save_json(STATE, st)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
         git_save(f'desk: {md} {n} new')
         log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s')
         await asyncio.sleep(max(5, LOOP_S - (time.time() - t0)))
+    try:
+        await flush_groups(st, labels, mode(), client, force=True)
+        save_json(STATE, st)
+    except Exception as e:
+        log('final flush failed', type(e).__name__)
     await client.disconnect()
     start_next_job()
 
