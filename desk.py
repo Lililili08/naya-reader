@@ -271,6 +271,7 @@ WRITE_SYSTEM = '\n'.join([
     'e.g. الجيش الإيراني: إسقاط مسيّرة أمريكية فوق هرمز — never as established fact without the actor. Unconfirmed reports keep their caution (e.g. أنباء عن ...). '
     'Verified events (votes, official decisions, appointments) are written directly.',
     'Neutral wording only: no loaded, partisan or emotive terms in your own voice.',
+    'Neutral vocabulary (owner 2026-12-15), in your own voice: write "القوات الإسرائيلية"/"إسرائيل" not "الاحتلال" or "الكيان" or "الصهيوني"; "قتيل/قتلى/مقتل" not "شهيد/شهداء/استشهاد"; "مسلحون" or the group\'s name not "مخربون" or "إرهابيون"; "الهجوم/الغارة/الحرب" not "العدوان"; never "العدو". Such words may appear only inside quotation marks as a named party\'s own words.',
     'Style: professional Arabic news-agency wire (like the Arabic services of the big agencies): headline in active voice, the news first, concrete (who, what, where), no filler, no exclamation, no rhetorical or emotive words; body adds the key detail in one or two tight sentences.',
     'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
     'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
@@ -297,8 +298,19 @@ def write(x, fix=None):
     return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
 
 
+LOADED = ['الاحتلال', 'الكيان', 'الصهيون', 'شهيد', 'شهداء', 'استشهاد', 'العدوان', 'العدو', 'مخربين', 'مخربون', 'إرهابيين', 'إرهابيون']
+
+
+def loaded_terms(ar):
+    outside = re.sub(r'«[^»]*»|"[^"]*"|“[^”]*”', ' ', ar)
+    return [w for w in LOADED if w in outside]
+
+
 def validate(x, ar, label):
     bad = []
+    lt = loaded_terms(ar)
+    if lt:
+        bad.append('loaded wording in own voice: ' + ', '.join(lt))
     if not ar.startswith('🔴 عاجل | '):
         bad.append('wrong header')
     if label and label in ar:
@@ -436,8 +448,13 @@ async def process(raw_items, st, labels, md, client):
         label = labels.get(x['src'], '')
         try:
             ar = write(x)
-            if not ar or validate(x, ar, label):
-                return None, 'writer/validate'
+            if not ar:
+                return None, 'writer hold'
+            bad = validate(x, ar, label)
+            if bad:
+                ar = write(x, '; '.join(bad) + '. Use the neutral vocabulary.')
+                if not ar or validate(x, ar, label):
+                    return None, 'validate: ' + '; '.join(bad)[:100]
             ok, note = check(x, ar)
             if not ok and note.startswith('FAIL'):
                 ar2 = write(x, note[7:])
