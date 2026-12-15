@@ -1,14 +1,19 @@
 {
- "updated": "2026-12-15T20:39:33.488447+00:00",
+ "updated": "2026-12-15T20:39:53.473563+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "lebanondebate": {
+  "farsna": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "خبرگزاری فارس",
    "items": 12
   },
   "presstv": {
@@ -20,11 +25,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
   },
   "i24news_AR": {
    "ok": true,
@@ -41,11 +41,6 @@
    "title": "المملكة",
    "items": 0
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -55,6 +50,11 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "idfofficial": {
    "ok": true,
@@ -71,9 +71,9 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "KyivIndependent_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Укрінформ | Новини України",
    "items": 12
   },
   "tass_agency": {
@@ -81,9 +81,9 @@
    "title": "ТАСС",
    "items": 9
   },
-  "ukrinform_news": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "rian_ru": {
@@ -91,15 +91,15 @@
    "title": "РИА Новости",
    "items": 11
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 10
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 12
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 9
   },
   "tass_world": {
    "ok": true,
@@ -145,6 +145,10 @@
    "ok": false,
    "error": "ValueError"
   },
+  "SecDef": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "StateDept": {
    "ok": false,
    "error": "UsernameInvalidError"
@@ -153,10 +157,6 @@
    "ok": true,
    "title": "",
    "items": 0
-  },
-  "SecDef": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "IsraelMFA": {
    "ok": true,
