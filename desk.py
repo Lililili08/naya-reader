@@ -137,29 +137,69 @@ async def read_telegram(client, names):
     return items
 
 
+FEED_HEALTH = {}        # source short name -> health record (saved to state/feed_health.json)
+FEED_NEXT = {}          # source short name -> earliest next fetch time
+STALE_H = 24            # a feed whose newest item is older than this is "stale"
+
+
 def read_rss(sources):
-    """All feeds at the same time (owner 2026-12-13: speed)."""
+    """All due feeds at the same time. Tracks health: ok / stale / broken / blocked; backs off failing feeds.
+    Never retries around a refusal (403/401/429 = access refused or rate limit -> long back-off)."""
     from concurrent.futures import ThreadPoolExecutor
+    now = time.time()
+    due = [s for s in sources if FEED_NEXT.get(s['short'], 0) <= now]
 
     def one(src):
-        out = []
+        out, rec = [], {'url': src['url'], 'checked': dt.datetime.now(NY).strftime('%m-%d %H:%M'),
+                        'access': src.get('access', 'summary')}
         try:
-            r = requests.get(src['url'], timeout=12, headers={'User-Agent': 'Mozilla/5.0 (NAYA news reader)'})
+            r = requests.get(src['url'], timeout=15, headers={'User-Agent': 'NAYA-news-monitor/1.0 (RSS reader; github.com/Lililili08/naya-reader)'})
+            rec['http'] = r.status_code
             if r.status_code != 200:
-                return out
-            for e in feedparser.parse(r.content).entries[:30]:
+                rec['status'] = 'blocked' if r.status_code in (401, 403, 451) else ('rate-limited' if r.status_code == 429 else 'broken')
+                return out, rec
+            entries = feedparser.parse(r.content).entries[:50]
+            newest = None
+            for e in entries:
                 t = e.get('published_parsed') or e.get('updated_parsed')
                 if not t:
                     continue
                 d = dt.datetime(*t[:6], tzinfo=dt.timezone.utc)
+                newest = d if newest is None or d > newest else newest
+                headline_only = src.get('access') == 'headline'
                 out.append({'src': src['short'], 'kind': 'rss', 'title': clean(e.get('title'))[:300],
-                            'text': clean(e.get('summary') or e.get('description'))[:900],
-                            'link': e.get('link') or '', 'date': d})
-        except Exception:
-            pass
-        return out
-    with ThreadPoolExecutor(max_workers=len(sources) or 1) as ex:
-        return [it for lst in ex.map(one, sources) for it in lst]
+                            'text': '' if headline_only else clean(e.get('summary') or e.get('description'))[:900],
+                            'link': e.get('link') or '', 'date': d, 'access': 'headline' if headline_only else 'summary',
+                            'outlet': (re.sub(r'^www\\.', '', (e.get('link') or '').split('/')[2]) if src.get('outlet') == 'domain' and (e.get('link') or '').count('/') >= 2 else (src.get('outlet') or src['short']))})
+            rec['items'] = len(out)
+            if newest is None:
+                rec['status'] = 'broken'
+            else:
+                age_h = (dt.datetime.now(dt.timezone.utc) - newest).total_seconds() / 3600
+                rec['newest_age_min'] = round(age_h * 60)
+                rec['status'] = 'stale' if age_h > STALE_H else 'ok'
+        except Exception as e:
+            rec['status'], rec['error'] = 'broken', type(e).__name__
+        return out, rec
+
+    items = []
+    with ThreadPoolExecutor(max_workers=len(due) or 1) as ex:
+        for src, (out, rec) in zip(due, ex.map(one, due)):
+            prev = FEED_HEALTH.get(src['short'], {})
+            rec['fails_in_row'] = 0 if rec.get('status') == 'ok' else prev.get('fails_in_row', 0) + 1
+            FEED_HEALTH[src['short']] = rec
+            base = src.get('every_s', 0)
+            if rec['status'] == 'ok':
+                FEED_NEXT[src['short']] = now + base
+            elif rec['status'] == 'stale':
+                FEED_NEXT[src['short']] = now + max(base, 1800)          # stale: re-check every 30 min
+            else:                                                        # blocked / rate-limited / broken: back off, never work around
+                FEED_NEXT[src['short']] = now + min(3600, max(base, 300) * (2 ** min(rec['fails_in_row'], 4)))
+            if rec['status'] in ('ok', 'stale'):
+                items += out
+    if due:
+        save_json('state/feed_health.json', FEED_HEALTH)
+    return items
 
 
 # ---------- text helpers (ported from GWN) ----------
@@ -290,6 +330,9 @@ CHECK_SYSTEM = '\n'.join([
 
 def write(x, fix=None):
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
+    if x.get('access') == 'headline':
+        user += ('\n\nHEADLINE-ONLY SOURCE: only the headline above is available; the article was NOT read. '
+                 'Write the headline only and an EMPTY body. Do not add any detail that is not in the headline.')
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
     j = parse_json(claude(WRITE_SYSTEM, user, 3000))
@@ -448,9 +491,31 @@ async def flush_groups(st, labels, md, client, force=False):
                 log('group not sent', sp, mid); continue
             rec['message_id'] = mid
         st['published'].append(rec)
+        log_published(items[0], rec)
         sent += 1
         log('SENT group' if md == 'ON' else 'DRAFT group', sp, len(items), '|', ar.split('\n')[0][:80])
     return sent
+
+
+KEY_SOURCES = {}     # event key -> {outlet: last seen time}; used to corroborate headline-only items
+
+
+def corroborated(key, outlet):
+    now = time.time()
+    seen = {o: t for o, t in KEY_SOURCES.get(key, {}).items() if now - t < 3600}
+    return any(o != outlet for o in seen)
+
+
+def log_published(x, rec):
+    """Public record of what was posted: original link, source publication time, access level (headline-only or summary)."""
+    try:
+        logp = json.load(open('state/published_log.json', encoding='utf-8'))
+    except Exception:
+        logp = []
+    logp.append({'posted': dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M:%S'), 'source': x.get('outlet') or x['src'],
+                 'source_published_utc': x['date'].strftime('%Y-%m-%d %H:%M'), 'access': x.get('access', 'telegram' if x.get('msg') is not None or str(x.get('link', '')).startswith('https://t.me/') else 'summary'),
+                 'link': x.get('link', ''), 'headline': re.sub('<[^>]+>', '', rec['text']).split('\n')[0]})
+    save_json('state/published_log.json', logp[-300:])
 
 
 # ---------- one loop ----------
@@ -479,6 +544,9 @@ async def process(raw_items, st, labels, md, client):
         log('classify failed:', type(e).__name__, str(e)[:80])
         return 0   # items stay unseen: retried next loop
     log(f'classified {len(cls)}/{len(fresh)} | importance: ' + ','.join(str(int(c["importance"])) for c in cls.values()))
+    for i, c in cls.items():   # remember which outlets reported which event (for corroboration)
+        if c['key']:
+            KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
     ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: -p[1]['importance'])
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
@@ -490,6 +558,9 @@ async def process(raw_items, st, labels, md, client):
             pass   # same official still talking: goes into the pending group below
         elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
+            st['seen'][x['h']] = time.time(); continue
+        if x.get('access') == 'headline' and not corroborated(c['key'], x.get('outlet') or x['src']):
+            log('uncorroborated headline-only', x['src'], c['key'][:40])
             st['seen'][x['h']] = time.time(); continue
         if c.get('speaker'):   # statement by an official: collect lines for one combined post
             g = PENDING.setdefault(c['speaker'], {'first': time.time(), 'items': [], 'imp': 0, 'key': c['key']})
@@ -548,6 +619,7 @@ async def process(raw_items, st, labels, md, client):
                         'importance': c['importance'], 'check': note, 'alert': text}] + drafts)[:60]
             save_json(DRAFTS, drafts)
         st['published'].append(rec)
+        log_published(x, rec)
         sent += 1
         log(('SENT' if md == 'ON' else 'DRAFT'), x['src'], '|', ar.split('\n')[0][:90])
     return sent

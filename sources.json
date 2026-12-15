@@ -65,6 +65,14 @@
       "short": "Guardian World",
       "label": "الغارديان",
       "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+      "short": "GDELT",
+      "label": "",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel%20OR%20gaza%20OR%20iran%20OR%20lebanon%20OR%20syria%20OR%20yemen%20OR%20ukraine%20OR%20russia%20OR%20nato)%20sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=75&sort=datedesc",
+      "access": "headline",
+      "every_s": 300,
+      "outlet": "domain"
     }
   ],
   "telegram_labels": {
@@ -100,5 +108,14 @@
     "mod_russia",
     "rian_ru",
     "tass_agency"
-  ]
+  ],
+  "_access_notes": {
+    "Guardian": "RSS (headline + summary); kept.",
+    "GDELT": "Free public DOC API, headline-only discovery; polled every 5 min (GDELT asks for max 1 request per 5 s); headline-only items need a second independent outlet.",
+    "Google News RSS": "NOT USED: news.google.com/robots.txt disallows /rss for all user agents.",
+    "CNN": "NOT USED: cnn.com/robots.txt blocks AI agents (incl. Claude agents); its RSS feeds are abandoned (newest 2023-24).",
+    "AP": "NOT USED: apnews.com behind Cloudflare challenge (403); AP Media API is a paid subscription.",
+    "Reuters": "NOT USED: reuters.com refuses automated access (401); content only via paid Reuters Connect licence.",
+    "C-SPAN / Congress.gov / GovInfo": "NOT USED: C-SPAN has no feed; Congress.gov and GovInfo need a free api.data.gov key and publish records hours-days later (not breaking news)."
+  }
 }
