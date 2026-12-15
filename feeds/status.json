@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:13:22.249350+00:00",
+ "updated": "2026-12-15T20:13:42.265474+00:00",
  "channels": {
   "lebanondebate": {
    "ok": true,
@@ -16,15 +16,15 @@
    "title": "خبرگزاری فارس",
    "items": 12
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 11
-  },
   "presstv": {
    "ok": true,
    "title": "Press TV",
    "items": 10
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 11
   },
   "i24news_AR": {
    "ok": true,
@@ -51,29 +51,34 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "GeneralStaffZSU": {
+  "SafaPs": {
    "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 6
+   "title": "وكالة صفا",
+   "items": 12
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 2
   },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 6
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
+   "items": 12
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 12
   },
   "tass_agency": {
@@ -86,9 +91,9 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "ukrinform_news": {
+  "mod_russia": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "Минобороны России",
    "items": 12
   },
   "tass_world": {
@@ -101,16 +106,6 @@
    "title": "Ukraine NOW",
    "items": 9
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 12
-  },
-  "MID_Russia": {
-   "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
-  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
@@ -121,15 +116,20 @@
    "title": "Russian MFA 🇷🇺",
    "items": 9
   },
+  "MID_Russia": {
+   "ok": true,
+   "title": "МИД России 🇷🇺",
+   "items": 4
+  },
   "IRIMFA_EN": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "IRIMFA": {
+  "kremlin_ru": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "kremlin_ru": {
+  "IRIMFA": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
