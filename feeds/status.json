@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-15T20:19:35.822117+00:00",
+ "updated": "2026-12-15T20:19:56.028630+00:00",
  "channels": {
-  "lebanondebate": {
+  "presstv": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "Press TV",
+   "items": 10
   },
   "idfarabic": {
    "ok": true,
@@ -21,14 +21,19 @@
    "title": "خبرگزاری فارس",
    "items": 12
   },
-  "presstv": {
+  "lebanondebate": {
    "ok": true,
-   "title": "Press TV",
-   "items": 10
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
+   "items": 0
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0
   },
   "N12LIVE": {
@@ -36,20 +41,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "AlMamlakaTV": {
+  "kann_news": {
    "ok": true,
-   "title": "المملكة",
+   "title": "חדשות קאן",
    "items": 0
   },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -91,6 +91,11 @@
    "title": "РИА Новости",
    "items": 11
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 12
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -101,20 +106,15 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "mod_russia": {
+  "MID_Russia": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 12
+   "title": "МИД России 🇷🇺",
+   "items": 4
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
-  },
-  "MID_Russia": {
-   "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
   },
   "IRIMFA_EN": {
    "ok": false,
@@ -123,11 +123,6 @@
   "IRIMFA": {
    "ok": false,
    "error": "UsernameInvalidError"
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 9
   },
   "kremlin_ru": {
    "ok": false,
@@ -140,6 +135,11 @@
   "UN_News_Arabic": {
    "ok": false,
    "error": "ValueError"
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 9
   },
   "CENTCOM": {
    "ok": false,
