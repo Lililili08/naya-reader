@@ -1,15 +1,10 @@
 {
- "updated": "2026-12-15T20:38:13.479817+00:00",
+ "updated": "2026-12-15T20:38:33.438113+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 11
   },
   "farsna": {
    "ok": true,
@@ -26,6 +21,11 @@
    "title": "ليبانون ديبايت",
    "items": 12
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 11
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -41,6 +41,11 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -50,11 +55,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
   },
   "idfofficial": {
    "ok": true,
@@ -91,15 +91,15 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 9
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 12
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 9
   },
   "tass_world": {
    "ok": true,
@@ -111,14 +111,14 @@
    "title": "МИД России 🇷🇺",
    "items": 2
   },
+  "IRIMFA_EN": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
-  },
-  "IRIMFA_EN": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "IRIMFA": {
    "ok": false,
@@ -145,11 +145,11 @@
    "ok": false,
    "error": "ValueError"
   },
-  "StateDept": {
+  "SecDef": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "SecDef": {
+  "StateDept": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
