@@ -1,13 +1,9 @@
-Guardian world|https://www.theguardian.com/world/rss
-Guardian Middle East|https://www.theguardian.com/world/middleeast/rss
-Guardian Ukraine|https://www.theguardian.com/world/ukraine/rss
-CNN latest|http://rss.cnn.com/rss/cnn_latest.rss
-CNN world|http://rss.cnn.com/rss/edition_world.rss
-CNN top|http://rss.cnn.com/rss/cnn_topstories.rss
-AP index rss|https://apnews.com/index.rss
-AP world hub rss|https://apnews.com/world-news.rss
-AP top news hub|https://apnews.com/hub/ap-top-news
-Reuters news sitemap|https://www.reuters.com/arc/outboundfeeds/news-sitemap/?outputType=xml
-Reuters world|https://www.reuters.com/world/
-C-SPAN rss|https://www.c-span.org/rss/
-C-SPAN video rss|https://www.c-span.org/feeds/video/
+GN AP|https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en
+GN Reuters|https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en
+GN CNN|https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en
+GN robots|https://news.google.com/robots.txt
+GDELT doc rss|https://api.gdeltproject.org/api/v2/doc/doc?query=(israel OR gaza OR iran OR lebanon OR ukraine OR russia OR nato) sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=50&sort=datedesc
+GDELT robots|https://api.gdeltproject.org/robots.txt
+Congress.gov API (no key)|https://api.congress.gov/v3/congressional-record?format=json
+GovInfo API (no key)|https://api.govinfo.gov/collections
+CNN robots|https://www.cnn.com/robots.txt
