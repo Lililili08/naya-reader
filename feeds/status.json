@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-15T21:25:46.778265+00:00",
+ "updated": "2026-12-15T21:26:06.635446+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -10,16 +20,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
   },
   "presstv": {
    "ok": true,
@@ -71,11 +71,6 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
@@ -86,14 +81,19 @@
    "title": "Укрінформ | Новини України",
    "items": 12
   },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 12
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
    "items": 11
   },
-  "tass_world": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Минобороны России",
    "items": 12
   },
   "UkraineNow": {
@@ -101,9 +101,9 @@
    "title": "Ukraine NOW",
    "items": 11
   },
-  "mod_russia": {
+  "tass_world": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "ТАСС / Мир",
    "items": 12
   },
   "mod_russia_en": {
