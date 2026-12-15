@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-15T23:04:33.421315+00:00",
+ "updated": "2026-12-15T23:04:53.483220+00:00",
  "channels": {
+  "presstv": {
+   "ok": true,
+   "title": "Press TV",
+   "items": 11
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 12
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -11,29 +26,14 @@
    "title": "ليبانون ديبايت",
    "items": 12
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
-  },
-  "presstv": {
-   "ok": true,
-   "title": "Press TV",
-   "items": 11
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "N12LIVE": {
+  "ynetalerts": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "ynet חדשות",
    "items": 12
   },
   "AlMamlakaTV": {
@@ -41,9 +41,9 @@
    "title": "المملكة",
    "items": 0
   },
-  "ynetalerts": {
+  "N12LIVE": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
   "kann_news": {
@@ -91,6 +91,11 @@
    "title": "РИА Новости",
    "items": 12
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 11
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -100,11 +105,6 @@
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 11
   },
   "mod_russia_en": {
    "ok": true,
