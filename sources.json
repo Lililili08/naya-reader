@@ -73,6 +73,62 @@
       "access": "headline",
       "every_s": 300,
       "outlet": "domain"
+    },
+    {
+      "short": "UN Press",
+      "label": "الأمم المتحدة",
+      "url": "https://press.un.org/en/rss.xml",
+      "every_s": 60,
+      "kind": "official"
+    },
+    {
+      "short": "EU Council",
+      "label": "مجلس الاتحاد الأوروبي",
+      "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+      "every_s": 120,
+      "kind": "official"
+    },
+    {
+      "short": "Kremlin",
+      "label": "الكرملين",
+      "url": "http://en.kremlin.ru/events/president/news/feed",
+      "every_s": 120,
+      "kind": "official"
+    },
+    {
+      "short": "UK FCDO",
+      "label": "الخارجية البريطانية",
+      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+      "every_s": 180,
+      "kind": "official"
+    },
+    {
+      "short": "UK PM",
+      "label": "رئيس الوزراء البريطاني",
+      "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
+      "every_s": 180,
+      "kind": "official"
+    },
+    {
+      "short": "Pentagon News",
+      "label": "البنتاغون",
+      "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
+      "every_s": 120,
+      "kind": "official"
+    },
+    {
+      "short": "Pentagon Releases",
+      "label": "البنتاغون",
+      "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
+      "every_s": 120,
+      "kind": "official"
+    },
+    {
+      "short": "White House Briefings",
+      "label": "البيت الأبيض",
+      "url": "https://www.whitehouse.gov/briefings-statements/feed/",
+      "every_s": 60,
+      "kind": "official"
     }
   ],
   "telegram_labels": {
@@ -99,25 +155,15 @@
     "sputnikarabic": "سبوتنيك",
     "NATO": "الناتو",
     "tass_world": "ТАСС",
-    "mod_russia_en": "MoD Russia"
+    "mod_russia_en": "MoD Russia",
+    "WhiteHouse": "The White House",
+    "MFARussia": "Russian MFA"
   },
   "telegram_skip": [
-    "CENTCOM",
-    "IRIMFA",
-    "IRIMFA_EN",
     "IsraelMFA",
-    "IsraeliPM",
-    "KremlinRussia_E",
-    "MFARussia",
-    "MID_Russia",
-    "SecDef",
-    "StateDept",
-    "UN_News_Arabic",
     "UkraineNow",
-    "WhiteHouse",
     "idfarabic",
     "kann_news",
-    "kremlin_ru",
     "mod_russia",
     "rian_ru",
     "tass_agency"
@@ -129,6 +175,11 @@
     "CNN": "NOT USED: cnn.com/robots.txt blocks AI agents (incl. Claude agents); its RSS feeds are abandoned (newest 2023-24).",
     "AP": "NOT USED: apnews.com behind Cloudflare challenge (403); AP Media API is a paid subscription.",
     "Reuters": "NOT USED: reuters.com refuses automated access (401); content only via paid Reuters Connect licence.",
-    "C-SPAN / Congress.gov / GovInfo": "NOT USED: C-SPAN has no feed; Congress.gov and GovInfo need a free api.data.gov key and publish records hours-days later (not breaking news)."
+    "C-SPAN / Congress.gov / GovInfo": "NOT USED: C-SPAN has no feed; Congress.gov and GovInfo need a free api.data.gov key and publish records hours-days later (not breaking news).",
+    "Official feeds": "UN Press, EU Council, Kremlin, UK FCDO, UK PM, Pentagon (news, releases), White House briefings: official RSS, added 2026-12-15.",
+    "CENTCOM": "Official RSS returns no items; no Telegram channel found (CENTCOM posts on X).",
+    "NATO": "Official RSS address returns 404; no Telegram channel.",
+    "State Dept": "state.gov refuses automated access (403).",
+    "Live speeches": "No permitted live transcript source: YouTube/X live captions can only be downloaded by the video owner, and recording streams violates their terms. Speeches are covered through official Telegram channels and fast news channels that post quotes live."
   }
 }
