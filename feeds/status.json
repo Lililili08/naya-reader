@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:56:27.142505+00:00",
+ "updated": "2026-12-15T19:56:47.139757+00:00",
  "channels": {
   "lebanondebate": {
    "ok": true,
@@ -16,19 +16,24 @@
    "title": "خبرگزاری فارس",
    "items": 12
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 11
-  },
   "presstv": {
    "ok": true,
    "title": "Press TV",
    "items": 10
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 11
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
+   "items": 0
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0
   },
   "N12LIVE": {
@@ -36,9 +41,9 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "AlMamlakaTV": {
+  "kann_news": {
    "ok": true,
-   "title": "المملكة",
+   "title": "חדשות קאן",
    "items": 0
   },
   "ynetalerts": {
@@ -50,11 +55,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
   },
   "idfofficial": {
    "ok": true,
@@ -149,14 +149,14 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "SecDef": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "IsraeliPM": {
    "ok": true,
    "title": "",
    "items": 0
-  },
-  "SecDef": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "IsraelMFA": {
    "ok": true,
