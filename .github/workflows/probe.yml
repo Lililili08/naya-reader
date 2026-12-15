@@ -1,0 +1,21 @@
+name: probe-feeds
+on:
+  workflow_dispatch:
+  push:
+    paths: ['probe/urls.txt', 'probe/probe.py']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install feedparser requests
+      - run: python probe/probe.py
+      - run: |
+          git config user.name "naya-probe"; git config user.email "naya-probe@users.noreply.github.com"
+          git add probe/results.json && git commit -qm "probe results" && (git pull -q --rebase origin main; git push -q origin HEAD:main) || true
