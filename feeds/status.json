@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-15T20:37:06.014426+00:00",
+ "updated": "2026-12-15T20:37:25.867840+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -16,40 +26,30 @@
    "title": "Press TV",
    "items": 10
   },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
   },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
+  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -66,25 +66,25 @@
    "title": "Zelenskiy / Official",
    "items": 2
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "ukrinform_news": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
    "items": 9
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 12
   },
   "rian_ru": {
    "ok": true,
@@ -94,6 +94,11 @@
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
+   "items": 12
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 12
   },
   "UkraineNow": {
@@ -106,21 +111,12 @@
    "title": "MoD Russia",
    "items": 11
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 12
-  },
   "MID_Russia": {
    "ok": true,
    "title": "МИД России 🇷🇺",
    "items": 2
   },
   "IRIMFA_EN": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "IRIMFA": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
@@ -132,6 +128,10 @@
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 9
+  },
+  "IRIMFA": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "KremlinRussia_E": {
    "ok": false,
@@ -145,11 +145,11 @@
    "ok": false,
    "error": "ValueError"
   },
-  "SecDef": {
+  "StateDept": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "StateDept": {
+  "SecDef": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
