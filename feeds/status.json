@@ -1,39 +1,34 @@
 {
- "updated": "2026-12-15T19:58:07.383998+00:00",
+ "updated": "2026-12-15T19:58:27.192319+00:00",
  "channels": {
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ليبانون ديبايت",
    "items": 12
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 11
   },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
-  },
   "presstv": {
    "ok": true,
    "title": "Press TV",
    "items": 10
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 11
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 12
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
-   "items": 0
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
    "items": 0
   },
   "N12LIVE": {
@@ -41,9 +36,9 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "kann_news": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "חדשות קאן",
+   "title": "المملكة",
    "items": 0
   },
   "ynetalerts": {
@@ -56,10 +51,20 @@
    "title": "وكالة صفا",
    "items": 12
   },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 6
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -70,11 +75,6 @@
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 12
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 6
   },
   "ukrinform_news": {
    "ok": true,
@@ -96,25 +96,15 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 12
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 9
   },
-  "mod_russia_en": {
+  "tass_world": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 11
-  },
-  "MID_Russia": {
-   "ok": true,
-   "title": "МИД России 🇷🇺",
-   "items": 4
+   "title": "ТАСС / Мир",
+   "items": 12
   },
   "IRIMFA_EN": {
    "ok": false,
@@ -124,9 +114,24 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "MID_Russia": {
+   "ok": true,
+   "title": "МИД России 🇷🇺",
+   "items": 4
+  },
   "kremlin_ru": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 9
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 11
   },
   "KremlinRussia_E": {
    "ok": false,
@@ -135,11 +140,6 @@
   "UN_News_Arabic": {
    "ok": false,
    "error": "ValueError"
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 9
   },
   "CENTCOM": {
    "ok": false,
