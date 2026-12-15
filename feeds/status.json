@@ -1,9 +1,19 @@
 {
- "updated": "2026-12-15T21:36:18.398562+00:00",
+ "updated": "2026-12-15T21:36:38.342341+00:00",
  "channels": {
-  "almanarnews": {
+  "idfarabic": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "IDFArabic",
+   "items": 0
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
+  "presstv": {
+   "ok": true,
+   "title": "Press TV",
    "items": 11
   },
   "farsna": {
@@ -11,19 +21,9 @@
    "title": "خبرگزاری فارس",
    "items": 12
   },
-  "lebanondebate": {
+  "almanarnews": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "presstv": {
-   "ok": true,
-   "title": "Press TV",
+   "title": "قناة المنار - Al Manar TV",
    "items": 11
   },
   "i24news_AR": {
@@ -31,14 +31,24 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 12
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
   },
-  "N12LIVE": {
+  "kann_news": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "חדשות קאן",
+   "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 12
   },
   "SafaPs": {
@@ -46,39 +56,29 @@
    "title": "وكالة صفا",
    "items": 12
   },
-  "ynetalerts": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
+   "title": "Zelenskiy / Official",
+   "items": 3
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 2
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3
-  },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 12
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "ukrinform_news": {
@@ -96,25 +96,25 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 12
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 11
   },
-  "mod_russia_en": {
+  "tass_world": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 11
+   "title": "ТАСС / Мир",
+   "items": 12
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 9
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 11
   },
   "IsraelMFA": {
    "ok": true,
