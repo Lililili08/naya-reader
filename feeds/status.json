@@ -1,19 +1,9 @@
 {
- "updated": "2026-12-16T02:50:01.367909+00:00",
+ "updated": "2026-12-16T02:50:31.484623+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
-   "items": 12
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
    "items": 12
   },
   "almanarnews": {
@@ -26,6 +16,16 @@
    "title": "المملكة",
    "items": 0
   },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 12
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -36,29 +36,29 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
+   "items": 3
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
    "items": 3
   },
   "GeneralStaffZSU": {
@@ -66,14 +66,14 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 12
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "tass_agency": {
@@ -91,15 +91,15 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 12
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 11
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 12
   },
   "mod_russia_en": {
    "ok": true,
@@ -130,11 +130,6 @@
    "title": "خبرگزاری تسنیم",
    "items": 12
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 12
-  },
   "mehrnews_ar": {
    "ok": false,
    "error": "ValueError"
@@ -142,16 +137,6 @@
   "MehrnewsArabic": {
    "ok": false,
    "error": "UsernameInvalidError"
-  },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 12
-  },
-  "tasnimarabic": {
-   "ok": true,
-   "title": "وكالة تسنيم \" بالعربي \"",
-   "items": 0
   },
   "alalam_arabic": {
    "ok": false,
@@ -161,6 +146,31 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "tasnimarabic": {
+   "ok": true,
+   "title": "وكالة تسنيم \" بالعربي \"",
+   "items": 0
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
+  },
+  "isna_farsi": {
+   "ok": true,
+   "title": "خبرگزاری ایسنا",
+   "items": 0
+  },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
+   "items": 12
+  },
+  "IRIBNEWS": {
+   "ok": true,
+   "title": "خبرگزاری صداوسیما",
+   "items": 12
+  },
   "IRNA_English": {
    "ok": false,
    "error": "UsernameInvalidError"
@@ -169,26 +179,7 @@
    "ok": false,
    "error": "ValueError"
   },
-  "isna_farsi": {
-   "ok": true,
-   "title": "خبرگزاری ایسنا",
-   "items": 0
-  },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 12
-  },
   "FarsNewsArabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "irna_1313": {
-   "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 4
-  },
-  "Khamenei_arabic": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
@@ -196,6 +187,15 @@
    "ok": true,
    "title": "نورنیوز",
    "items": 11
+  },
+  "Khamenei_arabic": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "irna_1313": {
+   "ok": true,
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 4
   },
   "khamenei_ir": {
    "ok": true,
