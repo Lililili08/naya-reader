@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-16T03:15:03.070715+00:00",
+ "updated": "2026-12-16T03:15:19.361469+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 12
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 12
   },
   "almanarnews": {
@@ -16,10 +16,10 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 6
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
+   "title": "IDFArabic",
+   "items": 0
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -31,15 +31,15 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 12
-  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 12
   },
   "ynetalerts": {
    "ok": true,
@@ -61,11 +61,6 @@
    "title": "Zelenskiy / Official",
    "items": 3
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 6
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
@@ -80,6 +75,11 @@
    "ok": true,
    "title": "ТАСС",
    "items": 12
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 6
   },
   "rian_ru": {
    "ok": true,
@@ -101,11 +101,6 @@
    "title": "Ukraine NOW",
    "items": 11
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
@@ -116,19 +111,19 @@
    "title": "MoD Russia",
    "items": 11
   },
-  "TasnimNewsAr": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 12
   },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 12
+  "TasnimNewsAr": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "mehrnews_ar": {
    "ok": false,
@@ -138,6 +133,26 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
+   "items": 12
+  },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
+   "items": 12
+  },
+  "tasnimarabic": {
+   "ok": true,
+   "title": "وكالة تسنيم \" بالعربي \"",
+   "items": 0
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
+  },
   "alalam_arabic": {
    "ok": false,
    "error": "ValueError"
@@ -146,34 +161,19 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 12
-  },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 12
-  },
-  "tasnimarabic": {
-   "ok": true,
-   "title": "وكالة تسنيم \" بالعربي \"",
-   "items": 0
-  },
   "isna_farsi": {
    "ok": true,
    "title": "خبرگزاری ایسنا",
    "items": 0
   },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 12
-  },
   "IRNA_English": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "IRIBNEWS": {
+   "ok": true,
+   "title": "خبرگزاری صداوسیما",
+   "items": 5
   },
   "farsna_ar": {
    "ok": false,
@@ -182,6 +182,11 @@
   "FarsNewsArabic": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 11
   },
   "irna_1313": {
    "ok": true,
@@ -196,11 +201,6 @@
    "ok": true,
    "title": "KHAMENEI.IR",
    "items": 0
-  },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 11
   }
  }
 }
