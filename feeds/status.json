@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-16T11:42:36.469824+00:00",
+ "updated": "2026-12-16T11:42:46.307517+00:00",
  "channels": {
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -15,6 +10,11 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 12
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
   },
   "farsna": {
    "ok": true,
@@ -86,11 +86,6 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 12
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -101,9 +96,9 @@
    "title": "Ukraine NOW",
    "items": 12
   },
-  "mod_russia_en": {
+  "mod_russia": {
    "ok": true,
-   "title": "MoD Russia",
+   "title": "Минобороны России",
    "items": 12
   },
   "MFARussia": {
@@ -116,14 +111,9 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "tasnimnewsen": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "Tasnim News En",
-   "items": 12
-  },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
+   "title": "MoD Russia",
    "items": 12
   },
   "WhiteHouse": {
@@ -131,14 +121,24 @@
    "title": "The White House",
    "items": 12
   },
-  "mehrnews": {
+  "Tasnimnews": {
    "ok": true,
-   "title": "خبرگزاری مهر",
+   "title": "خبرگزاری تسنیم",
+   "items": 12
+  },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
    "items": 12
   },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
+   "items": 12
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
    "items": 12
   },
   "nournews_ir": {
@@ -161,15 +161,15 @@
    "title": "Українська правда",
    "items": 8
   },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 5
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 3
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 5
   },
   "petranews": {
    "ok": true,
