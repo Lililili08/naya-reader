@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-16T13:04:22.333578+00:00",
+ "updated": "2026-12-16T13:04:41.747304+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -9,11 +14,6 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 12
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
    "items": 12
   },
   "almanarnews": {
@@ -31,11 +31,6 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
@@ -45,6 +40,11 @@
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -91,19 +91,14 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 12
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "mod_russia_en": {
+  "UkraineNow": {
    "ok": true,
-   "title": "MoD Russia",
+   "title": "Ukraine NOW",
    "items": 12
   },
   "MFARussia": {
@@ -111,10 +106,20 @@
    "title": "Russian MFA 🇷🇺",
    "items": 7
   },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 12
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
+  },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
+   "items": 7
   },
   "Tasnimnews": {
    "ok": true,
@@ -126,24 +131,19 @@
    "title": "The White House",
    "items": 12
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 7
-  },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
    "items": 3
   },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 12
-  },
   "nournews_ir": {
    "ok": true,
    "title": "نورنیوز",
+   "items": 12
+  },
+  "IRIBNEWS": {
+   "ok": true,
+   "title": "خبرگزاری صداوسیما",
    "items": 12
   },
   "irna_1313": {
