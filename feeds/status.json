@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-16T18:31:10.434670+00:00",
+ "updated": "2026-12-16T18:31:29.978312+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -10,11 +15,6 @@
    "ok": true,
    "title": "IDFArabic",
    "items": 0
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -86,15 +86,15 @@
    "title": "РИА Новости",
    "items": 11
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 7
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 12
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 7
   },
   "tass_world": {
    "ok": true,
@@ -106,25 +106,25 @@
    "title": "MoD Russia",
    "items": 12
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 7
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "Tasnimnews": {
+  "MFARussia": {
    "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 3
+   "title": "Russian MFA 🇷🇺",
+   "items": 7
   },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 11
+  },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
+   "items": 3
   },
   "tasnimnewsen": {
    "ok": true,
@@ -146,11 +146,6 @@
    "title": "نورنیوز",
    "items": 12
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
-  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
@@ -161,15 +156,20 @@
    "title": "Українська правда",
    "items": 7
   },
-  "wamnews_ar": {
+  "elysee": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2
+   "title": "Élysée – Présidence de la République",
+   "items": 0
   },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 1
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2
   },
   "petranews": {
    "ok": true,
