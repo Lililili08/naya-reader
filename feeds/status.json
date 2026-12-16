@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-16T05:54:12.966809+00:00",
+ "updated": "2026-12-16T05:54:43.060133+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -26,6 +21,11 @@
    "title": "المملكة",
    "items": 0
   },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -36,24 +36,24 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 12
+  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "SafaPs": {
+  "ynetalerts": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ynet חדשות",
    "items": 12
   },
   "V_Zelenskiy_official": {
@@ -155,14 +155,19 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
   "Elysee_fr": {
    "ok": true,
    "title": "PRESIDENT OF FRANCE 🇫🇷",
    "items": 0
   },
-  "elysee": {
+  "EmmanuelMacron": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "Emmanuel Macron",
    "items": 0
   },
   "palazzo_chigi": {
@@ -173,23 +178,18 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "Bundeskanzler": {
-   "ok": true,
-   "title": "",
-   "items": 0
-  },
   "governoit": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "EmmanuelMacron": {
-   "ok": true,
-   "title": "Emmanuel Macron",
-   "items": 0
-  },
   "OfficeOfUkrainianPresident": {
    "ok": false,
    "error": "ValueError"
+  },
+  "Bundeskanzler": {
+   "ok": true,
+   "title": "",
+   "items": 0
   },
   "iletisim": {
    "ok": false,
@@ -237,14 +237,14 @@
    "ok": false,
    "error": "ValueError"
   },
+  "MEAIndia": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 5
-  },
-  "MEAIndia": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "IsraeliPMO": {
    "ok": false,
@@ -285,14 +285,14 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "kremlin_news": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "Pezeshkian": {
    "ok": true,
    "title": "",
    "items": 0
-  },
-  "kremlin_news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "nna_leb": {
    "ok": true,
