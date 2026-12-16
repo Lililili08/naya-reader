@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 30,
+  "newest_age_min": 31,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 108,
+  "newest_age_min": 109,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 10,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -149,21 +149,21 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-16 12:07",
+  "checked": "12-16 12:09",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 92,
+  "newest_age_min": 94,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-16 12:07",
+  "checked": "12-16 12:09",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 227,
+  "newest_age_min": 229,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -199,13 +199,13 @@
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-16 11:39",
+  "checked": "12-16 12:09",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 11210,
+  "newest_age_min": 37689,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
