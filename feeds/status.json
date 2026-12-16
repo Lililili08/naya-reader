@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-16T08:10:16.184609+00:00",
+ "updated": "2026-12-16T08:10:28.150776+00:00",
  "channels": {
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -15,6 +10,11 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 12
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
   },
   "almanarnews": {
    "ok": true,
@@ -31,6 +31,11 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
+  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
@@ -40,11 +45,6 @@
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -61,24 +61,24 @@
    "title": "Zelenskiy / Official",
    "items": 3
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 12
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 12
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
    "items": 12
   },
   "rian_ru": {
@@ -96,19 +96,14 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 12
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
-  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
+   "items": 12
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
    "items": 12
   },
   "IsraelMFA": {
@@ -116,14 +111,14 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
+  },
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
-   "items": 12
-  },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
    "items": 12
   },
   "WhiteHouse": {
@@ -131,14 +126,19 @@
    "title": "The White House",
    "items": 12
   },
-  "IRIBNEWS": {
+  "tasnimnewsen": {
    "ok": true,
-   "title": "خبرگزاری صداوسیما",
+   "title": "Tasnim News En",
    "items": 12
   },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
+   "items": 12
+  },
+  "IRIBNEWS": {
+   "ok": true,
+   "title": "خبرگزاری صداوسیما",
    "items": 12
   },
   "nournews_ir": {
@@ -156,6 +156,11 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 7
+  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
@@ -165,11 +170,6 @@
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 4
-  },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 7
   },
   "petranews": {
    "ok": true,
