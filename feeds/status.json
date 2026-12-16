@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-16T03:00:49.178442+00:00",
+ "updated": "2026-12-16T03:01:09.363371+00:00",
  "channels": {
-  "idfarabic": {
+  "farsna": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
+   "title": "خبرگزاری فارس",
+   "items": 12
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
+   "title": "IDFArabic",
+   "items": 0
   },
   "lebanondebate": {
    "ok": true,
@@ -101,6 +101,11 @@
    "title": "Ukraine NOW",
    "items": 11
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
+  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
@@ -111,11 +116,6 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
-  },
   "TasnimNewsAr": {
    "ok": false,
    "error": "UsernameInvalidError"
@@ -125,14 +125,18 @@
    "title": "The White House",
    "items": 12
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 12
+  "mehrnews_ar": {
+   "ok": false,
+   "error": "ValueError"
   },
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
+   "items": 12
+  },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
    "items": 12
   },
   "tasnimarabic": {
@@ -140,18 +144,14 @@
    "title": "وكالة تسنيم \" بالعربي \"",
    "items": 0
   },
-  "mehrnews_ar": {
+  "MehrnewsArabic": {
    "ok": false,
-   "error": "ValueError"
+   "error": "UsernameInvalidError"
   },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
    "items": 12
-  },
-  "MehrnewsArabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "alalam_arabic": {
    "ok": false,
@@ -179,6 +179,10 @@
    "title": "خبرگزاری صداوسیما",
    "items": 12
   },
+  "FarsNewsArabic": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
@@ -188,10 +192,6 @@
    "ok": true,
    "title": "نورنیوز",
    "items": 11
-  },
-  "FarsNewsArabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "Khamenei_arabic": {
    "ok": false,
