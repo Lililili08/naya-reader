@@ -1,150 +1,369 @@
 [
  {
-  "name": "Pentagon releases",
-  "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "http": 200,
-  "items": 10,
-  "newest_utc": "2026-12-11T23:29:00",
-  "min_age_min": 5545,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Readout of December 2026 U.S.-China Defense Policy Coordination Talks || Department of War Announces Autonomous Vehicle Orchestrator Challenge Results || Department of War Publishes Ninth Release of Unidentified Anomalous Phenomena Files on WAR"
- },
- {
-  "name": "Pentagon news",
-  "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "http": 200,
-  "items": 10,
-  "newest_utc": "2026-12-14T18:13:00",
-  "min_age_min": 1541,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Navy Establishes New Fleet, Strengthens Strategic Forces || 2nd Infantry Division Expands Aerial Reconnaissance With New Drones || Combat Weather Squadron Airmen Demonstrate Capabilities During Training Center Rotation"
- },
- {
-  "name": "CENTCOM press",
-  "url": "https://www.centcom.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=808&max=10",
-  "http": 200,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": ""
- },
- {
-  "name": "CENTCOM news",
-  "url": "https://www.centcom.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=808&max=10",
-  "http": 200,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": "<?xml version=\"1.0\" encoding=\"utf-8\"?> <rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cf=\"http://www.microsoft.com/schemas/rss/core/2005\"> <channel> <title>U.S. Central Command News</title> <link>https://www.centcom.mil</link> <description>U.S. Central Command News RSS Feed</description> <language>en-us</language> <pubDate>Tue, 15 Dec 2026 00:28:08 GMT</pubDate> <lastBuildDate>Tue, 15 Dec 2026 00:28:08 GMT</lastBuildDate> <atom:link href=\"http://www.centcom.mil/desktopmodules/articlecs/rss.ashx?contenttype=1&amp;site=808&amp;isdashboardselected=0&amp;max=10\" rel=\"self\" type=\"application/rss+xml\" /> </channel> </rss>"
- },
- {
-  "name": "UN press",
-  "url": "https://press.un.org/en/rss.xml",
-  "http": 200,
-  "items": 10,
-  "newest_utc": "2026-12-15T19:52:53",
-  "min_age_min": 2,
-  "under_60min": 2,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Activities of Secretary-General in Doha, Qatar, 4-6 December || Daily Press Briefing by the Office of the Spokesperson for the Secretary-General || Highlighting Continued Weapons Trafficking, Violence in Haiti, Security Council Calls for "
- },
- {
-  "name": "NATO news",
-  "url": "https://www.nato.int/cps/rss/en/natohq/rssFeed.xsl/rssFeed.xml",
+  "name": "Elysee",
+  "url": "https://www.elysee.fr/front/rss",
+  "robots_ok": true,
   "http": 404,
   "items": 0,
   "newest_utc": "",
   "min_age_min": null,
   "under_60min": 0,
   "src_tags": [],
-  "sample": " <!DOCTYPE HTML> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"/> <title>404</title> <meta name=\"template\" content=\"page-content\"/> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/> <meta name=\"robots\" content=\"noindex, nofollow\"/> <!-- Adobe Fonts --> <script defer type=\"text/javascript\" src=\"/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js\"></script> <meta name=\"content-page-ref\" content=\"aCBjZ67FmCG-jin2kwaS6L980Oi4Jmgb7J3UW4JxjZ2ea5ZaX8-IOpNLzMD6rCA9\"/> <link rel=\"stylesheet\" href=\"https://use.typekit.net/lpb2knn.css\"/> <!-- Open graph --> <meta property=\"og:url\" content=\"https://www.nato.int/en/errors/404\"/> <meta property=\"og:title\" content=\"404\"/> <meta property=\"og:description\"/> <meta property=\"og:type\" content=\"website\"/> <meta property=\"og:image\"/> <meta property=\"og:image:alt\"/> <meta property=\"og:type\" content=\"website\"/> <meta property=\"og:site_name\" content=\"North Atlantic Treaty Organization (NATO)\"/> <!-- twitter --> <meta name=\"twitter:card\" content=\"summary_large_image\"/> <meta name=\"twitter:creator\" content=\"Twitter creator\"/> <meta name=\"twitter:title\" content=\"404\"/> <meta name=\"twitter:site\" content=\"Twitter site\"/> <meta name=\"twitter:image\"/> <meta name=\"twitter:image:alt\"/> <meta name=\"twitter:description\"/> <!-- Pinterest --> <meta name=\"pinterest-rich-pin\" content=\"true\"/> <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-PM2JH48Z');</script> <!-- End Google Tag Manager --> <!-- Meta Pixel --> <script> !function(f,b,e,v,n,t,s) {if(f.fbq)return;n=f.fbq=function(){n.callMethod? n.callMethod.apply(n,arguments):n.queue.push(arguments)}; if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0'; n.queue=[];t=b.createElement(e);t.async=!0; t.src=v;s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s)}(window, document,'script', 'https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1329839397061378'); fbq('track', 'PageView'); </script> <noscript><img height=\"1\" width=\"1\" style=\"display:none\" src=\"https://www.facebook.com/tr?id=1329839397061378&ev=PageView&noscript=1\"/></noscript> <!-- End Meta Pixel --> <!-- ReCaptcha --> <script async src=\"https://www.google.com/recaptcha/enterprise.js?render=6LfHCgAsAAAAAGhkk9p9-hrWxyVUwM89HvwO7oTl\"> </script> <script> window.__googleMa"
+  "sample": "<!DOCTYPE html> <html lang=\"fr\"> <head> <title>Erreur 404 | Élysée</title> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,shrink-to-fit=no\"> <meta name=\"img:fallback\" content=\"https://www.elysee.fr/front/images/elysee-static-fallback.f97449da.jpg\" /> <meta property=\"og:site_name\" content=\"elysee.fr\" /> <meta property=\"og:url\" content=\"https://www.elysee.fr/front/rss\" /> <meta property=\"og:image\" content=\"https://www.elysee.fr/front/images/vignette-rs-defaut-2.7d582d1e.jpg\" /> <meta property=\"og:image:width\" content=\"3267\" /> <meta property=\"og:image:height\" content=\"1710\" /> <meta property=\"og:image:type\" content=\"image/jpeg\" /> <meta property=\"og:type\" content=\"website\" /> <meta property=\"fb:app_id\" content=\"1909469016027588\" /> <meta property=\"fb:page_id\" content=\"285829565349\" /> <meta name=\"twitter:card\" content=\"summary_large_image\" /> <meta name=\"twitter:site\" content=\"@elysee\" /> <meta name=\"twitter:url\" content=\"https://www.elysee.fr/front/rss\" /> <meta name=\"twitter:image\" content=\"https://www.elysee.fr/front/images/vignette-rs-defaut-2.7d582d1e.jpg\" /> <link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"https://www.elysee.fr/front/images/apple-icon-57x57.3d97d7b5.png\"> <link rel=\"apple-touch-icon\" sizes=\"60x60\" href=\"https://www.elysee.fr/front/images/apple-icon-60x60.7ee1f17a.png\"> <link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"https://www.elysee.fr/front/images/apple-icon-72x72.cf49cea6.png\"> <link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"https://www.elysee.fr/front/images/apple-icon-76x76.f87e41c6.png\"> <link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"https://www.elysee.fr/front/images/apple-icon-114x114.72e0a762.png\"> <link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"https://www.elysee.fr/front/images/apple-icon-120x120.0f61001b.png\"> <link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"https://www.elysee.fr/front/images/apple-icon-144x144.a7ce02ab.png\"> <link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"https://www.elysee.fr/front/images/apple-icon-152x152.55189bb1.png\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.elysee.fr/front/images/apple-icon-180x180.5b254294.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"https://www.elysee.fr/front/images/android-icon-192x192.f7720d6c.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://www.elysee.fr/front/images/favicon-32x32.9d32b752.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"https://www.elysee.fr/front/images/favicon-96x96.891a4487.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"https://www.elysee.fr/front/images/favicon-16x16.b7bd2287.png\""
  },
  {
-  "name": "EU Council press",
-  "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+  "name": "Elysee2",
+  "url": "https://www.elysee.fr/rss",
+  "robots_ok": true,
+  "http": 404,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html> <html lang=\"fr\"> <head> <title>Erreur 404 | Élysée</title> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,shrink-to-fit=no\"> <meta name=\"img:fallback\" content=\"https://www.elysee.fr/front/images/elysee-static-fallback.f97449da.jpg\" /> <meta property=\"og:site_name\" content=\"elysee.fr\" /> <meta property=\"og:url\" content=\"https://www.elysee.fr/rss\" /> <meta property=\"og:image\" content=\"https://www.elysee.fr/front/images/vignette-rs-defaut-2.7d582d1e.jpg\" /> <meta property=\"og:image:width\" content=\"3267\" /> <meta property=\"og:image:height\" content=\"1710\" /> <meta property=\"og:image:type\" content=\"image/jpeg\" /> <meta property=\"og:type\" content=\"website\" /> <meta property=\"fb:app_id\" content=\"1909469016027588\" /> <meta property=\"fb:page_id\" content=\"285829565349\" /> <meta name=\"twitter:card\" content=\"summary_large_image\" /> <meta name=\"twitter:site\" content=\"@elysee\" /> <meta name=\"twitter:url\" content=\"https://www.elysee.fr/rss\" /> <meta name=\"twitter:image\" content=\"https://www.elysee.fr/front/images/vignette-rs-defaut-2.7d582d1e.jpg\" /> <link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"https://www.elysee.fr/front/images/apple-icon-57x57.3d97d7b5.png\"> <link rel=\"apple-touch-icon\" sizes=\"60x60\" href=\"https://www.elysee.fr/front/images/apple-icon-60x60.7ee1f17a.png\"> <link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"https://www.elysee.fr/front/images/apple-icon-72x72.cf49cea6.png\"> <link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"https://www.elysee.fr/front/images/apple-icon-76x76.f87e41c6.png\"> <link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"https://www.elysee.fr/front/images/apple-icon-114x114.72e0a762.png\"> <link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"https://www.elysee.fr/front/images/apple-icon-120x120.0f61001b.png\"> <link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"https://www.elysee.fr/front/images/apple-icon-144x144.a7ce02ab.png\"> <link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"https://www.elysee.fr/front/images/apple-icon-152x152.55189bb1.png\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.elysee.fr/front/images/apple-icon-180x180.5b254294.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"https://www.elysee.fr/front/images/android-icon-192x192.f7720d6c.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://www.elysee.fr/front/images/favicon-32x32.9d32b752.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"https://www.elysee.fr/front/images/favicon-96x96.891a4487.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"https://www.elysee.fr/front/images/favicon-16x16.b7bd2287.png\"> <meta name"
+ },
+ {
+  "name": "Bundesregierung",
+  "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
+  "robots_ok": true,
   "http": 200,
   "items": 20,
-  "newest_utc": "2026-12-15T18:23:00",
-  "min_age_min": 92,
+  "newest_utc": "2026-12-15T09:14:17",
+  "min_age_min": 1226,
   "under_60min": 0,
   "src_tags": [
    ""
   ],
-  "sample": "Remarks by President António Costa at G20 Session II: \"Energy Abundance\" || Media advisory - EU-India Leaders' meeting and European Council meeting of 16 December 202 || Council reaffirms importance of EU’s maritime security strategy"
+  "sample": "3,3 Millionen Euro für das Palais Schaumburg – Staatsminister Weimer: „Wir schaffen ein ‚H || Kulturbauten-Initiative: 16,7 Millionen Euro für Kulturbauten von nationaler Bedeutung – S || Wettbewerb für das Denkmal für die polnischen Opfer des Zweiten Weltkriegs und der deutsch"
  },
  {
-  "name": "Kremlin news",
-  "url": "http://en.kremlin.ru/events/president/news/feed",
+  "name": "Bundesregierung EN",
+  "url": "https://www.bundesregierung.de/service/rss/breg-en/1151256/feed.xml",
+  "robots_ok": true,
+  "http": 400,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "{\"timestamp\":1797399641127,\"status\":400,\"error\":\"Bad Request\",\"path\":\"/blueprint/servlet/service/rss/breg-en/1151256/feed.xml\"}"
+ },
+ {
+  "name": "Italy Gov",
+  "url": "https://www.governo.it/feed/rss.xml",
+  "robots_ok": true,
   "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-15T14:30:00",
-  "min_age_min": 325,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html> <!--[if lt IE 7]><html class=\"no-js lt-ie9 lt-ie8 lt-ie7\" lang=\"it\"><![endif]--> <!--[if IE 7]><html class=\"no-js lt-ie9 lt-ie8\" lang=\"it\"><![endif]--> <!--[if IE 8]><html class=\"no-js lt-ie9\" lang=\"it\"><![endif]--> <!--[if gt IE 8]><!--><html class=\"no-js\" lang=\"it\"><!--<![endif]--> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <script type=\"application/ld+json\"> {\"@context\":\"http:\\/\\/schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"item\":{\"name\":\"Feed\",\"@id\":\"https:\\/\\/www.governo.it\\/it\\/feed\"}}]} </script><meta name=\"generator\" content=\"Drupal 7 (https://www.drupal.org)\" /> <link rel=\"canonical\" href=\"https://www.governo.it/it/feed/rss.xml\" /> <link rel=\"shortlink\" href=\"https://www.governo.it/it/feed/rss.xml\" /> <meta property=\"og:site_name\" content=\"www.governo.it\" /> <meta property=\"og:type\" content=\"article\" /> <meta property=\"og:url\" content=\"https://www.governo.it/it/feed/rss.xml\" /> <meta property=\"og:title\" content=\"Feed\" /> <meta name=\"twitter:card\" content=\"summary\" /> <meta name=\"twitter:url\" content=\"https://www.governo.it/it/feed/rss.xml\" /> <meta name=\"twitter:title\" content=\"Feed\" /> <title>Feed | www.governo.it</title> <link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-57x57.png\"> <link rel=\"apple-touch-icon\" sizes=\"60x60\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-60x60.png\"> <link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-72x72.png\"> <link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-76x76.png\"> <link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-114x114.png\"> <link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-120x120.png\"> <link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-144x144.png\"> <link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-152x152.png\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/apple-icon-180x180.png\"> <link rel=\"icon\" type=\"image/png\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-assets/favicon/favicon-32x32.png\" sizes=\"32x32\"> <link rel=\"icon\" type=\"image/png\" href=\"https://www.governo.it/sites/governo.it/themes/governo/governo-a"
+ },
+ {
+  "name": "Italy Gov2",
+  "url": "https://www.governo.it/it/rss.xml",
+  "robots_ok": true,
+  "http": 200,
+  "items": 10,
+  "newest_utc": "2026-12-15T20:52:35",
+  "min_age_min": 528,
   "under_60min": 0,
   "src_tags": [
    ""
   ],
-  "sample": "Ceremony to present state decorations || M12 Vostok motorway extended to Tyumen || Opening of a cultural centre in Kislovodsk"
+  "sample": "President Meloni’s address to the plenary session on day two of the G20 Summit in Miami || Vertice G20 di Miami, l'intervento del Presidente Meloni alla Seconda Sessione Plenaria || Riunione Ministeriale Intermedia dell’Agenzia Spaziale Europea, il messaggio del President"
  },
  {
-  "name": "UK FCDO",
-  "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-15T17:07:22",
-  "min_age_min": 168,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "As AI systems become more capable and more autonomous, governments have a responsibility t || Arrested or in prison in Tanzania || UK statements at the December 2026 World Trade Organization General Council"
- },
- {
-  "name": "UK PM office",
-  "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-15T08:42:34",
-  "min_age_min": 673,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "PM meeting with Prime Minister Modi of India: 13 December 2026 || Prime Minister: Plan for Britain will treat AI as foundational to the economy || PM meeting with President Xi of China: 14 Dec 2026"
- },
- {
-  "name": "State Dept",
-  "url": "https://www.state.gov/rss-feed/press-releases/feed/",
+  "name": "Ukraine President",
+  "url": "https://www.president.gov.ua/rss/news.rss",
+  "robots_ok": true,
   "http": 403,
   "items": 0,
   "newest_utc": "",
   "min_age_min": null,
   "under_60min": 0,
   "src_tags": [],
-  "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title>Technical Difficulties</title> <style> @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap'); body, html { height: 80%; display: grid; } body{ padding:0 1em; } div.main { /* thing to center */ margin: auto; text-align:center; width:100%; } .main p { font-family: \"Open Sans\", Arial, sans-serif; font-size: 110%; font-style: normal; font-variant: normal; font-weight: 400; line-height: 1.3em; } </style> </head> <body> <div class=\"main\"> <!--apology image--> <p><img style=\"max-width: 600px; width: 100%; height: auto\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACWAAAAPhCAYAAAB90ZRdAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAgAElEQVR4nOzdB3QUddcGcOunKCJYX/W1QHqBQOg9pEHoxdBBKaKgKE2xGxV7QSzYG4oFeyO7m7LpoYTea9iZrek9m23Pt/8J8KKCQrJhAzy/wz2bE5LZmdkpOWeec+955xEREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREdHZAvLrLSr2JFxzqoVNCa2BhAu8vf5ERERERERERERERERERERERERHQZtwEYwJl5XkLb5SzplxlSkj/tr96l7X5f8R8h/jhnFBpuxxXY3Zo/sZMgdGG7JiY4yp3QbKap843erAYYaM6LmmzJiFpszYp8yZA98wZsYuM6YPeF+f1vcTvbbXp7rEgC91ib5fHlrtu1KU+FpSh/wqJ4dnnGrpk8KSDyX6fa1L9HMvz2/lkWXKSZ1WiPczpPX72JQR85ZYB1Nm3EuGjNgHDemxi6SULhNklc+gQ+rgOEN6ZKzYBlPmyAhLzvhe5rxJ7Y3Zkbea1R2uM2XEXVuxdurVZVtntynYkdAyX5twqbc/GyIiIiIiIiIiIiIiIiIiIiIiOk2A884XHaKA+Au12oiL4C4RJDJtnHZtYd7oG+SUnjcVZA/uaMmbPNKcPeouc0bsXEkVulCvCXtG1vb+yJjW70eDtq9Kn9o9U1a3z9El+q2TkkL3S0kdTFJSWJmkaV8taUJrJXWgVafytSmV6OeU3KVT+bncX0OX6A/lVeVX/5roe4LyOYnvHe9njld+x5T/sa/165bo66hfX3+bpAmpdW9TjS6pQ4Wc1KHIXYfc27NVUvvn6lO6ZOlTe6Xo0/qt1qf2XSEnd1/m3o6HjOl9HjBlDpljWTNhcmHu+Ih8bY/bCrNibrSsmXl96aZ5rfetnnuJsr/d+x2r4i9MSGCXLiIiIiIiIiIiIiIiIiIiIiKiZgnABdj35iXGvFmX5WsjWhesu6ujeW18pF7bc6iU0n2aMTP6WWN6zHsGba8vZU3gD3JS+DpDSrdD+uTOxbImuFKX6FcnqfydkirgmLDSsYEnn1MIPp1t9dftP/IqAmX+kNQBLver3b3fauTkjmX6lK5mKaXrDkkdqtYnh31tSOv/iTE9dqkxM2qBrAkdZcwZMdCydmrP4nXTbjarYy+Xc+a3yMt7/2JvH0NERERERERERERERERERERERGclrFp1IfJmXVywI76lecvMtsVrRgQbU7t3NmUOjzdnD7pfn9LlMTk5/G1DWl+1IbXbep06YKekDjFJmtAynSqwSpfoW6tT+9vquz79U/cpludL6frlklR+DhFy0632q5bVwRXuz6ZIpwo4KCd33GxI651u0Pb+RtaEPG1Kj1xkyBk+3ZTWf4Cc3q994dqp/qKj1o5V8f+njIQEzvf28UhERERERERERERERERERERE1KyIUI0YESg6IZXkxV+pXxt1dcG6iR0NmSOi9Smd4/Xpsc/qU/t8ImlCf5WTO2+Vkjvm61QBRp0qsELSBNkktb/L+0EjlifCWrI60CGpg2p0iQGFkjpUkpPC90pJYZlySueVxvSYN0xp/WfLab3jDLmTehuzht1Sqh3ZumDHnJbu4+ciMeKQAS0iIiIiIiIiIiIiIiIiIiIiOuutWrXqQvOWp64ryBnua84eFmnJHTlbTu78pJzaY6Wc2jNbUgdvldTtCyRNaF39OEBvB4NYzakkVZBTTmpf4T5O9hmSu6zXp/VeLSWFv2JKj1pozo0fJ6dHty/eNudmGN+/zNvHOhERERERERERERERERERERFRgwCrLizdNK91YcbAG4xZY7oYMmOHydqeDxgyBnwiaTqslpM775E1HUp0Kr9aSeVv1yX6OnUqXxdHBLJOvfwguY8fKdHPoVP510nqoEp9crheVrfP0af2/FafFvW8lNx9vDk7PlKXGd3OqJ1wDfI/vdTb5wg"
+  "sample": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;president&#46;gov&#46;ua&#47;rss&#47;news&#46;rss\" on this server.<P> Reference&#32;&#35;18&#46;ecb219b8&#46;1797399653&#46;846ed377 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;ecb219b8&#46;1797399653&#46;846ed377</P> </BODY> </HTML> "
  },
  {
-  "name": "White House briefings",
-  "url": "https://www.whitehouse.gov/briefings-statements/feed/",
+  "name": "Ukraine President EN",
+  "url": "https://www.president.gov.ua/en/rss/news.rss",
+  "robots_ok": true,
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;president&#46;gov&#46;ua&#47;en&#47;rss&#47;news&#46;rss\" on this server.<P> Reference&#32;&#35;18&#46;ecb219b8&#46;1797399657&#46;846f0c7b <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;ecb219b8&#46;1797399657&#46;846f0c7b</P> </BODY> </HTML> "
+ },
+ {
+  "name": "Turkey Presidency",
+  "url": "https://www.tccb.gov.tr/rss/haberler.xml",
+  "robots_ok": true,
   "http": 200,
-  "items": 30,
-  "newest_utc": "2026-12-14T20:56:23",
-  "min_age_min": 1379,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": " <!DOCTYPE html> <html> <head> <meta name=\"keywords\" content=\"TCCB, Cumhur, Cumhurbaşkanlığı, Türkiye Cumhuriyeti, Cumhurbaşkanı, Cumhurbaşkanları, Cumhurbaşkanlarımız, Cumhurbaşkanımız, Cumhurbaşkanlığı Külliyesi, Beştepe, Külliye, Recep Tayyip Erdoğan, Emine Erdoğan, Genel Sekreter, Genel Sekreterlik, First Leydi, First Lady, Emine Hanım, Beştepe Yerleşkesi, Fors, Cumhurbaşkanlığı Forsu, Tarabya Yerleşkesi, Okluk Yerleşkesi, Muhafız Alayı\"> <meta name=\"description\" content=\"Türkiye Cumhuriyeti Cumhurbaşkanlığı Resmî Sitesi\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <meta http-equiv=\"Content-Style-Type\" content=\"text/css\"> <meta http-equiv=\"Content-Script-Type\" content=\"text/javascript\"> <meta http-equiv=\"Content-Language\" content=\"tr\" id=\"locale\"> <meta name=\"author\" content=\"cumhurbaskanligi@tccb.gov.tr\"> <meta name=\"robots\" content=\"all\"> <meta name=\"viewport\" content=\"width=1024\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <link rel=\"shortcut icon\" type=\"image/ico\" href=\"/Images/favicon.ico\"> <link href=\"/Content/stil?v=sRR_i4mCwMsrdBvusXx9yEvGC2Z9xRtjvAR3cDfInc01\" rel=\"stylesheet\"/> <link href=\"/Content/reset?v=5vkXSNk_6PdPFZgdpn5Vdca6TF6tstJ_QG-_g1iWNK81\" rel=\"stylesheet\"/> <link href=\"/Content/base?v=Wchrh5yPZ7XthDlHFqEKI-GPgu2cVBvDRE5wUwHmuJo1\" rel=\"stylesheet\"/> <link href=\"/Content/colorbox?v=8gdd8cgyWtUBN69QOED2oYTc4APKKuyrMsp1Mj-oc1A1\" rel=\"stylesheet\"/> <link type=\"text/css\" rel=\"stylesheet\" href=\"/Content/Frontside/content-print.css\" media=\"print\"> <script src=\"/bundles/Tccb?v=Y1qXj8ZjFC7GYw3stEHree5wJcN7WTRVQZ7Ze8pNwc01\"></script> <script src=\"/bundles/colorbox?v=AALYn6cugWGa3KhDLdZX-01Xst-gsW7dMjB9suwaUH01\"></script> <script type=\"text/javascript\"> function GetNews(clickedElement, haberId) { var currentHaber = $(\".aktifHaber\"); currentHaber.removeClass('aktifHaber'); currentHaber.hide(); var newHaber = $('#' + haberId); newHaber.addClass('aktifHaber'); newHaber.show(); $('#highlights-navbar span').removeClass('current'); $('#highlights-navbar span[id=\"' + clickedElement.id + '\"]').addClass('current'); } $(document).ready(function() { var seciliTabVal = 1; if (seciliTabVal == 1) { StatementTab1(); } else if (seciliTabVal == 2) { StatementTab2(); } else { StatementTab1(); } }); </script> <title>T.C.CUMHURBAŞKANLIĞI : Anasayfa</title> <script type=\"text/javascript\"> function AddColorbox() { $('a[rel*=lightbox]').colorbox({ current: \" {current} / {total}\", preloading: true, title: true, "
+ },
+ {
+  "name": "Turkey Presidency EN",
+  "url": "https://www.tccb.gov.tr/en/rss/news.xml",
+  "robots_ok": true,
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": " <!DOCTYPE html> <html> <head> <meta name=\"keywords\" content=\"TCCB, Cumhur, Cumhurbaşkanlığı, Türkiye Cumhuriyeti, Cumhurbaşkanı, Cumhurbaşkanları, Cumhurbaşkanlarımız, Cumhurbaşkanımız, Cumhurbaşkanlığı Külliyesi, Beştepe, Külliye, Recep Tayyip Erdoğan, Emine Erdoğan, Genel Sekreter, Genel Sekreterlik, First Leydi, First Lady, Emine Hanım, Beştepe Yerleşkesi, Fors, Cumhurbaşkanlığı Forsu, Tarabya Yerleşkesi, Okluk Yerleşkesi, Muhafız Alayı\"> <meta name=\"description\" content=\"Türkiye Cumhuriyeti Cumhurbaşkanlığı Resmî Sitesi\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <meta http-equiv=\"Content-Style-Type\" content=\"text/css\"> <meta http-equiv=\"Content-Script-Type\" content=\"text/javascript\"> <meta http-equiv=\"Content-Language\" content=\"tr\" id=\"locale\"> <meta name=\"author\" content=\"cumhurbaskanligi@tccb.gov.tr\"> <meta name=\"robots\" content=\"all\"> <meta name=\"viewport\" content=\"width=1024\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <link rel=\"shortcut icon\" type=\"image/ico\" href=\"/Images/favicon.ico\"> <link href=\"/Content/stil?v=sRR_i4mCwMsrdBvusXx9yEvGC2Z9xRtjvAR3cDfInc01\" rel=\"stylesheet\"/> <link href=\"/Content/reset?v=5vkXSNk_6PdPFZgdpn5Vdca6TF6tstJ_QG-_g1iWNK81\" rel=\"stylesheet\"/> <link href=\"/Content/base?v=Wchrh5yPZ7XthDlHFqEKI-GPgu2cVBvDRE5wUwHmuJo1\" rel=\"stylesheet\"/> <link href=\"/Content/colorbox?v=8gdd8cgyWtUBN69QOED2oYTc4APKKuyrMsp1Mj-oc1A1\" rel=\"stylesheet\"/> <link type=\"text/css\" rel=\"stylesheet\" href=\"/Content/Frontside/content-print.css\" media=\"print\"> <script src=\"/bundles/Tccb?v=Y1qXj8ZjFC7GYw3stEHree5wJcN7WTRVQZ7Ze8pNwc01\"></script> <script src=\"/bundles/colorbox?v=AALYn6cugWGa3KhDLdZX-01Xst-gsW7dMjB9suwaUH01\"></script> <script type=\"text/javascript\"> function GetNews(clickedElement, haberId) { var currentHaber = $(\".aktifHaber\"); currentHaber.removeClass('aktifHaber'); currentHaber.hide(); var newHaber = $('#' + haberId); newHaber.addClass('aktifHaber'); newHaber.show(); $('#highlights-navbar span').removeClass('current'); $('#highlights-navbar span[id=\"' + clickedElement.id + '\"]').addClass('current'); } $(document).ready(function() { var seciliTabVal = 1; if (seciliTabVal == 1) { StatementTab1(); } else if (seciliTabVal == 2) { StatementTab2(); } else { StatementTab1(); } }); </script> <title>T.C.CUMHURBAŞKANLIĞI : Anasayfa</title> <script type=\"text/javascript\"> function AddColorbox() { $('a[rel*=lightbox]').colorbox({ current: \" {current} / {total}\", preloading: true, title: true, "
+ },
+ {
+  "name": "Saudi SPA",
+  "url": "https://www.spa.gov.sa/rss/ar",
+  "robots_ok": true,
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html lang=\"ar\"><head><meta charSet=\"utf-8\"/><title>وكالة الأنباء السعودية</title><meta name=\"viewport\" content=\"initial-scale=1, width=device-width\"/><meta name=\"msapplication-tooltip\" content=\"SaudiPressAgency, official news source\"/><meta name=\"application-name\" content=\"SaudiPressAgency\"/><meta name=\"msapplication-starturl\" content=\"https://spa.gov.sa/\"/><meta name=\"title\" content=\"وكالة الأنباء السعودية\"/><meta name=\"description\" content=\"وكالة الأنباء السعودية\"/><meta name=\"keywords\" content=\"واس,خادم الحرمين,الشريفين,اخبار السعودية, الاخبار الرسمية , الأوامر الملكية , أمر ملكي,ولي العهد\"/><meta property=\"og:type\" content=\"website\"/><meta property=\"og:url\" content=\"https://spa.gov.sa/\"/><meta property=\"og:image\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta property=\"og:image:secure_url\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta property=\"og:title\" content=\"وكالة الأنباء السعودية\"/><meta property=\"og:description\" content=\"وكالة الأنباء السعودية\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:url\" content=\"https://spa.gov.sa/\"/><meta name=\"twitter:image\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta name=\"twitter:image:src\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta data-rh=\"true\" name=\"twitter:image:alt\"/><meta name=\"twitter:tile:image\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta data-rh=\"true\" name=\"twitter:tile:image:alt\"/><meta name=\"twitter:title\" content=\"وكالة الأنباء السعودية\"/><meta name=\"twitter:description\" content=\"وكالة الأنباء السعودية\"/><meta name=\"google-site-verification\" content=\"qJy2kngtfS6HNud_My0WEH4N_jN4o0m7ZNoEhHkjjTI\"/><meta name=\"next-head-count\" content=\"25\"/><script id=\"google-analytics\" async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=G-13FEFWW3MV\"></script><script id=\"google-analytics\"> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-13FEFWW3MV', { page_path: window.location.pathname, }); </script><link rel=\"preload\" href=\"/_next/static/css/222b82701544c9d2.css\" as=\"style\"/><link rel=\"stylesheet\" href=\"/_next/static/css/222b82701544c9d2.css\" data-n-g=\"\"/><noscript data-n-css=\"\"></noscript><script defer=\"\" nomodule=\"\" src=\"/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js\"></script><script src=\"/_next/static/chunks/webpack-d80ea07681be26ce.js\" defer=\"\"></script><script src=\"/_next/static/chunks/framework-3e0886abd65ab649.js\" defer=\"\"></script><script src=\"/_next/static/chunks/main-777f825783387c85.js\" defer=\"\"></script><script src=\"/_next/static/chu"
+ },
+ {
+  "name": "Saudi SPA2",
+  "url": "https://www.spa.gov.sa/en/rss",
+  "robots_ok": true,
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><title>The official Saudi Press Agency</title><meta name=\"viewport\" content=\"initial-scale=1, width=device-width\"/><meta name=\"msapplication-tooltip\" content=\"SaudiPressAgency, official news source\"/><meta name=\"application-name\" content=\"SaudiPressAgency\"/><meta name=\"msapplication-starturl\" content=\"https://spa.gov.sa/\"/><meta name=\"title\" content=\"The official Saudi Press Agency\"/><meta name=\"description\" content=\"The official Saudi Press Agency\"/><meta name=\"keywords\" content=\"واس,خادم الحرمين,الشريفين,اخبار السعودية, الاخبار الرسمية , الأوامر الملكية , أمر ملكي,ولي العهد\"/><meta property=\"og:type\" content=\"website\"/><meta property=\"og:url\" content=\"https://spa.gov.sa/\"/><meta property=\"og:image\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta property=\"og:image:secure_url\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta property=\"og:title\" content=\"The official Saudi Press Agency\"/><meta property=\"og:description\" content=\"The official Saudi Press Agency\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:url\" content=\"https://spa.gov.sa/\"/><meta name=\"twitter:image\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta name=\"twitter:image:src\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta data-rh=\"true\" name=\"twitter:image:alt\"/><meta name=\"twitter:tile:image\" content=\"https://portalcdn.spa.gov.sa/backend/original/202305/ZX1romRxp19Z9er2vabqb9FKW568E83SYH5rgaap.png\"/><meta data-rh=\"true\" name=\"twitter:tile:image:alt\"/><meta name=\"twitter:title\" content=\"The official Saudi Press Agency\"/><meta name=\"twitter:description\" content=\"The official Saudi Press Agency\"/><meta name=\"google-site-verification\" content=\"qJy2kngtfS6HNud_My0WEH4N_jN4o0m7ZNoEhHkjjTI\"/><meta name=\"next-head-count\" content=\"25\"/><script id=\"google-analytics\" async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=G-13FEFWW3MV\"></script><script id=\"google-analytics\"> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-13FEFWW3MV', { page_path: window.location.pathname, }); </script><link rel=\"preload\" href=\"/_next/static/css/222b82701544c9d2.css\" as=\"style\"/><link rel=\"stylesheet\" href=\"/_next/static/css/222b82701544c9d2.css\" data-n-g=\"\"/><noscript data-n-css=\"\"></noscript><script defer=\"\" nomodule=\"\" src=\"/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js\"></script><script src=\"/_next/static/chunks/webpack-d80ea07681be26ce.js\" defer=\"\"></script><script src=\"/_next/static/chunks/framework-3e0886abd65ab649.js\" defer=\"\"></script><script src=\"/_next/static/chunks/main-777f82"
+ },
+ {
+  "name": "UAE WAM",
+  "url": "https://www.wam.ae/ar/rss",
+  "robots_ok": true,
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html lang=\"en\"><head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\"> <title>وكالة أنباء الإمارات</title> <base href=\"/\"> <meta property=\"title\" content=\"WAM\"> <meta property=\"description\" content=\"\"> <meta property=\"image\" content=\"https:/www.wam.ae/assets/images/logo/logo.png\"> <meta property=\"url\" content=\"https://www.wam.ae\"> <meta property=\"og:title\" content=\"WAM\"> <meta property=\"og:description\" content=\"\"> <meta property=\"og:image\" content=\"https://www.wam.ae/assets/images/logo/logo.png\"> <meta property=\"og:type\" content=\"article\"> <meta property=\"og:url\" content=\"https://www.wam.ae\"> <meta name=\"twitter:card\" content=\"summary_large_image\"> <meta name=\"twitter:domain\" content=\"https://www.wam.ae\"> <meta name=\"twitter:url\" content=\"https://www.wam.ae\"> <meta name=\"twitter:title\" content=\"WAM\"> <meta name=\"twitter:description\" content=\"\"> <meta name=\"twitter:image\" content=\"https://wam.ae/assets/images/logo/logo.png\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"assets/favicon_io/apple-touch-icon.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"assets/favicon_io/favicon-32x32.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"assets/favicon_io/favicon-16x16.png\"> <link rel=\"manifest\" href=\"assets/favicon_io/site.webmanifest\"> <meta name=\"msvalidate.01\" content=\"AA98CC36C4EC54D01CED2EB06CEC6123\"> <meta name=\"yandex-verification\" content=\"8ac37fae21fe01bb\"> <style type=\"text/css\"> .pw-page-loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; -webkit-user-select: none; user-select: none; z-index: 9999999; background: #7e8082; transition: background 0.3s ease-out; } .pw-page-loader:after { content: ''; display: block; position: absolute; left: calc(50% - 20px); top: calc(50% - 20px); width: 40px; height: 40px; border: 4px solid #fff; opacity: 0.7; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; } @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } </style> <meta name=\"theme-color\" content=\"#274994\"> <style>:root{--fa-style-family-brands:\"Font Awesome 6 Brands\";--fa-font-brands:normal 400 1em/1 \"Font Awesome 6 Brands\"}@font-face{font-family:\"Font Awesome 6 Brands\";font-style:normal;font-weight:400;font-display:block;src:url(fa-brands-400.79dc00123b5eead1.woff2) format(\"woff2\"),url(fa-brands-400.a94c828be606f5a8.ttf) format(\"truetype\")}:root{--fa-style-family-duotone:\"Font Awesome 6 Duotone\";--fa-font-duotone:normal 900 1em/1 \"Font Awesome 6 Duoton"
+ },
+ {
+  "name": "UAE WAM2",
+  "url": "https://www.wam.ae/en/rss/feed",
+  "robots_ok": true,
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html lang=\"en\"><head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\"> <title>وكالة أنباء الإمارات</title> <base href=\"/\"> <meta property=\"title\" content=\"WAM\"> <meta property=\"description\" content=\"\"> <meta property=\"image\" content=\"https:/www.wam.ae/assets/images/logo/logo.png\"> <meta property=\"url\" content=\"https://www.wam.ae\"> <meta property=\"og:title\" content=\"WAM\"> <meta property=\"og:description\" content=\"\"> <meta property=\"og:image\" content=\"https://www.wam.ae/assets/images/logo/logo.png\"> <meta property=\"og:type\" content=\"article\"> <meta property=\"og:url\" content=\"https://www.wam.ae\"> <meta name=\"twitter:card\" content=\"summary_large_image\"> <meta name=\"twitter:domain\" content=\"https://www.wam.ae\"> <meta name=\"twitter:url\" content=\"https://www.wam.ae\"> <meta name=\"twitter:title\" content=\"WAM\"> <meta name=\"twitter:description\" content=\"\"> <meta name=\"twitter:image\" content=\"https://wam.ae/assets/images/logo/logo.png\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"assets/favicon_io/apple-touch-icon.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"assets/favicon_io/favicon-32x32.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"assets/favicon_io/favicon-16x16.png\"> <link rel=\"manifest\" href=\"assets/favicon_io/site.webmanifest\"> <meta name=\"msvalidate.01\" content=\"AA98CC36C4EC54D01CED2EB06CEC6123\"> <meta name=\"yandex-verification\" content=\"8ac37fae21fe01bb\"> <style type=\"text/css\"> .pw-page-loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; -webkit-user-select: none; user-select: none; z-index: 9999999; background: #7e8082; transition: background 0.3s ease-out; } .pw-page-loader:after { content: ''; display: block; position: absolute; left: calc(50% - 20px); top: calc(50% - 20px); width: 40px; height: 40px; border: 4px solid #fff; opacity: 0.7; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; } @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } </style> <meta name=\"theme-color\" content=\"#274994\"> <style>:root{--fa-style-family-brands:\"Font Awesome 6 Brands\";--fa-font-brands:normal 400 1em/1 \"Font Awesome 6 Brands\"}@font-face{font-family:\"Font Awesome 6 Brands\";font-style:normal;font-weight:400;font-display:block;src:url(fa-brands-400.79dc00123b5eead1.woff2) format(\"woff2\"),url(fa-brands-400.a94c828be606f5a8.ttf) format(\"truetype\")}:root{--fa-style-family-duotone:\"Font Awesome 6 Duotone\";--fa-font-duotone:normal 900 1em/1 \"Font Awesome 6 Duoton"
+ },
+ {
+  "name": "Qatar QNA",
+  "url": "https://www.qna.org.qa/ar-QA/RSS-Feeds/Local",
+  "robots_ok": true,
+  "http": 404,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": " <!DOCTYPE html> <html lang=\"ar-QA\" dir=\"rtl\" data-theme=\"light\"> <head> <meta content=\"https://qna.org.qa/ar-QA/RSS-Feeds/Local\" property=\"og:url\"> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title> | Qatar news agency</title> <link rel=\"icon\" href=\"/assets/images/favicon-96x96.png\" type=\"image/icon\"> <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css\" /> <link href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css\" as=\"style\" rel=\"preload\" onload=\"this.onload=null; this.rel='stylesheet'\" /> <link href=\"https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.min.css\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" /> <link rel=\"stylesheet\" href=\"/custom_css/pagination.min.css?v=7censiKLaRMG6aB9jliHTLqXgv6kztF4qtSMKnV62yI\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" /> <link href=\"https://cdn.jsdelivr.net/npm/intl-tel-input@17.0.13/build/css/intlTelInput.min.css\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" /> <link href=\"https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" integrity=\"sha512-nMNlpuaDPrqlEls3IX/Q56H36qvBASwb3ipuo3MxeWbsQB1881ox0cRv7UPTgBlriqoynt35KjEwgGUeUXIPnw==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" /> <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" /> <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin /> <link rel=\"stylesheet\" href=\"/assets/css/slick.min.css?v=uKDLObEn_BRGeDBD-yBWuv8avGyMfq_dLdLoncMgczw\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" /> <link href=\"https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" integrity=\"sha512-liDnOrsa/NzR+4VyWQ3fBzsDBzal338A1VfUpQvAcdt+eL88ePCOd3n9VQpdA0Yxi4yglmLy/AmH+Lrzmn0eMQ==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" /> <link rel=\"stylesheet\" href=\"/assets/css/font-awesome.min.css?v=KY-8hZ8uiXFvzMqNw59dFjlc6KiqK2XrGjrueGYtyyU\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" /> <link rel=\"stylesheet\" href=\"/assets/css/main.css?v=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU\" as=\"style\" rel=\"preload\" onload=\"this.onload=null;this.rel='stylesheet'\" /> <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.css\" integrity=\"sha512-UTNP5BXLIptsaj5WdKFrkFov94lDx+eBvbKyoe1YAfjeRPC+gT5kyZ10kOHCfNZqEui1sxmqvodNUx3KbuYI/A==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" /> <link href=\"/custom_css/general.min.css?v=S3uBw4rgTDDifDhb_7krjPMLt0pPzff8ZA8LLmGqQY4\" rel=\"stylesheet\" as=\"style\" rel=\"prelo"
+ },
+ {
+  "name": "Jordan Petra",
+  "url": "https://petra.gov.jo/Include/RSS.jsp?lang=ar",
+  "robots_ok": true,
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-RIAVPO1RJKQXly7XM5fJiA&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"RIAVPO1RJKQXly7XM5fJiA\">(function(){window._cf_chl_opt = {cFPWv: 'b',cH: 'Ch51WBmHJTJOnvB0Bw9yjCGkk3zD7Mq1mN53WGrmg7YdYN_jTkhXZwEnzEMDFihOXvR1VRGMc7hYHr0td3m-90zp6JHsuIG_uY4oWFFk8iOTHz94t7ccglhikmWfug12eg',cITimeS: '1797399695',cN: 'RIAVPO1RJKQXly7XM5fJiA',cRay: 'a6ab5c23fc4c6f46',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/Include/RSS.jsp?lang=ar\\u0026__cf_chl_tk=Cm0BN8Y9kyByUPuE6AH3sR6oLzZ81S7_VmoLAa3cblpSjYWerwWmENVYwXpK2UnFEBYUT9y5RnEQELCw6B3EoDLAJTfV2uZeLs3MptTi_YtXVGVtYY_xB3xr0FobHH7r3uoPEe086iKjl7V0wS7uGxGai9Jz0N7QSItF6Q\",cvId: '3',cZone: 'petra.gov.jo',fa:\"/Include/RSS.jsp?lang=ar\\u0026__cf_chl_f_tk=Cm0BN8Y9kyByUPuE6A"
+ },
+ {
+  "name": "Egypt SIS",
+  "url": "https://sis.gov.eg/rss.aspx?lang=ar",
+  "error": "SSLError"
+ },
+ {
+  "name": "India MEA",
+  "url": "https://www.mea.gov.in/rss/press-releases.xml",
+  "robots_ok": true,
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=iso-8859-1\"> <TITLE>ERROR: The request could not be satisfied</TITLE> </HEAD><BODY> <H1>403 ERROR</H1> <H2>The request could not be satisfied.</H2> <HR noshade size=\"1px\"> Request blocked. We can't connect to the server for this app or website at this time. There might be too much traffic or a configuration error. Try again later, or contact the app or website owner. <BR clear=\"all\"> If you provide content to customers through CloudFront, you can find steps to troubleshoot and help prevent this error by reviewing the CloudFront documentation. <BR clear=\"all\"> <HR noshade size=\"1px\"> <PRE> Generated by cloudfront (CloudFront) Request ID: QQxHp6huGxfAELRzpt1K65TPp-iAtvEJbmynAUCRxs-dTt6XlbOkMg== </PRE> <ADDRESS> </ADDRESS> </BODY></HTML>"
+ },
+ {
+  "name": "India PIB",
+  "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+  "robots_ok": true,
+  "http": 200,
+  "items": 20,
+  "newest_utc": "",
+  "min_age_min": null,
   "under_60min": 0,
   "src_tags": [
    ""
   ],
-  "sample": "Joint Statement on an Agreement Between the United States of America and the Socialist Rep || First Lady Melania Trump and IAEA Partner to Advance Nuclear Technology Education for Peac || Presidential Message on the 390th Birthday of the National Guard"
+  "sample": "प्रधानमंत्री श्री नरेन्द्र मोदी ने मियामी में जी-20 नेताओं के शिखर सम्मेलन के दूसरे दिन पू || G20 समिट के दौरान प्रधानमंत्री की टिप्पणी: Session 2 “Energy Abundance\" || वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने वायु प्रदूषण को कम करने के लिए फरीदाबाद, पलवल और"
+ },
+ {
+  "name": "China MFA",
+  "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/rss.xml",
+  "robots_ok": true,
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html> <html> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <meta name=\"viewport\" content=\"width=device-width, maximum-scale=1, initial-scale=1, user-scalable=yes\"> <link href=\"/images/favicon32.ico\" rel=\"shortcut icon\" type=\"image/x-icon\"> <meta name=\"SiteName\" content=\"ä¸­åäººæ°å ±åå½å¤äº¤é¨\"> <meta name=\"SiteDomain\" content=\"www.mfa.gov.cn\"> <meta name=\"SiteIDCode\" content=\"bm02000004\"> <meta name=\"ColumnName\" content=\"ç³»ç»ç»´æ¤\"> <meta name=\"ColumnType\" content=\"ç³»ç»ç»´æ¤\"> <meta name=\"ColumnDescription\" content=\"ç³»ç»ç»´æ¤\"> <meta name=\"ColumnKeywords\" content=\"ç³»ç»ç»´æ¤\"> <title>ç³»ç»ç»´æ¤_ä¸­åäººæ°å ±åå½å¤äº¤é¨</title> <link rel=\"stylesheet\" type=\"text/css\" href=\"../images/style_20210817.css\" /> <link rel=\"stylesheet\" type=\"text/css\" href=\"../images/responsive_20210817.css\"> <script type=\"text/javascript\" src=\"../images/jquery1.42.min_20210817.js\"></script> <script type=\"text/javascript\" src=\"../images/jquery.Slide.2.1.1_20210817.js\"></script> <script src=\"../images/TouchSlide.1.1_20210817.js\"></script> <script type=\"text/javascript\" src=\"../images/addons_20210817.js\"></script> <!--[if lt IE 9]> <script src=\"images/html5.js\"></script> <![endif]--> <style> .info_img{margin:100px 0 30px;} .newsList p{ text-align:center;} .info1{ font-size:36px; line-height:42px;margin-bottom:100px;} .info2{ font-size:16px; color:#333;} .info3{font-size:16px; color:#333;} .info3 a{ color:#00C} @media screen and (max-width:768px){ .info1{font-size:24px;} } </style> </head> <body> <!--header end--> <style> #aria_wza{display:block;} .naver li{margin:0 5px;} @media screen and (max-width:768px){ #aria_wza{display:none;} .naver li.lastNav{margin-right:45px;} } </style> <div class=\"header\"> <div class=\"wrapper\"> <div class=\"logo\"><a href=\"/\"><img src=\"https://www.mfa.gov.cn/web/images/cnlogo20251103.png\" /></a></div> <div class=\"rgt\"> <div class=\"lan\"><a href=\"/eng/\">English</a><a href=\"/fra/\">FranÃ§ais</a><a href=\"/esp/\">EspaÃ±ol</a><a href=\"/rus/\">Ð ÑÑÑÐºÐ¸Ð¹</a><a href=\"/ara/\">Ø¹Ø±Ø¨Ù</a><a href=\"javascript:void(0)\" onclick=\"aria.start()\" id=\"pc_wza_show\">æ éç¢</a><a href=\"javascript:void(0)\" onclick=\"aria.oldFixedStart()\">å ³æç</a></div> <div class=\"clear\"></div> <div class=\"searchBar\"> <div class=\"search\"> <input type=\"text\" class=\"txt fl\" id=\"sw\" value=\"\" placeholder=\"\" /> <input type=\"submit\" class=\"btn fr\" id=\"submit\" value=\"æç´¢\" /> </div> </div> </div> </div> </div> <script> function search_check(){ var sw = $(\"#sw\").val(); if(sw == \"\") { alert(\"è¯·è¾å ¥å ³é®è¯ï¼\"); return false; } else { window.location.href=\"//www.mfa.gov.cn/irs-c-web/search.shtml?code=17e50b77dab&searchBy=title&searchWord=\"+sw; return true; } } $(\"#submit\").click(function(){ search_check(); }); $('#sw').keydown(function(e){ if(e.keyCode==13){ search_check(); } }); </s"
+ },
+ {
+  "name": "Japan MOFA",
+  "url": "https://www.mofa.go.jp/rss/press.xml",
+  "robots_ok": true,
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;mofa&#46;go&#46;jp&#47;rss&#47;press&#46;xml\" on this server.<P> Reference&#32;&#35;18&#46;f1cadc17&#46;1797399721&#46;10f634 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;f1cadc17&#46;1797399721&#46;10f634</P> </BODY> </HTML> "
+ },
+ {
+  "name": "UK Gov news",
+  "url": "https://www.gov.uk/search/news-and-communications.atom",
+  "robots_ok": true,
+  "http": 200,
+  "items": 20,
+  "newest_utc": "2026-12-16T00:01:01",
+  "min_age_min": 341,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Flu hit hospitals to get £30 million boost || New “Super” Nature Reserve opens in ‘Bunyan’s Backyard’ || New online service cuts paperwork for families after a loved one dies"
+ },
+ {
+  "name": "EU Commission",
+  "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+  "robots_ok": true,
+  "http": 200,
+  "items": 10,
+  "newest_utc": "2026-12-15T15:54:28",
+  "min_age_min": 828,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Opening Statement by Commissioner Kubilius at the ESA Intermediate Ministerial Meeting || Remarks by Executive Vice-President Mînzatu on the Quality Jobs Act || Daily News 15 / 12 / 2026"
+ },
+ {
+  "name": "UN SG",
+  "url": "https://www.un.org/sg/en/rss.xml",
+  "robots_ok": true,
+  "http": 200,
+  "items": 10,
+  "newest_utc": "2026-11-24T21:16:24",
+  "min_age_min": 30746,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "GA Tribute to SG || Overshoot Report (EN) || SG-climate-London (EN)"
+ },
+ {
+  "name": "IDF",
+  "url": "https://www.idf.il/en/rss",
+  "robots_ok": true,
+  "http": 404,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": " <!DOCTYPE html> <html dir=\"ltr\" lang=\"en\"> <head itemscope itemtype=\"http://schema.org/WebSite\"> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title itemprop=\"name\">אין מה לראות כאן | את\"צ</title> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/images/favicon/apple-touch-icon.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/images/favicon/favicon-32x32.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/images/favicon/favicon-16x16.png\"> <link rel=\"mask-icon\" color=\"#5bbad5\" href=\"/images/favicon/safari-pinned-tab.svg\"> <link rel=\"shortcut icon\" href=\"/images/favicon/favicon.ico\"> <meta name=\"msapplication-TileColor\" content=\"#da532c\"> <meta name=\"msapplication-config\" content=\"/images/favicon/browserconfig.xml\"> <meta name=\"theme-color\" content=\"#ffffff\"> <meta property=\"og:site_name\" content=\"את&quot;צ\" /> <meta property=\"og:type\" content=\"website\" /> <meta property=\"og:url\" content=\"https://www.idf.il/404/\" /> <meta property=\"og:title\" content=\"אין מה לראות כאן\" /> <meta property=\"og:image\" content=\"https://www.idf.il/media/ysmdfak3/badge_of_the_israeli_defense_forces_2022_version.svg\" /> <link rel=\"canonical\" href=\"https://www.idf.il/404/\" /> <meta name=\"robots\" content=\"index, follow\"> <script type=\"application/ld+json\"> { \"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [ { \"@type\": \"ListItem\", \"position\": 1, \"name\": \"דף הבית\", \"item\": \"https://www.idf.il/\" }, { \"@type\": \"ListItem\", \"position\": 2, \"name\": \"404\", \"item\": \"https://www.idf.il/404/\" } ] } </script> <script> var locale = 'en-us'; </script> <!-- Global site tag (gtag.js) - Google Analytics --> <script async src=\"https://www.googletagmanager.com/gtag/js?id=G-95BXSZ8QD6\"></script> <script> window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config','G-95BXSZ8QD6', { 'itemID': '46491', 'categoryLevel1': 'דף הבית', 'categoryLevel2': '404', 'categoryLevel3': '', 'categoryLevel4': '', 'platform': 'desktop' }); </script> <script type=\"text/javascript\"> (function () { var s1 = document.createElement(\"script\"), s0 = document.getElementsByTagName(\"script\")[0]; s1.async = false; s1.defer = true; s1.src = '/scripts/goa-widget.min.js'; s1.id = 'goaw'; s0.parentNode.insertBefore(s1, s0); window.goawSettings = { "
+ },
+ {
+  "name": "Israel PMO",
+  "url": "https://www.gov.il/en/api/RssFeed/pmo",
+  "robots_ok": true,
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-003IYEmYiAPtheH2AiGtAr&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"003IYEmYiAPtheH2AiGtAr\">(function(){window._cf_chl_opt = {cFPWv: 'b',cH: 'CskYt16uzFgSRN-ryQ2M43RtjZEFJ8-6epA78qF7YgoUU1d8m8lHTpVBqlUQ2d2fTCTMuV2wVsWTy7YK2K6AQLb0ONbSoM1bNsxM-GV4XSLRSnxgEsdfc8xY_DgCN6T_rg',cITimeS: '1797399739',cN: '003IYEmYiAPtheH2AiGtAr',cRay: 'a6ab5d36cb446c5c',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/en/api/RssFeed/pmo?__cf_chl_tk=ChvSEyFPXwyrFC3UznLZcBhG2-WMT3_aZbYuUq683XhjpSZ6fGdlO9cTzh-aCfx7uHVuUBh9i1zcpwyNN1CwhlArUlzakIQHFvG6Hzn3XQjZLohavy0Fe7pMToxeMH5saDvI-C1CNzqULWFS718KLsq-kGiDoyOCefww2A\",cvId: '3',cZone: 'www.gov.il',fa:\"/en/api/RssFeed/pmo?__cf_chl_f_tk=ChvSEyFPXwyrFC3UznLZcBhG2-WMT3_aZbYuUq68"
+ },
+ {
+  "name": "Iran Leader",
+  "url": "https://english.khamenei.ir/rss",
+  "robots_ok": true,
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "{\"error\":\"cloudguard_challenge_required\",\"reason\":\"unsupported_client\",\"request_id\":\"1101167da0ee88fb6c499ab740d04669\"} "
+ },
+ {
+  "name": "Iran President",
+  "url": "https://president.ir/en/rss",
+  "robots_ok": true,
+  "http": 200,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "ï»¿<!DOCTYPE HTML PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head> <title>::. ØµÙØ­Ù Ù ÙØ±Ø¯ ÙØ¸Ø± ÛØ§ÙØª ÙØ´Ø¯ ..::</title> <script id=\"jqueryJS\" src=\"/style/js/jqueryLib.js\" type=\"text/javascript\"></script> <script> $(function () { $.get('/404', function (data) { $('html').html(data); $('body').show(); }); }); </script> </head> <body style=\"background-color: White;display:nonea\"> <center> <div style=\"font-family: Times New Roman; font-size: 25px; font-weight: bold; color: #444; margin-top: 100px\"> <span style=\"font-size: 150px\">404</span> <br /> ØµÙØ­Ù Ù ÙØ±Ø¯ ÙØ¸Ø± ÛØ§ÙØª ÙØ´Ø¯<br /> <a href=\"/\" style='color: Red; text-decoration: none'>Ø¨Ø±Ø§Û Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨Ù ØµÙØ­Ù Ø§ØµÙÛ Ú©ÙÛÚ© ÙÙ Ø§Ø¦ÛØ¯</a> <br /> Ø¨Ø§ ØªØ´Ú©Ø± </div> </center> </body> </html>"
+ },
+ {
+  "name": "Russia MFA",
+  "url": "https://mid.ru/en/rss.php",
+  "robots_ok": true,
+  "http": 200,
+  "items": 10,
+  "newest_utc": "2026-12-16T03:02:00",
+  "min_age_min": 161,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Joint Statement In Support of the Efforts to Strengthen the United Nations Secretary Gener || Comment by Foreign Ministry Spokeswoman Maria Zakharova on the Remembrance Day of Journali || Press release on Foreign Minister Sergey Lavrov’s meeting with Prime Minister of Norway Jo"
+ },
+ {
+  "name": "Lebanon NNA",
+  "url": "https://nna-leb.gov.lb/ar/rss",
+  "robots_ok": true,
+  "http": 403,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-Ska0iuJ3pu9m4bjfk1y2lN&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"Ska0iuJ3pu9m4bjfk1y2lN\">(function(){window._cf_chl_opt = {cFPWv: 'b',cH: 'CoUJrmbuBgg4gKae85fnSLD0utAAdnhV3BeD8ebgGNAx5IZZ8Bo9VCGfXIXSgEFSHO_DHQXosio0ZFZpZFCQH6f_RvimD92xzzCLQYV9jg3rwyjWpL7msheIH_38gfr54A',cITimeS: '1797399759',cN: 'Ska0iuJ3pu9m4bjfk1y2lN',cRay: 'a6ab5db14d5d7f8c',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/ar/rss?__cf_chl_tk=CiNef1aSL-M-jV-7q9Hy-UJ8cIQ1Wi8wCldnfpVqUtvq1Dm4NZ6QKxjIiUp8YOSlz2HcYDhoGzXpUkkwwWt3OH5Wkx3pOp6PxWB9-CJ9-re3I0l8o9rM1KD4iqwr20JGOmfROjNOsE6rSl69WwI3Ph0KDHqyySJVQiJH_Q\",cvId: '3',cZone: 'nna-leb.gov.lb',fa:\"/ar/rss?__cf_chl_f_tk=CiNef1aSL-M-jV-7q9Hy-UJ8cIQ1Wi8wCldnfpVqUtvq1Dm4NZ6QKxjIiUp8"
  }
 ]
