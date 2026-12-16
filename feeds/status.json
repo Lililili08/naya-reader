@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-16T22:59:34.119236+00:00",
+ "updated": "2026-12-16T22:59:50.270983+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 12
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -31,11 +31,6 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
@@ -45,6 +40,11 @@
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -66,9 +66,9 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 3
   },
-  "ukrinform_news": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "tass_agency": {
@@ -86,9 +86,9 @@
    "title": "Минобороны России",
    "items": 4
   },
-  "KyivIndependent_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Укрінформ | Новини України",
    "items": 12
   },
   "tass_world": {
@@ -96,25 +96,25 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 12
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 9
   },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 12
+  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 7
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -146,6 +146,11 @@
    "title": "نورنیوز",
    "items": 12
   },
+  "irna_1313": {
+   "ok": true,
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 12
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
@@ -156,20 +161,15 @@
    "title": "Українська правда",
    "items": 12
   },
-  "irna_1313": {
+  "RTErdogan": {
    "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 12
+   "title": "Recep Tayyip Erdoğan",
+   "items": 0
   },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
-  },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0
   },
   "petranews": {
    "ok": true,
