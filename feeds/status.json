@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-16T04:14:33.920825+00:00",
+ "updated": "2026-12-16T04:15:05.038453+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -10,11 +15,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
   },
   "farsna": {
    "ok": true,
@@ -36,25 +36,25 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
   },
-  "SafaPs": {
+  "ynetalerts": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ynet חדשות",
    "items": 12
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 3
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 12
   },
   "idfofficial": {
    "ok": true,
@@ -71,14 +71,14 @@
    "title": "ТАСС",
    "items": 12
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 12
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "rian_ru": {
@@ -121,25 +121,37 @@
    "title": "The White House",
    "items": 12
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 12
-  },
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
    "items": 12
   },
-  "mehrnews": {
+  "tasnimnewsen": {
    "ok": true,
-   "title": "خبرگزاری مهر",
+   "title": "Tasnim News En",
    "items": 12
   },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 5
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
+  },
+  "nikol_pashinyan": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "NikolPashinyan": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "pashinyan_nikol": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "nournews_ir": {
    "ok": true,
@@ -149,19 +161,7 @@
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 8
-  },
-  "NikolPashinyan": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "nikol_pashinyan": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "pashinyan_nikol": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+   "items": 9
   }
  }
 }
