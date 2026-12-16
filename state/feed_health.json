@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 16,
+  "newest_age_min": 17,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 20,
+  "newest_age_min": 21,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 31,
+  "newest_age_min": 32,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -125,7 +125,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 13,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -249,13 +249,11 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-16 04:49",
+  "checked": "12-16 04:52",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 408,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ConnectTimeout",
+  "fails_in_row": 1
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
