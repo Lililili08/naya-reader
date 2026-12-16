@@ -1,20 +1,15 @@
 {
- "updated": "2026-12-16T05:41:19.492563+00:00",
+ "updated": "2026-12-16T05:41:50.685510+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 12
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 7
+   "title": "IDFArabic",
+   "items": 0
   },
   "almanarnews": {
    "ok": true,
@@ -26,6 +21,11 @@
    "title": "المملكة",
    "items": 0
   },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 7
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -36,15 +36,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -106,30 +106,30 @@
    "title": "MoD Russia",
    "items": 11
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 8
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
    "items": 11
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 11
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 12
+  },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
+   "items": 11
   },
   "mehrnews": {
    "ok": true,
@@ -150,11 +150,6 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "Elysee_fr": {
-   "ok": true,
-   "title": "PRESIDENT OF FRANCE 🇫🇷",
-   "items": 0
-  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
@@ -165,19 +160,19 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "palazzo_chigi": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "Bundeskanzler": {
+  "Elysee_fr": {
    "ok": true,
-   "title": "",
+   "title": "PRESIDENT OF FRANCE 🇫🇷",
    "items": 0
   },
   "EmmanuelMacron": {
    "ok": true,
    "title": "Emmanuel Macron",
    "items": 0
+  },
+  "palazzo_chigi": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "PalazzoChigi": {
    "ok": false,
@@ -190,6 +185,11 @@
   "OfficeOfUkrainianPresident": {
    "ok": false,
    "error": "ValueError"
+  },
+  "Bundeskanzler": {
+   "ok": true,
+   "title": "",
+   "items": 0
   },
   "iletisim": {
    "ok": false,
@@ -207,18 +207,14 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 9
-  },
   "WAMNEWS": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "qnaar": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 9
   },
   "RTErdogan": {
    "ok": true,
@@ -228,6 +224,10 @@
   "QNA_AR": {
    "ok": false,
    "error": "ValueError"
+  },
+  "qnaar": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "PetraNewsAgency": {
    "ok": false,
