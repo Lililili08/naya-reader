@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T03:54:24.921590+00:00",
+ "updated": "2026-12-16T03:54:42.117905+00:00",
  "channels": {
   "lebanondebate": {
    "ok": true,
@@ -86,6 +86,11 @@
    "title": "РИА Новости",
    "items": 12
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 11
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -95,11 +100,6 @@
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 11
   },
   "mod_russia_en": {
    "ok": true,
@@ -131,14 +131,19 @@
    "title": "Tasnim News En",
    "items": 12
   },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
+  },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 5
   },
-  "mehrnews": {
+  "nournews_ir": {
    "ok": true,
-   "title": "خبرگزاری مهر",
+   "title": "نورنیوز",
    "items": 12
   },
   "nikol_pashinyan": {
@@ -152,11 +157,6 @@
   "pashinyan_nikol": {
    "ok": false,
    "error": "UsernameInvalidError"
-  },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 12
   },
   "irna_1313": {
    "ok": true,
