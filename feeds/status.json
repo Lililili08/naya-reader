@@ -1,39 +1,34 @@
 {
- "updated": "2026-12-16T05:55:14.222418+00:00",
+ "updated": "2026-12-16T05:55:31.261304+00:00",
  "channels": {
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 9
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "lebanondebate": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "المملكة",
+   "items": 0
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 9
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 7
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
-   "items": 0
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
    "items": 0
   },
   "ynetalerts": {
@@ -46,19 +41,24 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
+   "items": 3
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
    "items": 3
   },
   "KyivIndependent_official": {
@@ -101,11 +101,6 @@
    "title": "Ukraine NOW",
    "items": 11
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
-  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
@@ -115,6 +110,11 @@
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
   },
   "WhiteHouse": {
    "ok": true,
@@ -126,6 +126,16 @@
    "title": "Tasnim News En",
    "items": 11
   },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
+   "items": 11
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
+  },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
@@ -136,51 +146,52 @@
    "title": "نورنیوز",
    "items": 12
   },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 12
-  },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 11
-  },
-  "bundesregierung": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
    "items": 12
   },
+  "bundesregierung": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "palazzo_chigi": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "Elysee_fr": {
+   "ok": true,
+   "title": "PRESIDENT OF FRANCE 🇫🇷",
+   "items": 0
   },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
+  "EmmanuelMacron": {
+   "ok": true,
+   "title": "Emmanuel Macron",
+   "items": 0
+  },
   "PalazzoChigi": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "governoit": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "Bundeskanzler": {
+   "ok": true,
+   "title": "",
+   "items": 0
   },
   "OfficeOfUkrainianPresident": {
    "ok": false,
    "error": "ValueError"
   },
-  "iletisim": {
+  "governoit": {
    "ok": false,
-   "error": "ValueError"
+   "error": "UsernameInvalidError"
   },
-  "CumhurbaskanligiTR": {
+  "iletisim": {
    "ok": false,
    "error": "ValueError"
   },
@@ -192,24 +203,23 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "CumhurbaskanligiTR": {
+   "ok": false,
+   "error": "ValueError"
+  },
   "WAMNEWS": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "Elysee_fr": {
+  "ukrpravda_news": {
    "ok": true,
-   "title": "PRESIDENT OF FRANCE 🇫🇷",
-   "items": 0
+   "title": "Українська правда",
+   "items": 9
   },
-  "Bundeskanzler": {
+  "RTErdogan": {
    "ok": true,
-   "title": "",
-   "items": 0
-  },
-  "EmmanuelMacron": {
-   "ok": true,
-   "title": "Emmanuel Macron",
-   "items": 0
+   "title": "Recep Tayyip Erdoğan",
+   "items": 3
   },
   "QNA_AR": {
    "ok": false,
@@ -223,11 +233,6 @@
    "ok": false,
    "error": "ValueError"
   },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 9
-  },
   "EgyptPresidency": {
    "ok": false,
    "error": "ValueError"
@@ -236,23 +241,23 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "RTErdogan": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 3
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 5
   },
   "IsraeliPMO": {
    "ok": false,
    "error": "ValueError"
   },
-  "IDFspokesperson": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
+  },
+  "IDFspokesperson": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "IranPresident": {
    "ok": false,
@@ -263,14 +268,14 @@
    "title": "Narendra Modi",
    "items": 0
   },
+  "NNAlebanon": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "netanyahu": {
    "ok": true,
    "title": "netanyahu",
    "items": 0
-  },
-  "NNAlebanon": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "LebaneseArmy": {
    "ok": false,
@@ -280,24 +285,19 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "kremlin_news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "Pezeshkian": {
    "ok": true,
    "title": "",
    "items": 0
   },
+  "kremlin_news": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 12
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 5
   },
   "news_kremlin": {
    "ok": true,
