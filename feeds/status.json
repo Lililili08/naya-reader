@@ -1,15 +1,10 @@
 {
- "updated": "2026-12-16T05:44:39.695531+00:00",
+ "updated": "2026-12-16T05:45:10.786174+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
   },
   "farsna": {
    "ok": true,
@@ -20,6 +15,11 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 7
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -36,15 +36,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -86,35 +86,40 @@
    "title": "РИА Новости",
    "items": 12
   },
-  "mod_russia": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 12
+   "title": "Ukraine NOW",
+   "items": 11
   },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "UkraineNow": {
+  "mod_russia": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 11
+   "title": "Минобороны России",
+   "items": 12
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "MFARussia": {
+  "Tasnimnews": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
+   "title": "خبرگزاری تسنیم",
+   "items": 11
   },
   "WhiteHouse": {
    "ok": true,
@@ -124,11 +129,6 @@
   "tasnimnewsen": {
    "ok": true,
    "title": "Tasnim News En",
-   "items": 11
-  },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
    "items": 11
   },
   "mehrnews": {
@@ -146,15 +146,6 @@
    "title": "نورنیوز",
    "items": 11
   },
-  "bundesregierung": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "Elysee_fr": {
-   "ok": true,
-   "title": "PRESIDENT OF FRANCE 🇫🇷",
-   "items": 0
-  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
@@ -163,6 +154,15 @@
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
+  "bundesregierung": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "Elysee_fr": {
+   "ok": true,
+   "title": "PRESIDENT OF FRANCE 🇫🇷",
    "items": 0
   },
   "EmmanuelMacron": {
@@ -174,22 +174,22 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "PalazzoChigi": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "governoit": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "OfficeOfUkrainianPresident": {
+  "PalazzoChigi": {
    "ok": false,
-   "error": "ValueError"
+   "error": "UsernameInvalidError"
   },
   "Bundeskanzler": {
    "ok": true,
    "title": "",
    "items": 0
+  },
+  "OfficeOfUkrainianPresident": {
+   "ok": false,
+   "error": "ValueError"
   },
   "iletisim": {
    "ok": false,
@@ -233,13 +233,13 @@
    "ok": false,
    "error": "ValueError"
   },
-  "EgyptPresidency": {
-   "ok": false,
-   "error": "ValueError"
-  },
   "MEAIndia": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "EgyptPresidency": {
+   "ok": false,
+   "error": "ValueError"
   },
   "wamnews_ar": {
    "ok": true,
@@ -254,6 +254,10 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "IranPresident": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
@@ -263,10 +267,6 @@
    "ok": true,
    "title": "Narendra Modi",
    "items": 0
-  },
-  "IranPresident": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "NNAlebanon": {
    "ok": false,
