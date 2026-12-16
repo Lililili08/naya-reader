@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-16T06:03:30.762434+00:00",
+ "updated": "2026-12-16T06:03:48.906831+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 9
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 12
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 9
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -51,14 +51,14 @@
    "title": "وكالة صفا",
    "items": 12
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 3
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 3
   },
   "GeneralStaffZSU": {
@@ -131,15 +131,15 @@
    "title": "Tasnim News En",
    "items": 11
   },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 8
-  },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
    "items": 12
+  },
+  "IRIBNEWS": {
+   "ok": true,
+   "title": "خبرگزاری صداوسیما",
+   "items": 8
   },
   "nournews_ir": {
    "ok": true,
@@ -155,18 +155,33 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "palazzo_chigi": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "Elysee_fr": {
+   "ok": true,
+   "title": "PRESIDENT OF FRANCE 🇫🇷",
+   "items": 0
   },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
+  "palazzo_chigi": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "PalazzoChigi": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "EmmanuelMacron": {
+   "ok": true,
+   "title": "Emmanuel Macron",
+   "items": 0
+  },
+  "Bundeskanzler": {
+   "ok": true,
+   "title": "",
+   "items": 0
   },
   "governoit": {
    "ok": false,
@@ -180,13 +195,13 @@
    "ok": false,
    "error": "ValueError"
   },
-  "CumhurbaskanligiTR": {
-   "ok": false,
-   "error": "ValueError"
-  },
   "spagov": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "CumhurbaskanligiTR": {
+   "ok": false,
+   "error": "ValueError"
   },
   "SPAregions": {
    "ok": false,
@@ -196,42 +211,27 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "Elysee_fr": {
-   "ok": true,
-   "title": "PRESIDENT OF FRANCE 🇫🇷",
-   "items": 0
-  },
-  "Bundeskanzler": {
-   "ok": true,
-   "title": "",
-   "items": 0
-  },
-  "EmmanuelMacron": {
-   "ok": true,
-   "title": "Emmanuel Macron",
-   "items": 0
-  },
-  "QNA_AR": {
-   "ok": false,
-   "error": "ValueError"
-  },
-  "qnaar": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "PetraNewsAgency": {
-   "ok": false,
-   "error": "ValueError"
-  },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 7
   },
+  "qnaar": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "QNA_AR": {
+   "ok": false,
+   "error": "ValueError"
+  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 3
+  },
+  "PetraNewsAgency": {
+   "ok": false,
+   "error": "ValueError"
   },
   "EgyptPresidency": {
    "ok": false,
@@ -241,10 +241,10 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "petranews": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 5
   },
   "IsraeliPMO": {
    "ok": false,
@@ -253,6 +253,11 @@
   "IDFspokesperson": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   },
   "IranPresident": {
    "ok": false,
@@ -276,14 +281,14 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "KremlinPress": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "Pezeshkian": {
    "ok": true,
    "title": "",
    "items": 0
-  },
-  "KremlinPress": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "kremlin_news": {
    "ok": false,
@@ -293,11 +298,6 @@
    "ok": true,
    "title": "NNALeb",
    "items": 12
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 5
   },
   "news_kremlin": {
    "ok": true,
