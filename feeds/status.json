@@ -1,14 +1,19 @@
 {
- "updated": "2026-12-16T00:00:16.771781+00:00",
+ "updated": "2026-12-16T00:00:36.898659+00:00",
  "channels": {
+  "presstv": {
+   "ok": true,
+   "title": "Press TV",
+   "items": 11
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
+  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 12
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
    "items": 12
   },
   "idfarabic": {
@@ -16,15 +21,10 @@
    "title": "IDFArabic",
    "items": 0
   },
-  "almanarnews": {
+  "lebanondebate": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
-  "presstv": {
-   "ok": true,
-   "title": "Press TV",
-   "items": 11
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "i24news_AR": {
    "ok": true,
@@ -36,25 +36,25 @@
    "title": "المملكة",
    "items": 0
   },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 12
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
   },
-  "N12LIVE": {
+  "SafaPs": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "وكالة صفا",
    "items": 12
   },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
   },
   "idfofficial": {
    "ok": true,
@@ -96,11 +96,6 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 11
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -109,6 +104,11 @@
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
+   "items": 11
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
    "items": 11
   },
   "MFARussia": {
