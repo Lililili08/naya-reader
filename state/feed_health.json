@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 167,
+  "newest_age_min": 168,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 369,
+  "newest_age_min": 370,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1287,
+  "newest_age_min": 1288,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -125,7 +125,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -169,31 +169,31 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-16 04:24",
+  "checked": "12-16 04:27",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 389,
+  "newest_age_min": 392,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-16 04:24",
+  "checked": "12-16 04:27",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 130,
+  "newest_age_min": 133,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-16 04:25",
+  "checked": "12-16 04:27",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 923,
+  "newest_age_min": 925,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -229,33 +229,31 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-16 04:24",
+  "checked": "12-16 04:27",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 752,
+  "newest_age_min": 755,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-16 04:24",
+  "checked": "12-16 04:27",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 9,
+  "newest_age_min": 92,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-16 04:24",
+  "checked": "12-16 04:27",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 382,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ConnectTimeout",
+  "fails_in_row": 1
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
