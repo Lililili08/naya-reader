@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-16T11:49:18.199719+00:00",
+ "updated": "2026-12-16T11:49:38.211188+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -16,14 +11,19 @@
    "title": "المملكة",
    "items": 0
   },
-  "almanarnews": {
+  "lebanondebate": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "ليبانون ديبايت",
    "items": 12
   },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
+   "items": 12
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 12
   },
   "i24news_AR": {
@@ -61,15 +61,15 @@
    "title": "Israel Defense Forces",
    "items": 2
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 12
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "ukrinform_news": {
    "ok": true,
@@ -101,20 +101,20 @@
    "title": "Ukraine NOW",
    "items": 12
   },
-  "IsraelMFA": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
+   "title": "MoD Russia",
+   "items": 12
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 7
   },
-  "mod_russia_en": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 12
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -131,19 +131,14 @@
    "title": "Tasnim News En",
    "items": 12
   },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 12
-  },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 12
   },
-  "nournews_ir": {
+  "mehrnews": {
    "ok": true,
-   "title": "نورنیوز",
+   "title": "خبرگزاری مهر",
    "items": 12
   },
   "irna_1313": {
@@ -151,20 +146,25 @@
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
    "items": 10
   },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 12
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 3
-  },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 8
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 3
   },
   "wamnews_ar": {
    "ok": true,
