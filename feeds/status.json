@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16T14:25:20.129340+00:00",
+ "updated": "2026-12-16T14:25:51.225959+00:00",
  "channels": {
-  "lebanondebate": {
+  "farsna": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "خبرگزاری فارس",
    "items": 12
   },
   "idfarabic": {
@@ -11,15 +11,15 @@
    "title": "IDFArabic",
    "items": 0
   },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
   },
   "almanarnews": {
    "ok": true,
@@ -66,6 +66,11 @@
    "title": "The Kyiv Independent",
    "items": 12
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 4
+  },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
@@ -75,11 +80,6 @@
    "ok": true,
    "title": "ТАСС",
    "items": 10
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 4
   },
   "rian_ru": {
    "ok": true,
@@ -91,15 +91,20 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 7
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 10
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 12
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 7
   },
   "MFARussia": {
    "ok": true,
@@ -111,9 +116,9 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "mod_russia_en": {
+  "Tasnimnews": {
    "ok": true,
-   "title": "MoD Russia",
+   "title": "خبرگزاری تسنیم",
    "items": 12
   },
   "WhiteHouse": {
@@ -121,14 +126,9 @@
    "title": "The White House",
    "items": 12
   },
-  "Tasnimnews": {
+  "mehrnews": {
    "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 12
-  },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
+   "title": "خبرگزاری مهر",
    "items": 12
   },
   "IRIBNEWS": {
@@ -136,15 +136,10 @@
    "title": "خبرگزاری صداوسیما",
    "items": 12
   },
-  "mehrnews": {
+  "tasnimnewsen": {
    "ok": true,
-   "title": "خبرگزاری مهر",
+   "title": "Tasnim News En",
    "items": 12
-  },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 11
   },
   "irna_1313": {
    "ok": true,
@@ -156,6 +151,16 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 11
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 3
+  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
@@ -165,11 +170,6 @@
    "ok": true,
    "title": "Українська правда",
    "items": 6
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 3
   },
   "petranews": {
    "ok": true,
