@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-16T06:10:58.897696+00:00",
+ "updated": "2026-12-16T06:11:29.145029+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 9
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 7
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -15,16 +25,6 @@
    "ok": true,
    "title": "المملكة",
    "items": 0
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 7
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 9
   },
   "i24news_AR": {
    "ok": true,
@@ -46,15 +46,15 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 3
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -66,14 +66,14 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 12
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "tass_agency": {
@@ -106,15 +106,20 @@
    "title": "MoD Russia",
    "items": 11
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 7
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "MFARussia": {
+  "tasnimnewsen": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 7
+   "title": "Tasnim News En",
+   "items": 12
   },
   "WhiteHouse": {
    "ok": true,
@@ -126,20 +131,15 @@
    "title": "خبرگزاری تسنیم",
    "items": 12
   },
-  "tasnimnewsen": {
+  "IRIBNEWS": {
    "ok": true,
-   "title": "Tasnim News En",
-   "items": 12
+   "title": "خبرگزاری صداوسیما",
+   "items": 10
   },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
    "items": 12
-  },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 10
   },
   "nournews_ir": {
    "ok": true,
@@ -171,15 +171,15 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 5
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
-  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 12
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   }
  }
 }
