@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-16T02:41:14.076277+00:00",
+ "updated": "2026-12-16T02:41:34.154203+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "AlMamlakaTV": {
+  "farsna": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "خبرگزاری فارس",
    "items": 12
   },
   "almanarnews": {
@@ -21,10 +21,10 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 6
   },
-  "farsna": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
+   "title": "المملكة",
+   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -34,11 +34,6 @@
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
-   "items": 12
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
    "items": 12
   },
   "kann_news": {
@@ -51,14 +46,19 @@
    "title": "وكالة صفا",
    "items": 12
   },
-  "V_Zelenskiy_official": {
+  "ynetalerts": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3
+   "title": "ynet חדשות",
+   "items": 12
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 3
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 3
   },
   "GeneralStaffZSU": {
@@ -101,20 +101,20 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "IsraelMFA": {
+  "MFARussia": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
   },
-  "MFARussia": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -179,23 +179,23 @@
    "title": "خبرگزاری صداوسیما",
    "items": 12
   },
-  "FarsNewsArabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "Khamenei_arabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
    "items": 4
   },
+  "FarsNewsArabic": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "nournews_ir": {
    "ok": true,
    "title": "نورنیوز",
    "items": 11
+  },
+  "Khamenei_arabic": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "khamenei_ir": {
    "ok": true,
