@@ -1,8 +1,4 @@
 [
- "15:00:45 loop done | mode ON | window True | items 500 | new alerts 0 | 21s",
- "15:01:00 collected 501 | fresh & unseen 2",
- "15:01:03 classified 2/2 | importance: 2,3",
- "15:01:21 hold ukrinform_news FAIL — The alert adds a 'عاجل' (breaking) label absent from the source, which is a light, non-urgent item. Its 'during t",
  "15:01:23 loop done | mode ON | window True | items 501 | new alerts 0 | 32s",
  "15:01:37 collected 582 | fresh & unseen 3",
  "15:01:43 classified 3/3 | importance: 1,2,2",
@@ -148,5 +144,9 @@
  "15:20:07 button tap ok 1640",
  "15:20:09 approved -> channel 1640",
  "15:20:17 collected 502 | fresh & unseen 1",
- "15:20:18 classified 1/1 | importance: 2"
+ "15:20:18 classified 1/1 | importance: 2",
+ "15:20:20 loop done | mode ON | window True | items 502 | new alerts 0 | 13s",
+ "15:20:32 button tap ok 1634",
+ "15:20:34 approved -> channel 1634",
+ "15:20:47 collected 542 | fresh & unseen 0"
 ]
