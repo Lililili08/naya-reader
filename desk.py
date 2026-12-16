@@ -328,6 +328,7 @@ WRITE_SYSTEM = '\n'.join([
     'Neutral wording only: no loaded, partisan or emotive terms in your own voice.',
     'Statements: headline = "<speaker title or name>: <the important statement>" (e.g. "ترامب: ...", "وزير الخارجية الإيراني: ...", "القيادة المركزية الأمريكية: ..."). Translate faithfully, keep the speaker\'s meaning, never invent or merge quotes; use quotation marks only for words the source quotes.',
     'Style: professional Arabic news-agency wire (like the Arabic services of the big agencies): headline in active voice, the news first, concrete (who, what, where), no filler, no exclamation, no rhetorical or emotive words; body adds the key detail in one or two tight sentences.',
+    'Body rule (owner 2026-12-15): the body must carry the most important details that are NOT already in the headline (who said it, where, numbers, context from the source). Never restate the headline in other words. If the source has nothing more than the headline, return an EMPTY body.',
     'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
     'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
     'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
@@ -407,9 +408,16 @@ def to_html(ar, importance):
     head = head.replace('🔴 عاجل | ', '', 1).strip()
     esc = lambda t: html.escape(t, quote=False)
     out = ('<b>🔴 عاجل | ' if importance >= 4 else '<b>') + esc(head) + '</b>'
-    if body.strip():
+    if body.strip() and not repeats(head, body):   # owner 2026-12-15: same as the headline -> headline only
         out += '\n\n' + esc(body.strip())
     return out + '\n\n' + SIGN
+
+
+def repeats(head, body):
+    """True when the body only says what the headline says."""
+    norm = lambda t: set(w for w in re.sub(r'[^\w\s]', ' ', re.sub('[أإآ]', 'ا', t)).split() if len(w) > 2)
+    hw, bw = norm(head), norm(body)
+    return bool(bw) and len(bw - hw) <= max(2, len(bw) // 5)
 
 
 CHANNEL = '@GlobeWireNews'
