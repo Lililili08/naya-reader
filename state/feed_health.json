@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 228,
+  "newest_age_min": 229,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 226,
+  "newest_age_min": 227,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -125,7 +125,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 15,
+  "newest_age_min": 16,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -139,31 +139,31 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-15 23:30",
+  "checked": "12-15 23:31",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 237,
-  "status": "ok",
-  "fails_in_row": 0
+  "newest_age_min": 1473,
+  "status": "stale",
+  "fails_in_row": 1
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-15 23:29",
+  "checked": "12-15 23:31",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 143,
+  "newest_age_min": 145,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-15 23:29",
+  "checked": "12-15 23:31",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 840,
+  "newest_age_min": 842,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -209,11 +209,11 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-15 23:30",
+  "checked": "12-15 23:31",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 497,
+  "newest_age_min": 498,
   "status": "ok",
   "fails_in_row": 0
  }
