@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 82,
+  "newest_age_min": 83,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 16,
-  "newest_age_min": 302,
+  "newest_age_min": 303,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1220,
+  "newest_age_min": 1221,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 26,
+  "newest_age_min": 27,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -139,11 +139,11 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-16 03:19",
+  "checked": "12-16 03:20",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 467,
+  "newest_age_min": 468,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -209,11 +209,11 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-16 03:19",
+  "checked": "12-16 03:20",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 726,
+  "newest_age_min": 727,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -249,11 +249,13 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-16 03:10",
+  "checked": "12-16 03:20",
   "access": "summary",
-  "status": "broken",
-  "error": "ConnectTimeout",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 319,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
