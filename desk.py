@@ -26,6 +26,7 @@ MAX_PER_LOOP = 8
 MIN_IMPORTANCE = 3
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
+WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translation and wording (falls back to MODEL)
 NY = ZoneInfo('America/New_York')
 STATE = 'state/desk_state.json'
 DRAFTS = 'state/drafts.json'
@@ -259,9 +260,18 @@ def parse_json(raw):
 
 
 # ---------- Claude ----------
-def claude(system, user, max_tokens):
+def claude(system, user, max_tokens, model=None):
+    if model and model != MODEL:
+        try:
+            return _claude(system, user, max_tokens, model)
+        except Exception as e:
+            log('writer model failed, using', MODEL, str(e)[:60])
+    return _claude(system, user, max_tokens, MODEL)
+
+
+def _claude(system, user, max_tokens, model):
     key = os.environ['ANTHROPIC_API_KEY'].strip()
-    body = {'model': MODEL, 'max_tokens': max_tokens, 'system': system, 'messages': [{'role': 'user', 'content': user}]}
+    body = {'model': model, 'max_tokens': max_tokens, 'system': system, 'messages': [{'role': 'user', 'content': user}]}
     for attempt in range(3):
         r = requests.post('https://api.anthropic.com/v1/messages', json=body, timeout=90,
                           headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -330,6 +340,8 @@ WRITE_SYSTEM = '\n'.join([
     'Style: professional Arabic news-agency wire (like the Arabic services of the big agencies): headline in active voice, the news first, concrete (who, what, where), no filler, no exclamation, no rhetorical or emotive words; body adds the key detail in one or two tight sentences.',
     'Translation: sources may be Persian, Hebrew, Russian, Ukrainian or English. Translate EVERY word into standard Arabic news vocabulary; never leave a Persian or other foreign word in the text (e.g. شناور = زورق/سفينة، بدون سرنشین = مسيّر/غير مأهول، پهپاد = مسيّرة، سپاه = الحرس الثوري، ناو = سفينة حربية).',
     'Roundups: if the source is a list or digest of several separate news items, write about ONE item only (the most important) and never combine unrelated items in the body.',
+    'Professional translation (owner 2026-12-16): write as a senior Arabic news-agency translator: natural, idiomatic Arabic news phrasing, never word-for-word; standard Arabic spellings of names and places (ميرتس، ميلوني، زيلينسكي، أردوغان); correct titles (المستشار الألماني، رئيسة الوزراء الإيطالية).',
+    'Bold (owner 2026-12-16): in the body, mark the 1 to 3 most important facts (a key number, the main claim, a decisive name or place) with **double asterisks**, e.g. **50 ألف جندي شهرياً**. Never bold the whole body; no other markup.',
     'Body rule (owner 2026-12-15): the body must carry the most important details that are NOT already in the headline (who said it, where, numbers, context from the source). Never restate the headline in other words. If the source has nothing more than the headline, return an EMPTY body.',
     'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
     'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
@@ -352,11 +364,14 @@ def write(x, fix=None):
                  'Write the headline only and an EMPTY body. Do not add any detail that is not in the headline.')
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
-    j = parse_json(claude(WRITE_SYSTEM, user, 3000))
+    j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=WRITER_MODEL))
     if not j or j.get('hold') or not j.get('headline'):
         return None
     c = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(s or ''))).strip()
-    body = c(j.get('body'))
+    body = re.sub(r'\s+', ' ', re.sub(r'[_#`]', '', str(j.get('body') or ''))).strip()
+    if body.count('**') % 2 or body.count('**') > 6:   # unbalanced or too much bold: drop the marks
+        body = body.replace('**', '')
+    body = re.sub(r'(?<!\*)\*(?!\*)', '', body)
     return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
 
 
@@ -413,8 +428,8 @@ def to_html(ar, importance):
     head = head.replace('🔴 عاجل | ', '', 1).strip()
     esc = lambda t: html.escape(t, quote=False)
     out = ('<b>🔴 عاجل | ' if importance >= 4 else '<b>') + esc(head) + '</b>'
-    if body.strip() and not repeats(head, body):   # owner 2026-12-15: same as the headline -> headline only
-        out += '\n\n' + esc(body.strip())
+    if body.strip() and not repeats(head, body.replace('**', '')):   # owner 2026-12-15: same as the headline -> headline only
+        out += '\n\n' + re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(body.strip()))   # owner 2026-12-16: key facts in bold
     return out + '\n\n' + SIGN
 
 
