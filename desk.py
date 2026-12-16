@@ -304,7 +304,8 @@ def classify(items, recent_keys, recent_heads=()):
         'Judge newsworthiness only; never favour or penalise a source or side.',
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":""}]} with one entry per item.'])
+        'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), other.',
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics"}]} with one entry per item.'])
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
@@ -324,7 +325,8 @@ def classify(items, recent_keys, recent_heads=()):
             continue
         if 0 <= k < len(items):
             out[k] = {'importance': float(r.get('importance') or 0), 'key': str(r.get('event_key') or '').lower().strip()[:80],
-                      'speaker': str(r.get('speaker') or '').lower().strip()[:40]}
+                      'speaker': str(r.get('speaker') or '').lower().strip()[:40],
+                      'category': str(r.get('category') or 'other').lower().strip()[:20]}
     return out
 
 
@@ -422,12 +424,16 @@ def check(x, ar):
     return v == 'PASS', v + (' — ' + str(j.get('issues'))[:200] if j.get('issues') else '')
 
 
-def to_html(ar, importance):
-    """Owner 2026-12-13: bold professional headline. '🔴 عاجل' only for importance 4-5."""
+MARKS = {'military': '🟠', 'politics': '🔵', 'economy': '🟢', 'humanitarian': '🟣', 'other': '⚪'}
+
+
+def to_html(ar, importance, category='other'):
+    """Owner 2026-12-16: no word 'عاجل'. Red circle for urgent (importance 4-5); otherwise a colour by type of news."""
     head, _, body = ar.partition('\n\n')
     head = head.replace('🔴 عاجل | ', '', 1).strip()
     esc = lambda t: html.escape(t, quote=False)
-    out = ('<b>🔴 عاجل | ' if importance >= 4 else '<b>') + esc(head) + '</b>'
+    mark = '🔴' if importance >= 4 else MARKS.get(category, '⚪')
+    out = '<b>' + mark + ' ' + esc(head) + '</b>'
     if body.strip() and not repeats(head, body.replace('**', '')):   # owner 2026-12-15: same as the headline -> headline only
         out += '\n\n' + re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(body.strip()))   # owner 2026-12-16: key facts in bold
     return out + '\n\n' + SIGN
@@ -720,7 +726,7 @@ async def process(raw_items, st, labels, md, client):
             log('hold', x['src'], str(note)[:120])
             if c['key'] in keys: keys.remove(c['key'])
             continue
-        text = to_html(ar, 5 if c.get('speaker') else c['importance'])
+        text = to_html(ar, 5 if c.get('speaker') else c['importance'], c.get('category', 'other'))
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
