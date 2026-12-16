@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-16T11:06:20.886706+00:00",
+ "updated": "2026-12-16T11:06:40.800505+00:00",
  "channels": {
-  "lebanondebate": {
+  "idfarabic": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "IDFArabic",
+   "items": 0
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 12
   },
-  "AlMamlakaTV": {
+  "lebanondebate": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 12
   },
-  "idfarabic": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "IDFArabic",
+   "title": "المملكة",
    "items": 0
   },
   "i24news_AR": {
@@ -36,11 +36,6 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -51,30 +46,35 @@
    "title": "חדשות קאן",
    "items": 0
   },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 12
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 2
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 6
   },
-  "ukrinform_news": {
+  "GeneralStaffZSU": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 3
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 12
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 3
   },
   "tass_agency": {
    "ok": true,
@@ -86,6 +86,11 @@
    "title": "РИА Новости",
    "items": 11
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 12
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -96,55 +101,50 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "MFARussia": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 7
+   "title": "MoD Russia",
+   "items": 12
   },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "mod_russia_en": {
+  "MFARussia": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 12
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 12
+   "title": "Russian MFA 🇷🇺",
+   "items": 7
   },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 12
   },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
+   "items": 8
+  },
   "tasnimnewsen": {
    "ok": true,
    "title": "Tasnim News En",
    "items": 8
-  },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 12
   },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 12
   },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
+  },
   "nournews_ir": {
    "ok": true,
    "title": "نورنیوز",
    "items": 12
-  },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 8
   },
   "irna_1313": {
    "ok": true,
@@ -156,25 +156,25 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 3
-  },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 9
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
-  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 5
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 3
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   },
   "nna_leb": {
    "ok": true,
