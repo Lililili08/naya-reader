@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:44:19.640553+00:00",
+ "updated": "2026-12-16T05:44:39.695531+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,11 +11,6 @@
    "title": "ليبانون ديبايت",
    "items": 12
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -25,6 +20,11 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 7
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -121,14 +121,14 @@
    "title": "The White House",
    "items": 12
   },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 11
-  },
   "tasnimnewsen": {
    "ok": true,
    "title": "Tasnim News En",
+   "items": 11
+  },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
    "items": 11
   },
   "mehrnews": {
@@ -146,21 +146,7 @@
    "title": "نورنیوز",
    "items": 11
   },
-  "irna_1313": {
-   "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 12
-  },
   "bundesregierung": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
-  },
-  "palazzo_chigi": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
@@ -169,19 +155,28 @@
    "title": "PRESIDENT OF FRANCE 🇫🇷",
    "items": 0
   },
-  "PalazzoChigi": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "irna_1313": {
+   "ok": true,
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 12
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
   },
   "EmmanuelMacron": {
    "ok": true,
    "title": "Emmanuel Macron",
    "items": 0
   },
-  "Bundeskanzler": {
-   "ok": true,
-   "title": "",
-   "items": 0
+  "palazzo_chigi": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "PalazzoChigi": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "governoit": {
    "ok": false,
@@ -190,6 +185,11 @@
   "OfficeOfUkrainianPresident": {
    "ok": false,
    "error": "ValueError"
+  },
+  "Bundeskanzler": {
+   "ok": true,
+   "title": "",
+   "items": 0
   },
   "iletisim": {
    "ok": false,
@@ -216,11 +216,6 @@
    "title": "Українська правда",
    "items": 9
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 3
-  },
   "QNA_AR": {
    "ok": false,
    "error": "ValueError"
@@ -228,6 +223,11 @@
   "qnaar": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 3
   },
   "PetraNewsAgency": {
    "ok": false,
@@ -250,23 +250,23 @@
    "ok": false,
    "error": "ValueError"
   },
+  "IDFspokesperson": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "IDFspokesperson": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "IranPresident": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "narendramodi": {
    "ok": true,
    "title": "Narendra Modi",
    "items": 0
+  },
+  "IranPresident": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "NNAlebanon": {
    "ok": false,
