@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-16T20:58:05.659869+00:00",
+ "updated": "2026-12-16T20:58:25.624174+00:00",
  "channels": {
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -11,40 +16,35 @@
    "title": "ليبانون ديبايت",
    "items": 12
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 12
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 11
   },
-  "AlMamlakaTV": {
+  "almanarnews": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0
+   "title": "قناة المنار - Al Manar TV",
+   "items": 12
   },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "kann_news": {
+  "ynetalerts": {
    "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
+   "title": "ynet חדשות",
+   "items": 12
   },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "ynetalerts": {
+  "kann_news": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
+   "title": "חדשות קאן",
+   "items": 0
   },
   "idfofficial": {
    "ok": true,
@@ -101,11 +101,6 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
@@ -115,6 +110,11 @@
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 7
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -131,39 +131,34 @@
    "title": "خبرگزاری تسنیم",
    "items": 8
   },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 4
-  },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 9
   },
-  "nournews_ir": {
+  "mehrnews": {
    "ok": true,
-   "title": "نورنیوز",
-   "items": 10
+   "title": "خبرگزاری مهر",
+   "items": 4
   },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
    "items": 12
   },
-  "elysee": {
+  "nournews_ir": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
+   "title": "نورنیوز",
+   "items": 10
   },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 11
   },
-  "RTErdogan": {
+  "elysee": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
+   "title": "Élysée – Présidence de la République",
    "items": 0
   },
   "wamnews_ar": {
@@ -171,15 +166,20 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "nna_leb": {
+  "RTErdogan": {
    "ok": true,
-   "title": "NNALeb",
-   "items": 12
+   "title": "Recep Tayyip Erdoğan",
+   "items": 0
   },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 1
+  },
+  "nna_leb": {
+   "ok": true,
+   "title": "NNALeb",
+   "items": 12
   }
  }
 }
