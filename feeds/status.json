@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T04:05:55.791993+00:00",
+ "updated": "2026-12-16T04:06:24.062616+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,20 +11,20 @@
    "title": "ليبانون ديبايت",
    "items": 12
   },
-  "almanarnews": {
+  "farsna": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
+   "title": "خبرگزاری فارس",
+   "items": 11
   },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
   },
-  "farsna": {
+  "almanarnews": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 11
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
   },
   "i24news_AR": {
    "ok": true,
@@ -41,14 +41,14 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
+   "items": 12
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 12
   },
   "idfofficial": {
@@ -76,14 +76,14 @@
    "title": "ТАСС",
    "items": 12
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
-  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
+   "items": 12
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 12
   },
   "mod_russia": {
@@ -91,15 +91,20 @@
    "title": "Минобороны России",
    "items": 12
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 11
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "UkraineNow": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 11
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "MFARussia": {
    "ok": true,
@@ -110,11 +115,6 @@
    "ok": true,
    "title": "MoD Russia",
    "items": 11
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -131,15 +131,25 @@
    "title": "Tasnim News En",
    "items": 12
   },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
+  },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 5
   },
-  "mehrnews": {
+  "nournews_ir": {
    "ok": true,
-   "title": "خبرگزاری مهر",
+   "title": "نورنیوز",
    "items": 12
+  },
+  "irna_1313": {
+   "ok": true,
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 8
   },
   "nikol_pashinyan": {
    "ok": false,
@@ -152,16 +162,6 @@
   "pashinyan_nikol": {
    "ok": false,
    "error": "UsernameInvalidError"
-  },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 12
-  },
-  "irna_1313": {
-   "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 8
   }
  }
 }
