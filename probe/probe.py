@@ -1,10 +1,22 @@
 """Read-only reachability check of candidate news feeds from GitHub's servers. Publishes nothing."""
-import json, re, time, requests, feedparser, datetime as dt
+import json, re, time, requests, feedparser, datetime as dt, urllib.robotparser as rp, urllib.parse as up
+ROB = {}
+def robots_ok(url):
+    host = up.urlsplit(url); base = f'{host.scheme}://{host.netloc}'
+    if base not in ROB:
+        p = rp.RobotFileParser()
+        try:
+            r = requests.get(base + '/robots.txt', timeout=15, headers={'User-Agent': 'NAYA-news-monitor/1.0'})
+            p.parse(r.text.splitlines() if r.status_code == 200 else [])
+        except Exception:
+            p.parse([])
+        ROB[base] = p
+    return ROB[base].can_fetch('NAYA-news-monitor', url)
 out = []
 for line in open('probe/urls.txt', encoding='utf-8'):
     if '|' not in line: continue
     name, url = line.strip().split('|', 1)
-    time.sleep(8)   # polite pacing (GDELT asks for at most one request every 5 seconds)
+    time.sleep(3)   # polite pacing; candidates are on different hosts
     try:
         r = requests.get(url, timeout=20, headers={'User-Agent': 'Mozilla/5.0 (NAYA news reader)'})
         f = feedparser.parse(r.content)
@@ -18,7 +30,7 @@ for line in open('probe/urls.txt', encoding='utf-8'):
         for e in f.entries:
             t = e.get('published_parsed') or e.get('updated_parsed')
             if t: ages.append((now - dt.datetime(*t[:6])).total_seconds() / 60)
-        out.append({'name': name, 'url': url, 'http': r.status_code, 'items': len(f.entries), 'newest_utc': newest,
+        out.append({'name': name, 'url': url, 'robots_ok': robots_ok(url), 'http': r.status_code, 'items': len(f.entries), 'newest_utc': newest,
                     'min_age_min': round(min(ages)) if ages else None, 'under_60min': sum(1 for a in ages if a <= 60),
                     'src_tags': list({(e.get('source') or {}).get('href', '') for e in f.entries[:5]}), 'sample': sample})
     except Exception as e:
