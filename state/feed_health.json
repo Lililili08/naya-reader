@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 0,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1415,
+  "newest_age_min": 1416,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 19,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -149,21 +149,21 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-16 06:33",
+  "checked": "12-16 06:35",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 31,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-16 06:33",
+  "checked": "12-16 06:35",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1134,
+  "newest_age_min": 1136,
   "status": "ok",
   "fails_in_row": 0
  },
