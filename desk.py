@@ -412,11 +412,17 @@ def to_html(ar, importance):
     return out + '\n\n' + SIGN
 
 
+CHANNEL = '@GlobeWireNews'
+BUTTONS = True   # owner 2026-12-15: Approve / Reject under each post; Approve publishes it to the channel
+KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'ok'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
+
+
 def send(text):
     tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
     for _ in range(3):
         r = requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', timeout=30,
-                          data={'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
+                          data={'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true',
+                                **({'reply_markup': KEYBOARD} if BUTTONS else {})})
         if r.status_code == 200 and r.json().get('ok'):
             return r.json()['result']['message_id']
         if r.status_code == 429:
@@ -452,7 +458,7 @@ async def send_with_media(client, x, text):
                 data = await client.download_media(m, file=bytes)
                 tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
                 method, field, fname = ('sendVideo', 'video', 'video.mp4') if kind == 'video' else ('sendPhoto', 'photo', 'photo.jpg')
-                payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML'}
+                payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
                 if kind == 'video':
                     payload['supports_streaming'] = 'true'
                 r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=payload,
@@ -465,6 +471,70 @@ async def send_with_media(client, x, text):
         except Exception as e:
             log('media failed', type(e).__name__, 'falling back to text')
     return send(text)
+
+
+def bot_api(method, **data):
+    tok = os.environ['TELEGRAM_BOT_TOKEN'].strip()
+    r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=data, timeout=40)
+    try:
+        return r.status_code, r.json()
+    except Exception:
+        return r.status_code, {}
+
+
+def handle_click(q, st):
+    """One tap on Approve or Reject. Only the owner's own taps, in the owner's own chat, count."""
+    chat = os.environ['TELEGRAM_CHAT_ID'].strip()
+    m = q.get('message') or {}
+    if str((q.get('from') or {}).get('id')) != chat or str((m.get('chat') or {}).get('id')) != chat:
+        bot_api('answerCallbackQuery', callback_query_id=q['id']); return
+    mid, what = m.get('message_id'), q.get('data')
+    done = st.setdefault('approved', {})
+    if what == 'ok':
+        if str(mid) in done:
+            bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Already published'); return
+        code, j = bot_api('copyMessage', chat_id=CHANNEL, from_chat_id=chat, message_id=mid,
+                          reply_markup=json.dumps({'inline_keyboard': []}))
+        if j.get('ok'):
+            done[str(mid)] = time.time()
+            bot_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
+                    reply_markup=json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}))
+            bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
+            log('approved -> channel', mid)
+        else:
+            why = (j.get('description') or str(code))[:120]
+            log('approve failed', code, why)
+            bot_api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true',
+                    text='Not published: ' + why + ' (is the bot an admin of the channel with "Post messages"?)')
+    elif what == 'no':
+        bot_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
+                reply_markup=json.dumps({'inline_keyboard': [[{'text': '❌ Rejected', 'callback_data': 'done'}]]}))
+        bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Rejected')
+    else:
+        bot_api('answerCallbackQuery', callback_query_id=q['id'])
+
+
+async def button_listener(st, stop_at):
+    """Long-polls the bot for button taps, so Approve publishes within seconds."""
+    global BUTTONS
+    code, j = await asyncio.to_thread(bot_api, 'getWebhookInfo')
+    if (j.get('result') or {}).get('url'):
+        BUTTONS = False
+        log('buttons off: the bot has a webhook set elsewhere'); return
+    while time.time() < stop_at:
+        try:
+            code, j = await asyncio.to_thread(bot_api, 'getUpdates', offset=st.get('tg_offset', 0), timeout=25,
+                                              allowed_updates=json.dumps(['callback_query']))
+            if code == 409:   # previous job's poll still open, or another program reads this bot's updates
+                log('button listener: conflict (409), retrying in 30 s')
+                await asyncio.sleep(30); continue
+            for u in j.get('result', []):
+                st['tg_offset'] = u['update_id'] + 1
+                if u.get('callback_query'):
+                    await asyncio.to_thread(handle_click, u['callback_query'], st)
+        except Exception as e:
+            log('button listener', type(e).__name__)
+            await asyncio.sleep(5)
 
 
 GROUP_STATEMENTS = False    # owner 2026-12-15: publish each important statement separately, immediately
@@ -662,6 +732,8 @@ async def main():
         raise SystemExit('Telegram session is not authorized')
     start = time.time()
     st = load_state()
+    st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
+    listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
         md = mode()
@@ -681,6 +753,8 @@ async def main():
         save_json(STATE, st)
     except Exception as e:
         log('final flush failed', type(e).__name__)
+    listener.cancel()
+    save_json(STATE, st)
     await client.disconnect()
     start_next_job()
 
