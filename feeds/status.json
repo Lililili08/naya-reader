@@ -1,9 +1,19 @@
 {
- "updated": "2026-12-16T04:20:05.175379+00:00",
+ "updated": "2026-12-16T04:20:35.251901+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
+   "items": 0
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0
   },
   "almanarnews": {
@@ -16,16 +26,6 @@
    "title": "خبرگزاری فارس",
    "items": 11
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -36,15 +36,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 12
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -101,15 +101,15 @@
    "title": "Ukraine NOW",
    "items": 11
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
-  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
   },
   "IsraelMFA": {
    "ok": true,
@@ -131,20 +131,15 @@
    "title": "Tasnim News En",
    "items": 12
   },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 5
-  },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
    "items": 12
   },
-  "nournews_ir": {
+  "IRIBNEWS": {
    "ok": true,
-   "title": "نورنیوز",
-   "items": 12
+   "title": "خبرگزاری صداوسیما",
+   "items": 5
   },
   "nikol_pashinyan": {
    "ok": false,
@@ -157,6 +152,11 @@
   "pashinyan_nikol": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 12
   },
   "irna_1313": {
    "ok": true,
