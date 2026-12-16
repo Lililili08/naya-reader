@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-16T06:34:21.465949+00:00",
+ "updated": "2026-12-16T06:35:04.761479+00:00",
  "channels": {
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -26,6 +21,11 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 7
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -36,15 +36,20 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
+  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
   },
-  "ynetalerts": {
+  "idfofficial": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
+   "title": "Israel Defense Forces",
+   "items": 3
   },
   "SafaPs": {
    "ok": true,
@@ -56,20 +61,15 @@
    "title": "Zelenskiy / Official",
    "items": 3
   },
-  "idfofficial": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3
+   "title": "The Kyiv Independent",
+   "items": 12
   },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 6
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
   },
   "ukrinform_news": {
    "ok": true,
@@ -101,15 +101,15 @@
    "title": "Ukraine NOW",
    "items": 11
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 7
-  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 7
   },
   "IsraelMFA": {
    "ok": true,
@@ -131,14 +131,14 @@
    "title": "Tasnim News En",
    "items": 12
   },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 12
-  },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
+   "items": 12
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
    "items": 12
   },
   "nournews_ir": {
