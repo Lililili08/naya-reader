@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-16T08:32:00.212258+00:00",
+ "updated": "2026-12-16T08:32:20.224496+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "AlMamlakaTV": {
+  "almanarnews": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0
+   "title": "قناة المنار - Al Manar TV",
+   "items": 12
   },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 11
   },
-  "almanarnews": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 12
+   "title": "المملكة",
+   "items": 0
   },
   "lebanondebate": {
    "ok": true,
@@ -41,11 +41,6 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -61,15 +56,20 @@
    "title": "Zelenskiy / Official",
    "items": 3
   },
-  "KyivIndependent_official": {
+  "ynetalerts": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "ynet חדשות",
    "items": 12
   },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 5
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 12
   },
   "tass_agency": {
    "ok": true,
@@ -91,20 +91,25 @@
    "title": "Минобороны России",
    "items": 12
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 12
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 12
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 12
   },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 12
   },
   "MFARussia": {
    "ok": true,
@@ -114,11 +119,6 @@
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
-   "items": 12
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
    "items": 12
   },
   "Tasnimnews": {
@@ -161,11 +161,6 @@
    "title": "Українська правда",
    "items": 7
   },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 4
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
@@ -175,6 +170,11 @@
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 4
   },
   "nna_leb": {
    "ok": true,
