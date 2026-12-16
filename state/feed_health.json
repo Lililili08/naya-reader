@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 251,
+  "newest_age_min": 252,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,11 +41,13 @@
  },
  "Washington Post": {
   "url": "https://feeds.washingtonpost.com/rss/world",
-  "checked": "12-15 23:45",
+  "checked": "12-15 23:54",
   "access": "summary",
-  "status": "broken",
-  "error": "ReadTimeout",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 16,
+  "newest_age_min": 97,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
@@ -63,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 28,
+  "newest_age_min": 29,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -113,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 249,
+  "newest_age_min": 250,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -123,27 +125,27 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 38,
+  "newest_age_min": 39,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel%20OR%20gaza%20OR%20iran%20OR%20lebanon%20OR%20syria%20OR%20yemen%20OR%20ukraine%20OR%20russia%20OR%20nato)%20sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=75&sort=datedesc",
-  "checked": "12-15 23:39",
+  "checked": "12-15 23:54",
   "access": "headline",
   "http": 429,
   "status": "rate-limited",
-  "fails_in_row": 2
+  "fails_in_row": 1
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-15 23:31",
+  "checked": "12-15 23:54",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1473,
-  "status": "stale",
-  "fails_in_row": 1
+  "newest_age_min": 262,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
@@ -151,7 +153,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 167,
+  "newest_age_min": 168,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -161,57 +163,57 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 864,
+  "newest_age_min": 865,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-15 23:51",
+  "checked": "12-15 23:54",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 116,
+  "newest_age_min": 119,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-15 23:51",
+  "checked": "12-15 23:54",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1209,
+  "newest_age_min": 1212,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-15 23:29",
+  "checked": "12-15 23:54",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 2057,
-  "status": "stale",
-  "fails_in_row": 1
+  "newest_age_min": 652,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-15 23:29",
+  "checked": "12-15 23:54",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 6061,
+  "newest_age_min": 6086,
   "status": "stale",
   "fails_in_row": 1
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-15 23:53",
+  "checked": "12-15 23:54",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 520,
+  "newest_age_min": 521,
   "status": "ok",
   "fails_in_row": 0
  }
