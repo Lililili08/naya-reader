@@ -129,6 +129,48 @@
       "url": "https://www.whitehouse.gov/briefings-statements/feed/",
       "every_s": 60,
       "kind": "official"
+    },
+    {
+      "short": "German Government",
+      "label": "",
+      "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
+      "every_s": 180,
+      "kind": "official"
+    },
+    {
+      "short": "Italian Government",
+      "label": "",
+      "url": "https://www.governo.it/it/rss.xml",
+      "every_s": 180,
+      "kind": "official"
+    },
+    {
+      "short": "EU Commission",
+      "label": "",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "every_s": 180,
+      "kind": "official"
+    },
+    {
+      "short": "Russian MFA site",
+      "label": "",
+      "url": "https://mid.ru/en/rss.php",
+      "every_s": 180,
+      "kind": "official"
+    },
+    {
+      "short": "India PIB",
+      "label": "",
+      "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+      "every_s": 300,
+      "kind": "official"
+    },
+    {
+      "short": "UK Gov news",
+      "label": "",
+      "url": "https://www.gov.uk/search/news-and-communications.atom",
+      "every_s": 300,
+      "kind": "official"
     }
   ],
   "telegram_labels": {
@@ -159,54 +201,25 @@
     "MFARussia": "",
     "irna_1313": "إيرنا",
     "mehrnews": "مهر",
-    "nournews_ir": "نور نيوز"
+    "nournews_ir": "نور نيوز",
+    "RTErdogan": "",
+    "wamnews_ar": "وام",
+    "nna_leb": "الوكالة الوطنية للإعلام",
+    "ukrpravda_news": "أوكراينسكا برافدا",
+    "petranews": "بترا",
+    "elysee": ""
   },
   "telegram_skip": [
-    "Bundeskanzler",
-    "CumhurbaskanligiTR",
-    "EgyptPresidency",
-    "Elysee_fr",
-    "EmmanuelMacron",
-    "IDFspokesperson",
     "IRIBNEWS",
-    "IranPresident",
     "IsraelMFA",
-    "IsraeliPMO",
-    "KremlinPress",
-    "LebaneseArmy",
-    "MEAIndia",
-    "NNAlebanon",
-    "OfficeOfUkrainianPresident",
-    "PalazzoChigi",
-    "PetraNewsAgency",
-    "Pezeshkian",
-    "QNA_AR",
-    "RTErdogan",
-    "SPAregions",
     "Tasnimnews",
     "UkraineNow",
-    "WAMNEWS",
-    "bundesregierung",
-    "elysee",
-    "governoit",
     "idfarabic",
-    "iletisim",
     "kann_news",
-    "kremlin_news",
     "mod_russia",
-    "narendramodi",
-    "netanyahu",
-    "news_kremlin",
-    "nna_leb",
-    "palazzo_chigi",
-    "petranews",
-    "qnaar",
     "rian_ru",
-    "spagov",
     "tasnimnewsen",
-    "tass_agency",
-    "ukrpravda_news",
-    "wamnews_ar"
+    "tass_agency"
   ],
   "_access_notes": {
     "Guardian": "RSS (headline + summary); kept.",
@@ -220,6 +233,7 @@
     "CENTCOM": "Official RSS returns no items; no Telegram channel found (CENTCOM posts on X).",
     "NATO": "Official RSS address returns 404; no Telegram channel.",
     "State Dept": "state.gov refuses automated access (403).",
-    "Live speeches": "No permitted live transcript source: YouTube/X live captions can only be downloaded by the video owner, and recording streams violates their terms. Speeches are covered through official Telegram channels and fast news channels that post quotes live."
+    "Live speeches": "No permitted live transcript source: YouTube/X live captions can only be downloaded by the video owner, and recording streams violates their terms. Speeches are covered through official Telegram channels and fast news channels that post quotes live.",
+    "Official sites 2026-12-16": "Added German, Italian governments, EU Commission, Russian MFA site, India PIB, UK gov news (official RSS, robots allow). Refused or no feed: Elysee site (404), Ukraine presidency, Japan MOFA, India MEA (403), Jordan Petra, Israel PMO, Lebanon NNA site (Cloudflare challenge: not bypassed), Iran leader site (challenge), Saudi SPA, UAE WAM, Turkey presidency, China MFA (no RSS)."
   }
 }
