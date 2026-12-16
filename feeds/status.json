@@ -1,9 +1,19 @@
 {
- "updated": "2026-12-16T12:52:01.160878+00:00",
+ "updated": "2026-12-16T12:52:31.062116+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
+   "items": 0
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0
   },
   "almanarnews": {
@@ -11,20 +21,10 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 12
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 12
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -61,20 +61,20 @@
    "title": "Zelenskiy / Official",
    "items": 7
   },
-  "ukrinform_news": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 7
+   "title": "The Kyiv Independent",
+   "items": 12
   },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 6
   },
-  "KyivIndependent_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 12
+   "title": "Укрінформ | Новини України",
+   "items": 7
   },
   "tass_agency": {
    "ok": true,
@@ -91,25 +91,25 @@
    "title": "Минобороны России",
    "items": 12
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 12
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 12
   },
-  "tass_world": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "MoD Russia",
    "items": 12
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 7
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 12
   },
   "IsraelMFA": {
    "ok": true,
@@ -146,11 +146,6 @@
    "title": "نورنیوز",
    "items": 12
   },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 8
-  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
@@ -160,6 +155,11 @@
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
+  },
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 8
   },
   "RTErdogan": {
    "ok": true,
