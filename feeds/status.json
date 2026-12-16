@@ -1,10 +1,15 @@
 {
- "updated": "2026-12-16T04:25:31.051330+00:00",
+ "updated": "2026-12-16T04:25:51.156015+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
   },
   "lebanondebate": {
    "ok": true,
@@ -16,11 +21,6 @@
    "title": "المملكة",
    "items": 0
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -31,11 +31,6 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
@@ -45,6 +40,11 @@
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -71,11 +71,6 @@
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
@@ -84,6 +79,11 @@
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
+   "items": 12
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 12
   },
   "mod_russia": {
@@ -96,11 +96,6 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 11
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -110,6 +105,11 @@
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 11
   },
   "MFARussia": {
    "ok": true,
@@ -126,11 +126,6 @@
    "title": "خبرگزاری تسنیم",
    "items": 12
   },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 5
-  },
   "tasnimnewsen": {
    "ok": true,
    "title": "Tasnim News En",
@@ -141,14 +136,19 @@
    "title": "خبرگزاری مهر",
    "items": 12
   },
-  "nournews_ir": {
+  "IRIBNEWS": {
    "ok": true,
-   "title": "نورنیوز",
-   "items": 12
+   "title": "خبرگزاری صداوسیما",
+   "items": 5
   },
   "nikol_pashinyan": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 12
   },
   "NikolPashinyan": {
    "ok": false,
