@@ -1,35 +1,40 @@
 {
- "updated": "2026-12-16T03:22:21.549556+00:00",
+ "updated": "2026-12-16T03:22:51.539863+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 12
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
   },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
   },
-  "lebanondebate": {
+  "almanarnews": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 12
   },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "N12LIVE": {
    "ok": true,
@@ -41,16 +46,6 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
@@ -61,15 +56,20 @@
    "title": "Zelenskiy / Official",
    "items": 3
   },
-  "GeneralStaffZSU": {
+  "SafaPs": {
    "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 6
+   "title": "وكالة صفا",
+   "items": 12
   },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 12
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 6
   },
   "tass_agency": {
    "ok": true,
@@ -101,39 +101,34 @@
    "title": "Ukraine NOW",
    "items": 11
   },
-  "mod_russia_en": {
+  "MFARussia": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 11
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
   },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "WhiteHouse": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "The White House",
-   "items": 12
+   "title": "MoD Russia",
+   "items": 11
+  },
+  "TasnimNewsAr": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
    "items": 12
   },
-  "tasnimnewsen": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Tasnim News En",
+   "title": "The White House",
    "items": 12
-  },
-  "TasnimNewsAr": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
   },
   "mehrnews_ar": {
    "ok": false,
@@ -151,29 +146,34 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
+   "items": 12
+  },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
    "items": 12
-  },
-  "isna_farsi": {
-   "ok": true,
-   "title": "خبرگزاری ایسنا",
-   "items": 0
   },
   "tasnimarabic": {
    "ok": true,
    "title": "وكالة تسنيم \" بالعربي \"",
    "items": 0
   },
-  "IRNA_English": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "isna_farsi": {
+   "ok": true,
+   "title": "خبرگزاری ایسنا",
+   "items": 0
   },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 5
+  },
+  "IRNA_English": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "farsna_ar": {
    "ok": false,
@@ -183,24 +183,24 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "Khamenei_arabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
    "items": 4
   },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 11
+  "Khamenei_arabic": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "khamenei_ir": {
    "ok": true,
    "title": "KHAMENEI.IR",
    "items": 0
+  },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 11
   }
  }
 }
