@@ -1,37 +1,37 @@
 {
  "IRNA": {
   "url": "https://ar.irna.ir/rss",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 3,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
  "Al-Masaa Press": {
   "url": "https://masa-press.net/feed/",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 61,
+  "newest_age_min": 62,
   "status": "ok",
   "fails_in_row": 0
  },
  "Jerusalem Post": {
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 19,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -41,17 +41,17 @@
  },
  "Washington Post": {
   "url": "https://feeds.washingtonpost.com/rss/world",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 18,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -61,27 +61,27 @@
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 7,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 12,
+  "newest_age_min": 13,
   "status": "ok",
   "fails_in_row": 0
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -91,27 +91,27 @@
  },
  "Al Jadeed": {
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
  "Guardian Middle East": {
   "url": "https://www.theguardian.com/world/middleeast/rss",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 153,
+  "newest_age_min": 154,
   "status": "ok",
   "fails_in_row": 0
  },
  "Guardian Ukraine": {
   "url": "https://www.theguardian.com/world/ukraine/rss",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 20,
@@ -121,21 +121,21 @@
  },
  "Guardian World": {
   "url": "https://www.theguardian.com/world/rss",
-  "checked": "12-16 05:33",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel%20OR%20gaza%20OR%20iran%20OR%20lebanon%20OR%20syria%20OR%20yemen%20OR%20ukraine%20OR%20russia%20OR%20nato)%20sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=75&sort=datedesc",
-  "checked": "12-16 05:23",
+  "checked": "12-16 05:34",
   "access": "headline",
   "http": 429,
   "status": "rate-limited",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
@@ -257,20 +257,20 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-16 05:23",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-16 05:28",
+  "checked": "12-16 05:34",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 3,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  }
