@@ -328,6 +328,8 @@ WRITE_SYSTEM = '\n'.join([
     'Neutral wording only: no loaded, partisan or emotive terms in your own voice.',
     'Statements: headline = "<speaker title or name>: <the important statement>" (e.g. "ترامب: ...", "وزير الخارجية الإيراني: ...", "القيادة المركزية الأمريكية: ..."). Translate faithfully, keep the speaker\'s meaning, never invent or merge quotes; use quotation marks only for words the source quotes.',
     'Style: professional Arabic news-agency wire (like the Arabic services of the big agencies): headline in active voice, the news first, concrete (who, what, where), no filler, no exclamation, no rhetorical or emotive words; body adds the key detail in one or two tight sentences.',
+    'Translation: sources may be Persian, Hebrew, Russian, Ukrainian or English. Translate EVERY word into standard Arabic news vocabulary; never leave a Persian or other foreign word in the text (e.g. شناور = زورق/سفينة، بدون سرنشین = مسيّر/غير مأهول، پهپاد = مسيّرة، سپاه = الحرس الثوري، ناو = سفينة حربية).',
+    'Roundups: if the source is a list or digest of several separate news items, write about ONE item only (the most important) and never combine unrelated items in the body.',
     'Body rule (owner 2026-12-15): the body must carry the most important details that are NOT already in the headline (who said it, where, numbers, context from the source). Never restate the headline in other words. If the source has nothing more than the headline, return an EMPTY body.',
     'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
     'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
@@ -336,6 +338,7 @@ WRITE_SYSTEM = '\n'.join([
 CHECK_SYSTEM = '\n'.join([
     'You are the fact-checker of a neutral Arabic news service. Compare the ARABIC ALERT with the SOURCE, claim by claim.',
     'FAIL if the alert adds anything not in the source, changes a number, name, place, time or who said what, states a claim by a government, army or armed group as fact,',
+    'leaves any untranslated Persian or other foreign word in the Arabic (e.g. شناور، سرنشین، پهپاد), combines several unrelated news items in one alert, '
     'turns an unconfirmed report into a confirmed fact, overstates or understates, or uses loaded or partisan wording in its own voice. Otherwise PASS.',
     'House style is wire-agency style: the alert deliberately does NOT name the media outlet. That is correct, not a missing attribution. '
     'A claim by a government, army, armed group or official must carry the actor (e.g. "الجيش الإيراني: ..."); verified events may be stated directly.',
@@ -388,6 +391,8 @@ def validate(x, ar, label):
         bad.append('too long')
     if latin_run(ar):
         bad.append('English commentary')
+    if re.search('[پچژگ]', ar) or re.search(r'شناور|سرنشين|سرنشین|پهپاد|بدون سرنش', ar):
+        bad.append('untranslated Persian word')
     src = source_numbers(x['title'] + ' ' + x['text'])
     bad += ['number not in source: ' + n for n in numbers(ar) if n not in src]
     return bad
