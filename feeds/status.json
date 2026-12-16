@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-16T02:53:51.881051+00:00",
+ "updated": "2026-12-16T02:54:07.147697+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
@@ -15,11 +20,6 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 12
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -41,14 +41,14 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 12
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
+   "items": 12
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 12
   },
   "idfofficial": {
@@ -101,20 +101,20 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "MFARussia": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 11
   },
-  "IsraelMFA": {
+  "MFARussia": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
   },
   "TasnimNewsAr": {
    "ok": false,
@@ -134,9 +134,24 @@
    "ok": false,
    "error": "ValueError"
   },
+  "tasnimarabic": {
+   "ok": true,
+   "title": "وكالة تسنيم \" بالعربي \"",
+   "items": 0
+  },
+  "tasnimnewsen": {
+   "ok": true,
+   "title": "Tasnim News En",
+   "items": 12
+  },
   "MehrnewsArabic": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 12
   },
   "alalam_arabic": {
    "ok": false,
@@ -146,38 +161,28 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 12
-  },
-  "tasnimarabic": {
-   "ok": true,
-   "title": "وكالة تسنيم \" بالعربي \"",
-   "items": 0
-  },
   "isna_farsi": {
    "ok": true,
    "title": "خبرگزاری ایسنا",
    "items": 0
   },
-  "mehrnews": {
-   "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 12
+  "farsna_ar": {
+   "ok": false,
+   "error": "ValueError"
+  },
+  "IRNA_English": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
    "items": 12
   },
-  "IRNA_English": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "farsna_ar": {
-   "ok": false,
-   "error": "ValueError"
+  "irna_1313": {
+   "ok": true,
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 4
   },
   "FarsNewsArabic": {
    "ok": false,
@@ -191,11 +196,6 @@
   "Khamenei_arabic": {
    "ok": false,
    "error": "UsernameInvalidError"
-  },
-  "irna_1313": {
-   "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 4
   },
   "khamenei_ir": {
    "ok": true,
