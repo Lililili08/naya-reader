@@ -500,7 +500,9 @@ def handle_click(q, st):
     chat = os.environ['TELEGRAM_CHAT_ID'].strip()
     m = q.get('message') or {}
     if str((q.get('from') or {}).get('id')) != chat or str((m.get('chat') or {}).get('id')) != chat:
+        log('button tap ignored: not from the owner chat', str(q.get('data'))[:10])
         bot_api('answerCallbackQuery', callback_query_id=q['id']); return
+    log('button tap', str(q.get('data'))[:10], m.get('message_id'))
     mid, what = m.get('message_id'), q.get('data')
     done = st.setdefault('approved', {})
     if what == 'ok':
