@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 46,
+  "newest_age_min": 47,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 84,
+  "newest_age_min": 85,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -43,11 +43,9 @@
   "url": "https://feeds.washingtonpost.com/rss/world",
   "checked": "12-15 23:45",
   "access": "summary",
-  "http": 200,
-  "items": 16,
-  "newest_age_min": 87,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ReadTimeout",
+  "fails_in_row": 1
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
@@ -75,7 +73,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 44,
+  "newest_age_min": 45,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +93,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 308,
+  "newest_age_min": 309,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +103,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 493,
+  "newest_age_min": 494,
   "status": "ok",
   "fails_in_row": 0
  },
