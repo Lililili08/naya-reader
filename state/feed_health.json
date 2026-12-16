@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 36,
+  "newest_age_min": 37,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 32,
+  "newest_age_min": 33,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 3,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -125,7 +125,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 20,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -169,21 +169,21 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-16 07:41",
+  "checked": "12-16 07:44",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 11,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-16 07:41",
+  "checked": "12-16 07:44",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 327,
+  "newest_age_min": 330,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -219,41 +219,43 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-16 07:41",
+  "checked": "12-16 07:44",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 11,
+  "newest_age_min": 15,
   "status": "ok",
   "fails_in_row": 0
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-16 07:41",
+  "checked": "12-16 07:44",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 158,
+  "newest_age_min": 161,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-16 07:41",
+  "checked": "12-16 07:44",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 96,
+  "newest_age_min": 99,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-16 07:34",
+  "checked": "12-16 07:44",
   "access": "summary",
-  "status": "broken",
-  "error": "ConnectionError",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 225,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
