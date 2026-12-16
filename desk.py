@@ -70,6 +70,8 @@ def load_state():
         st = {}
     st.setdefault('seen', {})
     st.setdefault('published', [])
+    st.setdefault('events', {})   # event key -> first time any source reported it (owner 2026-12-15: no late re-reports)
+    st['events'] = {k: v for k, v in st['events'].items() if v > time.time() - 36 * 3600}
     cutoff = time.time() - 48 * 3600
     st['seen'] = {k: v for k, v in st['seen'].items() if v > cutoff}
     st['published'] = [p for p in st['published'] if p['t'] > time.time() - 7 * 86400]
@@ -287,12 +289,13 @@ def classify(items, recent_keys, recent_heads=()):
         '4 = important political, military, security or diplomatic development; 3 = clear, newsworthy development that matters to Arab readers following the Middle East and world politics;',
         '1-2 = analysis, opinion, features, interviews, background, sports, culture, economy notices, routine or ceremonial statements, minor domestic news of distant countries, religious-community internal affairs, anything old.',
         'event_key: 3-6 lowercase English words naming the event; reuse a RECENT EVENT KEY exactly when it is the same event.',
+        'LATE RE-REPORTS: if the item reports an event that, by its own wording or your knowledge, happened more than 2 hours before NOW (e.g. "earlier today", "this morning", "yesterday", a retelling or follow-up of an earlier incident), rate it 1, unless it adds a major new development.',
         'If an item reports an event that is ALREADY PUBLISHED (same event, even in another language, from another outlet, or reported hours later), reuse that published key exactly, unless the item adds a major new development (e.g. new casualties figure, official confirmation, a new step).',
         'Judge newsworthiness only; never favour or penalise a source or side.',
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":""}]} with one entry per item.'])
-    user = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
+    user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
     j = parse_json(raw)
@@ -562,12 +565,16 @@ async def process(raw_items, st, labels, md, client):
     for i, c in cls.items():   # remember which outlets reported which event (for corroboration)
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
+            st['events'].setdefault(c['key'], time.time())
     ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: -p[1]['importance'])
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     for x, c in ranked:
         tt = tokens(x['title'])
         if c['importance'] < MIN_IMPORTANCE:
+            st['seen'][x['h']] = time.time(); continue
+        if c['key'] and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:
+            log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
             pass   # same official still talking: goes into the pending group below
