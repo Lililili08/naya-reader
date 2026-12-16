@@ -1,20 +1,10 @@
 {
- "updated": "2026-12-16T04:07:50.296066+00:00",
+ "updated": "2026-12-16T04:08:20.537377+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
   },
   "almanarnews": {
    "ok": true,
@@ -26,6 +16,16 @@
    "title": "خبرگزاری فارس",
    "items": 11
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -36,29 +36,29 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 3
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 3
   },
   "GeneralStaffZSU": {
@@ -141,16 +141,6 @@
    "title": "خبرگزاری صداوسیما",
    "items": 5
   },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 12
-  },
-  "irna_1313": {
-   "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 8
-  },
   "nikol_pashinyan": {
    "ok": false,
    "error": "UsernameInvalidError"
@@ -162,6 +152,16 @@
   "pashinyan_nikol": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "irna_1313": {
+   "ok": true,
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 8
+  },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 12
   }
  }
 }
