@@ -20,9 +20,11 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
-LOOP_S = 20             # check every 20 seconds (owner 2026-12-15: 30-60 s detection target)
+LOOP_S = 10             # owner 2026-12-17: faster
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
+REGION_CAP = 4    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
+SOURCE_CAP = 4    # per source per hour, unless 5/5
 MIN_IMPORTANCE = 3
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
@@ -119,14 +121,14 @@ async def read_telegram(client, names):
     """Reads all channels concurrently (at most 6 requests at a time, well inside Telegram's limits)."""
     items, status = [], {}
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
-    sem = asyncio.Semaphore(6)
+    sem = asyncio.Semaphore(10)
 
     async def one(name):
         async with sem:
             try:
                 ent = await client.get_entity(name)
                 got = []
-                async for m in client.iter_messages(ent, limit=12):
+                async for m in client.iter_messages(ent, limit=6):
                     text = (m.message or '').strip()
                     if not text or m.date < cutoff:
                         continue
@@ -306,8 +308,9 @@ def classify(items, recent_keys, recent_heads=()):
         'event_key must include the STAGE of the story, so a new development gets a new key: e.g. "trump epstein bill veto considered" vs "trump epstein bill vetoed", "ceasefire talks" vs "ceasefire signed".',
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
+        'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), other.',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics"}]} with one entry per item.'])
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran"}]} with one entry per item.'])
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
@@ -328,7 +331,8 @@ def classify(items, recent_keys, recent_heads=()):
         if 0 <= k < len(items):
             out[k] = {'importance': float(r.get('importance') or 0), 'key': str(r.get('event_key') or '').lower().strip()[:80],
                       'speaker': str(r.get('speaker') or '').lower().strip()[:40],
-                      'category': str(r.get('category') or 'other').lower().strip()[:20]}
+                      'category': str(r.get('category') or 'other').lower().strip()[:20],
+                      'region': str(r.get('region') or 'global').lower().strip()[:20]}
     return out
 
 
@@ -721,6 +725,14 @@ async def process(raw_items, st, labels, md, client):
         if c['key'] and c['importance'] < 4 and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
+        # owner 2026-12-17: variety. Below 5/5, at most REGION_CAP posts per region and SOURCE_CAP per source in the last hour.
+        recent = [r for r in st.setdefault('mix', []) if r[0] > time.time() - 3600]
+        if c['importance'] < 5 and sum(1 for r in recent if r[1] == c.get('region')) + sum(1 for y, d, *_ in chosen if d.get('region') == c.get('region')) >= REGION_CAP:
+            log('variety: region full this hour', c.get('region'), x['src'])
+            st['seen'][x['h']] = time.time(); continue
+        if c['importance'] < 5 and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
+            log('variety: source full this hour', x['src'])
+            st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
             pass   # same official still talking: goes into the pending group below
         elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
@@ -786,6 +798,8 @@ async def process(raw_items, st, labels, md, client):
                         'importance': c['importance'], 'check': note, 'alert': text}] + drafts)[:60]
             save_json(DRAFTS, drafts)
         st['published'].append(rec)
+        st.setdefault('mix', []).append([time.time(), c.get('region', 'global'), x['src']])
+        st['mix'] = [r for r in st['mix'] if r[0] > time.time() - 7200]
         log_published(x, rec)
         sent += 1
         log(('SENT' if md == 'ON' else 'DRAFT'), x['src'], '|', ar.split('\n')[0][:90])
