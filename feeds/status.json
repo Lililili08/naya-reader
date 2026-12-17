@@ -1,10 +1,15 @@
 {
- "updated": "2026-12-17T00:42:48.269471+00:00",
+ "updated": "2026-12-17T00:43:19.339759+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -14,11 +19,6 @@
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
-   "items": 12
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
    "items": 12
   },
   "farsna": {
@@ -34,6 +34,11 @@
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
+   "items": 12
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 12
   },
   "kann_news": {
@@ -56,9 +61,9 @@
    "title": "Zelenskiy / Official",
    "items": 9
   },
-  "ynetalerts": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "The Kyiv Independent",
    "items": 12
   },
   "GeneralStaffZSU": {
@@ -66,9 +71,9 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 3
   },
-  "KyivIndependent_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Укрінформ | Новини України",
    "items": 12
   },
   "tass_agency": {
@@ -76,40 +81,35 @@
    "title": "ТАСС",
    "items": 12
   },
-  "ukrinform_news": {
+  "rian_ru": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
+   "title": "РИА Новости",
+   "items": 11
   },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 4
   },
-  "rian_ru": {
+  "tass_world": {
    "ok": true,
-   "title": "РИА Новости",
-   "items": 11
+   "title": "ТАСС / Мир",
+   "items": 12
   },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 9
   },
-  "tass_world": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "MoD Russia",
    "items": 12
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 7
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 12
   },
   "IsraelMFA": {
    "ok": true,
@@ -126,11 +126,6 @@
    "title": "خبرگزاری تسنیم",
    "items": 9
   },
-  "IRIBNEWS": {
-   "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 10
-  },
   "tasnimnewsen": {
    "ok": true,
    "title": "Tasnim News En",
@@ -141,14 +136,19 @@
    "title": "خبرگزاری مهر",
    "items": 7
   },
-  "irna_1313": {
+  "IRIBNEWS": {
    "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 12
+   "title": "خبرگزاری صداوسیما",
+   "items": 10
   },
   "nournews_ir": {
    "ok": true,
    "title": "نورنیوز",
+   "items": 12
+  },
+  "irna_1313": {
+   "ok": true,
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
    "items": 12
   },
   "elysee": {
