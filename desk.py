@@ -163,6 +163,8 @@ def read_rss(sources):
     def one(src):
         out, rec = [], {'url': src['url'], 'checked': dt.datetime.now(NY).strftime('%m-%d %H:%M'),
                         'access': src.get('access', 'summary')}
+        if src.get('format') == 'gdelt-gkg':
+            return read_gkg(src, rec)
         try:
             r = requests.get(src['url'], timeout=15, headers={'User-Agent': 'NAYA-news-monitor/1.0 (RSS reader; github.com/Lililili08/naya-reader)'})
             rec['http'] = r.status_code
@@ -211,6 +213,48 @@ def read_rss(sources):
     if due:
         save_json('state/feed_health.json', FEED_HEALTH)
     return items
+
+
+GKG_LAST = {'url': ''}
+
+
+def read_gkg(src, rec):
+    """GDELT's public 15-minute GKG file (data.gdeltproject.org static file server), used because the GDELT
+    API refuses GitHub's shared addresses (429). Headline only: page titles, never article text."""
+    import zipfile, io, csv
+    out = []
+    try:
+        r = requests.get(src['url'], timeout=15, headers={'User-Agent': 'NAYA-news-monitor/1.0'})
+        rec['http'] = r.status_code
+        if r.status_code != 200:
+            rec['status'] = 'rate-limited' if r.status_code == 429 else 'broken'; return out, rec
+        gkg = next((ln.split()[-1] for ln in r.text.splitlines() if ln.strip().endswith('.gkg.csv.zip')), '')
+        rec['file'] = gkg.rsplit('/', 1)[-1]
+        if not gkg or gkg == GKG_LAST['url']:
+            rec['status'], rec['items'] = 'ok', 0; return out, rec
+        z = requests.get(gkg, timeout=60, headers={'User-Agent': 'NAYA-news-monitor/1.0'})
+        GKG_LAST['url'] = gkg
+        data = zipfile.ZipFile(io.BytesIO(z.content))
+        csv.field_size_limit(10 ** 8)
+        want = re.compile(src.get('match', ''), re.I)
+        seen_t = set()
+        with data.open(data.namelist()[0]) as f:
+            for row in csv.reader(io.TextIOWrapper(f, encoding='utf-8', errors='replace'), delimiter='\t'):
+                if len(row) < 27:
+                    continue
+                m = re.search(r'<PAGE_TITLE>(.*?)</PAGE_TITLE>', row[26])
+                title = clean(m.group(1)) if m else ''
+                if len(title) < 25 or title.lower() in seen_t or (src.get('match') and not want.search(title)):
+                    continue
+                seen_t.add(title.lower())
+                d = dt.datetime.strptime(row[1], '%Y%m%d%H%M%S').replace(tzinfo=dt.timezone.utc)
+                out.append({'src': src['short'], 'kind': 'rss', 'title': title[:300], 'text': '', 'link': row[4],
+                            'date': d, 'access': 'headline', 'outlet': row[3] or src['short']})
+        out = out[:src.get('max', 60)]
+        rec['status'], rec['items'], rec['newest_age_min'] = 'ok', len(out), 0
+    except Exception as e:
+        rec['status'], rec['error'] = 'broken', type(e).__name__
+    return out, rec
 
 
 # ---------- text helpers (ported from GWN) ----------
