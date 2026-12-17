@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 35,
+  "newest_age_min": 36,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -71,11 +71,13 @@
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-17 11:27",
+  "checked": "12-17 11:37",
   "access": "summary",
-  "status": "broken",
-  "error": "ReadTimeout",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 3,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
@@ -83,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 84,
+  "newest_age_min": 85,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -101,7 +103,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 323,
+  "newest_age_min": 324,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -121,7 +123,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
