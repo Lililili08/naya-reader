@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-17T20:55:56.828924+00:00",
+ "updated": "2026-12-17T20:56:30.038207+00:00",
  "channels": {
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -21,25 +16,25 @@
    "title": "ليبانون ديبايت",
    "items": 6
   },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
   },
-  "kann_news": {
+  "i24news_AR": {
    "ok": true,
-   "title": "חדשות קאן",
+   "title": "i24NEWS Arabic",
    "items": 0
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6
   },
   "N12LIVE": {
    "ok": true,
@@ -51,6 +46,11 @@
    "title": "وكالة صفا",
    "items": 6
   },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
@@ -61,9 +61,9 @@
    "title": "Zelenskiy / Official",
    "items": 6
   },
-  "GeneralStaffZSU": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Генеральний штаб ЗСУ",
+   "title": "Укрінформ | Новини України",
    "items": 5
   },
   "KyivIndependent_official": {
@@ -71,9 +71,9 @@
    "title": "The Kyiv Independent",
    "items": 6
   },
-  "ukrinform_news": {
+  "GeneralStaffZSU": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
   "tass_agency": {
@@ -86,6 +86,11 @@
    "title": "РИА Новости",
    "items": 6
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -96,19 +101,9 @@
    "title": "ТАСС / Мир",
    "items": 6
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6
-  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
-   "items": 3
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
    "items": 3
   },
   "IsraelMFA": {
@@ -120,6 +115,11 @@
    "ok": true,
    "title": "The White House",
    "items": 5
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 3
   },
   "Tasnimnews": {
    "ok": true,
@@ -155,6 +155,11 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
   "AlArabiya_Brk": {
    "ok": false,
    "error": "UsernameInvalidError"
@@ -164,20 +169,15 @@
    "title": "Recep Tayyip Erdoğan",
    "items": 0
   },
-  "elysee": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2
   },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 5
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2
   },
   "nna_leb": {
    "ok": true,
@@ -202,33 +202,23 @@
    "title": "ajmubasher",
    "items": 0
   },
+  "rtarabic": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "alarabiya": {
    "ok": true,
    "title": "العربية",
    "items": 6
   },
-  "rtarabic": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "Shafaqnews": {
    "ok": false,
    "error": "UsernameInvalidError"
-  },
-  "aa_arabic": {
-   "ok": true,
-   "title": "وكالة الأناضول",
-   "items": 6
   },
   "AsharqNewsBrk": {
    "ok": true,
    "title": "Asharq Breaking الشرق عاجل",
    "items": 0
-  },
-  "asharqnews": {
-   "ok": true,
-   "title": "Asharq News الشرق للأخبار",
-   "items": 6
   },
   "SANAagency": {
    "ok": true,
@@ -245,15 +235,25 @@
    "title": "",
    "items": 0
   },
-  "Alqahera_news": {
+  "asharqnews": {
    "ok": true,
-   "title": "القاهرة والضباط و ناسها الطيبين نيووز ..",
-   "items": 0
+   "title": "Asharq News الشرق للأخبار",
+   "items": 6
+  },
+  "aa_arabic": {
+   "ok": true,
+   "title": "وكالة الأناضول",
+   "items": 6
   },
   "AlQaheraNews": {
    "ok": true,
    "title": "القاهرة الإخبارية AlQahera news",
    "items": 6
+  },
+  "Alqahera_news": {
+   "ok": true,
+   "title": "القاهرة والضباط و ناسها الطيبين نيووز ..",
+   "items": 0
   },
   "shafaqnewsar": {
    "ok": false,
