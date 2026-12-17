@@ -3,11 +3,9 @@
   "url": "https://ar.irna.ir/rss",
   "checked": "12-17 03:27",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 48,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ReadTimeout",
+  "fails_in_row": 1
  },
  "Al-Masaa Press": {
   "url": "https://masa-press.net/feed/",
@@ -75,7 +73,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 4,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +113,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 87,
+  "newest_age_min": 88,
   "status": "ok",
   "fails_in_row": 0
  },
