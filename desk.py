@@ -232,9 +232,12 @@ def read_gkg(src, rec):
         rec['file'] = gkg.rsplit('/', 1)[-1]
         if not gkg or gkg == GKG_LAST['url']:
             rec['status'], rec['items'] = 'ok', 0; return out, rec
-        z = requests.get(gkg, timeout=60, headers={'User-Agent': 'NAYA-news-monitor/1.0'})
-        GKG_LAST['url'] = gkg
+        z = requests.get(gkg, timeout=90, headers={'User-Agent': 'NAYA-news-monitor/1.0'})
+        rec['file_http'], rec['file_bytes'], rec['file_type'] = z.status_code, len(z.content), z.headers.get('content-type', '')[:40]
+        if z.status_code != 200 or not z.content.startswith(b'PK'):
+            rec['status'] = 'broken'; rec['head'] = z.content[:60].decode('latin-1'); return out, rec
         data = zipfile.ZipFile(io.BytesIO(z.content))
+        GKG_LAST['url'] = gkg
         csv.field_size_limit(10 ** 8)
         want = re.compile(src.get('match', ''), re.I)
         seen_t = set()
