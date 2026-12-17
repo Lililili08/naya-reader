@@ -302,6 +302,7 @@ def classify(items, recent_keys, recent_heads=()):
         'LATE RE-REPORTS: if the item reports an event that, by its own wording or your knowledge, happened more than 2 hours before NOW (e.g. "earlier today", "this morning", "yesterday", a retelling or follow-up of an earlier incident), rate it 1, unless it adds a major new development.',
         'If an item reports an event that is ALREADY PUBLISHED (same event, even in another language, from another outlet, or reported hours later), reuse that published key exactly, unless the item adds a major new development (e.g. new casualties figure, official confirmation, a new step).',
         'Judge newsworthiness only; never favour or penalise a source or side.',
+        'event_key must include the STAGE of the story, so a new development gets a new key: e.g. "trump epstein bill veto considered" vs "trump epstein bill vetoed", "ceasefire talks" vs "ceasefire signed".',
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), other.',
@@ -703,7 +704,7 @@ async def process(raw_items, st, labels, md, client):
         tt = tokens(x['title'])
         if c['importance'] < MIN_IMPORTANCE:
             st['seen'][x['h']] = time.time(); continue
-        if c['key'] and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:
+        if c['key'] and c['importance'] < 4 and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
