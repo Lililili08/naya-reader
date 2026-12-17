@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-17T12:40:22.380335+00:00",
+ "updated": "2026-12-17T12:40:42.373519+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -11,20 +16,15 @@
    "title": "خبرگزاری فارس",
    "items": 12
   },
-  "lebanondebate": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "المملكة",
+   "items": 0
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -46,15 +46,15 @@
    "title": "ynet חדשות",
    "items": 12
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 6
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 12
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 6
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -66,14 +66,14 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 12
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
+   "items": 12
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 12
   },
   "tass_agency": {
@@ -86,11 +86,6 @@
    "title": "РИА Новости",
    "items": 12
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 10
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -101,10 +96,10 @@
    "title": "ТАСС / Мир",
    "items": 12
   },
-  "mod_russia_en": {
+  "UkraineNow": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 12
+   "title": "Ukraine NOW",
+   "items": 10
   },
   "IsraelMFA": {
    "ok": true,
@@ -115,6 +110,11 @@
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 8
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 12
   },
   "WhiteHouse": {
    "ok": true,
@@ -146,30 +146,30 @@
    "title": "نورنیوز",
    "items": 12
   },
-  "elysee": {
+  "irna_1313": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
+   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 12
   },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 12
   },
-  "irna_1313": {
+  "elysee": {
    "ok": true,
-   "title": "خبرگزاری جمهوری اسلامی - ایرنا",
-   "items": 12
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 3
+   "title": "Élysée – Présidence de la République",
+   "items": 0
   },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 0
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 3
   },
   "petranews": {
    "ok": true,
