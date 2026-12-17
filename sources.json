@@ -2,11 +2,6 @@
   "_note": "Breaking-desk sources. 'label' is used only to make sure the outlet is NOT named in the alert (wire style).  Telegram channels come from channels.txt.",
   "rss": [
     {
-      "short": "IRNA",
-      "label": "إرنا",
-      "url": "https://ar.irna.ir/rss"
-    },
-    {
       "short": "Al-Masaa Press",
       "label": "المساء برس",
       "url": "https://masa-press.net/feed/"
@@ -183,10 +178,21 @@
       "label": "ديلي ميل",
       "url": "https://www.dailymail.co.uk/news/index.rss",
       "every_s": 60
+    },
+    {
+      "short": "BBC World",
+      "label": "",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "every_s": 60
+    },
+    {
+      "short": "CNBC World",
+      "label": "",
+      "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+      "every_s": 60
     }
   ],
   "telegram_labels": {
-    "almanarnews": "المنار",
     "farsna": "فارس",
     "lebanondebate": "ليبانون ديبايت",
     "i24news_AR": "i24",
@@ -211,32 +217,20 @@
     "mod_russia_en": "",
     "WhiteHouse": "",
     "MFARussia": "",
-    "irna_1313": "إيرنا",
-    "mehrnews": "مهر",
-    "nournews_ir": "نور نيوز",
     "RTErdogan": "",
     "wamnews_ar": "وام",
     "nna_leb": "الوكالة الوطنية للإعلام",
     "ukrpravda_news": "أوكراينسكا برافدا",
     "petranews": "بترا",
-    "elysee": "",
-    "alarabiya": "العربية",
-    "asharqnews": "الشرق",
-    "AlQaheraNews": "القاهرة الإخبارية",
-    "AlHadath": "الحدث",
-    "alhadath_brk": "الحدث",
-    "bbcarabic": "بي بي سي"
+    "elysee": ""
   },
   "telegram_skip": [
-    "IRIBNEWS",
     "IsraelMFA",
-    "Tasnimnews",
     "UkraineNow",
     "idfarabic",
     "kann_news",
     "mod_russia",
     "rian_ru",
-    "tasnimnewsen",
     "tass_agency"
   ],
   "_access_notes": {
@@ -253,6 +247,7 @@
     "State Dept": "state.gov refuses automated access (403).",
     "Live speeches": "No permitted live transcript source: YouTube/X live captions can only be downloaded by the video owner, and recording streams violates their terms. Speeches are covered through official Telegram channels and fast news channels that post quotes live.",
     "Official sites 2026-12-16": "Added German, Italian governments, EU Commission, Russian MFA site, India PIB, UK gov news (official RSS, robots allow). Refused or no feed: Elysee site (404), Ukraine presidency, Japan MOFA, India MEA (403), Jordan Petra, Israel PMO, Lebanon NNA site (Cloudflare challenge: not bypassed), Iran leader site (challenge), Saudi SPA, UAE WAM, Turkey presidency, China MFA (no RSS).",
-    "Truth Social": "truthsocial.com feed is behind a Cloudflare challenge (not bypassed). trumpstruth.org archive works but lags hours (newest 347 min old on 2026-12-17), so not used; Trump's posts arrive via White House channel and fast news feeds."
+    "Truth Social": "truthsocial.com feed is behind a Cloudflare challenge (not bypassed). trumpstruth.org archive works but lags hours (newest 347 min old on 2026-12-17), so not used; Trump's posts arrive via White House channel and fast news feeds.",
+    "2026-12-17 owner": "Iran: one source only, Fars (first to report most often: 28 first posts vs Nour 20, IRNA TG 16, Mehr 11). Removed added Arab channels (owner). Lebanon: removed Al-Manar (party outlet); NNA (state agency), Lebanon Debate, Al Jadeed kept. Added BBC World and CNBC World for variety."
   }
 }
