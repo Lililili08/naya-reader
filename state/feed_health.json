@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 40,
+  "newest_age_min": 41,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,19 +45,19 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 96,
+  "newest_age_min": 97,
   "status": "ok",
   "fails_in_row": 0
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-17 06:30",
+  "checked": "12-17 07:00",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2851,
+  "newest_age_min": 2881,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
@@ -139,11 +139,11 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-17 06:59",
+  "checked": "12-17 07:00",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 453,
+  "newest_age_min": 436,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -209,11 +209,11 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-17 06:59",
+  "checked": "12-17 07:00",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 421,
+  "newest_age_min": 422,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -278,21 +278,21 @@
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-17 06:59",
+  "checked": "12-17 07:00",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 8,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail": {
   "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-17 06:59",
+  "checked": "12-17 07:00",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 3,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  }
