@@ -23,6 +23,7 @@ RUN_MIN = 50            # one job runs this long, then starts the next job itsel
 LOOP_S = 10             # owner 2026-12-17: faster
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
+CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
 REGION_CAP = 4    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 SOURCE_CAP = 4    # per source per hour, unless 5/5
 MIN_IMPORTANCE = 3
@@ -786,7 +787,7 @@ async def process(raw_items, st, labels, md, client):
         elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
-        if x.get('access') == 'headline' and not corroborated(c['key'], x.get('outlet') or x['src']):
+        if (x.get('access') == 'headline' or x['src'] in CORROBORATE) and not corroborated(c['key'], x.get('outlet') or x['src']):
             log('uncorroborated headline-only', x['src'], c['key'][:40])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker'):   # statement by an official: collect lines for one combined post
