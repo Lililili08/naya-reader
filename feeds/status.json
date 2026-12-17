@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-17T15:07:08.564705+00:00",
+ "updated": "2026-12-17T15:07:26.994122+00:00",
  "channels": {
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -20,6 +10,16 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 12
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
   },
   "almanarnews": {
    "ok": true,
@@ -36,15 +36,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 12
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 12
-  },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 12
   },
   "SafaPs": {
    "ok": true,
@@ -71,11 +71,6 @@
    "title": "The Kyiv Independent",
    "items": 12
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 11
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
@@ -86,9 +81,14 @@
    "title": "РИА Новости",
    "items": 12
   },
-  "tass_world": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Укрінформ | Новини України",
+   "items": 11
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
    "items": 12
   },
   "UkraineNow": {
@@ -96,9 +96,9 @@
    "title": "Ukraine NOW",
    "items": 12
   },
-  "mod_russia": {
+  "tass_world": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "ТАСС / Мир",
    "items": 12
   },
   "mod_russia_en": {
@@ -106,15 +106,15 @@
    "title": "MoD Russia",
    "items": 12
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 8
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 8
   },
   "WhiteHouse": {
    "ok": true,
@@ -136,14 +136,14 @@
    "title": "خبرگزاری مهر",
    "items": 12
   },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 12
-  },
   "IRIBNEWS": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
+   "items": 12
+  },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
    "items": 12
   },
   "irna_1313": {
