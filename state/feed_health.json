@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 452,
+  "newest_age_min": 453,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 289,
+  "newest_age_min": 290,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 16,
+  "newest_age_min": 17,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 358,
+  "newest_age_min": 359,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,19 +45,19 @@
   "access": "summary",
   "http": 200,
   "items": 19,
-  "newest_age_min": 147,
+  "newest_age_min": 148,
   "status": "ok",
   "fails_in_row": 0
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-16 23:32",
+  "checked": "12-16 23:52",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2433,
+  "newest_age_min": 2453,
   "status": "stale",
-  "fails_in_row": 2
+  "fails_in_row": 1
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 52,
+  "newest_age_min": 53,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 421,
+  "newest_age_min": 422,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 258,
+  "newest_age_min": 259,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -125,17 +125,17 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 5,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel%20OR%20gaza%20OR%20iran%20OR%20lebanon%20OR%20syria%20OR%20yemen%20OR%20ukraine%20OR%20russia%20OR%20nato)%20sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=75&sort=datedesc",
-  "checked": "12-16 23:32",
+  "checked": "12-16 23:52",
   "access": "headline",
   "http": 429,
   "status": "rate-limited",
-  "fails_in_row": 3
+  "fails_in_row": 1
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
@@ -149,21 +149,21 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-16 23:51",
+  "checked": "12-16 23:52",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 351,
+  "newest_age_min": 353,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-16 23:51",
+  "checked": "12-16 23:52",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 881,
+  "newest_age_min": 883,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -173,7 +173,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 614,
+  "newest_age_min": 615,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -183,27 +183,27 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 382,
+  "newest_age_min": 383,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-16 23:51",
+  "checked": "12-16 23:52",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 390,
+  "newest_age_min": 392,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-16 23:51",
+  "checked": "12-16 23:52",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 439,
+  "newest_age_min": 441,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -213,7 +213,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 358,
+  "newest_age_min": 359,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -223,7 +223,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 982,
+  "newest_age_min": 983,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -233,7 +233,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 481,
+  "newest_age_min": 482,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -243,7 +243,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 674,
+  "newest_age_min": 675,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -251,28 +251,26 @@
   "url": "https://mid.ru/en/rss.php",
   "checked": "12-16 23:52",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 699,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ConnectTimeout",
+  "fails_in_row": 1
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-16 23:32",
+  "checked": "12-16 23:52",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 3
+  "fails_in_row": 1
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-16 23:49",
+  "checked": "12-16 23:52",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 379,
+  "newest_age_min": 383,
   "status": "ok",
   "fails_in_row": 0
  }
