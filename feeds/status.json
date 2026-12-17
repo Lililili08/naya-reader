@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-17T21:06:27.024733+00:00",
+ "updated": "2026-12-17T21:06:43.998902+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 4
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
@@ -11,34 +36,14 @@
    "title": "IDFArabic",
    "items": 0
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 4
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6
   },
-  "AlMamlakaTV": {
+  "SafaPs": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "وكالة صفا",
    "items": 6
   },
   "kann_news": {
@@ -46,25 +51,20 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 2
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 6
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "ukrinform_news": {
    "ok": true,
@@ -76,24 +76,14 @@
    "title": "ТАСС",
    "items": 6
   },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
-   "items": 6
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6
   },
   "tass_world": {
@@ -101,39 +91,39 @@
    "title": "ТАСС / Мир",
    "items": 6
   },
-  "mod_russia_en": {
+  "UkraineNow": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 3
+   "title": "Ukraine NOW",
+   "items": 6
   },
-  "WhiteHouse": {
+  "mod_russia": {
    "ok": true,
-   "title": "The White House",
-   "items": 5
+   "title": "Минобороны России",
+   "items": 6
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 3
   },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 4
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "mehrnews": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "خبرگزاری مهر",
-   "items": 6
+   "title": "The White House",
+   "items": 5
   },
   "tasnimnewsen": {
    "ok": true,
    "title": "Tasnim News En",
+   "items": 4
+  },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
    "items": 4
   },
   "IRIBNEWS": {
@@ -141,14 +131,24 @@
    "title": "خبرگزاری صداوسیما",
    "items": 4
   },
-  "nournews_ir": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "نورنیوز",
-   "items": 6
+   "title": "MoD Russia",
+   "items": 3
   },
   "irna_1313": {
    "ok": true,
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
+   "items": 6
+  },
+  "mehrnews": {
+   "ok": true,
+   "title": "خبرگزاری مهر",
+   "items": 6
+  },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
    "items": 6
   },
   "elysee": {
@@ -176,6 +176,11 @@
    "title": "NNALeb",
    "items": 6
   },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
+  },
   "alarabiya": {
    "ok": true,
    "title": "العربية",
@@ -186,30 +191,25 @@
    "title": "وكالة الأناضول",
    "items": 6
   },
-  "petranews": {
+  "AlQaheraNews": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
+   "title": "القاهرة الإخبارية AlQahera news",
+   "items": 6
   },
   "asharqnews": {
    "ok": true,
    "title": "Asharq News الشرق للأخبار",
    "items": 6
   },
-  "AlQaheraNews": {
+  "bbcarabic": {
    "ok": true,
-   "title": "القاهرة الإخبارية AlQahera news",
-   "items": 6
+   "title": "BBC News عربي",
+   "items": 0
   },
   "alhadath_brk": {
    "ok": true,
    "title": "الحدث عاجل",
    "items": 6
-  },
-  "bbcarabic": {
-   "ok": true,
-   "title": "BBC News عربي",
-   "items": 0
   },
   "AlHadath": {
    "ok": true,
