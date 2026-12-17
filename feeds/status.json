@@ -1,15 +1,20 @@
 {
- "updated": "2026-12-17T11:05:44.042994+00:00",
+ "updated": "2026-12-17T11:06:15.257589+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "lebanondebate": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
+   "title": "المملكة",
+   "items": 0
   },
   "farsna": {
    "ok": true,
@@ -20,11 +25,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 11
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
   },
   "i24news_AR": {
    "ok": true,
@@ -86,11 +86,6 @@
    "title": "ТАСС",
    "items": 12
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 10
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -100,6 +95,16 @@
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 10
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 10
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 12
   },
   "MFARussia": {
    "ok": true,
@@ -111,20 +116,15 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "mod_russia_en": {
+  "Tasnimnews": {
    "ok": true,
-   "title": "MoD Russia",
+   "title": "خبرگزاری تسنیم",
    "items": 12
   },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 9
-  },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
-   "items": 12
   },
   "tasnimnewsen": {
    "ok": true,
@@ -136,11 +136,6 @@
    "title": "خبرگزاری صداوسیما",
    "items": 11
   },
-  "nournews_ir": {
-   "ok": true,
-   "title": "نورنیوز",
-   "items": 12
-  },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
@@ -151,20 +146,25 @@
    "title": "خبرگزاری جمهوری اسلامی - ایرنا",
    "items": 8
   },
+  "nournews_ir": {
+   "ok": true,
+   "title": "نورنیوز",
+   "items": 12
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
    "items": 0
   },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 11
-  },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0
   },
   "wamnews_ar": {
    "ok": true,
