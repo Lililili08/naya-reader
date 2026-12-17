@@ -171,6 +171,18 @@
       "url": "https://www.gov.uk/search/news-and-communications.atom",
       "every_s": 300,
       "kind": "official"
+    },
+    {
+      "short": "Daily Mail US",
+      "label": "ديلي ميل",
+      "url": "https://www.dailymail.co.uk/ushome/index.rss",
+      "every_s": 60
+    },
+    {
+      "short": "Daily Mail",
+      "label": "ديلي ميل",
+      "url": "https://www.dailymail.co.uk/news/index.rss",
+      "every_s": 60
     }
   ],
   "telegram_labels": {
@@ -234,6 +246,7 @@
     "NATO": "Official RSS address returns 404; no Telegram channel.",
     "State Dept": "state.gov refuses automated access (403).",
     "Live speeches": "No permitted live transcript source: YouTube/X live captions can only be downloaded by the video owner, and recording streams violates their terms. Speeches are covered through official Telegram channels and fast news channels that post quotes live.",
-    "Official sites 2026-12-16": "Added German, Italian governments, EU Commission, Russian MFA site, India PIB, UK gov news (official RSS, robots allow). Refused or no feed: Elysee site (404), Ukraine presidency, Japan MOFA, India MEA (403), Jordan Petra, Israel PMO, Lebanon NNA site (Cloudflare challenge: not bypassed), Iran leader site (challenge), Saudi SPA, UAE WAM, Turkey presidency, China MFA (no RSS)."
+    "Official sites 2026-12-16": "Added German, Italian governments, EU Commission, Russian MFA site, India PIB, UK gov news (official RSS, robots allow). Refused or no feed: Elysee site (404), Ukraine presidency, Japan MOFA, India MEA (403), Jordan Petra, Israel PMO, Lebanon NNA site (Cloudflare challenge: not bypassed), Iran leader site (challenge), Saudi SPA, UAE WAM, Turkey presidency, China MFA (no RSS).",
+    "Truth Social": "truthsocial.com feed is behind a Cloudflare challenge (not bypassed). trumpstruth.org archive works but lags hours (newest 347 min old on 2026-12-17), so not used; Trump's posts arrive via White House channel and fast news feeds."
   }
 }
