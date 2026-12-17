@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 102,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 118,
+  "newest_age_min": 119,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -73,11 +73,9 @@
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
   "checked": "12-17 13:00",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 25,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ReadTimeout",
+  "fails_in_row": 1
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
@@ -85,7 +83,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 21,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
