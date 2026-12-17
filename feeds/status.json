@@ -1,10 +1,15 @@
 {
- "updated": "2026-12-17T08:45:17.011732+00:00",
+ "updated": "2026-12-17T08:45:46.662031+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 12
   },
   "almanarnews": {
    "ok": true,
@@ -15,11 +20,6 @@
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 8
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 12
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -86,6 +86,11 @@
    "title": "РИА Новости",
    "items": 12
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 8
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -96,20 +101,15 @@
    "title": "Ukraine NOW",
    "items": 10
   },
-  "mod_russia": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 8
+   "title": "MoD Russia",
+   "items": 12
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 7
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 12
   },
   "IsraelMFA": {
    "ok": true,
@@ -121,24 +121,24 @@
    "title": "The White House",
    "items": 9
   },
-  "tasnimnewsen": {
-   "ok": true,
-   "title": "Tasnim News En",
-   "items": 11
-  },
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
    "items": 11
   },
-  "IRIBNEWS": {
+  "tasnimnewsen": {
    "ok": true,
-   "title": "خبرگزاری صداوسیما",
-   "items": 12
+   "title": "Tasnim News En",
+   "items": 11
   },
   "mehrnews": {
    "ok": true,
    "title": "خبرگزاری مهر",
+   "items": 12
+  },
+  "IRIBNEWS": {
+   "ok": true,
+   "title": "خبرگزاری صداوسیما",
    "items": 12
   },
   "nournews_ir": {
@@ -161,15 +161,15 @@
    "title": "Українська правда",
    "items": 11
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0
-  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 3
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 0
   },
   "petranews": {
    "ok": true,
