@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-17T22:44:12.126032+00:00",
+ "updated": "2026-12-17T22:44:28.026907+00:00",
  "channels": {
-  "idfarabic": {
+  "ynetalerts": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 1
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "ynet חדשות",
    "items": 6
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
   },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
   },
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6
   },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 1
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -46,24 +46,14 @@
    "title": "Israel Defense Forces",
    "items": 2
   },
-  "kann_news": {
+  "idfarabic": {
    "ok": true,
-   "title": "חדשות קאן",
+   "title": "IDFArabic",
    "items": 0
-  },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
-   "items": 6
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
    "items": 6
   },
   "ukrinform_news": {
@@ -76,19 +66,14 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
-  "rian_ru": {
+  "tass_agency": {
    "ok": true,
-   "title": "РИА Новости",
+   "title": "ТАСС",
    "items": 6
   },
-  "mod_russia": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 6
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
+   "title": "The Kyiv Independent",
    "items": 6
   },
   "tass_world": {
@@ -101,15 +86,30 @@
    "title": "MoD Russia",
    "items": 3
   },
-  "MFARussia": {
+  "rian_ru": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 3
+   "title": "РИА Новости",
+   "items": 6
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 6
   },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 3
   },
   "WhiteHouse": {
    "ok": true,
@@ -136,6 +136,11 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
+  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
@@ -145,11 +150,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
   },
   "SpectatorIndex": {
    "ok": true,
@@ -161,20 +161,10 @@
    "title": "OSINTdefender",
    "items": 3
   },
-  "FaytuksNews": {
-   "ok": true,
-   "title": "Faytuks News",
-   "items": 0
-  },
   "disclosetv": {
    "ok": true,
    "title": "Disclose.tv",
    "items": 6
-  },
-  "BNONews": {
-   "ok": true,
-   "title": "BNO News",
-   "items": 0
   },
   "financialjuice": {
    "ok": true,
@@ -186,14 +176,24 @@
    "title": "Intel Slava",
    "items": 4
   },
-  "IntelliTimes": {
+  "FaytuksNews": {
    "ok": true,
-   "title": "INTELLITIMES | אינטלי טיימס",
+   "title": "Faytuks News",
+   "items": 0
+  },
+  "BNONews": {
+   "ok": true,
+   "title": "BNO News",
    "items": 0
   },
   "OSINTtechnical": {
    "ok": true,
    "title": "OSINTtechnical",
+   "items": 0
+  },
+  "IntelliTimes": {
+   "ok": true,
+   "title": "INTELLITIMES | אינטלי טיימס",
    "items": 0
   },
   "AuroraIntel": {
