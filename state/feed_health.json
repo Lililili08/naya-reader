@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 25,
+  "newest_age_min": 26,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,19 +45,19 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 154,
+  "newest_age_min": 155,
   "status": "ok",
   "fails_in_row": 0
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-17 07:38",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2919,
+  "newest_age_min": 2939,
   "status": "stale",
-  "fails_in_row": 2
+  "fails_in_row": 1
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 9,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 104,
+  "newest_age_min": 105,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 4,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -125,17 +125,17 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 10,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel%20OR%20gaza%20OR%20iran%20OR%20lebanon%20OR%20syria%20OR%20yemen%20OR%20ukraine%20OR%20russia%20OR%20nato)%20sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=75&sort=datedesc",
-  "checked": "12-17 07:38",
+  "checked": "12-17 07:58",
   "access": "headline",
   "http": 429,
   "status": "rate-limited",
-  "fails_in_row": 3
+  "fails_in_row": 1
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
@@ -143,67 +143,67 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 493,
+  "newest_age_min": 494,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 158,
+  "newest_age_min": 159,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 478,
+  "newest_age_min": 479,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 53,
+  "newest_age_min": 55,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 30,
+  "newest_age_min": 32,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 877,
+  "newest_age_min": 878,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 926,
+  "newest_age_min": 927,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -219,60 +219,60 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-17 07:30",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1441,
+  "newest_age_min": 1469,
   "status": "stale",
   "fails_in_row": 1
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 126,
+  "newest_age_min": 128,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-17 07:57",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 170,
+  "newest_age_min": 172,
   "status": "ok",
   "fails_in_row": 0
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-17 07:38",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 3
+  "fails_in_row": 1
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-17 07:55",
+  "checked": "12-17 07:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 29,
+  "newest_age_min": 32,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -282,7 +282,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -292,7 +292,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  }
