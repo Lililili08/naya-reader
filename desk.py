@@ -299,6 +299,7 @@ def classify(items, recent_keys, recent_heads=()):
         '4 = important political, military, security or diplomatic development; 3 = clear, newsworthy development that matters to Arab readers following the Middle East and world politics;',
         '1-2 = analysis, opinion, features, interviews, background, sports, culture, economy notices, routine or ceremonial statements, minor domestic news of distant countries, religious-community internal affairs, anything old.',
         'event_key: 3-6 lowercase English words naming the event; reuse a RECENT EVENT KEY exactly when it is the same event.',
+        'RELAYED REPORTS: when an outlet relays another outlet\'s investigative or background story (e.g. "according to the Wall Street Journal/New York Times/Washington Post..." about a person, a deal, a scheme, a back-channel), it is usually hours old: rate it 2 unless it reveals a breaking event that happened in the last hour.',
         'LATE RE-REPORTS: if the item reports an event that, by its own wording or your knowledge, happened more than 2 hours before NOW (e.g. "earlier today", "this morning", "yesterday", a retelling or follow-up of an earlier incident), rate it 1, unless it adds a major new development.',
         'If an item reports an event that is ALREADY PUBLISHED (same event, even in another language, from another outlet, or reported hours later), reuse that published key exactly, unless the item adds a major new development (e.g. new casualties figure, official confirmation, a new step).',
         'Judge newsworthiness only; never favour or penalise a source or side.',
@@ -468,7 +469,20 @@ def repeats(head, body):
     return bool(words(body)) and len(new) <= 3
 
 
-LEAD_WAW = re.compile(r'^(?:و)(?=(?:أفاد|قال|ذكر|أضاف|أكد|أشار|تابع|أوضح|كان|جاء|في |بحسب|وفق|نقل|لفت|شدد|أعلن|يأتي|تأتي|من |على |أفادت|قالت|ذكرت|أضافت|أكدت|أشارت|أوضحت|أعلنت|نقلت|لفتت|شددت))')
+KEEP_WAW = ('وزير', 'وزار', 'وكال', 'وفد', 'وقف', 'وصول', 'واشنطن', 'ولي', 'وسائل', 'ولاي', 'وحد', 'وثيق', 'وفا', 'وسط', 'وقود', 'ورق', 'وطن', 'وضع', 'واقع', 'وكيل', 'وادي', 'وجود', 'وعد', 'وقت', 'ورش', 'وارسو', 'ويلز', 'ويتكوف', 'والتز', 'وانغ', 'وول', 'ويل', 'وليد', 'وائل', 'وهاب')
+
+
+class _LeadWaw:
+    """Owner 2026-12-17: a post never begins with the conjunction و (وأفادت، ويُقال، وفي ...)."""
+    def sub(self, _repl, text):
+        t = text.lstrip()
+        plain = re.sub('[\u064B-\u0652]', '', t)
+        if len(plain) > 3 and plain[0] == 'و' and not plain.startswith(KEEP_WAW) and plain[1] not in ' و':
+            return t[1:].lstrip('\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652')
+        return t
+
+
+LEAD_WAW = _LeadWaw()
 
 
 CHANNEL = '@GlobeWireNews'
