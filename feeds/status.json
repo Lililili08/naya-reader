@@ -1,39 +1,29 @@
 {
- "updated": "2026-12-17T23:24:00.774772+00:00",
+ "updated": "2026-12-17T23:24:24.931383+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "i24news_AR": {
+  "lebanondebate": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
+   "title": "ليبانون ديبايت",
+   "items": 6
   },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 2
   },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
-   "items": 0
-  },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
    "items": 0
   },
   "ynetalerts": {
@@ -41,19 +31,24 @@
    "title": "ynet חדשות",
    "items": 6
   },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 2
   },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
-   "items": 6
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
    "items": 6
   },
   "KyivIndependent_official": {
@@ -61,15 +56,20 @@
    "title": "The Kyiv Independent",
    "items": 6
   },
-  "GeneralStaffZSU": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
+   "title": "Zelenskiy / Official",
+   "items": 6
   },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 6
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "tass_agency": {
    "ok": true,
@@ -101,9 +101,19 @@
    "title": "MoD Russia",
    "items": 3
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 3
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
    "items": 0
   },
   "WhiteHouse": {
@@ -111,9 +121,9 @@
    "title": "The White House",
    "items": 5
   },
-  "MFARussia": {
+  "ukrpravda_news": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
+   "title": "Українська правда",
    "items": 3
   },
   "elysee": {
@@ -121,19 +131,14 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 3
-  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "RTErdogan": {
+  "petranews": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
   "nna_leb": {
@@ -141,30 +146,20 @@
    "title": "NNALeb",
    "items": 6
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
-  },
-  "OSINTdefender": {
-   "ok": true,
-   "title": "OSINTdefender",
-   "items": 3
   },
   "SpectatorIndex": {
    "ok": true,
    "title": "The Spectator Index",
    "items": 0
   },
-  "financialjuice": {
+  "OSINTdefender": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 6
+   "title": "OSINTdefender",
+   "items": 3
   },
   "disclosetv": {
    "ok": true,
@@ -176,24 +171,29 @@
    "title": "Intel Slava",
    "items": 5
   },
-  "BNONews": {
-   "ok": true,
-   "title": "BNO News",
-   "items": 0
-  },
   "FaytuksNews": {
    "ok": true,
    "title": "Faytuks News",
    "items": 0
   },
-  "OSINTtechnical": {
+  "BNONews": {
    "ok": true,
-   "title": "OSINTtechnical",
+   "title": "BNO News",
    "items": 0
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6
   },
   "IntelliTimes": {
    "ok": true,
    "title": "INTELLITIMES | אינטלי טיימס",
+   "items": 0
+  },
+  "OSINTtechnical": {
+   "ok": true,
+   "title": "OSINTtechnical",
    "items": 0
   },
   "AuroraIntel": {
