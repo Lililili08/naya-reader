@@ -344,6 +344,7 @@ WRITE_SYSTEM = '\n'.join([
     'Roundups: if the source is a list or digest of several separate news items, write about ONE item only (the most important) and never combine unrelated items in the body.',
     'Professional translation (owner 2026-12-16): write as a senior Arabic news-agency translator: natural, idiomatic Arabic news phrasing, never word-for-word; standard Arabic spellings of names and places (ميرتس، ميلوني، زيلينسكي، أردوغان); correct titles (المستشار الألماني، رئيسة الوزراء الإيطالية).',
     'Bold (owner 2026-12-16): in the body, mark the 1 to 3 most important facts (a key number, the main claim, a decisive name or place) with **double asterisks**, e.g. **50 ألف جندي شهرياً**. Never bold the whole body; no other markup.',
+    'Never start the headline or the body with the conjunction و or ف (not "وأفادت", "وقال", "وفي"); start directly with the subject or the verb (owner 2026-12-17).',
     'Body rule (owner 2026-12-15): the body must carry the most important details that are NOT already in the headline (who said it, where, numbers, context from the source). Never restate the headline in other words. If the source has nothing more than the headline, return an EMPTY body.',
     'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
     'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
@@ -430,7 +431,8 @@ MARKS = {'military': '🟠', 'politics': '🔵', 'economy': '🟢', 'humanitaria
 def to_html(ar, importance, category='other'):
     """Owner 2026-12-16: no word 'عاجل'. Red circle for urgent (importance 4-5); otherwise a colour by type of news."""
     head, _, body = ar.partition('\n\n')
-    head = head.replace('🔴 عاجل | ', '', 1).strip()
+    head = LEAD_WAW.sub('', head.replace('🔴 عاجل | ', '', 1).strip())
+    body = LEAD_WAW.sub('', body.strip())   # owner 2026-12-17: posts never begin with و
     esc = lambda t: html.escape(t, quote=False)
     mark = '🔴' if importance >= 4 else MARKS.get(category, '⚪')
     out = '<b>' + mark + ' ' + esc(head) + '</b>'
@@ -439,11 +441,33 @@ def to_html(ar, importance, category='other'):
     return out + '\n\n' + SIGN
 
 
+FILLER = set('''افاد افادت قال قالت ذكر ذكرت اشار اشارت اضاف اضافت اكد اكدت اوضح اوضحت تابع تابعت نقل نقلت مصادر المصادر مصدر وفق بحسب حسب ان بان انه انها الى في من على عن مع اضافه كما الذي التي هذا هذه ذلك تلك وقد قد كان كانت محافظه مدينه منطقه بلده تقارير انباء اليوم امس حيث بعد قبل خلال'''.split())
+
+
+def stem(w):
+    w = re.sub('[\u064B-\u0652]', '', w)
+    w = re.sub('[أإآ]', 'ا', w).replace('ة', 'ه').replace('ى', 'ي')
+    for p in ('وبال', 'وال', 'بال', 'فال', 'كال', 'لل', 'ال', 'و', 'ف', 'ب', 'ل'):
+        if w.startswith(p) and len(w) - len(p) >= 3:
+            w = w[len(p):]; break
+    if len(w) >= 5 and w[0] in 'تياسن':
+        w = w[1:]
+    for suf in ('يين', 'ون', 'ين', 'ات', 'يه', 'ه', 'ي'):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            w = w[:-len(suf)]; break
+    return w
+
+
 def repeats(head, body):
-    """True when the body only says what the headline says."""
-    norm = lambda t: set(w for w in re.sub(r'[^\w\s]', ' ', re.sub('[أإآ]', 'ا', t)).split() if len(w) > 2)
-    hw, bw = norm(head), norm(body)
-    return bool(bw) and len(bw - hw) <= max(2, len(bw) // 5)
+    """True when the body only says what the headline says (owner 2026-12-17: same news twice -> headline only)."""
+    words = lambda t: [w for w in re.sub(r'[^\w\s]', ' ', t).split() if len(w) > 1]
+    hs = {stem(w) for w in words(head)}
+    new = [w for w in words(body) if stem(w) not in hs and stem(w) not in FILLER and re.sub('[أإآ]', 'ا', w).replace('ة', 'ه') not in FILLER]
+    new = [w for w in new if not any(stem(w)[:4] == h[:4] for h in hs if len(h) >= 4)]
+    return bool(words(body)) and len(new) <= 3
+
+
+LEAD_WAW = re.compile(r'^(?:و)(?=(?:أفاد|قال|ذكر|أضاف|أكد|أشار|تابع|أوضح|كان|جاء|في |بحسب|وفق|نقل|لفت|شدد|أعلن|يأتي|تأتي|من |على |أفادت|قالت|ذكرت|أضافت|أكدت|أشارت|أوضحت|أعلنت|نقلت|لفتت|شددت))')
 
 
 CHANNEL = '@GlobeWireNews'
