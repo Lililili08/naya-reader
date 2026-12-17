@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 48,
+  "newest_age_min": 49,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 66,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,19 +45,19 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 88,
+  "newest_age_min": 89,
   "status": "ok",
   "fails_in_row": 0
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-17 09:39",
+  "checked": "12-17 10:09",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 3040,
+  "newest_age_min": 3070,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
@@ -125,7 +125,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 5,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -220,13 +220,13 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-17 09:39",
+  "checked": "12-17 10:09",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1570,
+  "newest_age_min": 1600,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
