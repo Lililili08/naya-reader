@@ -356,9 +356,10 @@ def classify(items, recent_keys, recent_heads=()):
         'event_key must include the STAGE of the story, so a new development gets a new key: e.g. "trump epstein bill veto considered" vs "trump epstein bill vetoed", "ceasefire talks" vs "ceasefire signed".',
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
+        'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such) or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), other.',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran"}]} with one entry per item.'])
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false}]} with one entry per item.'])
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
@@ -380,7 +381,8 @@ def classify(items, recent_keys, recent_heads=()):
             out[k] = {'importance': float(r.get('importance') or 0), 'key': str(r.get('event_key') or '').lower().strip()[:80],
                       'speaker': str(r.get('speaker') or '').lower().strip()[:40],
                       'category': str(r.get('category') or 'other').lower().strip()[:20],
-                      'region': str(r.get('region') or 'global').lower().strip()[:20]}
+                      'region': str(r.get('region') or 'global').lower().strip()[:20],
+                      'hostile': r.get('hostile') is True}
     return out
 
 
@@ -773,6 +775,9 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and c['importance'] < 4 and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
+            st['seen'][x['h']] = time.time(); continue
+        if c.get('hostile'):   # owner 2026-12-17: no Islamophobic or anti-Iran / anti-resistance propaganda
+            log('skipped: hostile wording', x['src'], c['key'][:40])
             st['seen'][x['h']] = time.time(); continue
         # owner 2026-12-17: variety. Below 5/5, at most REGION_CAP posts per region and SOURCE_CAP per source in the last hour.
         recent = [r for r in st.setdefault('mix', []) if r[0] > time.time() - 3600]
