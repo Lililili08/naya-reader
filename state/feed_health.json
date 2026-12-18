@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 32,
+  "newest_age_min": 33,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -13,11 +13,9 @@
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
   "checked": "12-18 10:59",
   "access": "summary",
-  "http": 200,
-  "items": 26,
-  "newest_age_min": 32,
-  "status": "ok",
-  "fails_in_row": 0
+  "http": 502,
+  "status": "broken",
+  "fails_in_row": 1
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
@@ -25,7 +23,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1122,
+  "newest_age_min": 1123,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +53,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 12,
+  "newest_age_min": 13,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +93,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 173,
+  "newest_age_min": 174,
   "status": "ok",
   "fails_in_row": 0
  },
