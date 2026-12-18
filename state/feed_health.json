@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 155,
+  "newest_age_min": 156,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 17,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -237,11 +237,13 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-18 08:25",
+  "checked": "12-18 08:35",
   "access": "summary",
-  "status": "broken",
-  "error": "ConnectionError",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 1104,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
