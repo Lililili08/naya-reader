@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 52,
+  "newest_age_min": 53,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 32,
+  "newest_age_min": 33,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 245,
+  "newest_age_min": 246,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 802,
+  "newest_age_min": 803,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 234,
+  "newest_age_min": 235,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 227,
+  "newest_age_min": 228,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 214,
+  "newest_age_min": 215,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,18 +115,22 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 18,
+  "newest_age_min": 19,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-17 20:17",
+  "checked": "12-17 20:22",
   "access": "headline",
   "http": 200,
-  "file": "20261218011500.gkg.csv.zip",
+  "file": "20261218013000.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 3908167,
+  "file_type": "application/zip",
   "status": "ok",
-  "items": 0,
+  "items": 51,
+  "newest_age_min": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -260,11 +264,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-17 20:17",
+  "checked": "12-17 20:22",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 167,
+  "newest_age_min": 173,
   "status": "ok",
   "fails_in_row": 0
  },
