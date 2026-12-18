@@ -51,11 +51,13 @@
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
-  "checked": "12-18 18:14",
+  "checked": "12-18 18:24",
   "access": "summary",
-  "status": "broken",
-  "error": "ReadTimeout",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 6,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
