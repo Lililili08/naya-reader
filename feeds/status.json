@@ -1,10 +1,20 @@
 {
- "updated": "2026-12-18T18:02:28.169986+00:00",
+ "updated": "2026-12-18T18:02:46.810162+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 2
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
   },
   "idfarabic": {
    "ok": true,
@@ -16,25 +26,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
-  "farsna": {
+  "i24news_AR": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 2
+   "title": "i24NEWS Arabic",
+   "items": 0
   },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
   },
   "kann_news": {
    "ok": true,
@@ -50,6 +50,11 @@
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 2
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -71,14 +76,9 @@
    "title": "Укрінформ | Новини України",
    "items": 6
   },
-  "GeneralStaffZSU": {
+  "rian_ru": {
    "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "РИА Новости",
    "items": 6
   },
   "mod_russia": {
@@ -86,9 +86,9 @@
    "title": "Минобороны России",
    "items": 5
   },
-  "rian_ru": {
+  "tass_world": {
    "ok": true,
-   "title": "РИА Новости",
+   "title": "ТАСС / Мир",
    "items": 6
   },
   "UkraineNow": {
@@ -111,11 +111,6 @@
    "title": "Russian MFA 🇷🇺",
    "items": 2
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -125,6 +120,11 @@
    "ok": true,
    "title": "Українська правда",
    "items": 5
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
   },
   "RTErdogan": {
    "ok": true,
