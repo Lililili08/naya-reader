@@ -24,9 +24,9 @@ LOOP_S = 10             # owner 2026-12-17: faster
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
-REGION_CAP = 4    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
-SOURCE_CAP = 4    # per source per hour, unless 5/5
-MIN_IMPORTANCE = 3
+REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
+SOURCE_CAP = 6    # per source per hour, unless 5/5
+MIN_IMPORTANCE = 2   # owner 2026-12-18: more news; she picks with Approve. 2s are written by the cheaper model
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
 WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translation and wording (falls back to MODEL)
@@ -344,6 +344,7 @@ def classify(items, recent_keys, recent_heads=()):
         'You are the breaking-news editor of an Arabic political news service focused on the Middle East and world politics.',
         'TOP PRIORITY (owner): wars and military developments; major political/diplomatic developments; ceasefires, peace talks, sanctions; major international emergencies; urgent government announcements;',
         'and NEW important statements by: the US president/White House, presidents and prime ministers, Middle East leaders, foreign and defense ministers, Pentagon/CENTCOM, UN/Security Council, NATO, EU, military and government spokespersons. Such statements are importance 4-5 when they say something new and significant; repeated, routine or ceremonial lines are 1-2.',
+        'USA (owner 2026-12-18): US national news counts: White House and Trump decisions, Congress votes, Supreme Court and major court rulings, federal agencies, elections, major US shootings, disasters and economy are at least 3.',
         'ALSO WANTED (owner): viral or unusual moments of world leaders that people share widely, e.g. a leader filming a tour of his summit hotel room, an awkward or striking moment at a summit, a leader\'s notable self-made video. Rate these 3 (4 if exceptionally viral). They are not ceremonial lines.',
         'For each item give importance 1-5: 5 = region-wide significance (wars, strikes, major attacks, leaders, governments, straits, ceasefires);',
         '4 = important political, military, security or diplomatic development; 3 = any genuinely newsworthy development from ANY region or field (politics, economy and markets, energy, disasters and weather extremes, health and epidemics, science and technology, major courts and crime, notable world events) that an Arab news-channel reader would want; owner 2026-12-17 wants a VARIED stream of important news, not only wars;',
@@ -417,14 +418,14 @@ CHECK_SYSTEM = '\n'.join([
     'Return ONLY JSON: {"verdict":"PASS|FAIL","issues":"max 25 words, English"}'])
 
 
-def write(x, fix=None):
+def write(x, fix=None, model=None):
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
     if x.get('access') == 'headline':
         user += ('\n\nHEADLINE-ONLY SOURCE: only the headline above is available; the article was NOT read. '
                  'Write the headline only and an EMPTY body. Do not add any detail that is not in the headline.')
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
-    j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=WRITER_MODEL))
+    j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL))
     if not j or j.get('hold') or not j.get('headline'):
         return None
     c = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(s or ''))).strip()
@@ -854,12 +855,12 @@ async def process(raw_items, st, labels, md, client):
     def compose(x):
         label = labels.get(x['src'], '')
         try:
-            ar = write(x)
+            ar = write(x, model=None if c['importance'] >= 3 else MODEL)
             if not ar or validate(x, ar, label):
                 return None, 'writer/validate'
             ok, note = check(x, ar)
             if not ok and note.startswith('FAIL'):
-                ar2 = write(x, note[7:])
+                ar2 = write(x, note[7:], model=None if c['importance'] >= 3 else MODEL)
                 if ar2 and not validate(x, ar2, label):
                     ok2, note2 = check(x, ar2)
                     if ok2:
