@@ -11,11 +11,13 @@
  },
  "Jerusalem Post": {
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
-  "checked": "12-18 11:11",
+  "checked": "12-18 11:21",
   "access": "summary",
-  "http": 502,
-  "status": "broken",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 26,
+  "newest_age_min": 54,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
@@ -33,19 +35,19 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 36,
+  "newest_age_min": 37,
   "status": "ok",
   "fails_in_row": 0
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-18 10:51",
+  "checked": "12-18 11:21",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1671,
+  "newest_age_min": 1701,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
@@ -83,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 26,
+  "newest_age_min": 27,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -172,13 +174,13 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-18 10:51",
+  "checked": "12-18 11:21",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1549,
-  "status": "stale",
-  "fails_in_row": 1
+  "newest_age_min": 27,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
