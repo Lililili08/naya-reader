@@ -542,12 +542,18 @@ LEAD_WAW = _LeadWaw()
 
 
 CHANNEL = '@GlobeWireNews'
+COMMUNITY = '@GlobeWireNews_Chat'   # owner 2026-12-18: NAYA posts on the community page (falls back to the owner's chat if it can't)
+TARGET = {'chat': None, 'id': None}
+
+
+def post_chat():
+    return TARGET['chat'] or os.environ['TELEGRAM_CHAT_ID'].strip()
 BUTTONS = True   # owner 2026-12-15: Approve / Reject under each post; Approve publishes it to the channel
 KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'ok'}, {'text': '✏️ Edit', 'callback_data': 'ed'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
 
 
 def send(text):
-    tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
+    tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
     for _ in range(3):
         r = requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', timeout=30,
                           data={'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true',
@@ -585,7 +591,7 @@ async def send_with_media(client, x, text):
             size = getattr(m.file, 'size', 0) or 0
             if size and size <= MAX_MEDIA_BYTES:
                 data = await client.download_media(m, file=bytes)
-                tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
+                tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
                 method, field, fname = ('sendVideo', 'video', 'video.mp4') if kind == 'video' else ('sendPhoto', 'photo', 'photo.jpg')
                 payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
                 if kind == 'video':
@@ -613,9 +619,10 @@ def bot_api(method, **data):
 
 def handle_click(q, st):
     """One tap on Approve or Reject. Only the owner's own taps, in the owner's own chat, count."""
-    chat = os.environ['TELEGRAM_CHAT_ID'].strip()
+    owner = os.environ['TELEGRAM_CHAT_ID'].strip()
     m = q.get('message') or {}
-    if str((q.get('from') or {}).get('id')) != chat or str((m.get('chat') or {}).get('id')) != chat:
+    chat = str((m.get('chat') or {}).get('id'))
+    if str((q.get('from') or {}).get('id')) != owner or chat not in (owner, str(TARGET['id'])):
         log('button tap ignored: not from the owner chat', str(q.get('data'))[:10])
         bot_api('answerCallbackQuery', callback_query_id=q['id']); return
     log('button tap', str(q.get('data'))[:10], m.get('message_id'))
@@ -643,7 +650,7 @@ def handle_click(q, st):
         code, j = bot_api('sendMessage', chat_id=chat, text='✏️ Send the corrected post as a reply to this message. '
                           'The first line becomes the bold headline; **text** makes bold. Current text:\n\n' + old,
                           reply_markup=json.dumps({'force_reply': True, 'input_field_placeholder': 'Corrected post'}))
-        st['editing'] = {'mid': mid, 'kind': 'caption' if 'caption' in m or 'text' not in m else 'text',
+        st['editing'] = {'chat': chat, 'mid': mid, 'kind': 'caption' if 'caption' in m or 'text' not in m else 'text',
                          'prompt': (j.get('result') or {}).get('message_id')}
         bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Send the corrected text')
     elif what == 'no':
@@ -656,10 +663,11 @@ def handle_click(q, st):
 
 def handle_reply(msg, st):
     """The owner's corrected text for the post being edited."""
-    chat = os.environ['TELEGRAM_CHAT_ID'].strip()
+    owner = os.environ['TELEGRAM_CHAT_ID'].strip()
     ed = st.get('editing')
-    if not ed or str((msg.get('from') or {}).get('id')) != chat or str((msg.get('chat') or {}).get('id')) != chat:
+    if not ed or str((msg.get('from') or {}).get('id')) != owner or str((msg.get('chat') or {}).get('id')) != str(ed.get('chat', owner)):
         return
+    chat = str(ed.get('chat', owner))
     reply_to = (msg.get('reply_to_message') or {}).get('message_id')
     if reply_to and ed.get('prompt') and reply_to != ed['prompt']:
         return
@@ -695,6 +703,15 @@ async def button_listener(st, stop_at):
     if (j.get('result') or {}).get('url'):
         BUTTONS = False
         log('buttons off: the bot has a webhook set elsewhere'); return
+    code, c = await asyncio.to_thread(bot_api, 'getChat', chat_id=COMMUNITY)
+    me = (await asyncio.to_thread(bot_api, 'getMe'))[1].get('result', {}).get('id')
+    code2, mem = await asyncio.to_thread(bot_api, 'getChatMember', chat_id=COMMUNITY, user_id=me)
+    status = (mem.get('result') or {}).get('status')
+    if c.get('ok') and status in ('administrator', 'creator', 'member'):
+        TARGET['chat'], TARGET['id'] = COMMUNITY, (c.get('result') or {}).get('id')
+        log('posting to community', COMMUNITY, (c.get('result') or {}).get('title'), status)
+    else:
+        log('community not reachable, posting to owner chat', COMMUNITY, str(c.get('description'))[:60], status)
     while time.time() < stop_at:
         try:
             code, j = await asyncio.to_thread(bot_api, 'getUpdates', offset=st.get('tg_offset', 0), timeout=25,
