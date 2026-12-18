@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 311,
+  "newest_age_min": 312,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 102,
+  "newest_age_min": 103,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 504,
+  "newest_age_min": 505,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 19,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 247,
+  "newest_age_min": 248,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -195,23 +195,23 @@
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-18 00:11",
+  "checked": "12-18 00:41",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1900,
+  "newest_age_min": 1930,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-18 00:11",
+  "checked": "12-18 00:41",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1453,
+  "newest_age_min": 1483,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
@@ -255,12 +255,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-18 00:21",
+  "checked": "12-18 00:41",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 2
+  "fails_in_row": 3
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
