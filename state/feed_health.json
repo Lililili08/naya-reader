@@ -73,7 +73,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -119,12 +119,12 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-18 08:19",
+  "checked": "12-18 08:24",
   "access": "headline",
   "http": 200,
-  "file": "20261218131500.gkg.csv.zip",
+  "file": "20261218133000.gkg.csv.zip",
   "file_http": 200,
-  "file_bytes": 4111626,
+  "file_bytes": 4483549,
   "file_type": "application/zip",
   "status": "ok",
   "items": 60,
@@ -133,11 +133,11 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-18 08:23",
+  "checked": "12-18 08:24",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 553,
+  "newest_age_min": 554,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -260,27 +260,17 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-18 08:19",
+  "checked": "12-18 08:24",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 14,
+  "newest_age_min": 19,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-18 08:23",
-  "access": "summary",
-  "http": 200,
-  "items": 50,
-  "newest_age_min": 6,
-  "status": "ok",
-  "fails_in_row": 0
- },
- "Daily Mail": {
-  "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-18 08:23",
+  "checked": "12-18 08:24",
   "access": "summary",
   "http": 200,
   "items": 50,
@@ -288,23 +278,33 @@
   "status": "ok",
   "fails_in_row": 0
  },
+ "Daily Mail": {
+  "url": "https://www.dailymail.co.uk/news/index.rss",
+  "checked": "12-18 08:24",
+  "access": "summary",
+  "http": 200,
+  "items": 50,
+  "newest_age_min": 5,
+  "status": "ok",
+  "fails_in_row": 0
+ },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-18 08:23",
+  "checked": "12-18 08:24",
   "access": "summary",
   "http": 200,
   "items": 22,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-18 08:23",
+  "checked": "12-18 08:24",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  }
