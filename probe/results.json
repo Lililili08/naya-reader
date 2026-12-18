@@ -1,26 +1,140 @@
 [
  {
-  "name": "GDELT lastupdate",
-  "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+  "name": "Fox News latest",
+  "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
   "robots_ok": true,
   "http": 200,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": "74936 cb61e063a57b695307f7e65a82c61d0b http://data.gdeltproject.org/gdeltv2/20261217221500.export.CSV.zip 162656 790f499e534a744236caed00ac4e8f49 http://data.gdeltproject.org/gdeltv2/20261217221500.mentions.CSV.zip 6329494 cbf2731fc8758167f729baa34486033b http://data.gdeltproject.org/gdeltv2/20261217221500.gkg.csv.zip "
+  "items": 25,
+  "newest_utc": "2026-12-18T21:29:42",
+  "min_age_min": 17,
+  "under_60min": 6,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Rep Luna pushes for ballistics test on alleged second RFK assassination weapon: 'They got  || 7 last-minute tech gifts your family and friends will be excited to unwrap || WNBA celebrates partnership with foundation that backed transgender athletes in girls' spo"
  },
  {
-  "name": "GDELT doc rss",
-  "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(israel%20OR%20iran%20OR%20ukraine)%20sourcelang:english&mode=artlist&format=rss&timespan=30min&maxrecords=50",
+  "name": "Fox politics",
+  "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
   "robots_ok": true,
-  "http": 429,
+  "http": 200,
+  "items": 25,
+  "newest_utc": "2026-12-18T21:29:42",
+  "min_age_min": 17,
+  "under_60min": 1,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Rep Luna pushes for ballistics test on alleged second RFK assassination weapon: 'They got  || Chicago officials fast-track push to erase Andrew Jackson’s name from park, cut public com || Man arrested after allegedly kicking ICE officer then fleeing in attack caught on camera"
+ },
+ {
+  "name": "NBC News",
+  "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+  "robots_ok": true,
+  "http": 200,
+  "items": 25,
+  "newest_utc": "2026-12-18T20:28:50",
+  "min_age_min": 47,
+  "under_60min": 1,
+  "src_tags": [
+   ""
+  ],
+  "sample": "UnitedHealthcare CEO’s widow denounces Luigi Mangione at sentencing || Mayor Mamdani and Gov. Hochul pay tribute to Liang 'Jacky' Jie Cai || A rare inside look at Wisconsin Amish Country’s massive measles outbreak"
+ },
+ {
+  "name": "CBS News",
+  "url": "https://www.cbsnews.com/latest/rss/main",
+  "robots_ok": true,
+  "http": 200,
+  "items": 30,
+  "newest_utc": "2026-12-18T21:45:55",
+  "min_age_min": 1,
+  "under_60min": 5,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Appeals court overturns Richard Allen's convictions in Delphi murders || Luigi Mangione sentenced to 35 years in UnitedHealthcare CEO killing || Luigi Mangione sentenced to 35 years in UnitedHealthcare CEO killing"
+ },
+ {
+  "name": "ABC News",
+  "url": "https://abcnews.go.com/abcnews/topstories",
+  "robots_ok": true,
+  "http": 200,
+  "items": 25,
+  "newest_utc": "2026-12-18T21:36:18",
+  "min_age_min": 10,
+  "under_60min": 7,
+  "src_tags": [
+   ""
+  ],
+  "sample": "LIVE:  Luigi Mangione's sentencing hearing: ABC News Live || Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO || Convictions in Delphi double murder case overturned by appeals court"
+ },
+ {
+  "name": "Politico",
+  "url": "https://rss.politico.com/politics-news.xml",
+  "robots_ok": true,
+  "http": 200,
+  "items": 30,
+  "newest_utc": "2026-12-18T10:45:00",
+  "min_age_min": 662,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Trump’s ‘final nail in the coffin?’ || The nation’s cartoonists on the week in politics || Greg Casar is prepared to push his party to the left"
+ },
+ {
+  "name": "The Hill",
+  "url": "https://thehill.com/news/feed/",
+  "robots_ok": true,
+  "http": 200,
+  "items": 15,
+  "newest_utc": "2026-12-18T21:37:30",
+  "min_age_min": 9,
+  "under_60min": 7,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Trump economic adviser: Lutnick 'spoke truthfully for himself' || Military pay on the line with NDAA fight. How much could troops lose? || CDC to reinstate about 250 previously laid-off employees"
+ },
+ {
+  "name": "NPR",
+  "url": "https://feeds.npr.org/1001/rss.xml",
+  "robots_ok": true,
+  "http": 200,
+  "items": 10,
+  "newest_utc": "2026-12-18T15:53:15",
+  "min_age_min": 354,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Congress passes long-awaited farm bill, with 2-year delay to federal SNAP cuts || Is cheaper gasoline on the way? Congress votes to make E15 legal year-round || In the fight over the Epstein files, Thomas Massie gets the last word over Trump"
+ },
+ {
+  "name": "NY Post",
+  "url": "https://nypost.com/news/feed/",
+  "robots_ok": true,
+  "http": 200,
+  "items": 20,
+  "newest_utc": "2026-12-18T21:39:17",
+  "min_age_min": 8,
+  "under_60min": 8,
+  "src_tags": [
+   ""
+  ],
+  "sample": "California beauty products to change forever under new law — including shampoo || Luigi Mangione sentenced to more than 35 years in prison for execution of UnitedHealthcare || California DMV finally takes action on annoyingly loud cars with strict new law"
+ },
+ {
+  "name": "USA Today",
+  "url": "https://rssfeeds.usatoday.com/usatoday-NewsTopStories",
+  "robots_ok": true,
+  "http": 402,
   "items": 0,
   "newest_utc": "",
   "min_age_min": null,
   "under_60min": 0,
   "src_tags": [],
-  "sample": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-todays-media-trends-newsletter-briefings/. "
+  "sample": "<!doctype html><html><head><title>Access Restricted</title></head><body><h1>Access Restricted</h1><p>We're unable to allow access to this page at this time.<br>If you believe this is an error, please try again later or contact support. </p></body></html>"
  }
 ]
