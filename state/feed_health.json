@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 18,
-  "newest_age_min": 183,
+  "newest_age_min": 184,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 840,
+  "newest_age_min": 841,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 44,
+  "newest_age_min": 45,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 265,
+  "newest_age_min": 266,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 252,
+  "newest_age_min": 253,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 10,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -131,11 +131,11 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-17 20:59",
+  "checked": "12-17 21:00",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 109,
+  "newest_age_min": 110,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -201,11 +201,11 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-17 20:59",
+  "checked": "12-17 21:00",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1261,
+  "newest_age_min": 1262,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -241,11 +241,13 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-17 20:50",
+  "checked": "12-17 21:00",
   "access": "summary",
-  "status": "broken",
-  "error": "ConnectionError",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 607,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
@@ -268,41 +270,41 @@
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-17 20:59",
+  "checked": "12-17 21:00",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 12,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail": {
   "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-17 20:59",
+  "checked": "12-17 21:00",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 133,
+  "newest_age_min": 134,
   "status": "ok",
   "fails_in_row": 0
  },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-17 20:59",
+  "checked": "12-17 21:00",
   "access": "summary",
   "http": 200,
   "items": 29,
-  "newest_age_min": 77,
+  "newest_age_min": 78,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-17 20:59",
+  "checked": "12-17 21:00",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  }
