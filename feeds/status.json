@@ -1,14 +1,19 @@
 {
- "updated": "2026-12-18T14:34:38.642154+00:00",
+ "updated": "2026-12-18T14:35:09.736973+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6
   },
-  "N12LIVE": {
+  "farsna": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "خبرگزاری فارس",
    "items": 6
   },
   "i24news_AR": {
@@ -21,14 +26,14 @@
    "title": "المملكة",
    "items": 0
   },
-  "ynetalerts": {
+  "N12LIVE": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
-  "farsna": {
+  "SafaPs": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "وكالة صفا",
    "items": 6
   },
   "kann_news": {
@@ -36,20 +41,15 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "idfarabic": {
+  "ynetalerts": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
+   "title": "ynet חדשות",
+   "items": 6
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 2
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -81,11 +81,6 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -94,6 +89,11 @@
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 6
   },
   "mod_russia_en": {
@@ -106,6 +106,11 @@
    "title": "Russian MFA 🇷🇺",
    "items": 2
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
@@ -116,44 +121,39 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "WhiteHouse": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "The White House",
-   "items": 5
-  },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 6
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 3
   },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 0
   },
-  "wamnews_ar": {
+  "ukrpravda_news": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 3
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
+   "title": "Українська правда",
+   "items": 6
   },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 6
   },
-  "almanarnews": {
+  "petranews": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
+   "items": 6
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6
   }
  }
