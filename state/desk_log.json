@@ -1,5 +1,4 @@
 [
- "11:42:16 collected 754 | fresh & unseen 1",
  "11:42:18 classified 1/1 | importance: 2",
  "11:42:20 loop done | mode ON | window True | items 754 | new alerts 0 | 6s",
  "11:42:46 collected 363 | fresh & unseen 1",
@@ -146,5 +145,8 @@
  "11:58:01 classify failed: RuntimeError Claude API 400: Your credit balance is too low to access the Anthropic API. Plea",
  "11:58:03 loop done | mode ON | window True | items 364 | new alerts 0 | 3s",
  "11:58:23 collected 364 | fresh & unseen 7",
- "11:58:23 classify failed: RuntimeError Claude API 400: Your credit balance is too low to access the Anthropic API. Plea"
+ "11:58:23 classify failed: RuntimeError Claude API 400: Your credit balance is too low to access the Anthropic API. Plea",
+ "11:58:25 loop done | mode ON | window True | items 364 | new alerts 0 | 15s",
+ "11:58:31 collected 364 | fresh & unseen 4",
+ "11:58:32 classify failed: RuntimeError Claude API 400: Your credit balance is too low to access the Anthropic API. Plea"
 ]
