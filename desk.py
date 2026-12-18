@@ -542,7 +542,7 @@ LEAD_WAW = _LeadWaw()
 
 
 CHANNEL = '@GlobeWireNews'
-COMMUNITY = '@GlobeWireNews_Chat'   # owner 2026-12-18: NAYA posts on the community page (falls back to the owner's chat if it can't)
+COMMUNITY = ''   # NAYA posts to the owner's chat (2026-12-18: community request was about DAPHNE, not NAYA)
 TARGET = {'chat': None, 'id': None}
 
 
@@ -703,7 +703,10 @@ async def button_listener(st, stop_at):
     if (j.get('result') or {}).get('url'):
         BUTTONS = False
         log('buttons off: the bot has a webhook set elsewhere'); return
-    code, c = await asyncio.to_thread(bot_api, 'getChat', chat_id=COMMUNITY)
+    if not COMMUNITY:
+        c = {}
+    else:
+        code, c = await asyncio.to_thread(bot_api, 'getChat', chat_id=COMMUNITY)
     me = (await asyncio.to_thread(bot_api, 'getMe'))[1].get('result', {}).get('id')
     code2, mem = await asyncio.to_thread(bot_api, 'getChatMember', chat_id=COMMUNITY, user_id=me)
     status = (mem.get('result') or {}).get('status')
