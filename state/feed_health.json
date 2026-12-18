@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 203,
+  "newest_age_min": 204,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 438,
+  "newest_age_min": 439,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -52,11 +52,9 @@
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
   "checked": "12-18 18:03",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 112,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ReadTimeout",
+  "fails_in_row": 1
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
@@ -64,7 +62,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 138,
+  "newest_age_min": 139,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -74,7 +72,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 264,
+  "newest_age_min": 265,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -84,7 +82,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -94,7 +92,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 311,
+  "newest_age_min": 312,
   "status": "ok",
   "fails_in_row": 0
  },
