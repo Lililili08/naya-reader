@@ -542,7 +542,7 @@ LEAD_WAW = _LeadWaw()
 
 CHANNEL = '@GlobeWireNews'
 BUTTONS = True   # owner 2026-12-15: Approve / Reject under each post; Approve publishes it to the channel
-KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'ok'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
+KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'ok'}, {'text': '✏️ Edit', 'callback_data': 'ed'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
 
 
 def send(text):
@@ -627,6 +627,7 @@ def handle_click(q, st):
                           reply_markup=json.dumps({'inline_keyboard': []}))
         if j.get('ok'):
             done[str(mid)] = time.time()
+            st.setdefault('chan_ids', {})[str(mid)] = (j.get('result') or {}).get('message_id')
             bot_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                     reply_markup=json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}))
             bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
@@ -636,12 +637,54 @@ def handle_click(q, st):
             log('approve failed', code, why)
             bot_api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true',
                     text='Not published: ' + why + ' (is the bot an admin of the channel with "Post messages"?)')
+    elif what == 'ed':   # owner 2026-12-17: edit a post before (or after) publishing
+        old = m.get('text') or m.get('caption') or ''
+        code, j = bot_api('sendMessage', chat_id=chat, text='✏️ Send the corrected post as a reply to this message. '
+                          'The first line becomes the bold headline; **text** makes bold. Current text:\n\n' + old,
+                          reply_markup=json.dumps({'force_reply': True, 'input_field_placeholder': 'Corrected post'}))
+        st['editing'] = {'mid': mid, 'kind': 'caption' if 'caption' in m or 'text' not in m else 'text',
+                         'prompt': (j.get('result') or {}).get('message_id')}
+        bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Send the corrected text')
     elif what == 'no':
         bot_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                 reply_markup=json.dumps({'inline_keyboard': [[{'text': '❌ Rejected', 'callback_data': 'done'}]]}))
         bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Rejected')
     else:
         bot_api('answerCallbackQuery', callback_query_id=q['id'])
+
+
+def handle_reply(msg, st):
+    """The owner's corrected text for the post being edited."""
+    chat = os.environ['TELEGRAM_CHAT_ID'].strip()
+    ed = st.get('editing')
+    if not ed or str((msg.get('from') or {}).get('id')) != chat or str((msg.get('chat') or {}).get('id')) != chat:
+        return
+    reply_to = (msg.get('reply_to_message') or {}).get('message_id')
+    if reply_to and ed.get('prompt') and reply_to != ed['prompt']:
+        return
+    raw = (msg.get('text') or '').strip()
+    if not raw:
+        return
+    esc = lambda t: html.escape(t, quote=False)
+    bold = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(t))
+    raw = raw.replace('@GlobeWireNews', '').strip()
+    head, _, body = raw.partition('\n')
+    new = '<b>' + esc(head.strip().replace('**', '')) + '</b>' + ('\n\n' + bold(body.strip()) if body.strip() else '') + '\n\n' + SIGN
+    approved = str(ed['mid']) in st.get('approved', {})
+    mk = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}) if approved else KEYBOARD
+    method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
+    code, j = bot_api(method, chat_id=chat, message_id=ed['mid'], parse_mode='HTML', reply_markup=mk, **{field: new})
+    ch = st.get('chan_ids', {}).get(str(ed['mid']))
+    if j.get('ok') and approved and ch:
+        bot_api(method, chat_id=CHANNEL, message_id=ch, parse_mode='HTML', **{field: new})
+    for x in (ed.get('prompt'), msg.get('message_id')):
+        if x:
+            bot_api('deleteMessage', chat_id=chat, message_id=x)
+    if j.get('ok'):
+        log('post edited', ed['mid'], 'and channel copy' if approved and ch else '')
+    else:
+        bot_api('sendMessage', chat_id=chat, text='Edit failed: ' + str(j.get('description'))[:150])
+    st.pop('editing', None)
 
 
 async def button_listener(st, stop_at):
@@ -654,7 +697,7 @@ async def button_listener(st, stop_at):
     while time.time() < stop_at:
         try:
             code, j = await asyncio.to_thread(bot_api, 'getUpdates', offset=st.get('tg_offset', 0), timeout=25,
-                                              allowed_updates=json.dumps(['callback_query']))
+                                              allowed_updates=json.dumps(['callback_query', 'message']))
             if code == 409:   # previous job's poll still open, or another program reads this bot's updates
                 log('button listener: conflict (409), retrying in 30 s')
                 await asyncio.sleep(30); continue
@@ -662,6 +705,8 @@ async def button_listener(st, stop_at):
                 st['tg_offset'] = u['update_id'] + 1
                 if u.get('callback_query'):
                     await asyncio.to_thread(handle_click, u['callback_query'], st)
+                elif u.get('message'):
+                    await asyncio.to_thread(handle_reply, u['message'], st)
         except Exception as e:
             log('button listener', type(e).__name__)
             await asyncio.sleep(5)
