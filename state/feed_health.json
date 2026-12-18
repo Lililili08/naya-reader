@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 60,
+  "newest_age_min": 61,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 480,
+  "newest_age_min": 481,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -63,11 +63,9 @@
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
   "checked": "12-18 01:57",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 4,
-  "status": "ok",
-  "fails_in_row": 0
+  "http": 403,
+  "status": "blocked",
+  "fails_in_row": 1
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
@@ -144,21 +142,21 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-18 01:55",
+  "checked": "12-18 01:57",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 852,
+  "newest_age_min": 854,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-18 01:55",
+  "checked": "12-18 01:57",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 995,
+  "newest_age_min": 997,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -184,11 +182,11 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-18 01:55",
+  "checked": "12-18 01:57",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 571,
+  "newest_age_min": 574,
   "status": "ok",
   "fails_in_row": 0
  },
