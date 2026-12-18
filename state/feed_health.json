@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 372,
+  "newest_age_min": 373,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1029,
+  "newest_age_min": 1030,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 4,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 119,
+  "newest_age_min": 120,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 441,
+  "newest_age_min": 442,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 9,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 9,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -135,11 +135,11 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-18 00:08",
+  "checked": "12-18 00:09",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 58,
+  "newest_age_min": 59,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -272,7 +272,17 @@
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-18 00:08",
+  "checked": "12-18 00:09",
+  "access": "summary",
+  "http": 200,
+  "items": 50,
+  "newest_age_min": 7,
+  "status": "ok",
+  "fails_in_row": 0
+ },
+ "Daily Mail": {
+  "url": "https://www.dailymail.co.uk/news/index.rss",
+  "checked": "12-18 00:09",
   "access": "summary",
   "http": 200,
   "items": 50,
@@ -280,33 +290,23 @@
   "status": "ok",
   "fails_in_row": 0
  },
- "Daily Mail": {
-  "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-18 00:08",
-  "access": "summary",
-  "http": 200,
-  "items": 50,
-  "newest_age_min": 5,
-  "status": "ok",
-  "fails_in_row": 0
- },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-18 00:08",
+  "checked": "12-18 00:09",
   "access": "summary",
   "http": 200,
   "items": 29,
-  "newest_age_min": 150,
+  "newest_age_min": 151,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-18 00:08",
+  "checked": "12-18 00:09",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  }
