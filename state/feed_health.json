@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 97,
+  "newest_age_min": 98,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 77,
+  "newest_age_min": 78,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 290,
+  "newest_age_min": 291,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 279,
+  "newest_age_min": 280,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 272,
+  "newest_age_min": 273,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 259,
+  "newest_age_min": 260,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 33,
+  "newest_age_min": 34,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -121,41 +121,45 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-17 21:02",
+  "checked": "12-17 21:07",
   "access": "headline",
   "http": 200,
-  "file": "20261218020000.gkg.csv.zip",
+  "file": "20261218021500.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 3172749,
+  "file_type": "application/zip",
   "status": "ok",
-  "items": 0,
+  "items": 55,
+  "newest_age_min": 0,
   "fails_in_row": 0
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-17 21:06",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 116,
+  "newest_age_min": 117,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-17 21:05",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 563,
+  "newest_age_min": 565,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-17 21:05",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 706,
+  "newest_age_min": 708,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -181,11 +185,11 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-17 21:05",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 282,
+  "newest_age_min": 284,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -201,11 +205,11 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-17 21:06",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1268,
+  "newest_age_min": 1269,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -260,51 +264,51 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-17 21:02",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 213,
+  "newest_age_min": 218,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-17 21:06",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 3,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail": {
   "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-17 21:06",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 140,
+  "newest_age_min": 141,
   "status": "ok",
   "fails_in_row": 0
  },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-17 21:06",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 29,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-17 21:06",
+  "checked": "12-17 21:07",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 18,
+  "newest_age_min": 19,
   "status": "ok",
   "fails_in_row": 0
  }
