@@ -18,5 +18,16 @@
  "16:11:48 hold SafaPs FAIL — The alert adds a 'عاجل' (breaking) label that the source, a follow-up piece (متابعة), does not support. The rest ",
  "16:11:50 loop done | mode ON | window True | items 556 | new alerts 0 | 40s",
  "16:12:06 collected 395 | fresh & unseen 25",
- "16:12:23 classified 0/25 | importance: "
+ "16:12:23 classified 0/25 | importance: ",
+ "16:12:25 loop done | mode ON | window True | items 395 | new alerts 0 | 30s",
+ "16:12:40 collected 616 | fresh & unseen 25",
+ "16:12:55 classified 24/25 | importance: 2,2,2,3,3,3,1,2,3,2,3,3,1,1,1,1,4,2,3,1,2,2,2,2",
+ "16:12:55 variety: region full this hour russia_ukraine ukrpravda_news",
+ "16:13:08 SENT farsna | 🔴 عاجل | الجيش الإيراني: ناقلة نفط مخالفة تصطدم بلغم بحري شرق مضيق هرمز",
+ "16:13:09 SENT SafaPs | 🔴 عاجل | أنباء عن إطلاق آليات إسرائيلية النار تجاه خيام نازحين جنوبي خان يونس",
+ "16:13:09 hold ynetalerts FAIL — 'ورُصدت إصابات في صفوفهم' reads 'פגיעות' as casualties among the suspects. The source says only 'hits' were ident",
+ "16:13:09 SENT KyivIndependent_official | 🔴 عاجل | أنباء عن هجوم أوكراني على مصفاة إيلسكي النفطية جنوبي روسيا",
+ "16:13:10 SENT ukrinform_news | 🔴 عاجل | مراسلون يبلغون عن وقوع انفجارات في دنيبرو وزابوريجيا",
+ "16:13:12 SENT ukrpravda_news | 🔴 عاجل | أنباء عن إصابة 4 أشخاص بينهم طفل في ضربة روسية على مبانٍ سكنية بجيتومير",
+ "16:13:12 hold Guardian World FAIL — The alert states the two navy employees 'led' the scheme as fact, though the source says 'allegedly'. It also dro"
 ]
