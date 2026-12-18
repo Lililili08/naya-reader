@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 416,
+  "newest_age_min": 417,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1073,
+  "newest_age_min": 1074,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 48,
+  "newest_age_min": 49,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 163,
+  "newest_age_min": 164,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,27 +115,30 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 4,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-18 00:48",
+  "checked": "12-18 00:53",
   "access": "headline",
   "http": 200,
-  "file": "20261218054500.gkg.csv.zip",
-  "status": "ok",
-  "items": 0,
-  "fails_in_row": 0
+  "file": "20261218060000.gkg.csv.zip",
+  "file_http": 404,
+  "file_bytes": 0,
+  "file_type": "text/html",
+  "status": "broken",
+  "head": "",
+  "fails_in_row": 1
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-18 00:52",
+  "checked": "12-18 00:53",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 102,
+  "newest_age_min": 103,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -260,51 +263,51 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-18 00:48",
+  "checked": "12-18 00:53",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 438,
+  "newest_age_min": 444,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-18 00:52",
+  "checked": "12-18 00:53",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 13,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail": {
   "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-18 00:52",
+  "checked": "12-18 00:53",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-18 00:52",
+  "checked": "12-18 00:53",
   "access": "summary",
   "http": 200,
   "items": 29,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-18 00:52",
+  "checked": "12-18 00:53",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 51,
+  "newest_age_min": 53,
   "status": "ok",
   "fails_in_row": 0
  }
