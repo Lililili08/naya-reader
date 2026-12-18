@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 39,
+  "newest_age_min": 40,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -33,7 +33,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 21,
+  "newest_age_min": 22,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -53,7 +53,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -83,7 +83,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -119,17 +119,16 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-18 11:01",
+  "checked": "12-18 11:06",
   "access": "headline",
   "http": 200,
-  "file": "20261218160000.gkg.csv.zip",
-  "file_http": 200,
-  "file_bytes": 5935019,
-  "file_type": "application/zip",
-  "status": "ok",
-  "items": 60,
-  "newest_age_min": 0,
-  "fails_in_row": 0
+  "file": "20261218161500.gkg.csv.zip",
+  "file_http": 404,
+  "file_bytes": 0,
+  "file_type": "text/html",
+  "status": "broken",
+  "head": "",
+  "fails_in_row": 1
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
