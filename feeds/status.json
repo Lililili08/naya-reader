@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:38:00.812837+00:00",
+ "updated": "2026-12-19T00:38:09.152113+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -36,6 +36,11 @@
    "title": "חדשות קאן",
    "items": 0
   },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 2
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -45,11 +50,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 2
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -61,11 +61,6 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
@@ -76,9 +71,9 @@
    "title": "ТАСС",
    "items": 6
   },
-  "UkraineNow": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Ukraine NOW",
+   "title": "Укрінформ | Новини України",
    "items": 6
   },
   "rian_ru": {
@@ -86,14 +81,14 @@
    "title": "РИА Новости",
    "items": 6
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
-   "items": 6
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
    "items": 6
   },
   "tass_world": {
@@ -101,15 +96,20 @@
    "title": "ТАСС / Мир",
    "items": 6
   },
-  "IsraelMFA": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
+   "title": "MoD Russia",
+   "items": 6
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 2
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -141,14 +141,14 @@
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
+   "items": 6
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6
   },
   "financialjuice": {
