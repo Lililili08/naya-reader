@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 64,
+  "newest_age_min": 65,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 105,
+  "newest_age_min": 106,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 504,
+  "newest_age_min": 505,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 36,
+  "newest_age_min": 37,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1356,
+  "newest_age_min": 1357,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 73,
+  "newest_age_min": 74,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 222,
+  "newest_age_min": 223,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -121,12 +121,16 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-19 05:31",
+  "checked": "12-19 05:36",
   "access": "headline",
   "http": 200,
-  "file": "20261219103000.gkg.csv.zip",
+  "file": "20261219104500.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 2307907,
+  "file_type": "application/zip",
   "status": "ok",
-  "items": 0,
+  "items": 30,
+  "newest_age_min": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -161,21 +165,21 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-19 05:33",
+  "checked": "12-19 05:36",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 147,
+  "newest_age_min": 151,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-19 05:33",
+  "checked": "12-19 05:36",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 724,
+  "newest_age_min": 727,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -211,41 +215,41 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-19 05:33",
+  "checked": "12-19 05:36",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1419,
+  "newest_age_min": 1422,
   "status": "ok",
   "fails_in_row": 0
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-19 05:33",
+  "checked": "12-19 05:36",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 70,
+  "newest_age_min": 73,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-19 05:33",
+  "checked": "12-19 05:36",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1232,
+  "newest_age_min": 1235,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-19 05:33",
+  "checked": "12-19 05:36",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1034,
+  "newest_age_min": 1037,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -260,11 +264,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-19 05:31",
+  "checked": "12-19 05:36",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 721,
+  "newest_age_min": 727,
   "status": "ok",
   "fails_in_row": 0
  },
