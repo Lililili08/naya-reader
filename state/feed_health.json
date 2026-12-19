@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 140,
+  "newest_age_min": 141,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 81,
+  "newest_age_min": 82,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 112,
+  "newest_age_min": 113,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1432,
+  "newest_age_min": 1433,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 15,
+  "newest_age_min": 16,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 42,
+  "newest_age_min": 43,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 38,
+  "newest_age_min": 39,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1080,
+  "newest_age_min": 1081,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,18 +115,22 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 51,
+  "newest_age_min": 52,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-19 06:47",
+  "checked": "12-19 06:52",
   "access": "headline",
   "http": 200,
-  "file": "20261219114500.gkg.csv.zip",
+  "file": "20261219120000.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 3112854,
+  "file_type": "application/zip",
   "status": "ok",
-  "items": 0,
+  "items": 52,
+  "newest_age_min": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -141,21 +145,21 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-19 06:50",
+  "checked": "12-19 06:52",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1215,
+  "newest_age_min": 1218,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-19 06:50",
+  "checked": "12-19 06:52",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1220,
+  "newest_age_min": 1223,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -181,21 +185,21 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-19 06:50",
+  "checked": "12-19 06:52",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 943,
+  "newest_age_min": 945,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-19 06:50",
+  "checked": "12-19 06:52",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1235,
+  "newest_age_min": 1237,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -260,11 +264,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-19 06:47",
+  "checked": "12-19 06:52",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 797,
+  "newest_age_min": 803,
   "status": "ok",
   "fails_in_row": 0
  },
