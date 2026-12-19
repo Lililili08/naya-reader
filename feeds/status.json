@@ -1,19 +1,9 @@
 {
- "updated": "2026-12-19T08:57:17.243760+00:00",
+ "updated": "2026-12-19T08:57:38.161567+00:00",
  "channels": {
-  "idfarabic": {
+  "ynetalerts": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "ynet חדשות",
    "items": 6
   },
   "N12LIVE": {
@@ -21,14 +11,24 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
-  "i24news_AR": {
+  "lebanondebate": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
+   "title": "ليبانون ديبايت",
+   "items": 6
   },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
+   "items": 0
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0
   },
   "kann_news": {
@@ -36,10 +36,10 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "ynetalerts": {
+  "idfarabic": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
+   "title": "IDFArabic",
+   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -51,15 +51,15 @@
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 5
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 5
   },
   "GeneralStaffZSU": {
    "ok": true,
@@ -111,11 +111,6 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -125,6 +120,11 @@
    "ok": true,
    "title": "Українська правда",
    "items": 1
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
   },
   "RTErdogan": {
    "ok": true,
@@ -146,14 +146,14 @@
    "title": "NNALeb",
    "items": 6
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
+   "items": 6
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6
   }
  }
