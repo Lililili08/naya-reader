@@ -1,8 +1,4 @@
 [
- "22:54:47 hold SafaPs FAIL — Adds an 'عاجل' (urgent) label not in the source, which is a follow-up ('متابعة'). Also drops the 'وسط الضفة الغرب",
- "22:54:49 loop done | mode ON | window True | items 767 | new alerts 0 | 28s",
- "22:55:04 collected 385 | fresh & unseen 0",
- "22:55:06 loop done | mode ON | window True | items 385 | new alerts 0 | 12s",
  "22:55:34 collected 687 | fresh & unseen 0",
  "22:55:36 loop done | mode ON | window True | items 687 | new alerts 0 | 25s",
  "22:55:51 collected 385 | fresh & unseen 0",
@@ -148,5 +144,9 @@
  "23:15:04 loop done | mode ON | window True | items 707 | new alerts 0 | 25s",
  "23:15:18 collected 386 | fresh & unseen 1",
  "23:15:20 classified 1/1 | importance: 4",
- "23:15:49 SENT farsna | 🔴 عاجل | ارتفاع أسعار النفط نحو 7 دولارات في 3 أيام لتتجاوز 90 دولاراً للبرميل"
+ "23:15:49 SENT farsna | 🔴 عاجل | ارتفاع أسعار النفط نحو 7 دولارات في 3 أيام لتتجاوز 90 دولاراً للبرميل",
+ "23:15:50 loop done | mode ON | window True | items 386 | new alerts 1 | 40s",
+ "23:16:06 collected 838 | fresh & unseen 1",
+ "23:16:08 classified 1/1 | importance: 2",
+ "23:16:08 old event (first reported over 2 h ago) SafaPs israeli fire displaced tents khan younis"
 ]
