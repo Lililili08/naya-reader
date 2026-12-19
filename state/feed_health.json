@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 804,
+  "newest_age_min": 805,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 99,
+  "newest_age_min": 100,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -145,13 +145,13 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-19 10:34",
+  "checked": "12-19 10:36",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1440,
-  "status": "ok",
-  "fails_in_row": 0
+  "newest_age_min": 1442,
+  "status": "stale",
+  "fails_in_row": 1
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
@@ -165,31 +165,31 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-19 10:33",
+  "checked": "12-19 10:36",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 448,
+  "newest_age_min": 451,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-19 10:33",
+  "checked": "12-19 10:36",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1024,
+  "newest_age_min": 1027,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-19 10:34",
+  "checked": "12-19 10:36",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1167,
+  "newest_age_min": 1169,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -225,31 +225,31 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-19 10:33",
+  "checked": "12-19 10:36",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 46,
+  "newest_age_min": 49,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-19 10:33",
+  "checked": "12-19 10:36",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 83,
+  "newest_age_min": 86,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-19 10:33",
+  "checked": "12-19 10:36",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1334,
+  "newest_age_min": 1337,
   "status": "ok",
   "fails_in_row": 0
  },
