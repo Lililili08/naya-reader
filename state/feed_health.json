@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 135,
+  "newest_age_min": 136,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,22 +115,18 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 10,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-19 12:06",
+  "checked": "12-19 12:11",
   "access": "headline",
   "http": 200,
   "file": "20261219171500.gkg.csv.zip",
-  "file_http": 200,
-  "file_bytes": 3424696,
-  "file_type": "application/zip",
   "status": "ok",
-  "items": 42,
-  "newest_age_min": 0,
+  "items": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -165,21 +161,21 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-19 12:08",
+  "checked": "12-19 12:11",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 542,
+  "newest_age_min": 545,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-19 12:08",
+  "checked": "12-19 12:11",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1118,
+  "newest_age_min": 1121,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -225,21 +221,21 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-19 12:08",
+  "checked": "12-19 12:11",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 140,
+  "newest_age_min": 143,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-19 12:08",
+  "checked": "12-19 12:11",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 178,
+  "newest_age_min": 181,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -264,11 +260,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-19 12:06",
+  "checked": "12-19 12:11",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 262,
+  "newest_age_min": 267,
   "status": "ok",
   "fails_in_row": 0
  },
