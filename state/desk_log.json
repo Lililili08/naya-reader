@@ -1,10 +1,4 @@
 [
- "10:58:37 loop done | mode ON | window True | items 734 | new alerts 0 | 30s",
- "10:58:51 collected 359 | fresh & unseen 0",
- "10:58:52 loop done | mode ON | window True | items 359 | new alerts 0 | 10s",
- "10:59:08 collected 359 | fresh & unseen 1",
- "10:59:10 classified 1/1 | importance: 4",
- "10:59:30 SENT ynetalerts | 🔴 عاجل | قوات الأمن الإسرائيلية: اعتقال نحو 230 شخصاً وصفتهم بـ«الإرهابيين» في عملية واسعة",
  "10:59:32 loop done | mode ON | window True | items 359 | new alerts 1 | 34s",
  "10:59:47 collected 674 | fresh & unseen 2",
  "10:59:50 classified 2/2 | importance: 2,3",
@@ -148,5 +142,11 @@
  "11:18:19 collected 664 | fresh & unseen 2",
  "11:18:23 classified 2/2 | importance: 3,3",
  "11:18:34 SENT NY Post | 🔴 عاجل | أنباء عن حصول شركة رعاية منزلية يديرها شقيق النائبة إلهان عمر على 1.5 مليون دولار",
- "11:18:34 hold Daily Mail writer/validate"
+ "11:18:34 hold Daily Mail writer/validate",
+ "11:18:36 loop done | mode ON | window True | items 664 | new alerts 1 | 40s",
+ "11:18:51 collected 359 | fresh & unseen 3",
+ "11:18:55 classified 3/3 | importance: 2,2,3",
+ "11:18:55 variety: region full this hour israel_palestine N12LIVE",
+ "11:19:05 SENT mod_russia_en | 🔴 عاجل | وزارة الدفاع الروسية: إصابة محطة كهرباء فرعية في كريفوي روغ بمنطقة دنيبروبتروفسك ",
+ "11:19:05 hold N12LIVE writer/validate"
 ]
