@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:27:08.245920+00:00",
+ "updated": "2026-12-19T15:27:25.106030+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -9,6 +9,16 @@
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
   "i24news_AR": {
@@ -26,24 +36,9 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
-   "items": 6
-  },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
    "items": 6
   },
   "idfofficial": {
@@ -51,10 +46,10 @@
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "GeneralStaffZSU": {
+  "SafaPs": {
    "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
+   "title": "وكالة صفا",
+   "items": 6
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -70,6 +65,11 @@
    "ok": true,
    "title": "ТАСС",
    "items": 6
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "ukrinform_news": {
    "ok": true,
@@ -106,9 +106,14 @@
    "title": "Russian MFA 🇷🇺",
    "items": 1
   },
-  "WhiteHouse": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "The White House",
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
+  },
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
    "items": 6
   },
   "elysee": {
@@ -116,20 +121,15 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "IsraelMFA": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
+   "title": "The White House",
+   "items": 6
   },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 0
-  },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 6
   },
   "wamnews_ar": {
    "ok": true,
@@ -146,14 +146,14 @@
    "title": "NNALeb",
    "items": 6
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 6
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
+   "items": 6
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
    "items": 6
   }
  }
