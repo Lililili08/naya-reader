@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 133,
+  "newest_age_min": 134,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 33,
+  "newest_age_min": 34,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 26,
+  "newest_age_min": 27,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -121,16 +121,12 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-19 11:05",
+  "checked": "12-19 11:10",
   "access": "headline",
   "http": 200,
   "file": "20261219161500.gkg.csv.zip",
-  "file_http": 200,
-  "file_bytes": 3447377,
-  "file_type": "application/zip",
   "status": "ok",
-  "items": 47,
-  "newest_age_min": 0,
+  "items": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -185,11 +181,11 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-19 11:08",
+  "checked": "12-19 11:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1201,
+  "newest_age_min": 1203,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -264,11 +260,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-19 11:05",
+  "checked": "12-19 11:10",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 202,
+  "newest_age_min": 207,
   "status": "ok",
   "fails_in_row": 0
  },
