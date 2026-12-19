@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:19:35.335476+00:00",
+ "updated": "2026-12-19T20:19:54.458735+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,11 +11,6 @@
    "title": "ليبانون ديبايت",
    "items": 6
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -26,10 +21,20 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "kann_news": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "חדשות קאן",
+   "title": "المملكة",
    "items": 0
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6
   },
   "idfofficial": {
    "ok": true,
@@ -41,39 +46,34 @@
    "title": "وكالة صفا",
    "items": 6
   },
-  "ynetalerts": {
+  "kann_news": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
+   "title": "חדשות קאן",
+   "items": 0
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 2
   },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6
   },
   "rian_ru": {
@@ -101,11 +101,6 @@
    "title": "MoD Russia",
    "items": 6
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
@@ -114,6 +109,11 @@
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
   "WhiteHouse": {
@@ -146,15 +146,15 @@
    "title": "NNALeb",
    "items": 6
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 0
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 0
   }
  }
 }
