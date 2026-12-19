@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 442,
+  "newest_age_min": 443,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 17,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 48,
+  "newest_age_min": 49,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -121,15 +121,15 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-19 14:17",
+  "checked": "12-19 14:22",
   "access": "headline",
   "http": 200,
-  "file": "20261219191500.gkg.csv.zip",
+  "file": "20261219193000.gkg.csv.zip",
   "file_http": 200,
-  "file_bytes": 2756707,
+  "file_bytes": 2406993,
   "file_type": "application/zip",
   "status": "ok",
-  "items": 41,
+  "items": 39,
   "newest_age_min": 0,
   "fails_in_row": 0
  },
@@ -264,11 +264,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-19 14:17",
+  "checked": "12-19 14:22",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 393,
+  "newest_age_min": 399,
   "status": "ok",
   "fails_in_row": 0
  },
