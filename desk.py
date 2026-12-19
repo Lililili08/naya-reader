@@ -536,11 +536,18 @@ KEEP_WAW = ('وزير', 'وزار', 'وكال', 'وفد', 'وقف', 'وصول', 
 
 
 class _LeadWaw:
-    """Owner 2026-12-17: a post never begins with the conjunction و (وأفادت، ويُقال، وفي ...)."""
+    """Owner 2026-12-17: a post never begins with the conjunction و (وأفادت، ويُقال، وفي ...).
+    Owner 2026-12-19: only the CONJUNCTION is removed: words that start with و themselves (وصل، وقع، وزير) stay whole."""
+    AFTER = set('''أفاد أفادت افاد افادت قال قالت يقال تقال ذكر ذكرت أضاف أضافت اضاف اضافت أكد أكدت اكد اكدت أشار أشارت اشار اشارت
+        تابع تابعت أوضح أوضحت اوضح اوضحت كان كانت جاء جاءت في بحسب وفق وفقا نقل نقلت لفت لفتت شدد شددت أعلن أعلنت اعلن اعلنت
+        يأتي تأتي من على يقول تقول يشير تشير قد لم لا بينما فيما تم جرى أظهر أظهرت اظهر اظهرت أفادت بعد قبل خلال منذ أيضا أيضاً
+        هذا هذه ذلك تلك كما إذ اذ عن إلى الى أن ان إن تعد يعد تعتبر يعتبر يأتي أكدت أبلغ أبلغت أوردت أورد نشر نشرت بث بثت'''.split())
+
     def sub(self, _repl, text):
         t = text.lstrip()
-        plain = re.sub('[\u064B-\u0652]', '', t)
-        if len(plain) > 3 and plain[0] == 'و' and not plain.startswith(KEEP_WAW) and plain[1] not in ' و':
+        first = t.split(None, 1)[0] if t else ''
+        plain = re.sub('[\u064B-\u0652]', '', first)
+        if len(plain) > 1 and plain[0] == 'و' and plain[1:] in self.AFTER:
             return t[1:].lstrip('\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652')
         return t
 
