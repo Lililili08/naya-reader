@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 295,
+  "newest_age_min": 296,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 39,
+  "newest_age_min": 40,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 11,
-  "newest_age_min": 718,
+  "newest_age_min": 719,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 943,
+  "newest_age_min": 944,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,17 +55,19 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 33,
+  "newest_age_min": 34,
   "status": "ok",
   "fails_in_row": 0
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-18 22:23",
+  "checked": "12-18 22:43",
   "access": "summary",
-  "http": 403,
-  "status": "blocked",
-  "fails_in_row": 3
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 419,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
@@ -73,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 544,
+  "newest_age_min": 545,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -83,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 219,
+  "newest_age_min": 220,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -93,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 591,
+  "newest_age_min": 592,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -103,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 96,
+  "newest_age_min": 97,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -113,18 +115,22 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 47,
+  "newest_age_min": 48,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-18 22:39",
+  "checked": "12-18 22:43",
   "access": "headline",
   "http": 200,
   "file": "20261219034500.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 2748499,
+  "file_type": "application/zip",
   "status": "ok",
-  "items": 0,
+  "items": 31,
+  "newest_age_min": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -133,7 +139,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 240,
+  "newest_age_min": 241,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -143,7 +149,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 728,
+  "newest_age_min": 729,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -153,7 +159,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 823,
+  "newest_age_min": 824,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -163,7 +169,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 538,
+  "newest_age_min": 539,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -173,7 +179,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 313,
+  "newest_age_min": 314,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -183,7 +189,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 455,
+  "newest_age_min": 456,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -199,13 +205,13 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-18 22:23",
+  "checked": "12-18 22:43",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2063,
+  "newest_age_min": 2084,
   "status": "stale",
-  "fails_in_row": 2
+  "fails_in_row": 1
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
@@ -213,7 +219,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1008,
+  "newest_age_min": 1009,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -223,7 +229,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 621,
+  "newest_age_min": 622,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -233,7 +239,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 821,
+  "newest_age_min": 822,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -243,26 +249,26 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 683,
+  "newest_age_min": 684,
   "status": "ok",
   "fails_in_row": 0
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-18 22:23",
+  "checked": "12-18 22:43",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 3
+  "fails_in_row": 1
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-18 22:39",
+  "checked": "12-18 22:43",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 310,
+  "newest_age_min": 314,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -332,7 +338,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 122,
+  "newest_age_min": 123,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -342,7 +348,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 117,
+  "newest_age_min": 118,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -352,7 +358,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 153,
+  "newest_age_min": 154,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -362,7 +368,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  }
