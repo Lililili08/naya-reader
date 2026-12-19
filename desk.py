@@ -344,6 +344,7 @@ def classify(items, recent_keys, recent_heads=()):
         'You are the breaking-news editor of an Arabic political news service focused on the Middle East and world politics.',
         'TOP PRIORITY (owner): wars and military developments; major political/diplomatic developments; ceasefires, peace talks, sanctions; major international emergencies; urgent government announcements;',
         'and NEW important statements by: the US president/White House, presidents and prime ministers, Middle East leaders, foreign and defense ministers, Pentagon/CENTCOM, UN/Security Council, NATO, EU, military and government spokespersons. Such statements are importance 4-5 when they say something new and significant; repeated, routine or ceremonial lines are 1-2.',
+        'WEATHER (owner 2026-12-18): routine weather, forecasts, rain, snow, cold waves and air-pollution levels are 1. Only disasters count: earthquakes, hurricanes, tornadoes, deadly floods, wildfires, storms causing deaths or mass evacuations.',
         'NOT WANTED (owner 2026-12-18): sports (college and pro leagues, players, transfers, eligibility, results), celebrities, entertainment, TV/movies, lifestyle, local crime and court cases about ordinary people, product launches and company gossip: rate 1. Exception only for world-scale events (e.g. a World Cup final, an Olympics scandal involving states).',
         'USA (owner 2026-12-18): US national news counts: White House and Trump decisions, Congress votes, Supreme Court and major court rulings, federal agencies, elections, major US shootings, disasters and economy are at least 3.',
         'ALSO WANTED (owner): viral or unusual moments of world leaders that people share widely, e.g. a leader filming a tour of his summit hotel room, an awkward or striking moment at a summit, a leader\'s notable self-made video. Rate these 3 (4 if exceptionally viral). They are not ceremonial lines.',
@@ -472,7 +473,7 @@ def validate(x, ar, label):
         bad.append('too long')
     if latin_run(ar):
         bad.append('English commentary')
-    if re.search('[پچژگ]', ar) or re.search(r'شناور|سرنشين|سرنشین|پهپاد|بدون سرنش', ar):
+    if re.search('[پچژگیک]', ar) or re.search(r'شناور|سرنشين|سرنشین|پهپاد|بدون سرنش|هواشناس|بارش|برف|می‌|نمی|است\b|هستند|گزارش', ar):
         bad.append('untranslated Persian word')
     src = source_numbers(x['title'] + ' ' + x['text'])
     bad += ['number not in source: ' + n for n in numbers(ar) if n not in src]
