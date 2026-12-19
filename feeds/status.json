@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-19T14:03:46.321558+00:00",
+ "updated": "2026-12-19T14:04:02.409579+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -15,6 +10,16 @@
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
   },
   "farsna": {
    "ok": true,
@@ -26,9 +31,14 @@
    "title": "المملكة",
    "items": 0
   },
-  "N12LIVE": {
+  "kann_news": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "חדשות קאן",
+   "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6
   },
   "SafaPs": {
@@ -36,25 +46,10 @@
    "title": "وكالة صفا",
    "items": 6
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
-  },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 6
   },
   "GeneralStaffZSU": {
    "ok": true,
@@ -64,6 +59,11 @@
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
+   "items": 6
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 6
   },
   "ukrinform_news": {
@@ -86,11 +86,6 @@
    "title": "Ukraine NOW",
    "items": 6
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 5
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -101,30 +96,35 @@
    "title": "MoD Russia",
    "items": 6
   },
-  "MFARussia": {
+  "mod_russia": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 1
+   "title": "Минобороны России",
+   "items": 5
   },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 1
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6
-  },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 5
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6
   },
   "RTErdogan": {
    "ok": true,
