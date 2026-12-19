@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-19T02:47:36.177313+00:00",
+ "updated": "2026-12-19T02:47:53.112410+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -11,19 +16,14 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 5
   },
-  "N12LIVE": {
+  "ynetalerts": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "ynet חדשות",
    "items": 6
   },
   "AlMamlakaTV": {
@@ -31,15 +31,10 @@
    "title": "المملكة",
    "items": 0
   },
-  "ynetalerts": {
+  "N12LIVE": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 2
   },
   "SafaPs": {
    "ok": true,
@@ -51,25 +46,25 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "KyivIndependent_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6
+   "title": "Israel Defense Forces",
+   "items": 2
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 5
   },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6
+  },
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
    "items": 5
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
-   "items": 6
   },
   "ukrinform_news": {
    "ok": true,
@@ -81,9 +76,9 @@
    "title": "ТАСС",
    "items": 6
   },
-  "mod_russia": {
+  "rian_ru": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "РИА Новости",
    "items": 6
   },
   "tass_world": {
@@ -96,35 +91,40 @@
    "title": "Ukraine NOW",
    "items": 6
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 6
+  },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 6
-  },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 1
   },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "elysee": {
+  "MFARussia": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
+   "title": "Russian MFA 🇷🇺",
+   "items": 1
+  },
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 3
   },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 6
   },
-  "ukrpravda_news": {
+  "elysee": {
    "ok": true,
-   "title": "Українська правда",
-   "items": 3
+   "title": "Élysée – Présidence de la République",
+   "items": 0
   },
   "RTErdogan": {
    "ok": true,
