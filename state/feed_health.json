@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 88,
+  "newest_age_min": 89,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 244,
+  "newest_age_min": 245,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1096,
+  "newest_age_min": 1097,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 76,
+  "newest_age_min": 77,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +115,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 16,
+  "newest_age_min": 17,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -131,11 +131,11 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 393,
+  "newest_age_min": 394,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -270,37 +270,57 @@
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 6,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail": {
   "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 4,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 22,
-  "newest_age_min": 62,
+  "newest_age_min": 63,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
+  "access": "summary",
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 108,
+  "status": "ok",
+  "fails_in_row": 0
+ },
+ "Fox News": {
+  "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+  "checked": "12-19 01:16",
+  "access": "summary",
+  "http": 200,
+  "items": 25,
+  "newest_age_min": 81,
+  "status": "ok",
+  "fails_in_row": 0
+ },
+ "CBS News": {
+  "url": "https://www.cbsnews.com/latest/rss/main",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -308,63 +328,43 @@
   "status": "ok",
   "fails_in_row": 0
  },
- "Fox News": {
-  "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
-  "checked": "12-19 01:15",
-  "access": "summary",
-  "http": 200,
-  "items": 25,
-  "newest_age_min": 79,
-  "status": "ok",
-  "fails_in_row": 0
- },
- "CBS News": {
-  "url": "https://www.cbsnews.com/latest/rss/main",
-  "checked": "12-19 01:15",
-  "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 106,
-  "status": "ok",
-  "fails_in_row": 0
- },
  "ABC News": {
   "url": "https://abcnews.go.com/abcnews/topstories",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 84,
+  "newest_age_min": 85,
   "status": "ok",
   "fails_in_row": 0
  },
  "The Hill": {
   "url": "https://thehill.com/news/feed/",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 111,
+  "newest_age_min": 112,
   "status": "ok",
   "fails_in_row": 0
  },
  "NBC News": {
   "url": "https://feeds.nbcnews.com/nbcnews/public/news",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 64,
+  "newest_age_min": 65,
   "status": "ok",
   "fails_in_row": 0
  },
  "NY Post": {
   "url": "https://nypost.com/news/feed/",
-  "checked": "12-19 01:15",
+  "checked": "12-19 01:16",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 72,
+  "newest_age_min": 73,
   "status": "ok",
   "fails_in_row": 0
  }
