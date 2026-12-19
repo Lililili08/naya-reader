@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-19T13:53:39.877619+00:00",
+ "updated": "2026-12-19T13:53:57.044582+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -31,10 +31,10 @@
    "title": "خبرگزاری فارس",
    "items": 6
   },
-  "SafaPs": {
+  "kann_news": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6
+   "title": "חדשות קאן",
+   "items": 0
   },
   "ynetalerts": {
    "ok": true,
@@ -46,14 +46,9 @@
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "kann_news": {
+  "SafaPs": {
    "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "وكالة صفا",
    "items": 6
   },
   "V_Zelenskiy_official": {
@@ -61,15 +56,20 @@
    "title": "Zelenskiy / Official",
    "items": 6
   },
-  "GeneralStaffZSU": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 4
+   "title": "The Kyiv Independent",
+   "items": 6
   },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 6
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 4
   },
   "tass_agency": {
    "ok": true,
@@ -81,25 +81,25 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 6
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 6
   },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 5
-  },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 6
   },
   "MFARussia": {
    "ok": true,
@@ -116,6 +116,11 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6
+  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
@@ -125,11 +130,6 @@
    "ok": true,
    "title": "Українська правда",
    "items": 5
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6
   },
   "wamnews_ar": {
    "ok": true,
