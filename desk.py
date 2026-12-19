@@ -667,12 +667,17 @@ def handle_reply(msg, st):
     """The owner's corrected text for the post being edited."""
     owner = os.environ['TELEGRAM_CHAT_ID'].strip()
     ed = st.get('editing')
+    log('owner message', 'editing ' + str((ed or {}).get('mid')), 'reply_to ' + str((msg.get('reply_to_message') or {}).get('message_id')),
+        'from_owner' if str((msg.get('from') or {}).get('id')) == owner else 'other')
+    if not ed and str((msg.get('from') or {}).get('id')) == owner and (msg.get('text') or '').strip():
+        bot_api('sendMessage', chat_id=str(msg['chat']['id']), text='To change a post, tap ✏️ Edit under it first, then send the new text.')
+        return
     if not ed or str((msg.get('from') or {}).get('id')) != owner or str((msg.get('chat') or {}).get('id')) != str(ed.get('chat', owner)):
         return
     chat = str(ed.get('chat', owner))
     reply_to = (msg.get('reply_to_message') or {}).get('message_id')
-    if reply_to and ed.get('prompt') and reply_to != ed['prompt']:
-        return
+    if reply_to and ed.get('prompt') and reply_to not in (ed['prompt'], ed['mid']):
+        log('edit ignored: reply to another message', reply_to); return
     raw = (msg.get('text') or '').strip()
     if not raw:
         return
@@ -694,6 +699,7 @@ def handle_reply(msg, st):
     if j.get('ok'):
         log('post edited', ed['mid'], 'and channel copy' if approved and ch else '')
     else:
+        log('edit failed', ed['mid'], str(j.get('description'))[:80])
         bot_api('sendMessage', chat_id=chat, text='Edit failed: ' + str(j.get('description'))[:150])
     st.pop('editing', None)
 
