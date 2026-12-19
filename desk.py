@@ -652,6 +652,8 @@ def handle_click(q, st):
         code, j = bot_api('sendMessage', chat_id=chat, text='✏️ Send the corrected post as a reply to this message. '
                           'The first line becomes the bold headline; **text** makes bold. Current text:\n\n' + old,
                           reply_markup=json.dumps({'force_reply': True, 'input_field_placeholder': 'Corrected post'}))
+        if (st.get('editing') or {}).get('prompt'):   # a second tap on Edit: remove the older prompt
+            bot_api('deleteMessage', chat_id=chat, message_id=st['editing']['prompt'])
         st['editing'] = {'chat': chat, 'mid': mid, 'kind': 'caption' if 'caption' in m or 'text' not in m else 'text',
                          'prompt': (j.get('result') or {}).get('message_id')}
         bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Send the corrected text')
@@ -676,8 +678,7 @@ def handle_reply(msg, st):
         return
     chat = str(ed.get('chat', owner))
     reply_to = (msg.get('reply_to_message') or {}).get('message_id')
-    if reply_to and ed.get('prompt') and reply_to not in (ed['prompt'], ed['mid']):
-        log('edit ignored: reply to another message', reply_to); return
+    # any text the owner sends while an edit is open is the new post (tapping Edit twice made two prompts)
     raw = (msg.get('text') or '').strip()
     if not raw:
         return
