@@ -411,8 +411,8 @@ WRITE_SYSTEM = '\n'.join([
     'Bold (owner 2026-12-16): in the body, mark the 1 to 3 most important facts (a key number, the main claim, a decisive name or place) with **double asterisks**, e.g. **50 ألف جندي شهرياً**. Never bold the whole body; no other markup.',
     'Never start the headline or the body with the conjunction و or ف (not "وأفادت", "وقال", "وفي"); start directly with the subject or the verb (owner 2026-12-17).',
     'Body rule (owner 2026-12-15): the body must carry the most important details that are NOT already in the headline (who said it, where, numbers, context from the source). Never restate the headline in other words. If the source has nothing more than the headline, return an EMPTY body.',
-    'Length (owner 2026-12-14): not too short, not too long. Headline 8-14 words with the core news. Body: 1 to 2 complete, grammatical Arabic sentences, about 20-40 words, giving the main context from the source (who, where, why / what led to it, key figure). Never a sentence fragment (not "التجمع احتجاجاً..." but "وجاء التجمع احتجاجاً..."). Body may be one short sentence only when the source has no more detail.',
-    'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"1-2 complete Arabic sentences, about 20-40 words, from the source only"}',
+    'Length (owner 2026-12-19, replaces 12-14): length is NOT a goal. Write as tightly as a senior wire-agency editor: sober, precise, professional Arabic news prose, no padding, no filler phrases, no repetition, no commentary. Headline 8-14 words carrying the core news. Body only as long as the facts need: one well-built sentence is usually enough, two at most, about 15-35 words; leave the body empty when the headline says it all. Never a sentence fragment.',
+    'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"0-2 tight, complete Arabic sentences from the source only (empty if the headline says it all)"}',
     'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
 
 CHECK_SYSTEM = '\n'.join([
