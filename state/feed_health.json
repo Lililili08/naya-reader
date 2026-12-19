@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 119,
+  "newest_age_min": 120,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 60,
+  "newest_age_min": 61,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 91,
+  "newest_age_min": 92,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1411,
+  "newest_age_min": 1412,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 21,
+  "newest_age_min": 22,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -73,11 +73,9 @@
   "url": "https://rss.walla.co.il/feed/1",
   "checked": "12-19 06:31",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 277,
-  "status": "ok",
-  "fails_in_row": 0
+  "http": 503,
+  "status": "broken",
+  "fails_in_row": 1
  },
  "Al Jadeed": {
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
@@ -95,7 +93,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1059,
+  "newest_age_min": 1060,
   "status": "ok",
   "fails_in_row": 0
  },
