@@ -26,7 +26,7 @@ MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 SOURCE_CAP = 6    # per source per hour, unless 5/5
-MIN_IMPORTANCE = 2   # owner 2026-12-18: more news; she picks with Approve. 2s are written by the cheaper model
+MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
 WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translation and wording (falls back to MODEL)
