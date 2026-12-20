@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 49,
+  "newest_age_min": 50,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 13,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,17 +55,17 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 30,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-20 11:22",
+  "checked": "12-20 11:32",
   "access": "summary",
   "http": 403,
   "status": "blocked",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
@@ -103,7 +103,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 64,
+  "newest_age_min": 65,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -113,13 +113,13 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-20 11:27",
+  "checked": "12-20 11:32",
   "access": "headline",
   "http": 200,
   "file": "20261220163000.gkg.csv.zip",
@@ -219,11 +219,11 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-20 11:22",
+  "checked": "12-20 11:32",
   "access": "summary",
   "http": 403,
   "status": "blocked",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
@@ -247,12 +247,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-20 11:22",
+  "checked": "12-20 11:32",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
