@@ -1,15 +1,25 @@
 {
- "updated": "2026-12-20T10:10:58.010027+00:00",
+ "updated": "2026-12-20T10:11:20.894479+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -21,25 +31,15 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
-  "i24news_AR": {
+  "ynetalerts": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
+   "title": "ynet חדשות",
+   "items": 6
   },
   "kann_news": {
    "ok": true,
    "title": "חדשות קאן",
    "items": 0
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6
   },
   "SafaPs": {
    "ok": true,
@@ -56,6 +56,11 @@
    "title": "Zelenskiy / Official",
    "items": 2
   },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
@@ -65,11 +70,6 @@
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 6
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
   },
   "tass_agency": {
    "ok": true,
@@ -81,6 +81,16 @@
    "title": "РИА Новости",
    "items": 6
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 5
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 4
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -90,16 +100,6 @@
    "ok": true,
    "title": "MoD Russia",
    "items": 6
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 5
   },
   "MFARussia": {
    "ok": true,
@@ -136,15 +136,15 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
-  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 6
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   },
   "almanarnews": {
    "ok": true,
