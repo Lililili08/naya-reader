@@ -1,166 +1,42 @@
 [
  {
-  "name": "CNA Asia",
-  "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511",
-  "robots_ok": true,
-  "http": 200,
-  "items": 10,
-  "newest_utc": "2026-12-20T22:00:00",
-  "min_age_min": 7,
-  "under_60min": 2,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Can Vietnam's new mega airport compete with Southeast Asia's aviation hubs? || Commentary: PM Anwar ends gruelling political year with a much-needed reprieve || Pakistan and India in diplomatic spat over border killing"
- },
- {
-  "name": "CNA latest",
-  "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-  "robots_ok": true,
-  "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-20T22:00:00",
-  "min_age_min": 7,
-  "under_60min": 3,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Commentary: PM Anwar ends gruelling political year with a much-needed reprieve || Can Vietnam's new mega airport compete with Southeast Asia's aviation hubs? || True blue: Turquoise jewellery that celebrates December’s birthstone"
- },
- {
-  "name": "NHK World",
-  "url": "https://www3.nhk.or.jp/nhkworld/en/news/feeds/",
-  "robots_ok": true,
-  "http": 404,
-  "items": 0,
-  "newest_utc": "",
-  "min_age_min": null,
-  "under_60min": 0,
-  "src_tags": [],
-  "sample": "<!DOCTYPE html> <html> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width\"> <meta name=\"ROBOTS\" content=\"NOINDEX, FOLLOW\"> <meta name=\"author\" content=\"NHK (Japan Broadcasting Corporation)\"> <meta name=\"format-detection\" content=\"telephone=no\"> <meta name=\"description\" content=\"Error: 404 Not Found\"> <title>Error: 404 Not Found - NHK WORLD</title> <link rel=\"shortcut icon\" href=\"/nhkworld/common/site_images/nw_webapp.ico\" type=\"image/vnd.microsoft.icon\"> <link rel=\"apple-touch-icon-precomposed\" sizes=\"152x152\" href=\"/nhkworld/common/site_images/nw_webapp_152x152.png\"> <link rel=\"stylesheet\" href=\"/nhkworld/common/assets/parts/css/global.css\"> <link rel=\"stylesheet\" href=\"/nhkworld/common/css/404.css\"> <script> var nw_404 = true; </script> <script src=\"/nhkworld/common/js/common.js\"></script> </head> <body> <div id=\"nw-global-header\"></div> <div class=\"white-row\"> <div class=\"main-row\"> <h1 id=\"error-head\">Error: 404 Not Found</h1> <p id=\"error-text\">The page you are looking for may have been moved or expired.</p> </div> </div> <div id=\"js-content\"></div> <div id=\"js-bottom-info\" class=\"js-bottom-info\"></div> <div id=\"nw-global-footer\"></div> <script src=\"/nhkworld/assets/javascripts/api-sdk.js\"></script> <script src=\"/nhkworld/common/assets/parts/js/global.js\" charset=\"utf-8\"></script> <script src=\"/nhkworld/common/js/404.js\" charset=\"utf-8\"></script> <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\"> <defs> <filter id=\"squiggly-0\"> <feTurbulence baseFrequency=\"0.02\" numOctaves=\"3\" result=\"noise\" seed=\"0\" /> <feDisplacementMap id=\"displacement\" in=\"SourceGraphic\" in2=\"noise\" scale=\"6\" /> </filter> <filter id=\"squiggly-1\"> <feTurbulence baseFrequency=\"0.02\" numOctaves=\"3\" result=\"noise\" seed=\"1\" /> <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale=\"8\" /> </filter> <filter id=\"squiggly-2\"> <feTurbulence baseFrequency=\"0.02\" numOctaves=\"3\" result=\"noise\" seed=\"2\" /> <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale=\"6\" /> </filter> <filter id=\"squiggly-3\"> <feTurbulence baseFrequency=\"0.02\" numOctaves=\"3\" result=\"noise\" seed=\"3\" /> <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale=\"8\" /> </filter> <filter id=\"squiggly-4\"> <feTurbulence baseFrequency=\"0.02\" numOctaves=\"3\" result=\"noise\" seed=\"4\" /> <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale=\"6\" /> </filter> </defs> </svg> </body> </html>"
- },
- {
-  "name": "Times of India world",
-  "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
-  "robots_ok": true,
-  "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-20T13:15:42",
-  "min_age_min": 40,
-  "under_60min": 2,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Washington man buys used truck, dealer called burn smell 'nothing to worry about; engine f || Canadian man continued working in family's concrete business despite injuries; court award || A Colorado mother lost her son in a car crash 26 years ago; his old high school varsity ja"
- },
- {
-  "name": "Dawn Pakistan",
-  "url": "https://www.dawn.com/feeds/home",
+  "name": "CNN world RSS",
+  "url": "http://rss.cnn.com/rss/edition_world.rss",
   "robots_ok": true,
   "http": 200,
   "items": 29,
-  "newest_utc": "2026-12-20T13:31:00",
-  "min_age_min": 163,
+  "newest_utc": "2023-04-14T20:00:28",
+  "min_age_min": 1713341,
   "under_60min": 0,
   "src_tags": [
    ""
   ],
-  "sample": "PM Shehbaz to embark on 2-day Oman visit on Monday || 4 Pakistanis killed, 2 injured in attack in Iran's Sistan-Baluchestan: FO || India women's cricket team refuses U-19 Asia Cup trophy from ACC chief Naqvi"
+  "sample": "Markets digest bank earnings after recent turmoil || Still haven't filed your taxes? Here's what you need to know || Retail spending fell in March as consumers pull back"
  },
  {
-  "name": "Japan Times",
-  "url": "https://www.japantimes.co.jp/feed/",
+  "name": "CNN top RSS",
+  "url": "http://rss.cnn.com/rss/cnn_topstories.rss",
   "robots_ok": true,
   "http": 200,
-  "items": 30,
-  "newest_utc": "2026-12-20T22:00:00",
-  "min_age_min": 7,
-  "under_60min": 1,
+  "items": 69,
+  "newest_utc": "2023-04-19T12:44:51",
+  "min_age_min": 1913736,
+  "under_60min": 0,
   "src_tags": [
    ""
   ],
-  "sample": "A different kind of Christmas classic for the holidays || Japan needs a stronger voice in a fractured world || Japan, China, South Korea agree to enhance climate cooperation"
+  "sample": "Some on-air claims about Dominion Voting Systems were false, Fox News acknowledges in stat || Dominion still has pending lawsuits against election deniers such as Rudy Giuliani and Sid || Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory"
  },
  {
-  "name": "Korea Herald",
-  "url": "https://www.koreaherald.com/common/rss_xml.php?ct=102",
-  "robots_ok": true,
+  "name": "CNN lite",
+  "url": "https://lite.cnn.com/",
+  "robots_ok": false,
   "http": 200,
   "items": 0,
   "newest_utc": "",
   "min_age_min": null,
   "under_60min": 0,
   "src_tags": [],
-  "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <meta name=\"robots\" content=\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\"> <meta name=\"googlebot\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\"> <meta name=\"googlebot-news\" content=\"index, follow\"> <meta name=\"google-site-verification\" content=\"peEDCWs3u4Au2Qols-Xh12nPLu-tS8vmQwpaqsjxbMY\" /> <meta name=\"google-site-verification\" content=\"NcNUdZk8ge8s8ORcK_LSzo1mp2oVbuAwvVBqMBIRSBg\" /> <title>The Korea Herald</title> <link rel=\"canonical\" href=\"https://www.koreaherald.com/\" /> <link rel=\"alternate\" media=\"only screen and (max-width: 640px)\" href=\"https://m.koreaherald.com/\" /> <link rel=\"alternate\" media=\"handheld\" href=\"https://m.koreaherald.com/\" /> <link rel=\"alternate\" type=\"application/rss+xml\" href=\"https://www.koreaherald.com/rss/newsAll\" /> <meta name=\"resource-type\" content=\"article\" /> <meta name=\"author\" content=\"The Korea Herald\" /> <meta name=\"writer\" content=\"The Korea Herald\" /> <meta name=\"keywords\" content=\"The Korea Herald, Korean news, koreaHerald, South Korea news, South Korea news in english, Asia News, K-POP, KPOP, 코리아헤럴드,더코리아헤럴드,코리아 헤럴드\" /> <meta name=\"title\" content=\"The korea Herald\" /> <meta name=\"description\" content=\"The Korea Herald is South Korea’s largest English-language daily and the country’s sole member of the Asia News Network (ANN). \" /> <meta name=\"news_keywords\" content=\"The Korea Herald, Korean news, koreaHerald, South Korea news, South Korea news in english, Asia News, K-POP, KPOP, 코리아헤럴드,더코리아헤럴드,코리아 헤럴드\" /> <meta property=\"og:type\" content=\"website\" /> <meta property=\"og:site_name\" content=\"The Korea Herald\" /> <meta property=\"og:title\" content=\"The korea Herald\" /> <meta property=\"og:description\" content=\"The Korea Herald is South Korea’s largest English-language daily and the country’s sole member of the Asia News Network (ANN).\" /> <meta property=\"og:image\" content=\"https://static.heraldcorp.com/wbazic/kh/www/image/sns.png\" /> <meta property=\"og:url\" content=\"https://www.koreaherald.com/\" /> <meta name=\"twitter:card\" content=\"summary_large_image\" /> <meta name=\"twitter:site\" content=\"@TheKoreaHerald\" /> <meta name=\"twitter:title\" content=\"The korea Herald\" /> <meta name=\"twitter:description\" content=\"The Korea Herald is South Korea’s largest English-language daily and the country’s sole member of the Asia News Network (ANN).\" /> <meta name=\"twitter:image\" content=\"https://static.heraldcorp.com/wbazic/kh/www/image/sns.png\" /> <meta name=\"twitter:creator\" content=\"@TheKoreaHerald\" /> <link rel=\"icon\" href=\"https://static.heraldcorp.com/wbazic/kh/www/image/favicon.ico\"> <link rel=\"apple-touch-icon\" href=\"https://static.heraldcorp.com/wbazic/kh/www/image/m_touch_icon180.png\" /> <link rel=\"shortcut icon\" href=\"https://stat"
- },
- {
-  "name": "MercoPress",
-  "url": "https://en.mercopress.com/rss/",
-  "robots_ok": true,
-  "http": 200,
-  "items": 10,
-  "newest_utc": "2026-12-20T12:44:00",
-  "min_age_min": 564,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "HMS Bulwark joins the Brazilian Navy as NDM Oiapoque || Release of new Epstein files faces long legal battle despite veto override || Ancap races against clock to save Uruguay's 2027 hydrocarbon exploration"
- },
- {
-  "name": "Buenos Aires Times",
-  "url": "https://www.batimes.com.ar/feed",
-  "robots_ok": true,
-  "http": 200,
-  "items": 100,
-  "newest_utc": "2026-12-20T16:49:14",
-  "min_age_min": 319,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Was Diego Maradona killed by negligent doctors? Court set to rule || Carmignac eyes adding to Argentina bond bet that paid off big || City Mayor Jorge Macri eyes Milei deal and sets re-election bid in motion"
- },
- {
-  "name": "Al-Monitor",
-  "url": "https://www.al-monitor.com/rss",
-  "robots_ok": true,
-  "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-20T16:30:22",
-  "min_age_min": 337,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "French FM urges Israel to withdraw troops from Lebanon, slams settlement expansion || Iraqi, Kurdish authorities strike international borders deal after tensions || One killed after Hezbollah stages largest anti-government rally yet in Beirut"
- },
- {
-  "name": "Middle East Eye",
-  "url": "https://www.middleeasteye.net/rss",
-  "robots_ok": true,
-  "http": 200,
-  "items": 20,
-  "newest_utc": "2026-12-20T20:53:24",
-  "min_age_min": 74,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "France talks friendship and sanctions relief as Israel continues killing Palestinians in G || New Israeli government pushes for mandatory three-year military service amid shortage of s || Italy investigating whether Israeli scrap metal shipments came from Gaza"
- },
- {
-  "name": "The National UAE",
-  "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
-  "robots_ok": true,
-  "http": 200,
-  "items": 77,
-  "newest_utc": "2026-12-20T18:29:51",
-  "min_age_min": 218,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Hecklers shout 'end the war' as JD Vance speaks at conservative conference || Iran examines assassination claims after car explosion near Tehran || US invasion of Cuba would be 'massive violation' of international law, UN ambassador says"
+  "sample": " <!DOCTYPE html> <html lang=\"en\" data-layout-uri=\"cms.cnn.com/_layouts/layout-homepage/instances/cnnlite-v1@published\" data-site=\"cnn\"> <head> <link rel=\"preload\" href=\"/fonts/cnn/cnn_sans_display-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <link rel=\"preload\" href=\"/fonts/cnn/cnn_sans_display-medium-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <link rel=\"preload\" href=\"/fonts/cnn/cnn_sans_display-bold-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <link rel=\"preload\" href=\"/fonts/cnn/noto_serif_display-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"><style>:root{--primitive-color-brand-primary:#c00;--primitive-color-brand-secondary:#ff3f3f;--primitive-color-brand-tertiary:#a4001e;--primitive-color-brand-business:#66c9af;--primitive-color-brand-politics:#3061f3;--primitive-color-brand-travel:#f06c00;--primitive-color-brand-underscored:#6a29d5;--primitive-color-neutral-800:#0c0c0c;--primitive-color-neutral-700:#262626;--primitive-color-neutral-600:#404040;--primitive-color-neutral-500:#6e6e6e;--primitive-color-neutral-400:#b1b1b1;--primitive-color-neutral-300:#e6e6e6;--primitive-color-neutral-200:#f8f8f8;--primitive-color-neutral-100:#fff;--primitive-color-red-800:#450000;--primitive-color-red-700:#720000;--primitive-color-red-600:#a20000;--primitive-color-red-500:#d50000;--primitive-color-red-400:#ff3f3f;--primitive-color-red-300:#ff7979;--primitive-color-red-200:#faa;--primitive-color-red-100:#ffd5d5;--primitive-color-orange-800:#401a00;--primitive-color-orange-700:#612b00;--primitive-color-orange-600:#984700;--primitive-color-orange-500:#cd6200;--primitive-color-orange-400:#ff7c00;--primitive-color-orange-300:#ff9360;--primitive-color-orange-200:#ffb9a1;--primitive-color-orange-100:#ffdbd0;--primitive-color-yellow-800:#463100;--primitive-color-yellow-700:#6c4e00;--primitive-color-yellow-600:#9a7100;--primitive-color-yellow-500:#c99400;--primitive-color-yellow-400:#f0b100;--primitive-color-yellow-300:#ffc248;--primitive-color-yellow-200:#ffd088;--primitive-color-yellow-100:#ffe4c3;--primitive-color-green-800:#0b2f1d;--primitive-color-green-700:#1b5437;--primitive-color-green-600:#2b7a53;--primitive-color-green-500:#3da672;--primitive-color-green-400:#4bc88a;--primitive-color-green-300:#58e59e;--primitive-color-green-200:#97fbc3;--primitive-color-green-100:#c9fddd;--primitive-color-blue-800:#041443;--primitive-color-blue-700:#0c266e;--primitive-color-blue-600:#173da4;--primitive-color-blue-500:#2152d5;--primitive-color-blue-400:#3061f2;--primitive-color-blue-300:#7b8ff7;--primitive-color-blue-200:#aeb8fa;--primitive-color-blue-100:#d7dbfc;--primitive-color-teal-800:#0a2927;--primitive-color-teal-700:#164541;--primitive-color-teal-600:#346a66;--primitive-color-teal-500:#4d9791;--primitive-color-teal-400:#60b9b1;--primitive-color-teal-300:#73dcd3;--primitive-color-teal-200:#92f8f0;--primitive-color-teal-100:#c6fbf6;--primitive-color-purple-800:#2d1444;--primitive-color-purple-700"
  }
 ]
