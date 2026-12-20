@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T23:40:53.754308+00:00",
+ "updated": "2026-12-20T23:41:01.532740+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -16,15 +16,20 @@
    "title": "المملكة",
    "items": 0
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "farsna": {
+  "kann_news": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5
+   "title": "חדשות קאן",
+   "items": 0
   },
   "N12LIVE": {
    "ok": true,
@@ -36,20 +41,20 @@
    "title": "وكالة صفا",
    "items": 6
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "kann_news": {
+  "farsna": {
    "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
+   "title": "خبرگزاری فارس",
+   "items": 5
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 5
   },
   "rian_ru": {
    "ok": true,
@@ -66,9 +71,14 @@
    "title": "ТАСС",
    "items": 3
   },
-  "V_Zelenskiy_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Zelenskiy / Official",
+   "title": "Укрінформ | Новини України",
+   "items": 5
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
   "tass_world": {
@@ -76,35 +86,30 @@
    "title": "ТАСС / Мир",
    "items": 3
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 6
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 5
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 6
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6
-  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 1
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -116,46 +121,41 @@
    "title": "Українська правда",
    "items": 2
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "almanarnews": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "KAN_news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 6
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2
+  },
   "kannews": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "KAN_news": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
@@ -167,23 +167,23 @@
    "ok": false,
    "error": "UsernameInvalidError"
   },
-  "kan11news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 0
   },
-  "now14": {
-   "ok": true,
-   "title": "Cam show මිනූ කෝෂිලා😝",
-   "items": 0
+  "kan11news": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "arutzsheva": {
    "ok": true,
    "title": "ערוץ 7",
+   "items": 0
+  },
+  "now14": {
+   "ok": true,
+   "title": "Cam show මිනූ කෝෂිලා😝",
    "items": 0
   },
   "Now14Israel": {
