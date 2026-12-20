@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 857,
+  "newest_age_min": 858,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 8,
-  "newest_age_min": 28,
+  "newest_age_min": 29,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1348,
+  "newest_age_min": 1349,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -73,7 +73,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -93,7 +93,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -103,7 +103,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 327,
+  "newest_age_min": 328,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -119,16 +119,12 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-20 05:23",
+  "checked": "12-20 05:28",
   "access": "headline",
   "http": 200,
   "file": "20261220103000.gkg.csv.zip",
-  "file_http": 200,
-  "file_bytes": 2148393,
-  "file_type": "application/zip",
   "status": "ok",
-  "items": 28,
-  "newest_age_min": 0,
+  "items": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -262,11 +258,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-20 05:23",
+  "checked": "12-20 05:28",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1299,
+  "newest_age_min": 1305,
   "status": "ok",
   "fails_in_row": 0
  },
