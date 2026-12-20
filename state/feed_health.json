@@ -3,11 +3,9 @@
   "url": "https://masa-press.net/feed/",
   "checked": "12-19 19:07",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 19,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "SSLError",
+  "fails_in_row": 1
  },
  "Jerusalem Post": {
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
@@ -95,7 +93,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 80,
+  "newest_age_min": 81,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +103,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 333,
+  "newest_age_min": 334,
   "status": "ok",
   "fails_in_row": 0
  },
