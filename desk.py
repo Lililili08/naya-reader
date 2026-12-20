@@ -137,6 +137,21 @@ async def read_telegram(client, names):
                                 'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
                 with open(f'feeds/{name}.xml', 'w', encoding='utf-8') as f:
                     f.write(rss_feed_xml(name, getattr(ent, 'title', name), got))
+                if name in SOURCE_SCAN:   # owner 2026-12-20: find the original sources a channel copies from
+                    origins = []
+                    async for m in client.iter_messages(ent, limit=60):
+                        fw = getattr(m, 'fwd_from', None)
+                        o = ''
+                        if fw:
+                            o = getattr(fw, 'from_name', '') or ''
+                            if not o and getattr(fw, 'from_id', None):
+                                try:
+                                    fe = await client.get_entity(fw.from_id)
+                                    o = '@' + (getattr(fe, 'username', '') or '') + ' ' + (getattr(fe, 'title', '') or '')
+                                except Exception:
+                                    o = 'forward (private source)'
+                        origins.append({'date': m.date.isoformat(), 'forwarded_from': o, 'text': (m.message or '')[:240]})
+                    save_json(f'feeds/{name}_origins.json', origins)
                 status[name] = {'ok': True, 'title': getattr(ent, 'title', ''), 'items': len(got)}
                 for g in got:
                     items.append({'src': name, 'kind': 'telegram', **g})
@@ -149,6 +164,7 @@ async def read_telegram(client, names):
     return items
 
 
+SOURCE_SCAN = {'taysirabdalla'}   # channels inspected only to discover their original sources
 FEED_HEALTH = {}        # source short name -> health record (saved to state/feed_health.json)
 FEED_NEXT = {}          # source short name -> earliest next fetch time
 STALE_H = 24            # a feed whose newest item is older than this is "stale"
