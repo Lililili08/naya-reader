@@ -302,20 +302,10 @@
     "financialjuice": ""
   },
   "telegram_skip": [
-    "IsraelHayomHeb",
     "IsraelMFA",
-    "KAN_news",
-    "Now14Israel",
     "UkraineNow",
-    "arutz7",
-    "arutzsheva",
     "idfarabic",
-    "israelhayom",
-    "kan11news",
-    "kann_news",
-    "kannews",
     "mod_russia",
-    "now14",
     "rian_ru",
     "tass_agency"
   ],
@@ -335,7 +325,8 @@
     "Official sites 2026-12-16": "Added German, Italian governments, EU Commission, Russian MFA site, India PIB, UK gov news (official RSS, robots allow). Refused or no feed: Elysee site (404), Ukraine presidency, Japan MOFA, India MEA (403), Jordan Petra, Israel PMO, Lebanon NNA site (Cloudflare challenge: not bypassed), Iran leader site (challenge), Saudi SPA, UAE WAM, Turkey presidency, China MFA (no RSS).",
     "Truth Social": "truthsocial.com feed is behind a Cloudflare challenge (not bypassed). trumpstruth.org archive works but lags hours (newest 347 min old on 2026-12-17), so not used; Trump's posts arrive via White House channel and fast news feeds.",
     "2026-12-17 owner": "Iran: one source only, Fars (first to report most often: 28 first posts vs Nour 20, IRNA TG 16, Mehr 11). Removed added Arab channels (owner). Lebanon: NNA (state agency), Lebanon Debate, Al Jadeed kept. Added BBC World and CNBC World for variety. Al-Manar restored by owner.",
-    "OSINT 2026-12-17": "Owner's list tested 4 h: only FinancialJuice was useful (5 first posts, 13-37 s). The others posted nothing on Telegram (they publish on X) and were removed."
+    "OSINT 2026-12-17": "Owner's list tested 4 h: only FinancialJuice was useful (5 first posts, 13-37 s). The others posted nothing on Telegram (they publish on X) and were removed.",
+    "Hebrew sources 2026-12-20": "Taysir Abdalla channel writes its own translations of Israeli Hebrew media (Channel 12, Kan, Yedioth, Walla, Maariv/Ben Caspit, Channel 7); no forwards. NAYA has N12, Ynet, Walla, Maariv. Kan, Channel 14, Arutz Sheva and Israel Hayom Telegram channels inactive (0 posts in 24 h); Kan and Arutz Sheva sites refuse automated access (403)."
   },
   "telegram_corroborate": []
 }
