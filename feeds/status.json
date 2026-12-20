@@ -1,15 +1,10 @@
 {
- "updated": "2026-12-20T23:58:29.513497+00:00",
+ "updated": "2026-12-20T23:58:59.127821+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
-  },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
   },
   "lebanondebate": {
    "ok": true,
@@ -31,6 +26,11 @@
    "title": "المملكة",
    "items": 0
   },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -51,6 +51,11 @@
    "title": "Zelenskiy / Official",
    "items": 5
   },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
@@ -59,11 +64,6 @@
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
-   "items": 5
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
   "tass_agency": {
@@ -76,9 +76,19 @@
    "title": "РИА Новости",
    "items": 4
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
+   "items": 6
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
    "items": 6
   },
   "tass_world": {
@@ -86,29 +96,14 @@
    "title": "ТАСС / Мир",
    "items": 3
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6
-  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 1
   },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 6
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
    "items": 0
   },
   "WhiteHouse": {
@@ -136,32 +131,37 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
-  },
-  "almodononline": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "almodon": {
-   "ok": false,
-   "error": "ValueError"
   },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 6
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
+  },
+  "almodon": {
+   "ok": false,
+   "error": "ValueError"
+  },
+  "almodononline": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "almodon_news": {
    "ok": false,
    "error": "ValueError"
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 0
   },
   "Almodon": {
    "ok": false,
