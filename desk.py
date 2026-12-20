@@ -362,7 +362,8 @@ def classify(items, recent_keys, recent_heads=()):
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such) or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false}]} with one entry per item.'])
+        'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: who the victims or targets were, a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false}]} with one entry per item.'])
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
@@ -385,7 +386,8 @@ def classify(items, recent_keys, recent_heads=()):
                       'speaker': str(r.get('speaker') or '').lower().strip()[:40],
                       'category': str(r.get('category') or 'other').lower().strip()[:20],
                       'region': str(r.get('region') or 'global').lower().strip()[:20],
-                      'hostile': r.get('hostile') is True}
+                      'hostile': r.get('hostile') is True,
+                      'update': r.get('update') is True}
     return out
 
 
@@ -430,6 +432,9 @@ def write(x, fix=None, model=None):
     if x.get('access') == 'headline':
         user += ('\n\nHEADLINE-ONLY SOURCE: only the headline above is available; the article was NOT read. '
                  'Write the headline only and an EMPTY body. Do not add any detail that is not in the headline.')
+    if x.get('update_of'):
+        user += ('\n\nUPDATE: we already published: «' + x['update_of'] + '». Lead the headline with what is NEW in this source '
+                 '(e.g. who the victims were, a new toll, who is blamed); do not repeat the old facts except as brief context.')
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
     j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL))
@@ -921,6 +926,14 @@ async def process(raw_items, st, labels, md, client):
             pass   # same official still talking: goes into the pending group below
         elif is_live and not any(jaccard(tt, t) >= 0.7 for t in titles):
             pass   # same official, new line: added to the existing post (repeats are dropped in append_line)
+        elif c.get('update') and c['importance'] >= 3 and c['key'] not in [k for k, *_ in [(y.get('upd_key'),) for y, d, *_ in chosen]] \
+                and sum(1 for p in st['published'] if p.get('key') == c['key'] and p['t'] > time.time() - 6 * 3600) < 4 \
+                and not any(jaccard(tt, t) >= 0.6 for t in titles):
+            # owner 2026-12-20: hot developing story, important new facts get their own post (max 3 updates in 6 h)
+            prev = [p for p in st['published'] if p.get('key') == c['key']]
+            x['upd_key'] = c['key']
+            x['update_of'] = re.sub(r'<[^>]+>', '', prev[-1]['text']).split('\n')[0][:160] if prev else ''
+            log('update allowed', x['src'], c['key'][:50])
         elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
