@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 310,
+  "newest_age_min": 311,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 85,
+  "newest_age_min": 86,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 551,
+  "newest_age_min": 552,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +45,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1042,
+  "newest_age_min": 1043,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 14,
+  "newest_age_min": 15,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 34,
+  "newest_age_min": 35,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 21,
+  "newest_age_min": 22,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -270,7 +270,17 @@
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
+  "access": "summary",
+  "http": 200,
+  "items": 50,
+  "newest_age_min": 17,
+  "status": "ok",
+  "fails_in_row": 0
+ },
+ "Daily Mail": {
+  "url": "https://www.dailymail.co.uk/news/index.rss",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 50,
@@ -278,93 +288,83 @@
   "status": "ok",
   "fails_in_row": 0
  },
- "Daily Mail": {
-  "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-20 00:21",
-  "access": "summary",
-  "http": 200,
-  "items": 50,
-  "newest_age_min": 15,
-  "status": "ok",
-  "fails_in_row": 0
- },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 23,
-  "newest_age_min": 201,
+  "newest_age_min": 202,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 863,
+  "newest_age_min": 864,
   "status": "ok",
   "fails_in_row": 0
  },
  "Fox News": {
   "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 12,
+  "newest_age_min": 13,
   "status": "ok",
   "fails_in_row": 0
  },
  "CBS News": {
   "url": "https://www.cbsnews.com/latest/rss/main",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 19,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
  "ABC News": {
   "url": "https://abcnews.go.com/abcnews/topstories",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 210,
+  "newest_age_min": 212,
   "status": "ok",
   "fails_in_row": 0
  },
  "The Hill": {
   "url": "https://thehill.com/news/feed/",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 66,
+  "newest_age_min": 67,
   "status": "ok",
   "fails_in_row": 0
  },
  "NBC News": {
   "url": "https://feeds.nbcnews.com/nbcnews/public/news",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 309,
+  "newest_age_min": 310,
   "status": "ok",
   "fails_in_row": 0
  },
  "NY Post": {
   "url": "https://nypost.com/news/feed/",
-  "checked": "12-20 00:21",
+  "checked": "12-20 00:22",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 107,
+  "newest_age_min": 108,
   "status": "ok",
   "fails_in_row": 0
  }
