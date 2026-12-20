@@ -164,7 +164,7 @@ async def read_telegram(client, names):
     return items
 
 
-SOURCE_SCAN = {'taysirabdalla'}   # channels inspected only to discover their original sources
+SOURCE_SCAN = set()   # channels inspected only to discover their original sources
 FEED_HEALTH = {}        # source short name -> health record (saved to state/feed_health.json)
 FEED_NEXT = {}          # source short name -> earliest next fetch time
 STALE_H = 24            # a feed whose newest item is older than this is "stale"
