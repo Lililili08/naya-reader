@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-20T23:44:00.037291+00:00",
+ "updated": "2026-12-20T23:44:10.117880+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -16,9 +11,9 @@
    "title": "خبرگزاری فارس",
    "items": 5
   },
-  "AlMamlakaTV": {
+  "idfarabic": {
    "ok": true,
-   "title": "المملكة",
+   "title": "IDFArabic",
    "items": 0
   },
   "i24news_AR": {
@@ -26,15 +21,15 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
   },
   "ynetalerts": {
    "ok": true,
@@ -45,6 +40,11 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "idfofficial": {
    "ok": true,
@@ -81,11 +81,6 @@
    "title": "РИА Новости",
    "items": 4
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 3
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -95,6 +90,11 @@
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 3
   },
   "mod_russia_en": {
    "ok": true,
@@ -111,20 +111,20 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "ukrpravda_news": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Українська правда",
-   "items": 2
+   "title": "The White House",
+   "items": 4
   },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "WhiteHouse": {
+  "ukrpravda_news": {
    "ok": true,
-   "title": "The White House",
-   "items": 4
+   "title": "Українська правда",
+   "items": 2
   },
   "RTErdogan": {
    "ok": true,
@@ -136,19 +136,10 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
-  },
-  "kannews": {
-   "ok": false,
-   "error": "UsernameInvalidError"
   },
   "nna_leb": {
    "ok": true,
@@ -158,6 +149,15 @@
   "KAN_news": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "kannews": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
   },
   "arutz7": {
    "ok": false,
@@ -181,6 +181,11 @@
    "title": "Cam show මිනූ කෝෂිලා😝",
    "items": 0
   },
+  "Now14Israel": {
+   "ok": true,
+   "title": "צ'אט הכתבים של ערוץ 14",
+   "items": 0
+  },
   "arutzsheva": {
    "ok": true,
    "title": "ערוץ 7",
@@ -189,11 +194,6 @@
   "IsraelHayomHeb": {
    "ok": true,
    "title": "ישראל היום",
-   "items": 0
-  },
-  "Now14Israel": {
-   "ok": true,
-   "title": "צ'אט הכתבים של ערוץ 14",
    "items": 0
   }
  }
