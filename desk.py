@@ -454,7 +454,7 @@ def write_group(items):
     x = {'src': items[0]['src'], 'date': items[0]['date'], 'title': items[0]['title'],
          'text': '\n---\n'.join(f"[{i['src']}] {i['title']}\n{i['text'][:600]}" for i in items)}
     j = parse_json(claude(WRITE_SYSTEM + '\n' + GROUP_SYSTEM_EXTRA,
-                          f'SOURCE (several posts):\n{x["text"]}', 3000))
+                          f'SOURCE (several posts):\n{x["text"]}', 3000, model=WRITER_MODEL))
     if not j or j.get('hold') or not j.get('headline'):
         return None, x
     c = lambda t: re.sub(r'[ \t]+', ' ', re.sub(r'[*_#`]', '', str(t or ''))).strip()
@@ -754,8 +754,8 @@ async def button_listener(st, stop_at):
             await asyncio.sleep(5)
 
 
-GROUP_STATEMENTS = False    # owner 2026-12-15: publish each important statement separately, immediately
-GROUP_HOLD_S = 150          # (only used if GROUP_STATEMENTS is True)
+GROUP_STATEMENTS = True     # owner 2026-12-20: one post per official's speech/press conference (replaces 12-15 'separately')
+GROUP_HOLD_S = 180          # wait up to 3 min for more lines from the same speaker
 PENDING = {}                # speaker -> {'first': ts, 'items': [...], 'imp': max importance, 'key': event key}
 PENDING_IDS = set()
 
@@ -783,7 +783,7 @@ async def flush_groups(st, labels, md, client, force=False):
             ok, note = check(x, ar)
         if not ok:
             log('hold group', sp, note[:100]); continue
-        text = to_html(ar, g['imp'])
+        text = to_html(ar, g['imp'], 'politics')
         tt = tokens(items[0]['title'])
         rec = {'t': time.time(), 'key': g['key'], 'tok': sorted(tt), 'src': items[0]['src'], 'link': items[0]['link'], 'text': text}
         if md == 'ON':
@@ -792,6 +792,7 @@ async def flush_groups(st, labels, md, client, force=False):
                 log('group not sent', sp, mid); continue
             rec['message_id'] = mid
         st['published'].append(rec)
+        st.setdefault('mix', []).append([time.time(), 'statements', items[0]['src']])
         log_published(items[0], rec)
         sent += 1
         log('SENT group' if md == 'ON' else 'DRAFT group', sp, len(items), '|', ar.split('\n')[0][:80])
