@@ -1,24 +1,34 @@
 {
- "updated": "2026-12-20T21:25:51.608303+00:00",
+ "updated": "2026-12-20T21:26:11.478617+00:00",
  "channels": {
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "i24news_AR": {
+  "lebanondebate": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
+   "title": "ليبانون ديبايت",
+   "items": 6
   },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 5
   },
-  "lebanondebate": {
+  "i24news_AR": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "i24NEWS Arabic",
+   "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6
   },
   "kann_news": {
@@ -31,16 +41,6 @@
    "title": "المملكة",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -51,11 +51,6 @@
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 5
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
@@ -64,6 +59,11 @@
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
+   "items": 5
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 5
   },
   "ukrinform_news": {
@@ -81,11 +81,6 @@
    "title": "РИА Новости",
    "items": 4
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -96,9 +91,9 @@
    "title": "Ukraine NOW",
    "items": 6
   },
-  "mod_russia_en": {
+  "mod_russia": {
    "ok": true,
-   "title": "MoD Russia",
+   "title": "Минобороны России",
    "items": 6
   },
   "IsraelMFA": {
@@ -116,10 +111,10 @@
    "title": "The White House",
    "items": 2
   },
-  "ukrpravda_news": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "Українська правда",
-   "items": 2
+   "title": "MoD Russia",
+   "items": 6
   },
   "elysee": {
    "ok": true,
@@ -131,30 +126,35 @@
    "title": "Recep Tayyip Erdoğan",
    "items": 0
   },
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 2
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
   },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 6
   },
-  "almanarnews": {
+  "petranews": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 0
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
   }
  }
 }
