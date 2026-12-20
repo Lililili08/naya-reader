@@ -1,9 +1,24 @@
 {
- "updated": "2026-12-20T08:31:17.420887+00:00",
+ "updated": "2026-12-20T08:31:32.529780+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
   "i24news_AR": {
@@ -16,29 +31,14 @@
    "title": "المملكة",
    "items": 0
   },
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ynet חדשות",
    "items": 6
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
-   "items": 6
-  },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
    "items": 6
   },
   "idfofficial": {
@@ -81,11 +81,6 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -94,6 +89,11 @@
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
+   "items": 6
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 6
   },
   "mod_russia_en": {
@@ -116,25 +116,30 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
-  "RTErdogan": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0
+   "title": "The White House",
+   "items": 5
   },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 4
   },
-  "WhiteHouse": {
+  "RTErdogan": {
    "ok": true,
-   "title": "The White House",
-   "items": 5
+   "title": "Recep Tayyip Erdoğan",
+   "items": 0
   },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 3
+  },
+  "nna_leb": {
+   "ok": true,
+   "title": "NNALeb",
+   "items": 6
   },
   "petranews": {
    "ok": true,
@@ -144,11 +149,6 @@
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
-  "nna_leb": {
-   "ok": true,
-   "title": "NNALeb",
    "items": 6
   },
   "financialjuice": {
