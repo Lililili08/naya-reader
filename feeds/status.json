@@ -1,11 +1,6 @@
 {
- "updated": "2026-12-20T03:27:11.132327+00:00",
+ "updated": "2026-12-20T03:27:41.937015+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -21,14 +16,24 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
   },
-  "N12LIVE": {
+  "ynetalerts": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "ynet חדשות",
    "items": 6
   },
   "kann_news": {
@@ -41,11 +46,6 @@
    "title": "وكالة صفا",
    "items": 6
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
@@ -56,6 +56,11 @@
    "title": "Zelenskiy / Official",
    "items": 2
   },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
@@ -65,11 +70,6 @@
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 6
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
   },
   "tass_agency": {
    "ok": true,
@@ -106,14 +106,14 @@
    "title": "Russian MFA 🇷🇺",
    "items": 1
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 5
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
    "items": 0
   },
   "ukrpravda_news": {
@@ -121,10 +121,10 @@
    "title": "Українська правда",
    "items": 4
   },
-  "elysee": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
+   "title": "The White House",
+   "items": 5
   },
   "RTErdogan": {
    "ok": true,
@@ -136,25 +136,25 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "nna_leb": {
-   "ok": true,
-   "title": "NNALeb",
-   "items": 6
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "almanarnews": {
+  "nna_leb": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "NNALeb",
    "items": 6
   },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 0
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
   }
  }
 }
