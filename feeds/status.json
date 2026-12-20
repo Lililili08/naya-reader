@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T06:54:47.613858+00:00",
+ "updated": "2026-12-20T06:55:04.944720+00:00",
  "channels": {
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ynet חדשות",
    "items": 6
   },
   "idfarabic": {
@@ -15,11 +15,6 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -36,9 +31,14 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "ynetalerts": {
+  "i24news_AR": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "i24NEWS Arabic",
+   "items": 0
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6
   },
   "SafaPs": {
@@ -51,6 +51,11 @@
    "title": "Israel Defense Forces",
    "items": 3
   },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6
+  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
@@ -59,11 +64,6 @@
   "GeneralStaffZSU": {
    "ok": true,
    "title": "Генеральний штаб ЗСУ",
-   "items": 6
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
    "items": 6
   },
   "ukrinform_news": {
@@ -86,6 +86,11 @@
    "title": "РИА Новости",
    "items": 6
   },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
+   "items": 6
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -96,10 +101,10 @@
    "title": "Ukraine NOW",
    "items": 6
   },
-  "mod_russia_en": {
+  "ukrpravda_news": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 6
+   "title": "Українська правда",
+   "items": 3
   },
   "MFARussia": {
    "ok": true,
@@ -121,11 +126,6 @@
    "title": "The White House",
    "items": 5
   },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 3
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
@@ -146,15 +146,15 @@
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 0
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 0
   }
  }
 }
