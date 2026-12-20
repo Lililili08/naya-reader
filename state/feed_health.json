@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 250,
+  "newest_age_min": 251,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -15,7 +15,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 25,
+  "newest_age_min": 26,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 346,
+  "newest_age_min": 347,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -121,12 +121,16 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-19 23:17",
+  "checked": "12-19 23:22",
   "access": "headline",
   "http": 200,
-  "file": "20261220041500.gkg.csv.zip",
+  "file": "20261220043000.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 1619943,
+  "file_type": "application/zip",
   "status": "ok",
-  "items": 0,
+  "items": 33,
+  "newest_age_min": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -151,11 +155,11 @@
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-19 23:20",
+  "checked": "12-19 23:22",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 501,
+  "newest_age_min": 503,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -260,11 +264,11 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-19 23:17",
+  "checked": "12-19 23:22",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 934,
+  "newest_age_min": 939,
   "status": "ok",
   "fails_in_row": 0
  },
