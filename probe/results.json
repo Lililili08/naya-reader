@@ -1,42 +1,42 @@
 [
  {
-  "name": "CNN world RSS",
-  "url": "http://rss.cnn.com/rss/edition_world.rss",
+  "name": "Almodon RSS",
+  "url": "https://www.almodon.com/rss",
   "robots_ok": true,
   "http": 200,
-  "items": 29,
-  "newest_utc": "2023-04-14T20:00:28",
-  "min_age_min": 1713341,
+  "items": 85,
+  "newest_utc": "2026-12-20T22:31:11",
+  "min_age_min": 87,
   "under_60min": 0,
   "src_tags": [
    ""
   ],
-  "sample": "Markets digest bank earnings after recent turmoil || Still haven't filed your taxes? Here's what you need to know || Retail spending fell in March as consumers pull back"
+  "sample": "حفلات الميلاد ورأس السنة في لبنان تتحدى التوترات الأمنية || \"بدك تروحينا إنتِ؟\"... حين يكون للخوف سعر صرف في سوريا || حزب الله يثبت قوته الشعبية: قاسم يفتح المعركة مع السلطة"
  },
  {
-  "name": "CNN top RSS",
-  "url": "http://rss.cnn.com/rss/cnn_topstories.rss",
+  "name": "Almodon RSS2",
+  "url": "https://www.almodon.com/rss.xml",
   "robots_ok": true,
-  "http": 200,
-  "items": 69,
-  "newest_utc": "2023-04-19T12:44:51",
-  "min_age_min": 1913736,
-  "under_60min": 0,
-  "src_tags": [
-   ""
-  ],
-  "sample": "Some on-air claims about Dominion Voting Systems were false, Fox News acknowledges in stat || Dominion still has pending lawsuits against election deniers such as Rudy Giuliani and Sid || Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory"
- },
- {
-  "name": "CNN lite",
-  "url": "https://lite.cnn.com/",
-  "robots_ok": false,
-  "http": 200,
+  "http": 404,
   "items": 0,
   "newest_utc": "",
   "min_age_min": null,
   "under_60min": 0,
   "src_tags": [],
-  "sample": " <!DOCTYPE html> <html lang=\"en\" data-layout-uri=\"cms.cnn.com/_layouts/layout-homepage/instances/cnnlite-v1@published\" data-site=\"cnn\"> <head> <link rel=\"preload\" href=\"/fonts/cnn/cnn_sans_display-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <link rel=\"preload\" href=\"/fonts/cnn/cnn_sans_display-medium-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <link rel=\"preload\" href=\"/fonts/cnn/cnn_sans_display-bold-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <link rel=\"preload\" href=\"/fonts/cnn/noto_serif_display-v1.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"><style>:root{--primitive-color-brand-primary:#c00;--primitive-color-brand-secondary:#ff3f3f;--primitive-color-brand-tertiary:#a4001e;--primitive-color-brand-business:#66c9af;--primitive-color-brand-politics:#3061f3;--primitive-color-brand-travel:#f06c00;--primitive-color-brand-underscored:#6a29d5;--primitive-color-neutral-800:#0c0c0c;--primitive-color-neutral-700:#262626;--primitive-color-neutral-600:#404040;--primitive-color-neutral-500:#6e6e6e;--primitive-color-neutral-400:#b1b1b1;--primitive-color-neutral-300:#e6e6e6;--primitive-color-neutral-200:#f8f8f8;--primitive-color-neutral-100:#fff;--primitive-color-red-800:#450000;--primitive-color-red-700:#720000;--primitive-color-red-600:#a20000;--primitive-color-red-500:#d50000;--primitive-color-red-400:#ff3f3f;--primitive-color-red-300:#ff7979;--primitive-color-red-200:#faa;--primitive-color-red-100:#ffd5d5;--primitive-color-orange-800:#401a00;--primitive-color-orange-700:#612b00;--primitive-color-orange-600:#984700;--primitive-color-orange-500:#cd6200;--primitive-color-orange-400:#ff7c00;--primitive-color-orange-300:#ff9360;--primitive-color-orange-200:#ffb9a1;--primitive-color-orange-100:#ffdbd0;--primitive-color-yellow-800:#463100;--primitive-color-yellow-700:#6c4e00;--primitive-color-yellow-600:#9a7100;--primitive-color-yellow-500:#c99400;--primitive-color-yellow-400:#f0b100;--primitive-color-yellow-300:#ffc248;--primitive-color-yellow-200:#ffd088;--primitive-color-yellow-100:#ffe4c3;--primitive-color-green-800:#0b2f1d;--primitive-color-green-700:#1b5437;--primitive-color-green-600:#2b7a53;--primitive-color-green-500:#3da672;--primitive-color-green-400:#4bc88a;--primitive-color-green-300:#58e59e;--primitive-color-green-200:#97fbc3;--primitive-color-green-100:#c9fddd;--primitive-color-blue-800:#041443;--primitive-color-blue-700:#0c266e;--primitive-color-blue-600:#173da4;--primitive-color-blue-500:#2152d5;--primitive-color-blue-400:#3061f2;--primitive-color-blue-300:#7b8ff7;--primitive-color-blue-200:#aeb8fa;--primitive-color-blue-100:#d7dbfc;--primitive-color-teal-800:#0a2927;--primitive-color-teal-700:#164541;--primitive-color-teal-600:#346a66;--primitive-color-teal-500:#4d9791;--primitive-color-teal-400:#60b9b1;--primitive-color-teal-300:#73dcd3;--primitive-color-teal-200:#92f8f0;--primitive-color-teal-100:#c6fbf6;--primitive-color-purple-800:#2d1444;--primitive-color-purple-700"
+  "sample": "<!DOCTYPE html><html data-critters-container><head> <script> (function () { var isEn = window.location.pathname.startsWith('/en'); document.documentElement.lang = isEn ? 'en' : 'ar'; document.documentElement.dir = isEn ? 'ltr' : 'rtl'; })(); </script> <meta charset=\"utf-8\"> <base href=\"/\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"mobile-web-app-capable\" content=\"yes\"> <link rel=\"preload\" href=\"/assets/fonts/almarai/regular/almarai-v5-arabic-regular.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <link rel=\"preload\" href=\"/assets/fonts/almarai/bold/almarai-v5-arabic-700.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"> <meta name=\"referrer\" content=\"origin-when-cross-origin\"> <meta property=\"og:image:type\" content=\"image/jpeg\"> <!-- <meta property=\"og:image:width\" content=\"1200\" /> <meta property=\"og:image:height\" content=\"628\" /> --> <meta name=\"twitter:site\" content=\"@almodononline\"> <meta name=\"twitter:card\" content=\"summary_large_image\"> <!-- <meta name=\"twitter:image:height\" content=\"628\" /> <meta name=\"twitter:image:width\" content=\"1200\" /> --> <meta name=\"twitter:domain\" content=\"https://www.almodon.com\"> <meta name=\"robots\" content=\"index, follow, max-image-preview:large\" data-rh=\"true\"> <meta property=\"fb:pages\" content=\"1428873024044736\"> <meta property=\"og:site_name\" content=\"المدن\"> <meta property=\"twitter:account_id\" content=\"2399311781\"> <meta name=\"twitter:creator\" content=\"@almodononline\"> <link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.ico\"> <link rel=\"shortcut icon\" href=\"/favicon.ico\" type=\"image/x-icon\"> <link rel=\"schema.dc\" href=\"http://purl.org/dc/elements/1.1/\"> <link rel=\"schema.dcterms\" href=\"http://purl.org/dc/terms/\"> <link rel=\"apple-touch-icon\" href=\"/assets/images/touch-icon-iphone.png\"> <link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"/assets/images/touch-icon-ipad.png\"> <link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"/assets/images/touch-icon-iphone-retina.png\"> <link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"/assets/images/touch-icon-ipad-retina.png\"> <link rel=\"apple-touch-startup-image\" href=\"/assets/images/startup.png\"> <link rel=\"apple-touch-icon\" href=\"/assets/images/apple-touch-icon-precomposed.png\"> <link rel=\"apple-touch-icon\" href=\"/assets/images/apple-touch-icon.png\"> <link rel=\"apple-touch-icon\" href=\"/assets/images/apple-touch-icon-120x120-precomposed.png\"> <link rel=\"apple-touch-icon\" href=\"/assets/images/apple-touch-icon-120x120.png\"> <link rel=\"apple-touch-icon\" href=\"/assets/images/apple-touch-icon-152x152-precomposed.png\"> <link rel=\"apple-touch-icon\" href=\"/assets/images/apple-touch-icon-152x152.png\"> <link rel=\"preconnect\" href=\"https://api.almodon.com\"> <link rel=\"preconnect\" href=\"https://assets.almodon.com\"> <link rel=\"preload\" href=\"/assets/images/icons/css_sprites.png\" as=\"image\" type=\"image/png\"> <style>@-webkit-k"
+ },
+ {
+  "name": "Almodon politics",
+  "url": "https://www.almodon.com/rss/politics",
+  "robots_ok": true,
+  "http": 200,
+  "items": 30,
+  "newest_utc": "2026-12-20T22:21:20",
+  "min_age_min": 97,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "حزب الله يثبت قوته الشعبية: قاسم يفتح المعركة مع السلطة || واشنطن ولبنان: اختبار الأكلاف وحدود التدخل || السراي والمطار والشارع: لبنان ومشاريع إيران وإسرائيل وسوريا"
  }
 ]
