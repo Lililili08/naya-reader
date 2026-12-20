@@ -1,15 +1,10 @@
 {
- "updated": "2026-12-20T23:53:18.781311+00:00",
+ "updated": "2026-12-20T23:53:26.345349+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5
   },
   "lebanondebate": {
    "ok": true,
@@ -21,6 +16,11 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
@@ -30,6 +30,11 @@
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
+  },
+  "kann_news": {
+   "ok": true,
+   "title": "חדשות קאן",
+   "items": 0
   },
   "ynetalerts": {
    "ok": true,
@@ -41,44 +46,34 @@
    "title": "وكالة صفا",
    "items": 6
   },
-  "kann_news": {
-   "ok": true,
-   "title": "חדשות קאן",
-   "items": 0
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
-  },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 3
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 5
   },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6
   },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 5
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
+  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 5
   },
-  "tass_world": {
+  "tass_agency": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "ТАСС",
    "items": 3
   },
   "rian_ru": {
@@ -86,10 +81,10 @@
    "title": "РИА Новости",
    "items": 4
   },
-  "mod_russia_en": {
+  "tass_world": {
    "ok": true,
-   "title": "MoD Russia",
-   "items": 6
+   "title": "ТАСС / Мир",
+   "items": 3
   },
   "UkraineNow": {
    "ok": true,
@@ -101,15 +96,20 @@
    "title": "Минобороны России",
    "items": 6
   },
-  "IsraelMFA": {
+  "mod_russia_en": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
+   "title": "MoD Russia",
+   "items": 6
   },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
    "items": 1
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "WhiteHouse": {
    "ok": true,
@@ -126,14 +126,6 @@
    "title": "Українська правда",
    "items": 2
   },
-  "kannews": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "KAN_news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
@@ -144,22 +136,21 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "nna_leb": {
-   "ok": true,
-   "title": "NNALeb",
-   "items": 6
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "financialjuice": {
+  "nna_leb": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 0
+   "title": "NNALeb",
+   "items": 6
   },
-  "arutz7": {
+  "kannews": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "KAN_news": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
@@ -168,9 +159,27 @@
    "title": "قناة المنار - Al Manar TV",
    "items": 6
   },
+  "arutz7": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "israelhayom": {
    "ok": false,
    "error": "UsernameInvalidError"
+  },
+  "kan11news": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 0
+  },
+  "arutzsheva": {
+   "ok": true,
+   "title": "ערוץ 7",
+   "items": 0
   },
   "now14": {
    "ok": true,
@@ -180,15 +189,6 @@
   "Now14Israel": {
    "ok": true,
    "title": "צ'אט הכתבים של ערוץ 14",
-   "items": 0
-  },
-  "kan11news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "arutzsheva": {
-   "ok": true,
-   "title": "ערוץ 7",
    "items": 0
   },
   "IsraelHayomHeb": {
