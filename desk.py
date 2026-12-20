@@ -754,7 +754,47 @@ async def button_listener(st, stop_at):
             await asyncio.sleep(5)
 
 
-GROUP_STATEMENTS = True     # owner 2026-12-20: one post per official's speech/press conference (replaces 12-15 'separately')
+LIVE_WINDOW_S = 1800   # owner 2026-12-20: an official's later lines within 30 min are added to the same post (fast AND one post)
+
+
+def speaker_id(sp):
+    sp = re.sub(r'[^a-z ]', ' ', str(sp or '').lower()).split()
+    return sp[-1] if sp else ''
+
+
+def append_line(st, live, ar):
+    """Add one new statement as a ▪️ line to the speaker's existing post (and its channel copy if already published)."""
+    head = ar.split('\n')[0].replace('🔴 عاجل | ', '').strip()
+    line = head.split(':', 1)[1].strip() if ':' in head[:40] else head
+    if not line or line in live['html'] or live['lines'] >= 8:
+        return False
+    esc = lambda t: html.escape(t, quote=False)
+    sig = '\n\n' + SIGN
+    base = live['html'][:-len(sig)] if live['html'].endswith(sig) else live['html']
+    sep = '\n' if live['lines'] else '\n\n'
+    new = base + sep + '▪️ ' + esc(line) + sig
+    if len(new) > 1000:
+        return False
+    chat = str(live.get('chat') or os.environ['TELEGRAM_CHAT_ID'].strip())
+    approved = str(live['mid']) in st.get('approved', {})
+    mk = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}) if approved else KEYBOARD
+    code, j = bot_api('editMessageText', chat_id=chat, message_id=live['mid'], text=new, parse_mode='HTML', reply_markup=mk,
+                      disable_web_page_preview='true')
+    method = 'editMessageText'
+    if not j.get('ok') and 'no text' in str(j.get('description', '')).lower():
+        method = 'editMessageCaption'
+        code, j = bot_api(method, chat_id=chat, message_id=live['mid'], caption=new, parse_mode='HTML', reply_markup=mk)
+    if not j.get('ok'):
+        log('speech line not added', str(j.get('description'))[:80]); return False
+    ch = st.get('chan_ids', {}).get(str(live['mid']))
+    if approved and ch:
+        field = 'caption' if method == 'editMessageCaption' else 'text'
+        bot_api(method, chat_id=CHANNEL, message_id=ch, parse_mode='HTML', **{field: new})
+    live['html'], live['lines'], live['t'] = new, live['lines'] + 1, time.time()
+    return True
+
+
+GROUP_STATEMENTS = False    # 2026-12-20: replaced by LIVE speech posts (first line posted at once, later lines added to the same post)
 GROUP_HOLD_S = 180          # wait up to 3 min for more lines from the same speaker
 PENDING = {}                # speaker -> {'first': ts, 'items': [...], 'imp': max importance, 'key': event key}
 PENDING_IDS = set()
@@ -867,16 +907,20 @@ async def process(raw_items, st, labels, md, client):
         if c.get('hostile'):   # owner 2026-12-17: no Islamophobic or anti-Iran / anti-resistance propaganda
             log('skipped: hostile wording', x['src'], c['key'][:40])
             st['seen'][x['h']] = time.time(); continue
+        lv = st.get('live', {}).get(speaker_id(c.get('speaker')))
+        is_live = bool(c.get('speaker') and lv and time.time() - lv['t'] < LIVE_WINDOW_S)   # more lines from an official already posted
         # owner 2026-12-17: variety. Below 5/5, at most REGION_CAP posts per region and SOURCE_CAP per source in the last hour.
         recent = [r for r in st.setdefault('mix', []) if r[0] > time.time() - 3600]
-        if c['importance'] < 5 and sum(1 for r in recent if r[1] == c.get('region')) + sum(1 for y, d, *_ in chosen if d.get('region') == c.get('region')) >= REGION_CAP:
+        if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[1] == c.get('region')) + sum(1 for y, d, *_ in chosen if d.get('region') == c.get('region')) >= REGION_CAP:
             log('variety: region full this hour', c.get('region'), x['src'])
             st['seen'][x['h']] = time.time(); continue
-        if c['importance'] < 5 and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
+        if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
             log('variety: source full this hour', x['src'])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
             pass   # same official still talking: goes into the pending group below
+        elif is_live and not any(jaccard(tt, t) >= 0.7 for t in titles):
+            pass   # same official, new line: added to the existing post (repeats are dropped in append_line)
         elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
@@ -894,7 +938,7 @@ async def process(raw_items, st, labels, md, client):
         chosen.append((x, c, tt))
 
     # 2) write + check all chosen items at the same time (owner 2026-12-13: speed)
-    def compose(x):
+    def compose(x, c):
         label = labels.get(x['src'], '')
         try:
             ar = write(x, model=None if c['importance'] >= 3 else MODEL)
@@ -910,7 +954,7 @@ async def process(raw_items, st, labels, md, client):
             return (ar, note) if ok else (None, note)
         except Exception as e:
             return None, 'error ' + type(e).__name__
-    results = await asyncio.gather(*[asyncio.to_thread(compose, x) for x, c, tt in chosen])
+    results = await asyncio.gather(*[asyncio.to_thread(compose, x, c) for x, c, tt in chosen])
 
     # 3) send in order of importance
     sent = 0
@@ -919,6 +963,14 @@ async def process(raw_items, st, labels, md, client):
             log('hold', x['src'], str(note)[:120])
             if c['key'] in keys: keys.remove(c['key'])
             continue
+        sp = speaker_id(c.get('speaker'))
+        live = st.setdefault('live', {}).get(sp) if sp else None
+        if live and md == 'ON' and time.time() - live['t'] < LIVE_WINDOW_S:
+            if await asyncio.to_thread(append_line, st, live, ar):
+                log('speech line added', sp, live['mid'], '|', ar.split('\n')[0][:70])
+                st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar})
+                sent += 1
+                continue
         text = to_html(ar, c['importance'], c.get('category', 'other'))   # owner 2026-12-18: red only for truly urgent items, statements included
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
@@ -930,6 +982,8 @@ async def process(raw_items, st, labels, md, client):
             if mid == 'uncertain':
                 log('delivery uncertain', x['src']); continue
             rec['message_id'] = mid
+            if sp and isinstance(mid, int):
+                st['live'][sp] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'html': text, 'lines': 0}
         else:
             drafts = []
             try:
