@@ -7415,7 +7415,9 @@
   "6014d4e75bf6a727fa560f1c9590a26b": 1797761802.5952601,
   "91e3e2f6a961bac0c2f4896273205fd7": 1797761832.367623,
   "39773cb17449a4fd139b237bd57563d4": 1797761917.0599408,
-  "858b9a1a928e27b103b8c12c76a0d2e0": 1797761979.7920885
+  "858b9a1a928e27b103b8c12c76a0d2e0": 1797761979.7920885,
+  "a87f53f4e8ccff05fb29d1ab92678309": 1797762052.6582751,
+  "1aa81f60303da1711203750bf732d1a8": 1797762052.6584337
  },
  "published": [
   {
@@ -53592,6 +53594,44 @@
    "link": "https://www.theguardian.com/uk-news/2026/dec/20/senior-police-withdraw-claim-charity-commission-prevent-referrals",
    "text": "<b>🔵 الشرطة البريطانية تسحب ادعاءها بإحالة أكثر من 100 شخص إلى «بريفنت»</b>\n\nأعرب المجلس الوطني لرؤساء الشرطة عن أسفه لوقوع خطأ في <b>«تصنيف البيانات»</b>، وذلك وسط تزايد التدقيق في مزاعم انحياز في معدلات الإحالة. وكان المجلس قد قال في وقت سابق من الشهر الحالي إن هيئة المؤسسات الخيرية، الجهة الرقابية على الجمعيات الخيرية، أحالت <b>126 شخصاً</b> إلى برنامج «بريفنت» لمكافحة التطرف.\n\n@GlobeWireNews",
    "message_id": 2898
+  },
+  {
+   "t": 1797762061.7140856,
+   "key": "hezbollah supporters mass rally beirut",
+   "tok": [
+    "אלפים",
+    "בחיזבאללה",
+    "בעצרת",
+    "דיווחים",
+    "לבנון",
+    "מאות",
+    "תמיכה"
+   ],
+   "src": "Ynet",
+   "link": "https://www.ynet.co.il/news/article/sjwzcmh11ql",
+   "text": "<b>🔴 لبنان: أنباء عن مشاركة مئات الآلاف في تجمّع داعم لحزب الله</b>\n\n@GlobeWireNews",
+   "message_id": 2899
+  },
+  {
+   "t": 1797762062.3457892,
+   "key": "malka arrested incitement mansour abbas",
+   "tok": [
+    "בחשד",
+    "הימין",
+    "ושוחרר",
+    "יגאל",
+    "להסתה",
+    "מלכה",
+    "מנסור",
+    "נגד",
+    "נעצר",
+    "עבאס",
+    "פעיל"
+   ],
+   "src": "Ynet",
+   "link": "https://www.ynet.co.il/news/article/r1sboxbb7e",
+   "text": "<b>🔵 توقيف الناشط اليميني الإسرائيلي يغآل مَلكا للاشتباه بالتحريض ضد منصور عباس ثم الإفراج عنه</b>\n\n@GlobeWireNews",
+   "message_id": 2900
   }
  ],
  "events": {
@@ -57287,7 +57327,9 @@
   "burbank councilman bread basket pledge": 1797761547.4368021,
   "israel communications ministry director general appointment": 1797761764.579461,
   "qabalan aoun foreign armies warning": 1797761832.367342,
-  "yigal guata right activist arrested released": 1797761917.0599267
+  "yigal guata right activist arrested released": 1797761917.0599267,
+  "malka arrested incitement mansour abbas": 1797762052.6580367,
+  "hezbollah supporters mass rally beirut": 1797762052.6580384
  },
  "approved": {
   "1385": 1797397969.5732358,
@@ -57672,41 +57714,6 @@
  "tg_offset": 999934154,
  "mix": [
   [
-   1797754324.9746394,
-   "russia_ukraine",
-   "ukrpravda_news"
-  ],
-  [
-   1797754466.7950642,
-   "israel_palestine",
-   "N12LIVE"
-  ],
-  [
-   1797754490.240056,
-   "lebanon",
-   "lebanondebate"
-  ],
-  [
-   1797754528.6883748,
-   "lebanon",
-   "lebanondebate"
-  ],
-  [
-   1797754557.8456953,
-   "usa",
-   "The Hill"
-  ],
-  [
-   1797754676.7735186,
-   "israel_palestine",
-   "SafaPs"
-  ],
-  [
-   1797754680.4887822,
-   "lebanon",
-   "lebanondebate"
-  ],
-  [
    1797754881.5846238,
    "lebanon",
    "Al Jadeed"
@@ -57895,6 +57902,16 @@
    1797761286.338513,
    "europe",
    "Guardian World"
+  ],
+  [
+   1797762062.3427868,
+   "lebanon",
+   "Ynet"
+  ],
+  [
+   1797762062.9695106,
+   "israel_palestine",
+   "Ynet"
   ]
  ],
  "chan_ids": {
