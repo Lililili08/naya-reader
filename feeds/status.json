@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-20T23:39:21.047179+00:00",
+ "updated": "2026-12-20T23:39:51.289582+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -21,25 +31,15 @@
    "title": "חדשות קאן",
    "items": 0
   },
-  "lebanondebate": {
+  "i24news_AR": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5
+   "title": "i24NEWS Arabic",
+   "items": 0
   },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
   },
   "SafaPs": {
    "ok": true,
@@ -51,15 +51,15 @@
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 5
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 5
   },
   "GeneralStaffZSU": {
    "ok": true,
@@ -81,19 +81,24 @@
    "title": "РИА Новости",
    "items": 4
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 3
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 6
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 3
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6
+  },
+  "mod_russia_en": {
+   "ok": true,
+   "title": "MoD Russia",
    "items": 6
   },
   "MFARussia": {
@@ -106,37 +111,29 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "mod_russia_en": {
-   "ok": true,
-   "title": "MoD Russia",
-   "items": 6
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0
-  },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 2
   },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 4
   },
-  "kannews": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
-  "KAN_news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 2
   },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
+   "items": 0
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
   "wamnews_ar": {
@@ -144,22 +141,33 @@
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
-  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 6
+  },
+  "kannews": {
+   "ok": false,
+   "error": "UsernameInvalidError"
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
   },
+  "KAN_news": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
   "arutz7": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "israelhayom": {
+   "ok": false,
+   "error": "UsernameInvalidError"
+  },
+  "kan11news": {
    "ok": false,
    "error": "UsernameInvalidError"
   },
@@ -168,9 +176,10 @@
    "title": "FinancialJuice",
    "items": 0
   },
-  "israelhayom": {
-   "ok": false,
-   "error": "UsernameInvalidError"
+  "IsraelHayomHeb": {
+   "ok": true,
+   "title": "ישראל היום",
+   "items": 0
   },
   "now14": {
    "ok": true,
@@ -182,18 +191,9 @@
    "title": "צ'אט הכתבים של ערוץ 14",
    "items": 0
   },
-  "kan11news": {
-   "ok": false,
-   "error": "UsernameInvalidError"
-  },
   "arutzsheva": {
    "ok": true,
    "title": "ערוץ 7",
-   "items": 0
-  },
-  "IsraelHayomHeb": {
-   "ok": true,
-   "title": "ישראל היום",
    "items": 0
   }
  }
