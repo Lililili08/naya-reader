@@ -245,6 +245,7 @@ def read_rss(sources):
 
 GKG_LAST = {'url': ''}
 LAST_PUSH = [0.0]
+WEB_BUF = []          # website items read by the background poller, waiting for the next loop
 FEED_VALIDATORS = {}   # ETag / Last-Modified per feed: polite conditional requests, so feeds can be checked often
 
 
@@ -1067,6 +1068,16 @@ async def main():
     st = load_state()
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
+
+    async def web_poller():
+        while True:
+            try:
+                if mode() != 'OFF' and in_window():
+                    WEB_BUF.extend(await asyncio.to_thread(read_rss, src['rss']))
+            except Exception as e:
+                log('website read failed', type(e).__name__)
+            await asyncio.sleep(3)
+    poller = asyncio.create_task(web_poller())
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
         md = mode()
@@ -1074,7 +1085,8 @@ async def main():
         t1 = time.time(); t2 = t1
         n = 0
         if md != 'OFF' and in_window():
-            items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + await asyncio.to_thread(read_rss, src['rss'])
+            web = WEB_BUF[:]; del WEB_BUF[:len(web)]    # owner 2026-12-21: websites are read in the background, so a slow site never holds up Telegram
+            items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + web
             t2 = time.time()
             n = await process(items, st, labels, md, client)
             n += await flush_groups(st, labels, md, client)
@@ -1090,6 +1102,7 @@ async def main():
     except Exception as e:
         log('final flush failed', type(e).__name__)
     listener.cancel()
+    poller.cancel()
     save_json(STATE, st)
     save_json('state/desk_log.json', LOGBUF)
     git_save('desk: end of run')
