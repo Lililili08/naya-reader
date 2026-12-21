@@ -11,7 +11,7 @@ Mode: desk_mode.txt = ON | TEST | OFF. Posting window: 12:00-24:00 New York time
 Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 No secret is ever printed.
 """
-import asyncio, datetime as dt, hashlib, html, json, os, re, subprocess, time
+import asyncio, datetime as dt, hashlib, html, json, multiprocessing, os, queue, re, subprocess, time
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
@@ -245,7 +245,6 @@ def read_rss(sources):
 
 GKG_LAST = {'url': ''}
 LAST_PUSH = [0.0]
-WEB_BUF = []          # website items read by the background poller, waiting for the next loop
 FEED_VALIDATORS = {}   # ETag / Last-Modified per feed: polite conditional requests, so feeds can be checked often
 
 
@@ -1051,6 +1050,17 @@ async def process(raw_items, st, labels, md, client):
     return sent
 
 
+def web_process(rss, q):
+    """Runs in its own process: reads the websites every few seconds and hands new items to the desk."""
+    while True:
+        try:
+            if mode() != 'OFF' and in_window():
+                q.put(read_rss(rss))
+        except Exception as e:
+            print('website read failed', type(e).__name__, flush=True)
+        time.sleep(3)
+
+
 async def main():
     src = json.load(open('sources.json', encoding='utf-8'))
     names = [l.strip().lstrip('@') for l in open('channels.txt', encoding='utf-8') if l.strip() and not l.startswith('#')]
@@ -1060,6 +1070,10 @@ async def main():
     a, b = os.environ['TG_API_ID'].strip(), os.environ['TG_API_HASH'].strip()
     if not a.isdigit() and b.isdigit():
         a, b = b, a
+    mp = multiprocessing.get_context('fork')      # fork: the child must not re-run this script's top level
+    webq = mp.Queue()
+    poller = mp.Process(target=web_process, args=(src['rss'], webq), daemon=True)
+    poller.start()
     client = TelegramClient(StringSession(sess), int(a), b)
     await client.connect()
     if not await client.is_user_authorized():
@@ -1069,15 +1083,6 @@ async def main():
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
 
-    async def web_poller():
-        while True:
-            try:
-                if mode() != 'OFF' and in_window():
-                    WEB_BUF.extend(await asyncio.to_thread(read_rss, src['rss']))
-            except Exception as e:
-                log('website read failed', type(e).__name__)
-            await asyncio.sleep(3)
-    poller = asyncio.create_task(web_poller())
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
         md = mode()
@@ -1085,7 +1090,12 @@ async def main():
         t1 = time.time(); t2 = t1
         n = 0
         if md != 'OFF' and in_window():
-            web = WEB_BUF[:]; del WEB_BUF[:len(web)]    # owner 2026-12-21: websites are read in the background, so a slow site never holds up Telegram
+            web = []                                    # owner 2026-12-21: websites are read in a separate process, so a slow site never holds up Telegram
+            while True:
+                try:
+                    web += webq.get_nowait()
+                except queue.Empty:
+                    break
             items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + web
             t2 = time.time()
             n = await process(items, st, labels, md, client)
@@ -1102,7 +1112,7 @@ async def main():
     except Exception as e:
         log('final flush failed', type(e).__name__)
     listener.cancel()
-    poller.cancel()
+    poller.terminate()
     save_json(STATE, st)
     save_json('state/desk_log.json', LOGBUF)
     git_save('desk: end of run')
