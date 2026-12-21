@@ -20,7 +20,7 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
-LOOP_S = 10             # owner 2026-12-17: faster
+LOOP_S = 6              # owner 2026-12-21: faster feeds
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
@@ -183,8 +183,19 @@ def read_rss(sources):
         if src.get('format') == 'gdelt-gkg':
             return read_gkg(src, rec)
         try:
-            r = requests.get(src['url'], timeout=15, headers={'User-Agent': 'NAYA-news-monitor/1.0 (RSS reader; github.com/Lililili08/naya-reader)'})
+            hd = {'User-Agent': 'NAYA-news-monitor/1.0 (RSS reader; github.com/Lililili08/naya-reader)'}
+            v = FEED_VALIDATORS.get(src['short'], {})
+            if v.get('etag'):
+                hd['If-None-Match'] = v['etag']
+            if v.get('lm'):
+                hd['If-Modified-Since'] = v['lm']
+            r = requests.get(src['url'], timeout=15, headers=hd)
             rec['http'] = r.status_code
+            if r.status_code == 304:                     # unchanged since last check: nothing new
+                rec['status'] = 'ok'
+                return out, rec
+            if r.status_code == 200:
+                FEED_VALIDATORS[src['short']] = {'etag': r.headers.get('ETag', ''), 'lm': r.headers.get('Last-Modified', '')}
             if r.status_code != 200:
                 rec['status'] = 'blocked' if r.status_code in (401, 403, 451) else ('rate-limited' if r.status_code == 429 else 'broken')
                 return out, rec
@@ -222,7 +233,7 @@ def read_rss(sources):
             if rec['status'] == 'ok':
                 FEED_NEXT[src['short']] = now + base
             elif rec['status'] == 'stale':
-                FEED_NEXT[src['short']] = now + max(base, 1800)          # stale: re-check every 30 min
+                FEED_NEXT[src['short']] = now + max(base, 600)           # stale: re-check every 10 min (was 30)
             else:                                                        # blocked / rate-limited / broken: back off, never work around
                 FEED_NEXT[src['short']] = now + min(3600, max(base, 300) * (2 ** min(rec['fails_in_row'], 4)))
             if rec['status'] in ('ok', 'stale'):
@@ -233,6 +244,8 @@ def read_rss(sources):
 
 
 GKG_LAST = {'url': ''}
+LAST_PUSH = [0.0]
+FEED_VALIDATORS = {}   # ETag / Last-Modified per feed: polite conditional requests, so feeds can be checked often
 
 
 def read_gkg(src, rec):
@@ -1065,9 +1078,10 @@ async def main():
             n += await flush_groups(st, labels, md, client)
         save_json(STATE, st)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
-        git_save(f'desk: {md} {n} new')
+        if n or time.time() - LAST_PUSH[0] > 60:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
+            git_save(f'desk: {md} {n} new'); LAST_PUSH[0] = time.time()
         log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s')
-        await asyncio.sleep(max(5, LOOP_S - (time.time() - t0)))
+        await asyncio.sleep(max(2, LOOP_S - (time.time() - t0)))
     try:
         await flush_groups(st, labels, mode(), client, force=True)
         save_json(STATE, st)
@@ -1075,6 +1089,8 @@ async def main():
         log('final flush failed', type(e).__name__)
     listener.cancel()
     save_json(STATE, st)
+    save_json('state/desk_log.json', LOGBUF)
+    git_save('desk: end of run')
     await client.disconnect()
     start_next_job()
 

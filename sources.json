@@ -66,7 +66,7 @@
       "label": "",
       "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
       "access": "headline",
-      "every_s": 300,
+      "every_s": 90,
       "outlet": "domain",
       "format": "gdelt-gkg",
       "max": 60,
@@ -76,195 +76,195 @@
       "short": "UN Press",
       "label": "",
       "url": "https://press.un.org/en/rss.xml",
-      "every_s": 60,
+      "every_s": 30,
       "kind": "official"
     },
     {
       "short": "EU Council",
       "label": "",
       "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-      "every_s": 120,
+      "every_s": 45,
       "kind": "official"
     },
     {
       "short": "Kremlin",
       "label": "",
       "url": "http://en.kremlin.ru/events/president/news/feed",
-      "every_s": 120,
+      "every_s": 45,
       "kind": "official"
     },
     {
       "short": "UK FCDO",
       "label": "",
       "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-      "every_s": 180,
+      "every_s": 60,
       "kind": "official"
     },
     {
       "short": "UK PM",
       "label": "",
       "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-      "every_s": 180,
+      "every_s": 60,
       "kind": "official"
     },
     {
       "short": "Pentagon News",
       "label": "",
       "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-      "every_s": 120,
+      "every_s": 45,
       "kind": "official"
     },
     {
       "short": "Pentagon Releases",
       "label": "",
       "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-      "every_s": 120,
+      "every_s": 45,
       "kind": "official"
     },
     {
       "short": "White House Briefings",
       "label": "",
       "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-      "every_s": 60,
+      "every_s": 30,
       "kind": "official"
     },
     {
       "short": "German Government",
       "label": "",
       "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-      "every_s": 180,
+      "every_s": 60,
       "kind": "official"
     },
     {
       "short": "Italian Government",
       "label": "",
       "url": "https://www.governo.it/it/rss.xml",
-      "every_s": 180,
+      "every_s": 60,
       "kind": "official"
     },
     {
       "short": "EU Commission",
       "label": "",
       "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-      "every_s": 180,
+      "every_s": 60,
       "kind": "official"
     },
     {
       "short": "Russian MFA site",
       "label": "",
       "url": "https://mid.ru/en/rss.php",
-      "every_s": 180,
+      "every_s": 60,
       "kind": "official"
     },
     {
       "short": "India PIB",
       "label": "",
       "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-      "every_s": 300,
+      "every_s": 90,
       "kind": "official"
     },
     {
       "short": "UK Gov news",
       "label": "",
       "url": "https://www.gov.uk/search/news-and-communications.atom",
-      "every_s": 300,
+      "every_s": 90,
       "kind": "official"
     },
     {
       "short": "Daily Mail US",
       "label": "ديلي ميل",
       "url": "https://www.dailymail.co.uk/ushome/index.rss",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "Daily Mail",
       "label": "ديلي ميل",
       "url": "https://www.dailymail.co.uk/news/index.rss",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "BBC World",
       "label": "",
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "CNBC World",
       "label": "",
       "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "Fox News",
       "label": "فوكس نيوز",
       "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "CBS News",
       "label": "سي بي إس",
       "url": "https://www.cbsnews.com/latest/rss/main",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "ABC News",
       "label": "إيه بي سي",
       "url": "https://abcnews.go.com/abcnews/topstories",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "The Hill",
       "label": "ذا هيل",
       "url": "https://thehill.com/news/feed/",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "NBC News",
       "label": "إن بي سي",
       "url": "https://feeds.nbcnews.com/nbcnews/public/news",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "NY Post",
       "label": "نيويورك بوست",
       "url": "https://nypost.com/news/feed/",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "CNA Asia",
       "label": "سي إن إيه",
       "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "CNA",
       "label": "سي إن إيه",
       "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "Times of India",
       "label": "تايمز أوف إنديا",
       "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "Japan Times",
       "label": "جابان تايمز",
       "url": "https://www.japantimes.co.jp/feed/",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "Middle East Eye",
       "label": "ميدل إيست آي",
       "url": "https://www.middleeasteye.net/rss",
-      "every_s": 60
+      "every_s": 30
     },
     {
       "short": "The National",
       "label": "ذا ناشيونال",
       "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
-      "every_s": 60
+      "every_s": 30
     }
   ],
   "telegram_labels": {
