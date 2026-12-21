@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 394,
+  "newest_age_min": 395,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 375,
+  "newest_age_min": 376,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 9,
-  "newest_age_min": 833,
+  "newest_age_min": 834,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 223,
+  "newest_age_min": 224,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 54,
+  "newest_age_min": 55,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,22 +115,18 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 10,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-21 02:53",
+  "checked": "12-21 02:58",
   "access": "headline",
   "http": 200,
   "file": "20261221080000.gkg.csv.zip",
-  "file_http": 200,
-  "file_bytes": 3543609,
-  "file_type": "application/zip",
   "status": "ok",
-  "items": 56,
-  "newest_age_min": 0,
+  "items": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -175,11 +171,11 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-21 02:55",
+  "checked": "12-21 02:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 115,
+  "newest_age_min": 119,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -235,11 +231,11 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-21 02:55",
+  "checked": "12-21 02:58",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1324,
+  "newest_age_min": 1327,
   "status": "ok",
   "fails_in_row": 0
  },
