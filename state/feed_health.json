@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 12,
-  "newest_age_min": 192,
+  "newest_age_min": 193,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 621,
+  "newest_age_min": 622,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,7 +69,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 127,
+  "newest_age_min": 128,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,7 +87,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-21 17:21",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -143,13 +145,13 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 141,
+  "newest_age_min": 142,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-21 17:20",
+  "checked": "12-21 17:21",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -157,7 +159,7 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-21 17:20",
+  "checked": "12-21 17:21",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -169,7 +171,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 204,
+  "newest_age_min": 205,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -179,7 +181,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 213,
+  "newest_age_min": 214,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -203,7 +205,7 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-21 17:20",
+  "checked": "12-21 17:21",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -211,21 +213,23 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-21 17:20",
+  "checked": "12-21 17:21",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 343,
+  "newest_age_min": 345,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-21 17:11",
+  "checked": "12-21 17:21",
   "access": "summary",
-  "status": "broken",
-  "error": "ConnectionError",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 370,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
@@ -260,7 +264,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 7,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -332,7 +336,9 @@
   "url": "https://nypost.com/news/feed/",
   "checked": "12-21 17:21",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 0,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -348,9 +354,7 @@
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
   "checked": "12-21 17:21",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 17,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -368,7 +372,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 630,
+  "newest_age_min": 631,
   "status": "ok",
   "fails_in_row": 0
  },
