@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 30,
+  "newest_age_min": 31,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,11 +69,13 @@
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
-  "checked": "12-21 14:29",
+  "checked": "12-21 14:39",
   "access": "summary",
-  "http": 503,
-  "status": "broken",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 62,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Al Jadeed": {
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
