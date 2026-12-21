@@ -30,6 +30,8 @@ for line in open('probe/urls.txt', encoding='utf-8'):
         for e in f.entries:
             t = e.get('published_parsed') or e.get('updated_parsed')
             if t: ages.append((now - dt.datetime(*t[:6])).total_seconds() / 60)
+        if name.startswith('RAW'):
+            open('probe/raw_' + re.sub(r'\W+', '_', name) + '.html', 'w', encoding='utf-8').write(r.text)
         out.append({'name': name, 'url': url, 'robots_ok': robots_ok(url), 'http': r.status_code, 'items': len(f.entries), 'newest_utc': newest,
                     'min_age_min': round(min(ages)) if ages else None, 'under_60min': sum(1 for a in ages if a <= 60),
                     'src_tags': list({(e.get('source') or {}).get('href', '') for e in f.entries[:5]}), 'sample': sample})
