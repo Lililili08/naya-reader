@@ -1,10 +1,20 @@
 {
- "updated": "2026-12-21T02:51:02.543117+00:00",
+ "updated": "2026-12-21T02:51:12.714544+00:00",
  "channels": {
-  "N12LIVE": {
+  "idfarabic": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "IDFArabic",
+   "items": 0
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
    "items": 6
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0
   },
   "AlMamlakaTV": {
    "ok": true,
@@ -16,19 +26,9 @@
    "title": "خبرگزاری فارس",
    "items": 6
   },
-  "idfarabic": {
+  "N12LIVE": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
   "ynetalerts": {
@@ -51,15 +51,15 @@
    "title": "Zelenskiy / Official",
    "items": 5
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "ukrinform_news": {
    "ok": true,
@@ -76,11 +76,6 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -89,6 +84,11 @@
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
    "items": 6
   },
   "mod_russia_en": {
@@ -106,16 +106,6 @@
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -125,6 +115,16 @@
    "ok": true,
    "title": "Українська правда",
    "items": 2
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 0
   },
   "wamnews_ar": {
    "ok": true,
