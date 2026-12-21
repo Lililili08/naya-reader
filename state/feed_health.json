@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 363,
+  "newest_age_min": 364,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 192,
+  "newest_age_min": 193,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,22 +115,23 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 74,
+  "newest_age_min": 75,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-21 02:17",
+  "checked": "12-21 02:27",
   "access": "headline",
   "http": 200,
-  "file": "20261221071500.gkg.csv.zip",
-  "file_http": 404,
-  "file_bytes": 0,
-  "file_type": "text/html",
-  "status": "broken",
-  "head": "",
-  "fails_in_row": 1
+  "file": "20261221073000.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 2810482,
+  "file_type": "application/zip",
+  "status": "ok",
+  "items": 27,
+  "newest_age_min": 0,
+  "fails_in_row": 0
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
@@ -254,12 +255,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-21 02:17",
+  "checked": "12-21 02:27",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
