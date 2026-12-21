@@ -13,11 +13,9 @@
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
   "checked": "12-20 21:14",
   "access": "summary",
-  "http": 200,
-  "items": 26,
-  "newest_age_min": 64,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ReadTimeout",
+  "fails_in_row": 1
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
@@ -83,7 +81,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 237,
+  "newest_age_min": 238,
   "status": "ok",
   "fails_in_row": 0
  },
