@@ -928,7 +928,7 @@ async def process(raw_items, st, labels, md, client):
         tt = tokens(x['title'])
         if c['importance'] < MIN_IMPORTANCE or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
-        if c['key'] and c['importance'] < 4 and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # major news is never blocked as old (owner 2026-12-17: veto case)
+        if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
         if c.get('hostile'):   # owner 2026-12-17: no Islamophobic or anti-Iran / anti-resistance propaganda
