@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -25,7 +25,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1043,
+  "newest_age_min": 1044,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 76,
+  "newest_age_min": 77,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -61,11 +61,11 @@
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-21 13:56",
+  "checked": "12-21 14:06",
   "access": "summary",
   "http": 403,
   "status": "blocked",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
@@ -73,7 +73,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 28,
+  "newest_age_min": 29,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -83,7 +83,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 19,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -119,16 +119,16 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-21 13:56",
+  "checked": "12-21 14:06",
   "access": "headline",
   "http": 200,
-  "file": "20261221190000.gkg.csv.zip",
+  "file": "20261221191500.gkg.csv.zip",
   "file_http": 404,
   "file_bytes": 0,
   "file_type": "text/html",
   "status": "broken",
   "head": "",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
@@ -252,12 +252,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-21 13:56",
+  "checked": "12-21 14:06",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
