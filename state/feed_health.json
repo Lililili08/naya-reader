@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -111,7 +111,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 19,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -294,11 +294,13 @@
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-21 14:23",
+  "checked": "12-21 14:33",
   "access": "summary",
-  "status": "broken",
-  "error": "ReadTimeout",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 17,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Fox News": {
   "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
