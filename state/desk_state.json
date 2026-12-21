@@ -8583,7 +8583,11 @@
   "0a5cedc646696340ec9eb5e2ead08aff": 1797852815.6691363,
   "923578ee12afd343698852de6bffc935": 1797852836.5761266,
   "8cb204a22a88a2877cedb34a8f956878": 1797852866.9977922,
-  "f912a6a31bfc11d5db2bf343776bd9c7": 1797852876.9974873
+  "f912a6a31bfc11d5db2bf343776bd9c7": 1797852876.9974873,
+  "7ad2caaddacb338975c0eeacf8ea3a88": 1797852939.679808,
+  "032269a7ff66267358a05a5661f9190e": 1797852939.6799626,
+  "6dde2a096a3ec8949441b4d5317169f2": 1797852939.679972,
+  "8561e894617a396676e13d9b59950b18": 1797852939.6799748
  },
  "published": [
   {
@@ -60703,6 +60707,41 @@
    "link": "https://t.me/almanarnews/277613",
    "text": "<b>🔵 ديمقراطيون أمريكيون يحذرون ترامب: أي عمل عسكري في كوبا دون موافقة الكونغرس انتهاك للدستور</b>\n\n@GlobeWireNews",
    "message_id": 3351
+  },
+  {
+   "t": 1797852961.5738175,
+   "key": "peskov zelensky ceasefire request",
+   "tok": [
+    "будет",
+    "зеленского",
+    "исходит",
+    "неизвестно",
+    "перемирии",
+    "перемирия",
+    "песков",
+    "просьбе",
+    "сессии",
+    "сообщил",
+    "того",
+    "три",
+    "что"
+   ],
+   "src": "tass_world",
+   "link": "https://t.me/tass_world/78513",
+   "text": "<b>🔵 بيسكوف: لا علم بطلب زيلينسكي هدنة، وروسيا تنطلق من أنه ستكون هناك «ثلاث جلسات هدنة»</b>\n\n@GlobeWireNews",
+   "message_id": 3352
+  },
+  {
+   "t": 1797852962.0621872,
+   "key": "herzog violence racism arab citizens",
+   "tok": [
+    "חתוקה",
+    "שושי"
+   ],
+   "src": "N12LIVE",
+   "link": "https://t.me/N12LIVE/220384",
+   "text": "<b>🔵 الرئيس هرتسوغ يبحث مع آيزنكوت ونتنياهو أعمال العنف والعنصرية ضد المواطنين العرب</b>\n\n@GlobeWireNews",
+   "message_id": 3353
   }
  ],
  "events": {
@@ -64665,7 +64704,11 @@
   "us house vote chip export controls bills": 1797852717.4716923,
   "kocharyan yerevan court hearing postponed": 1797852772.4464254,
   "democrats warn trump cuba military action": 1797852782.7025516,
-  "tim scott nvidia china chip probe": 1797852876.997187
+  "tim scott nvidia china chip probe": 1797852876.997187,
+  "peskov zelensky ceasefire request": 1797852939.679522,
+  "shoshi hatuka caption": 1797852939.679524,
+  "herzog violence racism arab citizens": 1797852939.6795259,
+  "sharjah lost property handover law": 1797852939.6795273
  },
  "approved": {
   "1385": 1797397969.5732358,
@@ -65136,16 +65179,6 @@
  "tg_offset": 999934309,
  "mix": [
   [
-   1797845599.418754,
-   "israel_palestine",
-   "SafaPs"
-  ],
-  [
-   1797845625.9419243,
-   "iran",
-   "The National"
-  ],
-  [
    1797845891.3468595,
    "gulf",
    "The National"
@@ -65394,6 +65427,16 @@
    1797852792.8596592,
    "usa",
    "almanarnews"
+  ],
+  [
+   1797852962.0590346,
+   "russia_ukraine",
+   "tass_world"
+  ],
+  [
+   1797852962.4750826,
+   "israel_palestine",
+   "N12LIVE"
   ]
  ],
  "chan_ids": {
@@ -66000,6 +66043,20 @@
    "chat": "7120232222",
    "t": 1797852708.3961477,
    "html": "<b>🔵 حاكمة نيويورك كاثي هوكول تعلن تأييدها ألكسندريا أوكاسيو كورتيز في سباق مجلس الشيوخ 2028</b>\n\nأعلنت هوكول، فجر الاثنين، دعمها ترشح عضوة مجلس النواب الأمريكي أوكاسيو كورتيز <b>لمقعد في مجلس الشيوخ</b>.\n\n@GlobeWireNews",
+   "lines": 0
+  },
+  "peskov": {
+   "mid": 3352,
+   "chat": "7120232222",
+   "t": 1797852962.0590312,
+   "html": "<b>🔵 بيسكوف: لا علم بطلب زيلينسكي هدنة، وروسيا تنطلق من أنه ستكون هناك «ثلاث جلسات هدنة»</b>\n\n@GlobeWireNews",
+   "lines": 0
+  },
+  "herzog": {
+   "mid": 3353,
+   "chat": "7120232222",
+   "t": 1797852962.475079,
+   "html": "<b>🔵 الرئيس هرتسوغ يبحث مع آيزنكوت ونتنياهو أعمال العنف والعنصرية ضد المواطنين العرب</b>\n\n@GlobeWireNews",
    "lines": 0
   }
  }

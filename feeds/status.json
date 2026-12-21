@@ -1,24 +1,14 @@
 {
- "updated": "2026-12-21T11:35:27.209841+00:00",
+ "updated": "2026-12-21T11:35:34.858769+00:00",
  "channels": {
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
-   "items": 6
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
    "items": 6
   },
   "N12LIVE": {
@@ -26,20 +16,30 @@
    "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6
+   "title": "IDFArabic",
+   "items": 0
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0
   },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "idfarabic": {
+  "farsna": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6
   },
   "idfofficial": {
    "ok": true,
@@ -50,6 +50,11 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 4
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "tass_agency": {
    "ok": true,
@@ -66,16 +71,6 @@
    "title": "Укрінформ | Новини України",
    "items": 6
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 4
-  },
   "MFARussia": {
    "ok": true,
    "title": "Russian MFA 🇷🇺",
@@ -86,15 +81,20 @@
    "title": "РИА Новости",
    "items": 6
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6
   },
-  "tass_world": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6
+   "title": "Минобороны России",
+   "items": 4
   },
   "mod_russia_en": {
    "ok": true,
@@ -126,20 +126,20 @@
    "title": "Recep Tayyip Erdoğan",
    "items": 0
   },
-  "nna_leb": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "NNALeb",
-   "items": 6
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2
   },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "wamnews_ar": {
+  "nna_leb": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2
+   "title": "NNALeb",
+   "items": 6
   },
   "financialjuice": {
    "ok": true,
