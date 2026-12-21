@@ -1,11 +1,4 @@
 [
- "02:30:36 collected 348 | fresh & unseen 0",
- "02:30:38 loop done | mode ON | window True | items 348 | new alerts 0 | 11s",
- "02:30:53 collected 825 | fresh & unseen 1",
- "02:30:55 classified 1/1 | importance: 1",
- "02:30:56 loop done | mode ON | window True | items 825 | new alerts 0 | 13s",
- "02:31:11 collected 348 | fresh & unseen 1",
- "02:31:13 classified 1/1 | importance: 2",
  "02:31:15 loop done | mode ON | window True | items 348 | new alerts 0 | 13s",
  "02:31:29 collected 348 | fresh & unseen 2",
  "02:31:33 classified 2/2 | importance: 2,1",
@@ -148,5 +141,12 @@
  "02:47:35 loop done | mode ON | window True | items 508 | new alerts 0 | 12s",
  "02:47:49 collected 348 | fresh & unseen 2",
  "02:47:52 classified 2/2 | importance: 2,3",
- "02:48:10 hold N12LIVE FAIL — Source lists four separate steps, but the alert merges cargo-transfer and tanker attacks into one clause, so only"
+ "02:48:10 hold N12LIVE FAIL — Source lists four separate steps, but the alert merges cargo-transfer and tanker attacks into one clause, so only",
+ "02:48:12 loop done | mode ON | window True | items 348 | new alerts 0 | 31s",
+ "02:48:27 collected 825 | fresh & unseen 5",
+ "02:48:33 classified 5/5 | importance: 3,2,4,3,1",
+ "02:48:33 update allowed SafaPs israeli airstrike gaza city abc headquarters",
+ "02:48:33 variety: source full this hour lebanondebate",
+ "02:48:41 hold SafaPs FAIL — The alert names the outlet (وكالة «صفا»), which house style prohibits. The rest matches the source: casualties, l",
+ "02:48:42 SENT Daily Mail | 🔴 عاجل | عاصفة شتوية في سياتل الأمريكية تقطع الكهرباء عن أكثر من 500 ألف شخص"
 ]
