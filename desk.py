@@ -1071,16 +1071,18 @@ async def main():
         t0 = time.time()
         md = mode()
         items = await read_telegram(client, names)
+        t1 = time.time(); t2 = t1
         n = 0
         if md != 'OFF' and in_window():
-            items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + read_rss(src['rss'])
+            items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + await asyncio.to_thread(read_rss, src['rss'])
+            t2 = time.time()
             n = await process(items, st, labels, md, client)
             n += await flush_groups(st, labels, md, client)
         save_json(STATE, st)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
         if n or time.time() - LAST_PUSH[0] > 60:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
             git_save(f'desk: {md} {n} new'); LAST_PUSH[0] = time.time()
-        log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s')
+        log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
         await asyncio.sleep(max(2, LOOP_S - (time.time() - t0)))
     try:
         await flush_groups(st, labels, mode(), client, force=True)
