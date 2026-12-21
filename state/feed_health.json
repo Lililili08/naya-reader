@@ -5,17 +5,19 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 21,
+  "newest_age_min": 22,
   "status": "ok",
   "fails_in_row": 0
  },
  "Jerusalem Post": {
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
-  "checked": "12-21 12:46",
+  "checked": "12-21 12:56",
   "access": "summary",
-  "http": 502,
-  "status": "broken",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 26,
+  "newest_age_min": 26,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
@@ -53,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 11,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -101,7 +103,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 247,
+  "newest_age_min": 248,
   "status": "ok",
   "fails_in_row": 0
  },
