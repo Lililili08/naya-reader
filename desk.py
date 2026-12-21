@@ -20,7 +20,7 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
-LOOP_S = 6              # owner 2026-12-21: faster feeds
+LOOP_S = 10             # Telegram throttles faster reading (6 s caused 20 s forced waits)
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
@@ -152,7 +152,7 @@ async def read_telegram(client, names):
                                     o = 'forward (private source)'
                         origins.append({'date': m.date.isoformat(), 'forwarded_from': o, 'text': (m.message or '')[:240]})
                     save_json(f'feeds/{name}_origins.json', origins)
-                status[name] = {'ok': True, 'title': getattr(ent, 'title', ''), 'items': len(got)}
+                status[name] = {'ok': True, 'title': getattr(ent, 'title', ''), 'items': len(got), 'member': not getattr(ent, 'left', True)}
                 for g in got:
                     items.append({'src': name, 'kind': 'telegram', **g})
             except Exception as e:
