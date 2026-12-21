@@ -93,7 +93,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 68,
+  "newest_age_min": 69,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -119,12 +119,16 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-21 10:34",
+  "checked": "12-21 10:39",
   "access": "headline",
   "http": 200,
-  "file": "20261221153000.gkg.csv.zip",
+  "file": "20261221154500.gkg.csv.zip",
+  "file_http": 200,
+  "file_bytes": 5807148,
+  "file_type": "application/zip",
   "status": "ok",
-  "items": 0,
+  "items": 60,
+  "newest_age_min": 0,
   "fails_in_row": 0
  },
  "UN Press": {
