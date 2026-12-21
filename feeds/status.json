@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:32:23.133973+00:00",
+ "updated": "2026-12-21T10:32:40.782510+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -26,9 +26,9 @@
    "title": "المملكة",
    "items": 0
   },
-  "N12LIVE": {
+  "ynetalerts": {
    "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
+   "title": "ynet חדשות",
    "items": 6
   },
   "SafaPs": {
@@ -36,15 +36,15 @@
    "title": "وكالة صفا",
    "items": 6
   },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
   },
   "V_Zelenskiy_official": {
    "ok": true,
@@ -76,11 +76,6 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 4
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -91,24 +86,24 @@
    "title": "Ukraine NOW",
    "items": 6
   },
-  "MFARussia": {
+  "mod_russia": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 2
+   "title": "Минобороны России",
+   "items": 4
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 6
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 2
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
    "items": 0
   },
   "WhiteHouse": {
@@ -116,30 +111,35 @@
    "title": "The White House",
    "items": 1
   },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 6
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 0
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 6
   },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
-  },
   "nna_leb": {
    "ok": true,
    "title": "NNALeb",
    "items": 6
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   },
   "financialjuice": {
    "ok": true,
