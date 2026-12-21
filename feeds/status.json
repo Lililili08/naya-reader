@@ -1,34 +1,24 @@
 {
- "updated": "2026-12-21T07:29:19.305827+00:00",
+ "updated": "2026-12-21T07:29:38.237228+00:00",
  "channels": {
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0
   },
-  "SafaPs": {
+  "farsna": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "خبرگزاری فارس",
    "items": 6
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
   },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6
+  },
+  "N12LIVE": {
+   "ok": true,
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
   "i24news_AR": {
@@ -36,9 +26,19 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "farsna": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "المملكة",
+   "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6
   },
   "idfofficial": {
@@ -61,10 +61,10 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
-  "mod_russia": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 2
+   "title": "Укрінформ | Новини України",
+   "items": 6
   },
   "tass_agency": {
    "ok": true,
@@ -76,10 +76,10 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "ukrinform_news": {
+  "mod_russia": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6
+   "title": "Минобороны России",
+   "items": 2
   },
   "tass_world": {
    "ok": true,
@@ -116,6 +116,11 @@
    "title": "Élysée – Présidence de la République",
    "items": 0
   },
+  "ukrpravda_news": {
+   "ok": true,
+   "title": "Українська правда",
+   "items": 6
+  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
@@ -125,11 +130,6 @@
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 1
-  },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 6
   },
   "petranews": {
    "ok": true,
@@ -141,15 +141,15 @@
    "title": "NNALeb",
    "items": 6
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 0
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 0
   }
  }
 }
