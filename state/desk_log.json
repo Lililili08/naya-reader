@@ -1,13 +1,4 @@
 [
- "00:08:54 collected 343 | fresh & unseen 0",
- "00:08:55 loop done | mode ON | window True | items 343 | new alerts 0 | 10s",
- "00:09:10 collected 343 | fresh & unseen 0",
- "00:09:11 loop done | mode ON | window True | items 343 | new alerts 0 | 11s",
- "00:09:25 collected 343 | fresh & unseen 0",
- "00:09:27 loop done | mode ON | window True | items 343 | new alerts 0 | 10s",
- "00:09:42 collected 818 | fresh & unseen 1",
- "00:09:43 classified 1/1 | importance: 1",
- "00:09:45 loop done | mode ON | window True | items 818 | new alerts 0 | 13s",
  "00:09:58 collected 343 | fresh & unseen 1",
  "00:10:00 classified 1/1 | importance: 1",
  "00:10:02 loop done | mode ON | window True | items 343 | new alerts 0 | 12s",
@@ -148,5 +139,14 @@
  "00:25:38 collected 344 | fresh & unseen 2",
  "00:25:41 classified 2/2 | importance: 1,3",
  "00:25:41 button tap ok 3197",
- "00:25:41 hold lebanondebate writer/validate"
+ "00:25:41 hold lebanondebate writer/validate",
+ "00:25:42 approved -> channel 3197",
+ "00:25:43 loop done | mode ON | window True | items 344 | new alerts 0 | 15s",
+ "00:25:43 button tap ok 3198",
+ "00:25:45 approved -> channel 3198",
+ "00:25:45 button tap ok 3199",
+ "00:25:47 approved -> channel 3199",
+ "00:25:47 button tap ok 3200",
+ "00:25:49 approved -> channel 3200",
+ "00:25:57 collected 819 | fresh & unseen 0"
 ]
