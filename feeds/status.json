@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-21T08:43:17.574764+00:00",
+ "updated": "2026-12-21T08:43:33.056182+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -16,9 +21,14 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "farsna": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "المملكة",
+   "items": 0
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6
   },
   "N12LIVE": {
@@ -31,16 +41,6 @@
    "title": "وكالة صفا",
    "items": 2
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
@@ -51,24 +51,24 @@
    "title": "Zelenskiy / Official",
    "items": 4
   },
-  "ukrinform_news": {
+  "GeneralStaffZSU": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6
+   "title": "Генеральний штаб ЗСУ",
+   "items": 5
   },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6
   },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
-   "items": 5
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6
   },
   "rian_ru": {
@@ -86,20 +86,20 @@
    "title": "Ukraine NOW",
    "items": 6
   },
-  "MFARussia": {
+  "tass_world": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 1
+   "title": "ТАСС / Мир",
+   "items": 6
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 6
   },
-  "tass_world": {
+  "MFARussia": {
    "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6
+   "title": "Russian MFA 🇷🇺",
+   "items": 1
   },
   "IsraelMFA": {
    "ok": true,
@@ -111,15 +111,15 @@
    "title": "The White House",
    "items": 1
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
-  },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 6
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
   },
   "RTErdogan": {
    "ok": true,
