@@ -24,6 +24,7 @@ LOOP_S = 10             # Telegram throttles faster reading (6 s caused 20 s for
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
+REGION_CAPS = {'russia_ukraine': 3}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 SOURCE_CAP = 6    # per source per hour, unless 5/5
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
@@ -949,9 +950,12 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time(); continue
         lv = st.get('live', {}).get(speaker_id(c.get('speaker')))
         is_live = bool(c.get('speaker') and lv and time.time() - lv['t'] < LIVE_WINDOW_S)   # more lines from an official already posted
+        if c.get('region') == 'russia_ukraine' and c['importance'] < 4 and not is_live:
+            log('russia/ukraine below 4', x['src'])
+            st['seen'][x['h']] = time.time(); continue
         # owner 2026-12-17: variety. Below 5/5, at most REGION_CAP posts per region and SOURCE_CAP per source in the last hour.
         recent = [r for r in st.setdefault('mix', []) if r[0] > time.time() - 3600]
-        if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[1] == c.get('region')) + sum(1 for y, d, *_ in chosen if d.get('region') == c.get('region')) >= REGION_CAP:
+        if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[1] == c.get('region')) + sum(1 for y, d, *_ in chosen if d.get('region') == c.get('region')) >= REGION_CAPS.get(c.get('region'), REGION_CAP):
             log('variety: region full this hour', c.get('region'), x['src'])
             st['seen'][x['h']] = time.time(); continue
         if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
