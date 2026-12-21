@@ -1,7 +1,4 @@
 [
- "01:02:51 loop done | mode ON | window True | items 345 | new alerts 0 | 10s",
- "01:03:04 collected 345 | fresh & unseen 1",
- "01:03:07 classified 1/1 | importance: 1",
  "01:03:09 loop done | mode ON | window True | items 345 | new alerts 0 | 12s",
  "01:03:23 collected 820 | fresh & unseen 0",
  "01:03:25 loop done | mode ON | window True | items 820 | new alerts 0 | 11s",
@@ -148,5 +145,8 @@
  "01:19:54 classified 1/1 | importance: 2",
  "01:19:55 loop done | mode ON | window True | items 345 | new alerts 0 | 11s",
  "01:20:10 collected 827 | fresh & unseen 1",
- "01:20:12 classified 1/1 | importance: 2"
+ "01:20:12 classified 1/1 | importance: 2",
+ "01:20:14 loop done | mode ON | window True | items 827 | new alerts 0 | 13s",
+ "01:20:27 collected 341 | fresh & unseen 2",
+ "01:20:30 classified 2/2 | importance: 2,1"
 ]
