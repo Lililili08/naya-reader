@@ -41,13 +41,13 @@
  },
  "UN News": {
   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2801,
+  "newest_age_min": 2831,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Ynet": {
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 48,
+  "newest_age_min": 49,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -131,33 +131,33 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 3538,
+  "newest_age_min": 3568,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 4026,
+  "newest_age_min": 4056,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 2321,
+  "newest_age_min": 2351,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
@@ -181,23 +181,23 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 3753,
+  "newest_age_min": 3783,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 4045,
+  "newest_age_min": 4075,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
@@ -211,23 +211,23 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 4306,
+  "newest_age_min": 4336,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 2633,
-  "status": "stale",
-  "fails_in_row": 1
+  "newest_age_min": 46,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
@@ -241,13 +241,13 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-21 05:40",
+  "checked": "12-21 06:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 3921,
+  "newest_age_min": 3951,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
