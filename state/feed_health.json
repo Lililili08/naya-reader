@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 20,
+  "newest_age_min": 21,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -71,11 +71,9 @@
   "url": "https://rss.walla.co.il/feed/1",
   "checked": "12-21 14:29",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 52,
-  "status": "ok",
-  "fails_in_row": 0
+  "http": 503,
+  "status": "broken",
+  "fails_in_row": 1
  },
  "Al Jadeed": {
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
