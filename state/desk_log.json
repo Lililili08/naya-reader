@@ -1,7 +1,4 @@
 [
- "00:53:29 loop done | mode ON | window True | items 345 | new alerts 0 | 12s",
- "00:53:45 collected 345 | fresh & unseen 0",
- "00:53:46 loop done | mode ON | window True | items 345 | new alerts 0 | 12s",
  "00:54:01 collected 821 | fresh & unseen 0",
  "00:54:03 loop done | mode ON | window True | items 821 | new alerts 0 | 11s",
  "00:54:18 collected 345 | fresh & unseen 1",
@@ -148,5 +145,8 @@
  "01:10:08 loop done | mode ON | window True | items 820 | new alerts 0 | 10s",
  "01:10:21 collected 344 | fresh & unseen 2",
  "01:10:24 classified 2/2 | importance: 1,3",
- "01:10:25 hold farsna writer/validate"
+ "01:10:25 hold farsna writer/validate",
+ "01:10:27 loop done | mode ON | window True | items 344 | new alerts 0 | 14s",
+ "01:10:42 collected 344 | fresh & unseen 2",
+ "01:10:45 classified 2/2 | importance: 2,2"
 ]
