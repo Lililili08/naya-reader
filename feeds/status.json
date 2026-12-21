@@ -1,15 +1,27 @@
 {
- "updated": "2026-12-21T23:06:32.891500+00:00",
+ "updated": "2026-12-21T23:07:34.974857+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": false
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "idfarabic": {
    "ok": true,
-   "title": "المملكة",
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": false
   },
@@ -19,21 +31,9 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": false
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
+   "title": "المملكة",
    "items": 0,
    "member": false
   },
@@ -67,15 +67,15 @@
    "items": 5,
    "member": false
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -85,16 +85,16 @@
    "items": 5,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 5,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": false
   },
   "tass_world": {
