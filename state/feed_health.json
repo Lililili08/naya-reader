@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -35,7 +35,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 54,
+  "newest_age_min": 55,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -151,31 +151,31 @@
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-21 13:42",
+  "checked": "12-21 13:44",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 253,
+  "newest_age_min": 255,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-21 13:41",
+  "checked": "12-21 13:44",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 96,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-21 13:41",
+  "checked": "12-21 13:44",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 414,
+  "newest_age_min": 417,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -191,11 +191,11 @@
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-21 13:42",
+  "checked": "12-21 13:44",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 129,
+  "newest_age_min": 131,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -221,21 +221,21 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-21 13:41",
+  "checked": "12-21 13:44",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 93,
+  "newest_age_min": 96,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-21 13:41",
+  "checked": "12-21 13:44",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 497,
+  "newest_age_min": 501,
   "status": "ok",
   "fails_in_row": 0
  },
