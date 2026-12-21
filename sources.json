@@ -265,6 +265,12 @@
       "label": "ذا ناشيونال",
       "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
       "every_s": 60
+    },
+    {
+      "short": "Almodon",
+      "label": "المدن",
+      "url": "https://www.almodon.com/rss",
+      "every_s": 90
     }
   ],
   "telegram_labels": {
@@ -302,12 +308,8 @@
     "financialjuice": ""
   },
   "telegram_skip": [
-    "Almodon",
     "IsraelMFA",
     "UkraineNow",
-    "almodon",
-    "almodon_news",
-    "almodononline",
     "idfarabic",
     "mod_russia",
     "rian_ru",
