@@ -11,11 +11,13 @@
  },
  "Jerusalem Post": {
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
-  "checked": "12-21 12:36",
+  "checked": "12-21 12:46",
   "access": "summary",
-  "status": "broken",
-  "error": "ReadTimeout",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 26,
+  "newest_age_min": 46,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
@@ -111,7 +113,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 28,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
