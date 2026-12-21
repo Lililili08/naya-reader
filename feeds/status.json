@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T11:42:31.343308+00:00",
+ "updated": "2026-12-21T11:42:53.290445+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,20 +11,20 @@
    "title": "ليبانون ديبايت",
    "items": 6
   },
-  "farsna": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6
+   "title": "المملكة",
+   "items": 0
   },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "AlMamlakaTV": {
+  "farsna": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0
+   "title": "خبرگزاری فارس",
+   "items": 6
   },
   "N12LIVE": {
    "ok": true,
@@ -41,20 +41,15 @@
    "title": "وكالة صفا",
    "items": 6
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3
   },
-  "ukrinform_news": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6
+   "title": "Zelenskiy / Official",
+   "items": 4
   },
   "KyivIndependent_official": {
    "ok": true,
@@ -64,6 +59,11 @@
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6
   },
   "GeneralStaffZSU": {
@@ -76,11 +76,6 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 4
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -91,15 +86,25 @@
    "title": "Ukraine NOW",
    "items": 6
   },
-  "MFARussia": {
+  "mod_russia": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 0
+   "title": "Минобороны России",
+   "items": 4
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 6
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 0
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0
   },
   "elysee": {
    "ok": true,
@@ -111,20 +116,15 @@
    "title": "The White House",
    "items": 1
   },
-  "IsraelMFA": {
+  "ukrpravda_news": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
+   "title": "Українська правда",
+   "items": 6
   },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 0
-  },
-  "ukrpravda_news": {
-   "ok": true,
-   "title": "Українська правда",
-   "items": 6
   },
   "nna_leb": {
    "ok": true,
@@ -141,15 +141,15 @@
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 0
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
   }
  }
 }
