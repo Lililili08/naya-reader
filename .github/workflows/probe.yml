@@ -18,4 +18,4 @@ jobs:
       - run: python probe/probe.py
       - run: |
           git config user.name "naya-probe"; git config user.email "naya-probe@users.noreply.github.com"
-          git add probe/results.json probe/raw_*.html 2>/dev/null; git add probe/results.json && git commit -qm "probe results" && for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 4; done || true
+          git add -f probe/results.json probe/raw_* 2>/dev/null; git commit -qm "probe results" && git push -q -f origin HEAD:refs/heads/probe-out || true
