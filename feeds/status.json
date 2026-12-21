@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:57:05.530940+00:00",
+ "updated": "2026-12-21T18:57:16.250299+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,9 +11,9 @@
    "title": "ليبانون ديبايت",
    "items": 6
   },
-  "farsna": {
+  "N12LIVE": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "צ'אט הכתבים בלייב N12news",
    "items": 6
   },
   "i24news_AR": {
@@ -21,15 +21,25 @@
    "title": "i24NEWS Arabic",
    "items": 0
   },
-  "N12LIVE": {
-   "ok": true,
-   "title": "צ'אט הכתבים בלייב N12news",
-   "items": 6
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6
   },
   "idfofficial": {
    "ok": true,
@@ -41,14 +51,14 @@
    "title": "Zelenskiy / Official",
    "items": 1
   },
-  "SafaPs": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "The Kyiv Independent",
    "items": 6
   },
-  "ynetalerts": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "Укрінформ | Новини України",
    "items": 6
   },
   "GeneralStaffZSU": {
@@ -56,25 +66,10 @@
    "title": "Генеральний штаб ЗСУ",
    "items": 5
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
    "items": 6
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
-   "items": 4
   },
   "mod_russia": {
    "ok": true,
@@ -85,6 +80,11 @@
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6
+  },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
+   "items": 4
   },
   "tass_world": {
    "ok": true,
@@ -111,11 +111,6 @@
    "title": "The White House",
    "items": 3
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0
-  },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
@@ -126,25 +121,30 @@
    "title": "Recep Tayyip Erdoğan",
    "items": 4
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 1
   },
-  "nna_leb": {
+  "petranews": {
    "ok": true,
-   "title": "NNALeb",
-   "items": 6
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0
   },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 0
   },
-  "petranews": {
+  "nna_leb": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0
+   "title": "NNALeb",
+   "items": 6
   },
   "almanarnews": {
    "ok": true,
