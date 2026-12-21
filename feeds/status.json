@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T20:55:01.701682+00:00",
+ "updated": "2026-12-21T20:56:06.261097+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -37,22 +37,16 @@
    "items": 5,
    "member": false
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
-  "idfofficial": {
+  "ynetalerts": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 1,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "V_Zelenskiy_official": {
@@ -61,9 +55,15 @@
    "items": 3,
    "member": false
   },
-  "KyivIndependent_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Israel Defense Forces",
+   "items": 1,
+   "member": false
+  },
+  "GeneralStaffZSU": {
+   "ok": true,
+   "title": "Генеральний штаб ЗСУ",
    "items": 5,
    "member": false
   },
@@ -73,15 +73,9 @@
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
-  "GeneralStaffZSU": {
-   "ok": true,
-   "title": "Генеральний штаб ЗСУ",
+   "title": "The Kyiv Independent",
    "items": 5,
    "member": false
   },
@@ -89,6 +83,12 @@
    "ok": true,
    "title": "РИА Новости",
    "items": 4,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
    "member": false
   },
   "UkraineNow": {
@@ -103,16 +103,16 @@
    "items": 5,
    "member": false
   },
-  "MFARussia": {
-   "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 3,
-   "member": false
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
+   "member": false
+  },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 3,
    "member": false
   },
   "mod_russia_en": {
@@ -133,6 +133,12 @@
    "items": 0,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 6,
+   "member": false
+  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -142,12 +148,6 @@
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
-   "items": 6,
-   "member": false
-  },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
    "items": 6,
    "member": false
   },
@@ -163,9 +163,9 @@
    "items": 0,
    "member": false
   },
-  "almanarnews": {
+  "nna_leb": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "NNALeb",
    "items": 6,
    "member": false
   },
@@ -175,9 +175,9 @@
    "items": 0,
    "member": false
   },
-  "nna_leb": {
+  "almanarnews": {
    "ok": true,
-   "title": "NNALeb",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": false
   }
