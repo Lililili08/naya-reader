@@ -61,11 +61,11 @@
  },
  "Maariv": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-21 08:12",
+  "checked": "12-21 08:22",
   "access": "summary",
   "http": 403,
   "status": "blocked",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Walla": {
   "url": "https://rss.walla.co.il/feed/1",
@@ -113,22 +113,22 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 12,
+  "newest_age_min": 13,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-21 08:12",
+  "checked": "12-21 08:22",
   "access": "headline",
   "http": 200,
-  "file": "20261221131500.gkg.csv.zip",
+  "file": "20261221133000.gkg.csv.zip",
   "file_http": 404,
   "file_bytes": 0,
   "file_type": "text/html",
   "status": "broken",
   "head": "",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
@@ -252,12 +252,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-21 08:12",
+  "checked": "12-21 08:22",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
