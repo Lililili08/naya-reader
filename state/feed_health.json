@@ -65,7 +65,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +85,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 6,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -164,21 +164,21 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-21 04:55",
+  "checked": "12-21 04:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 47,
+  "newest_age_min": 50,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-21 04:55",
+  "checked": "12-21 04:58",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 236,
+  "newest_age_min": 239,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -234,11 +234,11 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-21 04:55",
+  "checked": "12-21 04:58",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 60,
+  "newest_age_min": 63,
   "status": "ok",
   "fails_in_row": 0
  },
