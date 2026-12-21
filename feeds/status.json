@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-21T08:24:10.581128+00:00",
+ "updated": "2026-12-21T08:24:39.864456+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -9,11 +14,6 @@
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
-   "items": 6
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
    "items": 6
   },
   "i24news_AR": {
@@ -26,14 +26,14 @@
    "title": "المملكة",
    "items": 0
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6
-  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6
   },
   "SafaPs": {
@@ -76,11 +76,6 @@
    "title": "РИА Новости",
    "items": 6
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -91,24 +86,24 @@
    "title": "Ukraine NOW",
    "items": 6
   },
-  "MFARussia": {
+  "tass_world": {
    "ok": true,
-   "title": "Russian MFA 🇷🇺",
-   "items": 1
+   "title": "ТАСС / Мир",
+   "items": 6
   },
   "mod_russia_en": {
    "ok": true,
    "title": "MoD Russia",
    "items": 6
   },
+  "MFARussia": {
+   "ok": true,
+   "title": "Russian MFA 🇷🇺",
+   "items": 1
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
    "items": 0
   },
   "WhiteHouse": {
@@ -116,15 +111,20 @@
    "title": "The White House",
    "items": 1
   },
-  "RTErdogan": {
+  "elysee": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
+   "title": "Élysée – Présidence de la République",
    "items": 0
   },
   "ukrpravda_news": {
    "ok": true,
    "title": "Українська правда",
    "items": 6
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 0
   },
   "wamnews_ar": {
    "ok": true,
@@ -141,15 +141,15 @@
    "title": "NNALeb",
    "items": 6
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 0
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6
   }
  }
 }
