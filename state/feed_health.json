@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -23,11 +23,9 @@
   "url": "https://www.whitehouse.gov/news/feed/",
   "checked": "12-21 13:30",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 1008,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ReadTimeout",
+  "fails_in_row": 1
  },
  "Washington Post": {
   "url": "https://feeds.washingtonpost.com/rss/world",
@@ -105,7 +103,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 281,
+  "newest_age_min": 282,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -115,7 +113,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 25,
+  "newest_age_min": 26,
   "status": "ok",
   "fails_in_row": 0
  },
