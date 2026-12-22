@@ -1,10 +1,22 @@
 {
- "updated": "2026-12-22T06:16:16.096761+00:00",
+ "updated": "2026-12-22T06:16:45.339329+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": false
   },
   "lebanondebate": {
@@ -19,15 +31,15 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
   "N12LIVE": {
    "ok": true,
    "title": "צ'אט הכתבים בלייב N12news",
+   "items": 6,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
@@ -37,27 +49,15 @@
    "items": 0,
    "member": false
   },
-  "SafaPs": {
+  "idfofficial": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "Israel Defense Forces",
+   "items": 3,
    "member": false
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
-   "items": 3,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
    "items": 3,
    "member": false
   },
@@ -79,6 +79,12 @@
    "items": 6,
    "member": false
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": false
+  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
@@ -88,12 +94,6 @@
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
-   "items": 6,
-   "member": false
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -121,22 +121,16 @@
    "items": 6,
    "member": false
   },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 1,
-   "member": false
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 6,
    "member": false
   },
-  "nna_leb": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "NNALeb",
-   "items": 6,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 1,
    "member": false
   },
   "petranews": {
@@ -145,22 +139,28 @@
    "items": 0,
    "member": false
   },
+  "nna_leb": {
+   "ok": true,
+   "title": "NNALeb",
+   "items": 6,
+   "member": false
+  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 1,
    "member": false
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": false
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   }
  }

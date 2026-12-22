@@ -13,7 +13,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 443,
+  "newest_age_min": 444,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1096,
+  "newest_age_min": 1097,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 17,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 4,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -89,7 +89,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 15,
+  "newest_age_min": 16,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -107,7 +107,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-22 01:16",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -131,21 +133,19 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-22 01:15",
+  "checked": "12-22 01:16",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 507,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-22 01:15",
+  "checked": "12-22 01:16",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 616,
+  "newest_age_min": 617,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -167,21 +167,21 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-22 01:15",
+  "checked": "12-22 01:16",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 679,
+  "newest_age_min": 680,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-22 01:15",
+  "checked": "12-22 01:16",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 688,
+  "newest_age_min": 689,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -254,7 +254,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 72,
+  "newest_age_min": 73,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -274,7 +274,7 @@
   "access": "summary",
   "http": 200,
   "items": 37,
-  "newest_age_min": 160,
+  "newest_age_min": 161,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -284,7 +284,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 16,
+  "newest_age_min": 17,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -344,9 +344,7 @@
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511",
   "checked": "12-22 01:16",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 7,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -372,7 +370,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 21,
+  "newest_age_min": 22,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -390,7 +388,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 34,
+  "newest_age_min": 35,
   "status": "ok",
   "fails_in_row": 0
  }
