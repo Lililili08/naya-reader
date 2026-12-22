@@ -26,6 +26,7 @@ MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
 REGION_CAPS = {'russia_ukraine': 3}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
+PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
 SOURCE_CAP = 6    # per source per hour, unless 5/5
 ARAB_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
@@ -392,7 +393,7 @@ def classify(items, recent_keys, recent_heads=()):
         'event_key must include the STAGE of the story, so a new development gets a new key: e.g. "trump epstein bill veto considered" vs "trump epstein bill vetoed", "ceasefire talks" vs "ceasefire signed".',
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
-        'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such) or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
+        'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
         'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: who the victims or targets were, a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
@@ -937,12 +938,12 @@ async def process(raw_items, st, labels, md, client):
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
             st['events'].setdefault(c['key'], time.time())
-    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: -p[1]['importance'])
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     for x, c in ranked:
         tt = tokens(x['title'])
-        if c['importance'] < (2 if c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian', 'economy') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
+        if c['importance'] < (2 if x['src'] in PRIORITY_SOURCES or c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian', 'economy') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
@@ -960,7 +961,7 @@ async def process(raw_items, st, labels, md, client):
         if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[1] == c.get('region')) + sum(1 for y, d, *_ in chosen if d.get('region') == c.get('region')) >= REGION_CAPS.get(c.get('region'), REGION_CAP):
             log('variety: region full this hour', c.get('region'), x['src'])
             st['seen'][x['h']] = time.time(); continue
-        if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
+        if not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
             log('variety: source full this hour', x['src'])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
