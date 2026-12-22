@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-22T22:02:35.525874+00:00",
+ "updated": "2026-12-22T22:04:08.266852+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": false
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -13,45 +19,15 @@
    "items": 0,
    "member": false
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
    "member": false
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 5,
-   "member": false
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
-   "member": false
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
@@ -61,9 +37,27 @@
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "ynetalerts": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 5,
+   "member": false
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": false
   },
@@ -73,15 +67,27 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": false
+  },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
    "items": 6,
    "member": false
   },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": false
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
    "items": 6,
    "member": false
   },
@@ -97,22 +103,16 @@
    "items": 0,
    "member": false
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 6,
    "member": false
   },
-  "rian_ru": {
+  "elysee": {
    "ok": true,
-   "title": "РИА Новости",
-   "items": 6,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": false
   },
   "RTErdogan": {
@@ -127,10 +127,10 @@
    "items": 0,
    "member": false
   },
-  "petranews": {
+  "almanarnews": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "financialjuice": {
@@ -139,15 +139,9 @@
    "items": 6,
    "member": false
   },
-  "almanarnews": {
+  "petranews": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": false
   },
@@ -157,9 +151,9 @@
    "items": 6,
    "member": false
   },
-  "inainaiq": {
+  "iraqipmo": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
@@ -169,21 +163,15 @@
    "items": 6,
    "member": false
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": false
-  },
   "WAFAgency": {
    "ok": true,
    "title": "وكالة وفا",
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
+  "inainaiq": {
    "ok": true,
-   "title": "BBCPersian",
+   "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": false
   },
@@ -191,6 +179,18 @@
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
+   "member": false
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 0,
    "member": false
   }
  }
