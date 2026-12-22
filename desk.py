@@ -27,6 +27,7 @@ CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegra
 REGION_CAPS = {'russia_ukraine': 3}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 SOURCE_CAP = 6    # per source per hour, unless 5/5
+ARAB_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
@@ -523,6 +524,7 @@ def validate(x, ar, label):
 
 
 def check(x, ar):
+    ar = ar.replace('🔴 عاجل | ', '', 1)   # internal marker, never published: the checker must not judge it (it was holding good stories as «adds urgency»)
     user = f'SOURCE ({x["src"]}):\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}\n\nARABIC ALERT:\n{ar}'
     j = parse_json(claude(CHECK_SYSTEM, user, 1200))
     if not j or not j.get('verdict'):
@@ -940,7 +942,7 @@ async def process(raw_items, st, labels, md, client):
     chosen = []
     for x, c in ranked:
         tt = tokens(x['title'])
-        if c['importance'] < MIN_IMPORTANCE or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
+        if c['importance'] < (2 if c.get('region') in ARAB_REGIONS else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
@@ -993,12 +995,12 @@ async def process(raw_items, st, labels, md, client):
     def compose(x, c):
         label = labels.get(x['src'], '')
         try:
-            ar = write(x, model=None if c['importance'] >= 3 else MODEL)
+            ar = write(x, model=None)
             if not ar or validate(x, ar, label):
                 return None, 'writer/validate'
             ok, note = check(x, ar)
             if not ok and note.startswith('FAIL'):
-                ar2 = write(x, note[7:], model=None if c['importance'] >= 3 else MODEL)
+                ar2 = write(x, note[7:], model=None)
                 if ar2 and not validate(x, ar2, label):
                     ok2, note2 = check(x, ar2)
                     if ok2:
