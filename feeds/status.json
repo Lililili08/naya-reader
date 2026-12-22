@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-22T09:37:47.938863+00:00",
+ "updated": "2026-12-22T09:38:21.599694+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
    "member": false
   },
-  "AlMamlakaTV": {
+  "lebanondebate": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": false
   },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
+   "items": 5,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -31,10 +31,10 @@
    "items": 0,
    "member": false
   },
-  "ynetalerts": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": false
   },
   "SafaPs": {
@@ -43,16 +43,16 @@
    "items": 6,
    "member": false
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 6,
-   "member": false
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 4,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 6,
    "member": false
   },
   "KyivIndependent_official": {
@@ -79,22 +79,10 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 4,
-   "member": false
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
-   "member": false
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": false
   },
   "UkraineNow": {
@@ -103,21 +91,33 @@
    "items": 6,
    "member": false
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 4,
+   "member": false
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": false
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 6,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
+   "items": 6,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
    "items": 6,
    "member": false
   },
@@ -145,6 +145,12 @@
    "items": 6,
    "member": false
   },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
@@ -154,12 +160,6 @@
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
-   "items": 6,
-   "member": false
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
    "items": 6,
    "member": false
   },
