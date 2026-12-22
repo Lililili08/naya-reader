@@ -13,7 +13,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 173,
+  "newest_age_min": 174,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -61,7 +61,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 145,
+  "newest_age_min": 146,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -71,7 +71,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 29,
+  "newest_age_min": 30,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -81,7 +81,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 29,
+  "newest_age_min": 30,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -89,7 +89,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-22 18:45",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 50,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -99,7 +101,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 131,
+  "newest_age_min": 132,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -152,7 +154,7 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-22 18:44",
+  "checked": "12-22 18:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -160,7 +162,7 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-22 18:44",
+  "checked": "12-22 18:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -208,7 +210,7 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-22 18:44",
+  "checked": "12-22 18:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -216,21 +218,21 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-22 18:44",
+  "checked": "12-22 18:45",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 787,
+  "newest_age_min": 788,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-22 18:44",
+  "checked": "12-22 18:45",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 510,
+  "newest_age_min": 511,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -557,7 +559,7 @@
  },
  "Nakilat": {
   "url": "https://www.nakilat.com/rss",
-  "checked": "12-22 18:44",
+  "checked": "12-22 18:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
