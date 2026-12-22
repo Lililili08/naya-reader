@@ -1,27 +1,15 @@
 {
- "updated": "2026-12-22T18:55:24.198851+00:00",
+ "updated": "2026-12-22T18:56:26.656520+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "idfarabic": {
    "ok": true,
-   "title": "المملكة",
+   "title": "IDFArabic",
    "items": 0,
    "member": false
   },
@@ -37,16 +25,34 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 5,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": false
   },
   "V_Zelenskiy_official": {
@@ -55,9 +61,9 @@
    "items": 6,
    "member": false
   },
-  "KyivIndependent_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -67,27 +73,15 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
    "items": 3,
    "member": false
   },
-  "ukrinform_news": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -97,15 +91,9 @@
    "items": 6,
    "member": false
   },
-  "IsraelMFA": {
+  "mod_russia": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": false
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
+   "title": "Минобороны России",
    "items": 6,
    "member": false
   },
@@ -121,15 +109,27 @@
    "items": 0,
    "member": false
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": false
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": false
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
-  "N12_news_Israel": {
+  "financialjuice": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
@@ -139,28 +139,28 @@
    "items": 0,
    "member": false
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
-   "member": false
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
-  "TheTimesOfIsrael2022": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "חדשות N12",
    "items": 6,
+   "member": false
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": false
+  },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
    "member": false
   },
   "WAFAgency": {
@@ -169,10 +169,10 @@
    "items": 6,
    "member": false
   },
-  "inainaiq": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
+   "title": "The Times of Israel",
+   "items": 6,
    "member": false
   },
   "France24_en": {
