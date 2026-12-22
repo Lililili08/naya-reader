@@ -942,7 +942,7 @@ async def process(raw_items, st, labels, md, client):
     chosen = []
     for x, c in ranked:
         tt = tokens(x['title'])
-        if c['importance'] < (2 if c.get('region') in ARAB_REGIONS else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
+        if c['importance'] < (2 if c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian', 'economy') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
@@ -996,8 +996,11 @@ async def process(raw_items, st, labels, md, client):
         label = labels.get(x['src'], '')
         try:
             ar = write(x, model=None)
-            if not ar or validate(x, ar, label):
-                return None, 'writer/validate'
+            if not ar:
+                return None, 'writer declined'
+            bad = validate(x, ar, label)
+            if bad:
+                return None, 'validate: ' + str(bad)[:120]
             ok, note = check(x, ar)
             if not ok and note.startswith('FAIL'):
                 ar2 = write(x, note[7:], model=None)
