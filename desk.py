@@ -1111,7 +1111,11 @@ async def main():
                     break
             items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + web
             t2 = time.time()
-            n = await process(items, st, labels, md, client)
+            try:
+                n = await process(items, st, labels, md, client)
+            except Exception as e:      # owner 2026-12-22: one network hiccup must never stop the desk (a reset on sendMessage killed it for 2 h)
+                log('loop error, carrying on:', type(e).__name__, str(e)[:120])
+                n = 0
             n += await flush_groups(st, labels, md, client)
         save_json(STATE, st)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
