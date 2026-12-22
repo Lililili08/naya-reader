@@ -13,7 +13,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 56,
+  "newest_age_min": 57,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 142,
+  "newest_age_min": 143,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 31,
+  "newest_age_min": 32,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 17,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,9 +87,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-22 07:22",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 262,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -97,9 +95,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "12-22 07:22",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 22,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -107,22 +103,20 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-22 07:22",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 13,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-22 07:20",
+  "checked": "12-22 07:22",
   "access": "headline",
   "http": 200,
   "file": "20261222123000.gkg.csv.zip",
-  "file_http": 200,
-  "file_bytes": 4538598,
-  "file_type": "application/zip",
   "status": "ok",
-  "items": 60,
-  "newest_age_min": 0,
+  "items": 0,
   "fails_in_row": 0
  },
  "UN Press": {
@@ -264,7 +258,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 9,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -284,7 +278,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -310,7 +304,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 14,
+  "newest_age_min": 15,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -318,9 +312,7 @@
   "url": "https://thehill.com/news/feed/",
   "checked": "12-22 07:22",
   "access": "summary",
-  "http": 200,
-  "items": 15,
-  "newest_age_min": 31,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -372,7 +364,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 139,
+  "newest_age_min": 140,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -400,7 +392,7 @@
   "access": "summary",
   "http": 200,
   "items": 49,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -430,7 +422,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 4,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -448,9 +440,7 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "12-22 07:22",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 72,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -470,7 +460,7 @@
   "access": "summary",
   "http": 200,
   "items": 18,
-  "newest_age_min": 42,
+  "newest_age_min": 43,
   "status": "ok",
   "fails_in_row": 0
  },
