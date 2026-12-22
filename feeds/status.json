@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-22T20:54:57.454175+00:00",
+ "updated": "2026-12-22T20:55:02.008251+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": false
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -43,21 +25,39 @@
    "items": 0,
    "member": false
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
+   "member": false
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 5,
    "member": false
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
-   "member": false
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
+   "items": 6,
+   "member": false
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
@@ -73,15 +73,21 @@
    "items": 4,
    "member": false
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": false
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "mod_russia": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "Минобороны России",
    "items": 6,
    "member": false
   },
@@ -91,9 +97,9 @@
    "items": 0,
    "member": false
   },
-  "mod_russia": {
+  "tass_world": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
@@ -115,12 +121,6 @@
    "items": 3,
    "member": false
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": false
-  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
@@ -139,15 +139,15 @@
    "items": 6,
    "member": false
   },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": false
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": false
-  },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": false
   },
@@ -163,15 +163,15 @@
    "items": 6,
    "member": false
   },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": false
+  },
   "WAFAgency": {
    "ok": true,
    "title": "وكالة وفا",
-   "items": 6,
-   "member": false
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
