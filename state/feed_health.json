@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 489,
+  "newest_age_min": 490,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1142,
+  "newest_age_min": 1143,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 29,
+  "newest_age_min": 30,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,9 +87,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-22 02:02",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 61,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +103,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-22 02:02",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 52,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -132,7 +132,7 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-22 02:01",
+  "checked": "12-22 02:02",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -140,11 +140,11 @@
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-22 02:01",
+  "checked": "12-22 02:02",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 662,
+  "newest_age_min": 663,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -166,21 +166,21 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-22 02:01",
+  "checked": "12-22 02:02",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 725,
+  "newest_age_min": 726,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-22 02:01",
+  "checked": "12-22 02:02",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 734,
+  "newest_age_min": 735,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -241,7 +241,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-22 02:00",
+  "checked": "12-22 02:02",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -253,7 +253,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -273,7 +273,7 @@
   "access": "summary",
   "http": 200,
   "items": 37,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -283,7 +283,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 62,
+  "newest_age_min": 63,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -369,7 +369,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 46,
+  "newest_age_min": 47,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -379,23 +379,27 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 13,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
  "France 24": {
   "url": "https://www.france24.com/ar/rss",
-  "checked": "12-22 01:52",
+  "checked": "12-22 02:02",
   "access": "summary",
-  "http": 403,
-  "status": "blocked",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 24,
+  "newest_age_min": 5,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Euronews": {
   "url": "https://arabic.euronews.com/rss",
   "checked": "12-22 02:02",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 50,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -405,7 +409,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -415,7 +419,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 195,
+  "newest_age_min": 196,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -425,7 +429,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 0,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -435,7 +439,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 5,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -445,7 +449,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -455,7 +459,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 595,
+  "newest_age_min": 596,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -501,7 +505,7 @@
   "access": "summary",
   "http": 200,
   "items": 11,
-  "newest_age_min": 110,
+  "newest_age_min": 111,
   "status": "ok",
   "fails_in_row": 0
  }
