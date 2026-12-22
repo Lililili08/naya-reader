@@ -1,16 +1,22 @@
 {
- "updated": "2026-12-22T21:41:46.017414+00:00",
+ "updated": "2026-12-22T21:42:47.511941+00:00",
  "channels": {
-  "idfarabic": {
+  "ynetalerts": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
-  "lebanondebate": {
+  "SafaPs": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "وكالة صفا",
    "items": 6,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": false
   },
   "farsna": {
@@ -25,15 +31,15 @@
    "items": 0,
    "member": false
   },
-  "SafaPs": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": false
   },
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
@@ -49,16 +55,10 @@
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "idfarabic": {
    "ok": true,
-   "title": "المملكة",
+   "title": "IDFArabic",
    "items": 0,
-   "member": false
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 6,
    "member": false
   },
   "tass_agency": {
@@ -67,15 +67,15 @@
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
+   "items": 6,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -97,22 +97,16 @@
    "items": 0,
    "member": false
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 6,
    "member": false
   },
-  "RTErdogan": {
+  "tass_world": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 3,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": false
   },
   "elysee": {
@@ -121,15 +115,15 @@
    "items": 0,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 3,
+   "member": false
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": false
   },
@@ -139,10 +133,10 @@
    "items": 6,
    "member": false
   },
-  "N12_news_Israel": {
+  "petranews": {
    "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "financialjuice": {
@@ -157,9 +151,15 @@
    "items": 0,
    "member": false
   },
-  "TheTimesOfIsrael2022": {
+  "France24_en": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
    "items": 6,
    "member": false
   },
@@ -169,21 +169,21 @@
    "items": 0,
    "member": false
   },
-  "WAFAgency": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "وكالة وفا",
-   "items": 6,
-   "member": false
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": false
+  },
+  "WAFAgency": {
+   "ok": true,
+   "title": "وكالة وفا",
    "items": 6,
    "member": false
   },
