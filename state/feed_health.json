@@ -49,9 +49,7 @@
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
   "checked": "12-22 04:54",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 4,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -99,9 +97,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "12-22 04:54",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 173,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -195,13 +191,13 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-22 04:44",
+  "checked": "12-22 04:54",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 5689,
+  "newest_age_min": 5699,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
@@ -231,12 +227,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-22 04:44",
+  "checked": "12-22 04:54",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
