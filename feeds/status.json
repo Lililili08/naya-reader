@@ -1,15 +1,27 @@
 {
- "updated": "2026-12-22T13:52:22.765008+00:00",
+ "updated": "2026-12-22T13:53:27.107605+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
@@ -19,9 +31,15 @@
    "items": 0,
    "member": false
   },
-  "SafaPs": {
+  "idfofficial": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "Israel Defense Forces",
+   "items": 6,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
@@ -31,21 +49,9 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": false
   },
@@ -55,15 +61,15 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 6,
-   "member": false
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6,
+   "member": false
+  },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
    "items": 6,
    "member": false
   },
@@ -85,9 +91,9 @@
    "items": 5,
    "member": false
   },
-  "rian_ru": {
+  "tass_world": {
    "ok": true,
-   "title": "РИА Новости",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
@@ -95,12 +101,6 @@
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
    "member": false
   },
   "RTErdogan": {
@@ -118,6 +118,12 @@
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
+   "items": 6,
+   "member": false
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
@@ -139,12 +145,6 @@
    "items": 6,
    "member": false
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
-   "member": false
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
@@ -157,16 +157,16 @@
    "items": 6,
    "member": false
   },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
-   "member": false
-  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
+   "member": false
+  },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
    "member": false
   },
   "WAFAgency": {
