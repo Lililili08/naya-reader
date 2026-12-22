@@ -261,12 +261,6 @@
       "every_s": 30
     },
     {
-      "short": "France 24",
-      "label": "فرانس 24",
-      "url": "https://www.france24.com/ar/rss",
-      "every_s": 30
-    },
-    {
       "short": "Euronews",
       "label": "يورونيوز",
       "url": "https://arabic.euronews.com/rss",
@@ -337,6 +331,42 @@
       "label": "فايننشال تايمز",
       "url": "https://www.ft.com/rss/home",
       "every_s": 30
+    },
+    {
+      "short": "CBS Politics",
+      "label": "سي بي إس",
+      "url": "https://www.cbsnews.com/latest/rss/politics",
+      "every_s": 45
+    },
+    {
+      "short": "CBS World",
+      "label": "سي بي إس",
+      "url": "https://www.cbsnews.com/latest/rss/world",
+      "every_s": 45
+    },
+    {
+      "short": "ABC Politics",
+      "label": "إيه بي سي",
+      "url": "https://abcnews.go.com/abcnews/politicsheadlines",
+      "every_s": 45
+    },
+    {
+      "short": "ABC International",
+      "label": "إيه بي سي",
+      "url": "https://abcnews.go.com/abcnews/internationalheadlines",
+      "every_s": 45
+    },
+    {
+      "short": "NBC Politics",
+      "label": "إن بي سي",
+      "url": "https://feeds.nbcnews.com/nbcnews/public/politics",
+      "every_s": 45
+    },
+    {
+      "short": "NBC World",
+      "label": "إن بي سي",
+      "url": "https://feeds.nbcnews.com/nbcnews/public/world",
+      "every_s": 45
     }
   ],
   "telegram_labels": {
@@ -344,7 +374,6 @@
     "lebanondebate": "ليبانون ديبايت",
     "i24news_AR": "i24",
     "AlMamlakaTV": "المملكة",
-    "N12LIVE": "القناة 12",
     "kann_news": "كان",
     "ynetalerts": "واي نت",
     "SafaPs": "وكالة صفا",
@@ -366,13 +395,17 @@
     "MFARussia": "",
     "RTErdogan": "",
     "wamnews_ar": "وام",
-    "nna_leb": "الوكالة الوطنية للإعلام",
     "ukrpravda_news": "أوكراينسكا برافدا",
     "petranews": "بترا",
     "elysee": "",
     "almanarnews": "المنار",
     "financialjuice": "",
-    "iraqipmo": "المكتب الإعلامي لرئيس الوزراء العراقي"
+    "iraqipmo": "المكتب الإعلامي لرئيس الوزراء العراقي",
+    "N12_news_Israel": "القناة 12 العبرية",
+    "TheTimesOfIsrael2022": "تايمز أوف إسرائيل",
+    "inainaiq": "وكالة الأنباء العراقية",
+    "WAFAgency": "وكالة وفا",
+    "France24_en": "فرانس 24"
   },
   "telegram_skip": [
     "IsraelMFA",
@@ -401,7 +434,8 @@
     "OSINT 2026-12-17": "Owner's list tested 4 h: only FinancialJuice was useful (5 first posts, 13-37 s). The others posted nothing on Telegram (they publish on X) and were removed.",
     "Hebrew sources 2026-12-20": "Taysir Abdalla channel writes its own translations of Israeli Hebrew media (Channel 12, Kan, Yedioth, Walla, Maariv/Ben Caspit, Channel 7); no forwards. NAYA has N12, Ynet, Walla, Maariv. Kan, Channel 14, Arutz Sheva and Israel Hayom Telegram channels inactive (0 posts in 24 h); Kan and Arutz Sheva sites refuse automated access (403).",
     "Almodon": "Tested 2026-12-20: RSS works but ~90 min behind and mostly analysis/opinion; removed at owner's request.",
-    "2026-12-22 owner list": "Added after a read-only robots-checked probe: France 24, Euronews, Annahar, Haaretz, IRNA, ISNA, Mehr, Politico, NYT, SANA, Africanews, FT (headlines). Not added: Reuters 401, AP 403, AFP no public feed, CNN feed dead, Axios and Google News disallow robots, Times of Israel 403, KAN 404, LBCI 403, NNA site 403 (Telegram used), WAFA 404, INA 403, Ahram 403, EFE 500, SPA/Naharnet/Lebanon24 feeds empty, L'Orient Today 404. Middle East Eye removed by owner."
+    "2026-12-22 owner list": "Added after a read-only robots-checked probe: France 24, Euronews, Annahar, Haaretz, IRNA, ISNA, Mehr, Politico, NYT, SANA, Africanews, FT (headlines). Not added: Reuters 401, AP 403, AFP no public feed, CNN feed dead, Axios and Google News disallow robots, Times of Israel 403, KAN 404, LBCI 403, NNA site 403 (Telegram used), WAFA 404, INA 403, Ahram 403, EFE 500, SPA/Naharnet/Lebanon24 feeds empty, L'Orient Today 404. Middle East Eye removed by owner.",
+    "2026-12-22 owner swaps": "Blocked sites replaced by their Telegram channels: Times of Israel, INA, WAFA, France 24. N12LIVE (self-described unofficial) replaced by verified @N12_news_Israel. NNA removed: owner wants no Lebanese government outlets. Blocked feeds pause after 3 tries, broken ones after 10, re-checked every 6 h."
   },
   "telegram_corroborate": []
 }

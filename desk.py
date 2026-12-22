@@ -237,7 +237,10 @@ def read_rss(sources):
                 FEED_NEXT[src['short']] = now + base
             elif rec['status'] == 'stale':
                 FEED_NEXT[src['short']] = now + max(base, 600)           # stale: re-check every 10 min (was 30)
-            else:                                                        # blocked / rate-limited / broken: back off, never work around
+            elif rec['status'] == 'blocked' and rec['fails_in_row'] >= 3 or rec['fails_in_row'] >= 10:
+                rec['status'] += ' (paused)'                             # owner 2026-12-22: blocked or persistently broken = off; one polite re-check every 6 h
+                FEED_NEXT[src['short']] = now + 6 * 3600
+            else:                                                        # rate-limited / temporarily down: retry with growing back-off, never work around
                 FEED_NEXT[src['short']] = now + min(3600, max(base, 300) * (2 ** min(rec['fails_in_row'], 4)))
             if rec['status'] in ('ok', 'stale'):
                 items += out
