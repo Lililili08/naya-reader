@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 484,
+  "newest_age_min": 485,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1137,
+  "newest_age_min": 1138,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +105,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-22 01:57",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 47,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -124,7 +126,7 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -150,7 +152,7 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -158,7 +160,7 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -186,7 +188,7 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -204,7 +206,7 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -212,21 +214,21 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 860,
+  "newest_age_min": 861,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 885,
+  "newest_age_min": 886,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -249,37 +251,37 @@
  },
  "Daily Mail US": {
   "url": "https://www.dailymail.co.uk/ushome/index.rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
  "Daily Mail": {
   "url": "https://www.dailymail.co.uk/news/index.rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 170,
+  "newest_age_min": 171,
   "status": "ok",
   "fails_in_row": 0
  },
  "BBC World": {
   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 37,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -289,7 +291,7 @@
  },
  "Fox News": {
   "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -297,25 +299,27 @@
  },
  "CBS News": {
   "url": "https://www.cbsnews.com/latest/rss/main",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 159,
   "status": "ok",
   "fails_in_row": 0
  },
  "ABC News": {
   "url": "https://abcnews.go.com/abcnews/topstories",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 57,
+  "newest_age_min": 58,
   "status": "ok",
   "fails_in_row": 0
  },
  "The Hill": {
   "url": "https://thehill.com/news/feed/",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -323,17 +327,17 @@
  },
  "NBC News": {
   "url": "https://feeds.nbcnews.com/nbcnews/public/news",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 183,
+  "newest_age_min": 184,
   "status": "ok",
   "fails_in_row": 0
  },
  "NY Post": {
   "url": "https://nypost.com/news/feed/",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -341,7 +345,7 @@
  },
  "CNA Asia": {
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -349,7 +353,7 @@
  },
  "CNA": {
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -357,15 +361,17 @@
  },
  "Times of India": {
   "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 22,
   "status": "ok",
   "fails_in_row": 0
  },
  "Japan Times": {
   "url": "https://www.japantimes.co.jp/feed/",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -375,7 +381,7 @@
  },
  "The National": {
   "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 50,
@@ -393,7 +399,7 @@
  },
  "Euronews": {
   "url": "https://arabic.euronews.com/rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -401,7 +407,7 @@
  },
  "Annahar": {
   "url": "https://www.annahar.com/rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 50,
@@ -411,7 +417,7 @@
  },
  "Haaretz": {
   "url": "https://www.haaretz.com/srv/haaretz-latest-headlines",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 50,
@@ -421,7 +427,7 @@
  },
  "IRNA": {
   "url": "https://www.irna.ir/rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 30,
@@ -431,57 +437,55 @@
  },
  "ISNA": {
   "url": "https://www.isna.ir/rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
  "Mehr": {
   "url": "https://www.mehrnews.com/rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
  "Politico": {
   "url": "https://rss.politico.com/politics-news.xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 590,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "NYT World": {
   "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 64,
+  "newest_age_min": 65,
   "status": "ok",
   "fails_in_row": 0
  },
  "NYT": {
   "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 16,
-  "newest_age_min": 74,
+  "newest_age_min": 75,
   "status": "ok",
   "fails_in_row": 0
  },
  "SANA": {
   "url": "https://sana.sy/?feed=rss2",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -489,7 +493,7 @@
  },
  "Africanews": {
   "url": "https://www.africanews.com/feed/rss",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -497,7 +501,7 @@
  },
  "Financial Times": {
   "url": "https://www.ft.com/rss/home",
-  "checked": "12-22 01:56",
+  "checked": "12-22 01:57",
   "access": "summary",
   "http": 200,
   "items": 11,
