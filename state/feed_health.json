@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 41,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -139,11 +139,9 @@
   "url": "http://en.kremlin.ru/events/president/news/feed",
   "checked": "12-22 16:02",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 432,
-  "status": "ok",
-  "fails_in_row": 0
+  "status": "broken",
+  "error": "ConnectTimeout",
+  "fails_in_row": 1
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
@@ -167,7 +165,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -177,7 +175,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 222,
+  "newest_age_min": 223,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -508,9 +506,7 @@
   "url": "https://www.cbsnews.com/latest/rss/world",
   "checked": "12-22 16:02",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 98,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -526,7 +522,9 @@
   "url": "https://abcnews.go.com/abcnews/internationalheadlines",
   "checked": "12-22 16:02",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 25,
+  "newest_age_min": 121,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -536,7 +534,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 58,
+  "newest_age_min": 59,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -546,7 +544,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 47,
+  "newest_age_min": 48,
   "status": "ok",
   "fails_in_row": 0
  },
