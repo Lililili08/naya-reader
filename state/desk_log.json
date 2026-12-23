@@ -57,5 +57,15 @@
  "22:14:09 collected 110 | fresh & unseen 0",
  "22:14:10 loop done | mode ON | window True | items 110 | new alerts 0 | 0s (tg 1 web 0 edit 0)",
  "22:14:39 collected 1163 | fresh & unseen 4",
- "22:14:41 classified 4/4 | importance: 1,1,1,1"
+ "22:14:41 classified 4/4 | importance: 1,1,1,1",
+ "22:14:43 loop done | mode ON | window True | items 1163 | new alerts 0 | 24s (tg 20 web 0 edit 5)",
+ "22:14:46 collected 918 | fresh & unseen 2",
+ "22:14:48 classified 2/2 | importance: 2,1",
+ "22:14:54 loop error, carrying on: ConnectionError ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+ "22:14:54 loop done | mode ON | window True | items 918 | new alerts 0 | 8s (tg 0 web 0 edit 8)",
+ "22:15:09 collected 264 | fresh & unseen 0",
+ "22:15:10 loop done | mode ON | window True | items 264 | new alerts 0 | 13s (tg 14 web 0 edit 0)",
+ "22:15:12 collected 912 | fresh & unseen 2",
+ "22:15:14 classified 2/2 | importance: 4,1",
+ "22:15:17 SENT ynetalerts | 🔴 عاجل | طالبان: مقتل 12 شخصاً في غارة جوية باكستانية على أفغانستان"
 ]
