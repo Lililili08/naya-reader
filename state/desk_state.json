@@ -10812,7 +10812,11 @@
   "d6f16f1a7661826ea2aa89717eb70329": 1798010949.9742024,
   "03b02d969814e62e48f592d105f5713f": 1798010949.9742126,
   "4168e42520ffb9ff012cceb9e0ec3ee0": 1798011010.4609082,
-  "1c66ecc3b69f44635c7a3f86792b7cfe": 1798011010.4609163
+  "1c66ecc3b69f44635c7a3f86792b7cfe": 1798011010.4609163,
+  "a881614bbaba8ade196226fa3ae13ea4": 1798011045.8316422,
+  "0f57c35354bbfc7d7a2cc0c62611d3cc": 1798011045.8319924,
+  "295d21f9eaa9132fb21d1db3ce1992da": 1798011045.8320456,
+  "dd3d84df02aba434764f9b1ea17225a3": 1798011045.8320549
  },
  "published": [
   {
@@ -72900,6 +72904,54 @@
    "link": "https://t.me/tass_world/78730",
    "text": "<b>🔵 أنباء عن ترشيح «القائمة الطلابية» شوشكيتش لرئاسة الحكومة في صربيا</b>\n\nتتحدث الأنباء عن اعتزام «القائمة الطلابية» ترشيح الرئيس السابق للبنك المركزي الصربي شوشكيتش، الذي ترأس <b>البنك الوطني الصربي بين عامي 2010 و2012</b>، لمنصب رئيس الوزراء.\n\n@GlobeWireNews",
    "message_id": 4279
+  },
+  {
+   "t": 1798011059.75733,
+   "key": "south korea students rally chief justice impeachment",
+   "tok": [
+    "against",
+    "chief",
+    "concerns",
+    "impeachment",
+    "judges",
+    "justice",
+    "korean",
+    "rally",
+    "set",
+    "south",
+    "students",
+    "voice"
+   ],
+   "src": "CNA Asia",
+   "link": "https://www.channelnewsasia.com/east-asia/chief-justice-jo-hee-de-impeached-south-korea-protests-students-rally-6733706",
+   "text": "<b>🔵 كوريا الجنوبية: طلاب يعتزمون تنظيم مسيرة إلى البرلمان في سيول احتجاجاً على عزل رئيس القضاء</b>\n\nتمثّل المجموعات الطلابية نحو <b>30 جامعة</b>، ومن المقرر أن تنطلق المسيرة مساء الأربعاء 23 ديسمبر، في وقت أعرب قضاة عن مخاوفهم من عزل رئيس القضاء.\n\n@GlobeWireNews",
+   "message_id": 4280
+  },
+  {
+   "t": 1798011060.265079,
+   "key": "kanaan urges hezbollah leave street",
+   "tok": [
+    "إلى",
+    "ابراهيم",
+    "الشارع",
+    "الفوضى",
+    "الله",
+    "المؤسسات",
+    "المتنق",
+    "النائب",
+    "بالخروج",
+    "حزب",
+    "خسارة",
+    "سواه",
+    "فاستمرار",
+    "قبل",
+    "كنعان",
+    "نطالب"
+   ],
+   "src": "lebanondebate",
+   "link": "https://t.me/lebanondebate/311065",
+   "text": "<b>🔵 النائب إبراهيم كنعان: نطالب حزب الله بالخروج من الشارع إلى المؤسسات</b>\n\nقال كنعان إن استمرار «الفوضى المتنقّلة» <b>خسارة لحزب الله قبل سواه</b>.\n\n@GlobeWireNews",
+   "message_id": 4281
   }
  ],
  "events": {
@@ -78385,7 +78437,10 @@
   "iran film screenings this week": 1798010916.9860501,
   "iran pediatricians annual conference": 1798010949.9740946,
   "fajr sepasi shams azar league match preview": 1798011010.4608853,
-  "ardabil itikaf mosques worshippers begin": 1798011010.460887
+  "ardabil itikaf mosques worshippers begin": 1798011010.460887,
+  "kanaan urges hezbollah leave street": 1798011045.8311484,
+  "kalamatash book imam ali review": 1798011045.8311517,
+  "south korea students rally chief justice impeachment": 1798011045.831153
  },
  "approved": {
   "1576": 1797441113.5548217,
@@ -79126,21 +79181,6 @@
  "tg_offset": 999935008,
  "mix": [
   [
-   1798003716.9132397,
-   "iran",
-   "farsna"
-  ],
-  [
-   1798003764.9067688,
-   "lebanon",
-   "ynetalerts"
-  ],
-  [
-   1798003801.0839684,
-   "europe",
-   "tass_world"
-  ],
-  [
    1798004079.2131336,
    "usa",
    "Daily Mail"
@@ -79419,6 +79459,16 @@
    1798010908.1003006,
    "europe",
    "tass_world"
+  ],
+  [
+   1798011060.2605016,
+   "asia",
+   "CNA Asia"
+  ],
+  [
+   1798011060.7447999,
+   "lebanon",
+   "lebanondebate"
   ]
  ],
  "chan_ids": {
@@ -80991,6 +81041,13 @@
    "chat": "7120232222",
    "t": 1798009939.3404799,
    "html": "<b>🔵 عضو الكونغرس الأمريكي جيم مكغفرن: الحرب على إيران تزيد أسعار البنزين وتستنزف حسابات الأمريكيين</b>\n\nكتب مكغفرن على منصة «إكس» أن <b>«الحرب غير القانونية في إيران»</b> ترفع أسعار البنزين، وأن الديمقراطيين سيعملون من أجل خفض كلفة المعيشة وإنهاء ما وصفه بـ<b>«حرب ترامب التي لا نهاية لها»</b>.\n\n@GlobeWireNews",
+   "lines": 0
+  },
+  "kanaan": {
+   "mid": 4281,
+   "chat": "7120232222",
+   "t": 1798011060.744797,
+   "html": "<b>🔵 النائب إبراهيم كنعان: نطالب حزب الله بالخروج من الشارع إلى المؤسسات</b>\n\nقال كنعان إن استمرار «الفوضى المتنقّلة» <b>خسارة لحزب الله قبل سواه</b>.\n\n@GlobeWireNews",
    "lines": 0
   }
  },
