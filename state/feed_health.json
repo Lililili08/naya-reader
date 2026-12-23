@@ -13,7 +13,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 54,
+  "newest_age_min": 55,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 572,
+  "newest_age_min": 573,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 15,
+  "newest_age_min": 16,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -247,7 +247,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-23 16:30",
+  "checked": "12-23 16:32",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -269,7 +269,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -305,9 +305,7 @@
   "url": "https://www.cbsnews.com/latest/rss/main",
   "checked": "12-23 16:32",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 3,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -317,7 +315,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 19,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -335,7 +333,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 12,
+  "newest_age_min": 13,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -377,7 +375,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 607,
+  "newest_age_min": 608,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -405,7 +403,7 @@
   "access": "summary",
   "http": 200,
   "items": 49,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -415,7 +413,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 101,
+  "newest_age_min": 102,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -425,7 +423,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -453,9 +451,7 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "12-23 16:32",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 647,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -465,7 +461,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 49,
+  "newest_age_min": 50,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -475,7 +471,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -483,7 +479,9 @@
   "url": "https://sana.sy/?feed=rss2",
   "checked": "12-23 16:32",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 50,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -501,7 +499,7 @@
   "access": "summary",
   "http": 200,
   "items": 8,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -627,7 +625,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 32,
+  "newest_age_min": 33,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -651,17 +649,17 @@
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "12-23 16:30",
+  "checked": "12-23 16:32",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 80,
+  "newest_age_min": 82,
   "status": "ok",
   "fails_in_row": 0
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "12-23 16:30",
+  "checked": "12-23 16:32",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -669,7 +667,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "12-23 16:30",
+  "checked": "12-23 16:32",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -745,7 +743,9 @@
   "url": "https://www.israelhayom.co.il/rss.xml",
   "checked": "12-23 16:32",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 50,
+  "newest_age_min": 26,
   "status": "ok",
   "fails_in_row": 0
  },
