@@ -1,9 +1,27 @@
 {
- "updated": "2026-12-23T22:38:32.472110+00:00",
+ "updated": "2026-12-23T22:38:41.678359+00:00",
  "channels": {
-  "ynetalerts": {
+  "idfarabic": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
@@ -13,33 +31,15 @@
    "items": 6,
    "member": false
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
    "member": false
   },
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -55,10 +55,10 @@
    "items": 3,
    "member": false
   },
-  "i24news_AR": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
+   "title": "The Kyiv Independent",
+   "items": 6,
    "member": false
   },
   "ukrinform_news": {
@@ -79,6 +79,12 @@
    "items": 6,
    "member": false
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": false
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -91,10 +97,16 @@
    "items": 6,
    "member": false
   },
-  "IsraelMFA": {
+  "UkraineNow": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
    "member": false
   },
   "elysee": {
@@ -106,18 +118,6 @@
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
-   "items": 6,
-   "member": false
-  },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
-   "member": false
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -145,21 +145,21 @@
    "items": 6,
    "member": false
   },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": false
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
-  "WAFAgency": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "وكالة وفا",
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -169,9 +169,9 @@
    "items": 0,
    "member": false
   },
-  "TheTimesOfIsrael2022": {
+  "WAFAgency": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "وكالة وفا",
    "items": 6,
    "member": false
   },
