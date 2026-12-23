@@ -1,16 +1,22 @@
 {
- "updated": "2026-12-23T03:51:29.112555+00:00",
+ "updated": "2026-12-23T03:53:01.482214+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "idfarabic": {
+  "ynetalerts": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "i24news_AR": {
@@ -23,12 +29,6 @@
    "ok": true,
    "title": "المملكة",
    "items": 0,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
    "member": false
   },
   "farsna": {
@@ -73,9 +73,9 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Ukraine NOW",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -85,15 +85,15 @@
    "items": 6,
    "member": false
   },
-  "tass_world": {
+  "UkraineNow": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "tass_world": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
@@ -109,16 +109,16 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 3,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 6,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 3,
    "member": false
   },
   "wamnews_ar": {
@@ -127,9 +127,15 @@
    "items": 0,
    "member": false
   },
-  "financialjuice": {
+  "inainaiq": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": false
+  },
+  "WAFAgency": {
+   "ok": true,
+   "title": "وكالة وفا",
    "items": 6,
    "member": false
   },
@@ -139,9 +145,21 @@
    "items": 0,
    "member": false
   },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": false
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
@@ -157,27 +175,9 @@
    "items": 0,
    "member": false
   },
-  "WAFAgency": {
-   "ok": true,
-   "title": "وكالة وفا",
-   "items": 6,
-   "member": false
-  },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
-   "member": false
-  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
-   "items": 6,
-   "member": false
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
    "items": 6,
    "member": false
   },
