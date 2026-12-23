@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 29,
+  "newest_age_min": 30,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,7 +69,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 63,
+  "newest_age_min": 64,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,9 +87,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-23 12:14",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 62,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -113,7 +111,7 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-23 12:12",
+  "checked": "12-23 12:14",
   "access": "headline",
   "http": 200,
   "file": "20261223171500.gkg.csv.zip",
@@ -240,7 +238,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-23 12:12",
+  "checked": "12-23 12:14",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -650,7 +648,7 @@
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "12-23 12:12",
+  "checked": "12-23 12:14",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -658,7 +656,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "12-23 12:12",
+  "checked": "12-23 12:14",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -722,11 +720,11 @@
  },
  "Epoch": {
   "url": "https://www.epoch.org.il/feed",
-  "checked": "12-23 12:09",
+  "checked": "12-23 12:14",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 98,
+  "newest_age_min": 104,
   "status": "ok",
   "fails_in_row": 0
  },
