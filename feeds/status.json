@@ -1,22 +1,10 @@
 {
- "updated": "2026-12-23T04:44:36.101657+00:00",
+ "updated": "2026-12-23T04:45:09.388254+00:00",
  "channels": {
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 2,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": false
   },
   "idfarabic": {
@@ -37,15 +25,21 @@
    "items": 0,
    "member": false
   },
-  "KyivIndependent_official": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": false
   },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
@@ -58,6 +52,18 @@
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
+   "items": 6,
+   "member": false
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -85,9 +91,9 @@
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "tass_world": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
@@ -95,12 +101,6 @@
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -121,10 +121,10 @@
    "items": 3,
    "member": false
   },
-  "almanarnews": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
    "member": false
   },
   "petranews": {
@@ -133,10 +133,10 @@
    "items": 0,
    "member": false
   },
-  "wamnews_ar": {
+  "almanarnews": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "financialjuice": {
@@ -181,16 +181,16 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 0,
-   "member": false
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
+   "member": false
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 0,
    "member": false
   }
  }
