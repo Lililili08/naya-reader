@@ -1,11 +1,11 @@
 {
  "Al-Masaa Press": {
   "url": "https://masa-press.net/feed/",
-  "checked": "12-23 07:18",
+  "checked": "12-23 07:28",
   "access": "summary",
-  "status": "broken",
-  "error": "SSLError",
-  "fails_in_row": 1
+  "http": 304,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Jerusalem Post": {
   "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
@@ -13,7 +13,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 148,
+  "newest_age_min": 149,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,7 +87,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-23 07:28",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 33,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,9 +107,7 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-23 07:28",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 15,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
