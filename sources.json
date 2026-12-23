@@ -463,6 +463,18 @@
       "label": "ذا نيشن",
       "url": "https://www.thenation.com/feed/?post_type=article",
       "every_s": 180
+    },
+    {
+      "short": "Maariv",
+      "label": "معاريف",
+      "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
+      "every_s": 30
+    },
+    {
+      "short": "Maariv News",
+      "label": "معاريف",
+      "url": "https://www.maariv.co.il/Rss/RssChadashot",
+      "every_s": 45
     }
   ],
   "telegram_labels": {
@@ -535,7 +547,8 @@
     "2026-12-22 owner list": "Added after a read-only robots-checked probe: France 24, Euronews, Annahar, Haaretz, IRNA, ISNA, Mehr, Politico, NYT, SANA, Africanews, FT (headlines). Not added: Reuters 401, AP 403, AFP no public feed, CNN feed dead, Axios and Google News disallow robots, Times of Israel 403, KAN 404, LBCI 403, NNA site 403 (Telegram used), WAFA 404, INA 403, Ahram 403, EFE 500, SPA/Naharnet/Lebanon24 feeds empty, L'Orient Today 404. Middle East Eye removed by owner.",
     "2026-12-22 owner swaps": "Blocked sites replaced by their Telegram channels: Times of Israel, INA, WAFA, France 24. N12LIVE (self-described unofficial) replaced by verified @N12_news_Israel. NNA removed: owner wants no Lebanese government outlets. Blocked feeds pause after 3 tries, broken ones after 10, re-checked every 6 h.",
     "2026-12-22 unews origins": "Checked Unews' sources (channel itself not added). Added Nakilat RSS. Al-Masirah and Saba (Sanaa) sites 403; Al-Masirah Telegram blocked by Telegram; PRCS has no feed; Axios robots-disallowed.",
-    "2026-12-23 US politics": "Added NPR, Washington Post, Axios (feeds.rss allowed by robots), Politico Congress/Defense, Foreign Policy, ProPublica. Not added: Atlantic, National Review, The Nation (opinion; owner wants no opinion pieces). AP via OpenRSS/RSS.app not used: those re-scrape a site that blocks automated access. Nabd and Apple News: robots disallow / no public feed."
+    "2026-12-23 US politics": "Added NPR, Washington Post, Axios (feeds.rss allowed by robots), Politico Congress/Defense, Foreign Policy, ProPublica. Not added: Atlantic, National Review, The Nation (opinion; owner wants no opinion pieces). AP via OpenRSS/RSS.app not used: those re-scrape a site that blocks automated access. Nabd and Apple News: robots disallow / no public feed.",
+    "2026-12-23 miqdad origins": "Checked Mumen Miqdad (channel not added): added Maariv breaking + news RSS. Army Radio (Galatz) and Kan feeds 404, Channel 13 site 403. Channel 12, Yedioth, Haaretz, IDF already read."
   },
   "telegram_corroborate": []
 }
