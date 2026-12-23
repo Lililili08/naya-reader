@@ -398,10 +398,11 @@ def classify(items, recent_keys, recent_heads=()):
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
+        'article: 0 unless the item is an opinion, analysis, column or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
         'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: who the victims or targets were, a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false}]} with one entry per item.'])
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false,"article":0}]} with one entry per item.'])
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     raw = claude(system, user, 600 + 130 * len(items))
@@ -425,7 +426,8 @@ def classify(items, recent_keys, recent_heads=()):
                       'category': str(r.get('category') or 'other').lower().strip()[:20],
                       'region': str(r.get('region') or 'global').lower().strip()[:20],
                       'hostile': r.get('hostile') is True,
-                      'update': r.get('update') is True}
+                      'update': r.get('update') is True,
+                      'article': float(r.get('article') or 0)}
     return out
 
 
@@ -486,6 +488,31 @@ def write(x, fix=None, model=None):
         body = body.replace('**', '')
     body = re.sub(r'(?<!\*)\*(?!\*)', '', body)
     return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
+
+
+ARTICLE_SYSTEM = '\n'.join([
+    'You write short Arabic summaries of analysis and opinion articles for a news channel (owner 2026-12-23: separate article posts).',
+    'Headline: a clear Arabic title that states the article\'s main argument or finding (max 14 words). Do not translate the original title literally.',
+    'Body: 2-3 short sentences in professional Modern Standard Arabic, entirely in your own words: the main argument, the key evidence, and the conclusion. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact.',
+    'No quotations longer than 10 words; at most one. No URLs. No Persian words. Never start with و.',
+    'If the summary is too thin to say what the article argues, return {"hold":true}.',
+    'Return ONLY JSON: {"headline":"...","body":"...","writer":"name of the author if given, else empty"}'])
+
+
+def write_article(x, outlet):
+    user = f'OUTLET: {outlet}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
+    j = parse_json(claude(ARTICLE_SYSTEM, user, 1500, model=WRITER_MODEL))
+    if not j or j.get('hold') or not j.get('headline') or not j.get('body'):
+        return None
+    c = lambda t: html.escape(re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(t or ''))).strip())
+    if re.search(r'[پچژگ]|https?://', j['headline'] + j['body']):
+        return None
+    by = c(j.get('writer'))
+    return f'<b>📰 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
+
+
+ARTICLES_PER_DAY = 6       # owner 2026-12-23: a few article posts a day, separate from breaking news
+ARTICLE_GAP_S = 90 * 60
 
 
 GROUP_SYSTEM_EXTRA = '\n'.join([
@@ -947,6 +974,17 @@ async def process(raw_items, st, labels, md, client):
     chosen = []
     for x, c in ranked:
         tt = tokens(x['title'])
+        arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
+        if c.get('article', 0) >= 4 and not c.get('hostile') and len(x.get('text') or '') >= 150 \
+                and len(arts) < ARTICLES_PER_DAY and (not arts or time.time() - max(arts) > ARTICLE_GAP_S):
+            st['seen'][x['h']] = time.time()
+            art = await asyncio.to_thread(write_article, x, labels.get(x['src'], x['src']))
+            if art:
+                mid = await asyncio.to_thread(send, art)
+                if mid:
+                    st['articles'] = arts + [time.time()]
+                    log('ARTICLE', x['src'], x['title'][:70])
+            continue
         if c['importance'] < (2 if x['src'] in PRIORITY_SOURCES or c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
