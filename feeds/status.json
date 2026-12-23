@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-23T18:28:02.583747+00:00",
+ "updated": "2026-12-23T18:28:19.550642+00:00",
  "channels": {
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -13,15 +19,15 @@
    "items": 6,
    "member": false
   },
-  "farsna": {
+  "idfofficial": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
+   "title": "Israel Defense Forces",
+   "items": 5,
    "member": false
   },
-  "i24news_AR": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "المملكة",
    "items": 0,
    "member": false
   },
@@ -31,22 +37,10 @@
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "i24news_AR": {
    "ok": true,
-   "title": "المملكة",
+   "title": "i24NEWS Arabic",
    "items": 0,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 5,
    "member": false
   },
   "KyivIndependent_official": {
@@ -61,10 +55,10 @@
    "items": 5,
    "member": false
   },
-  "ukrinform_news": {
+  "farsna": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 5,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": false
   },
   "tass_agency": {
@@ -79,10 +73,10 @@
    "items": 5,
    "member": false
   },
-  "UkraineNow": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "Укрінформ | Новини України",
+   "items": 5,
    "member": false
   },
   "mod_russia": {
@@ -91,15 +85,15 @@
    "items": 6,
    "member": false
   },
-  "tass_world": {
+  "UkraineNow": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
-  "WhiteHouse": {
+  "tass_world": {
    "ok": true,
-   "title": "The White House",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
@@ -118,6 +112,12 @@
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
+   "items": 6,
+   "member": false
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
    "items": 6,
    "member": false
   },
@@ -163,16 +163,16 @@
    "items": 6,
    "member": false
   },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
-   "member": false
-  },
   "WAFAgency": {
    "ok": true,
    "title": "وكالة وفا",
    "items": 6,
+   "member": false
+  },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
    "member": false
   },
   "France24_en": {
