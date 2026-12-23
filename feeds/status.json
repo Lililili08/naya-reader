@@ -1,33 +1,21 @@
 {
- "updated": "2026-12-23T01:02:34.445245+00:00",
+ "updated": "2026-12-23T01:04:07.672532+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
+   "title": "IDFArabic",
    "items": 0,
    "member": false
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
@@ -37,15 +25,33 @@
    "items": 0,
    "member": false
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
+   "member": false
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 5,
    "member": false
   },
-  "SafaPs": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
@@ -55,27 +61,15 @@
    "items": 6,
    "member": false
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
-   "member": false
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -91,9 +85,9 @@
    "items": 6,
    "member": false
   },
-  "tass_world": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Минобороны России",
    "items": 6,
    "member": false
   },
@@ -101,6 +95,12 @@
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
+   "member": false
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -121,15 +121,9 @@
    "items": 0,
    "member": false
   },
-  "N12_news_Israel": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": false
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
@@ -139,22 +133,22 @@
    "items": 6,
    "member": false
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": false
   },
-  "wamnews_ar": {
+  "petranews": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": false
   },
   "inainaiq": {
@@ -163,15 +157,21 @@
    "items": 0,
    "member": false
   },
-  "WAFAgency": {
+  "iraqipmo": {
    "ok": true,
-   "title": "وكالة وفا",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
+   "items": 6,
+   "member": false
+  },
+  "WAFAgency": {
+   "ok": true,
+   "title": "وكالة وفا",
    "items": 6,
    "member": false
   },
