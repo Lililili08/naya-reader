@@ -666,6 +666,20 @@ def send(text):
 MAX_MEDIA_BYTES = 49 * 1024 * 1024   # Telegram bot upload limit is 50 MB
 
 
+def same_story(ar, st):
+    """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
+    heads = [p['text'].split('\n')[0].replace('🔴 عاجل | ', '')[:160] for p in st.get('published', [])
+             if p.get('text') and p['t'] > time.time() - 3 * 3600][-40:]
+    if not heads:
+        return False
+    sys_ = ('You compare a new Arabic news headline with headlines already published. Answer SAME if it reports the same event '
+            '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
+            'Answer NEW only if it is a different event or adds a clearly new major fact (new death toll, new location, official confirmation, who is responsible). '
+            'Reply with one word: SAME or NEW.')
+    r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nNEW: ' + ar.split('\n')[0].replace('🔴 عاجل | ', ''), 5)
+    return 'SAME' in (r or '').upper()
+
+
 async def send_with_media(client, x, text):
     """Owner 2026-12-12: attach the original photo/video (as published, untouched) when the post has one."""
     m = x.get('msg')
@@ -1041,6 +1055,8 @@ async def process(raw_items, st, labels, md, client):
             ar = write(x, model=None)
             if not ar:
                 return None, 'writer declined'
+            if not x.get('update_of') and same_story(ar, st):
+                return None, 'duplicate of a post in the last 3 h'
             bad = validate(x, ar, label)
             if bad:
                 return None, 'validate: ' + str(bad)[:120]
