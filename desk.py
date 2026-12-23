@@ -96,13 +96,13 @@ def git_save(msg):
     # so a code change pushed meanwhile can never block or be reverted by this push.
     for _ in range(3):
         subprocess.run('git rebase --abort', shell=True, capture_output=True)
-        if subprocess.run('git fetch -q origin main && git reset -q --mixed origin/main', shell=True).returncode != 0:
+        if subprocess.run('git fetch -q origin main && git reset -q --mixed origin/main', shell=True, timeout=60).returncode != 0:
             time.sleep(3); continue
         subprocess.run('git add -A state feeds', shell=True)
         if subprocess.run('git diff --cached --quiet', shell=True).returncode == 0:
             return
         subprocess.run(['git', 'commit', '-qm', msg])
-        if subprocess.run('git push -q origin HEAD:main', shell=True).returncode == 0:
+        if subprocess.run('git push -q origin HEAD:main', shell=True, timeout=60).returncode == 0:
             return
         time.sleep(3)
     log('push failed (will retry next loop)')
@@ -1138,7 +1138,11 @@ async def main():
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
         md = mode()
-        items = await read_telegram(client, names)
+        try:
+            items = await asyncio.wait_for(read_telegram(client, names), 90)   # owner 2026-12-23: a hung Telegram read froze the desk for 10 min
+        except Exception as e:
+            log('telegram read failed, carrying on:', type(e).__name__)
+            items = []
         t1 = time.time(); t2 = t1
         n = 0
         if md != 'OFF' and in_window():
@@ -1159,7 +1163,11 @@ async def main():
         save_json(STATE, st)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
         if n or time.time() - LAST_PUSH[0] > 60:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
-            git_save(f'desk: {md} {n} new'); LAST_PUSH[0] = time.time()
+            try:
+                git_save(f'desk: {md} {n} new')
+            except Exception as e:
+                log('state save failed, carrying on:', type(e).__name__)
+            LAST_PUSH[0] = time.time()
         log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
         await asyncio.sleep(max(2, LOOP_S - (time.time() - t0)))
     try:
