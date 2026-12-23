@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 11,
-  "newest_age_min": 220,
+  "newest_age_min": 221,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,9 +87,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-23 18:31",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 439,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,9 +103,7 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-23 18:31",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 43,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -149,7 +145,7 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-23 18:30",
+  "checked": "12-23 18:31",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -157,7 +153,7 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-23 18:30",
+  "checked": "12-23 18:31",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -203,31 +199,29 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-23 18:30",
+  "checked": "12-23 18:31",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 406,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-23 18:30",
+  "checked": "12-23 18:31",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 775,
+  "newest_age_min": 776,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-23 18:30",
+  "checked": "12-23 18:31",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 458,
+  "newest_age_min": 459,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -634,11 +628,11 @@
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-23 18:30",
+  "checked": "12-23 18:31",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 96,
+  "newest_age_min": 97,
   "status": "ok",
   "fails_in_row": 0
  },
