@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-23T04:23:20.075474+00:00",
+ "updated": "2026-12-23T04:24:22.049457+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -25,15 +19,15 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": false
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": false
   },
@@ -43,9 +37,9 @@
    "items": 6,
    "member": false
   },
-  "KyivIndependent_official": {
+  "ynetalerts": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -53,6 +47,12 @@
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 5,
+   "member": false
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
    "member": false
   },
   "V_Zelenskiy_official": {
@@ -79,9 +79,9 @@
    "items": 6,
    "member": false
   },
-  "tass_world": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Минобороны России",
    "items": 6,
    "member": false
   },
@@ -91,9 +91,9 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "tass_world": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
@@ -133,21 +133,15 @@
    "items": 6,
    "member": false
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": false
   },
-  "N12_news_Israel": {
+  "almanarnews": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": false
   },
@@ -155,6 +149,12 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": false
   },
   "WAFAgency": {
@@ -175,10 +175,10 @@
    "items": 6,
    "member": false
   },
-  "France24_en": {
+  "BBCPersian": {
    "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
+   "title": "BBCPersian",
+   "items": 0,
    "member": false
   },
   "alakhbar_news": {
@@ -187,10 +187,10 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
+  "France24_en": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 0,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": false
   }
  }
