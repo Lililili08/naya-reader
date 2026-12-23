@@ -397,6 +397,7 @@ def classify(items, recent_keys, recent_heads=()):
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
+        'LOCAL ACHIEVEMENTS (owner 2026-12-23): «firsts» and milestones of hospitals, universities, factories or ministries (first surgery of its kind, a new clinic, an inauguration, an award) are 1, in any country.',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
         'article: 0 unless the item is an opinion, analysis, column or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
@@ -450,6 +451,7 @@ WRITE_SYSTEM = '\n'.join([
     'Never refer to the source text itself: no «المادة»، «المقال»، «التقرير»، «النص»، «تشير المادة»، «بحسب المقال». Report the news directly, attributing claims to the people or bodies who made them (owner 2026-12-20).',
     'WHERE (owner 2026-12-18): every headline must say where it happened (country, and city if relevant), e.g. «أستراليا: ...» or «... في ولاية فيكتوريا الأسترالية». If the source does not make the place clear, return {"hold": true}. Never guess the place.',
     'Names (owner 2026-12-18): the first time a person appears, give the full name and role, e.g. «نائبة الرئيس الأمريكي السابقة كامالا هاريس», «المعلّق السياسي آرون بارناس»; in a "<speaker>: <quote>" headline use the full name (كامالا هاريس:), never a bare surname, except the best-known leaders (ترامب، بوتين، نتنياهو، زيلينسكي، أردوغان). Avoid vague time words like «هذا الأسبوع» when the source gives a day.',
+    'Medical terms (owner 2026-12-23): catheter/catheterization = القسطرة (never القثطرة); use the standard Arabic medical term as used in Arab newsrooms.',
     'Terms (owner 2026-12-18): never translate legal or technical terms word for word. wire fraud = الاحتيال الإلكتروني; money laundering = غسل الأموال; indictment = لائحة اتهام; plea deal = اتفاق إقرار بالذنب; acquitted = برّأت; convicted = أدانت/إدانة; grand jury = هيئة محلفين كبرى; prediction market = منصة مراهنات/أسواق التنبؤ; Special Forces = القوات الخاصة. Brand names are one Arabic word as pronounced, with a short description the first time: Polymarket = منصة المراهنات «بوليماركت»; Kalshi = «كالشي». Headlines start with a verb or a verbal noun (أدانت محكمة... / إدانة جندي...), never with an adjective like «مدان».',
     'Professional translation (owner 2026-12-16): write as a senior Arabic news-agency translator: natural, idiomatic Arabic news phrasing, never word-for-word; standard Arabic spellings of names and places (ميرتس، ميلوني، زيلينسكي، أردوغان); correct titles (المستشار الألماني، رئيسة الوزراء الإيطالية).',
     'Bold (owner 2026-12-16): in the body, mark the 1 to 3 most important facts (a key number, the main claim, a decisive name or place) with **double asterisks**, e.g. **50 ألف جندي شهرياً**. Never bold the whole body; no other markup.',
@@ -568,8 +570,13 @@ def check(x, ar):
 MARKS = {'military': '🟠', 'politics': '🔵', 'economy': '🟢', 'humanitarian': '🟣', 'technology': '💻', 'other': '⚪'}
 
 
+FIXED_TERMS = {'القثطرة': 'القسطرة', 'بالقثطرة': 'بالقسطرة', 'قثطرة': 'قسطرة'}
+
+
 def to_html(ar, importance, category='other'):
     """Owner 2026-12-16: no word 'عاجل'. Red circle for urgent (importance 4-5); otherwise a colour by type of news."""
+    for bad, good in FIXED_TERMS.items():          # owner 2026-12-23: known wrong renderings, corrected every time
+        ar = ar.replace(bad, good)
     head, _, body = ar.partition('\n\n')
     head = LEAD_WAW.sub('', head.replace('🔴 عاجل | ', '', 1).strip())
     body = LEAD_WAW.sub('', body.strip())   # owner 2026-12-17: posts never begin with و
