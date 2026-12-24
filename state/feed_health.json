@@ -95,9 +95,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "12-24 11:52",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 166,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -147,7 +145,7 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-24 11:51",
+  "checked": "12-24 11:52",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -155,7 +153,7 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-24 11:51",
+  "checked": "12-24 11:52",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -191,17 +189,17 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-24 11:51",
+  "checked": "12-24 11:52",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 517,
+  "newest_age_min": 518,
   "status": "ok",
   "fails_in_row": 0
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-24 11:51",
+  "checked": "12-24 11:52",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -209,11 +207,11 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-24 11:51",
+  "checked": "12-24 11:52",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1398,
+  "newest_age_min": 1399,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -516,11 +514,13 @@
  },
  "ABC Politics": {
   "url": "https://abcnews.go.com/abcnews/politicsheadlines",
-  "checked": "12-24 11:51",
+  "checked": "12-24 11:52",
   "access": "summary",
-  "http": 304,
-  "status": "ok",
-  "fails_in_row": 0
+  "http": 200,
+  "items": 25,
+  "newest_age_min": 1682,
+  "status": "stale",
+  "fails_in_row": 1
  },
  "ABC International": {
   "url": "https://abcnews.go.com/abcnews/internationalheadlines",
@@ -630,11 +630,11 @@
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-24 11:51",
+  "checked": "12-24 11:52",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 232,
+  "newest_age_min": 233,
   "status": "ok",
   "fails_in_row": 0
  },
