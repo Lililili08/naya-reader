@@ -581,7 +581,7 @@ def morning_post(st):
     st['morning_i'] += 1
     st['morning_day'] = day
     e = lambda t: html.escape(t, quote=False)
-    text = f"{'☀️' if st['morning_i'] % 2 else '🌸'} {e(q['text'])}\n\n{SIGN}"   # owner 2026-12-24: simple, text only, ☀️ or 🌸
+    text = f"{'☀️' if st['morning_i'] % 2 else '🌸'} {e(q['text'])}"   # owner 2026-12-24: simple, text only, ☀️ or 🌸, no channel name
     if send(text):
         log('MORNING', q['text'][:40])
 
