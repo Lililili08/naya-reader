@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-24T07:52:12.008418+00:00",
+ "updated": "2026-12-24T07:52:41.407848+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
+   "member": false
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
    "member": false
   },
   "farsna": {
@@ -37,12 +37,6 @@
    "items": 0,
    "member": false
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 4,
-   "member": false
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -53,6 +47,12 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 3,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 4,
    "member": false
   },
   "KyivIndependent_official": {
@@ -79,22 +79,16 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 6,
    "member": false
   },
-  "IsraelMFA": {
+  "UkraineNow": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": false
   },
   "tass_world": {
@@ -109,10 +103,10 @@
    "items": 3,
    "member": false
   },
-  "RTErdogan": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": false
   },
   "elysee": {
@@ -121,10 +115,22 @@
    "items": 0,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
+   "member": false
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2,
+   "member": false
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
    "member": false
   },
   "petranews": {
@@ -136,12 +142,6 @@
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
