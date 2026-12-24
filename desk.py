@@ -624,7 +624,7 @@ def to_html(ar, importance, category='other', tags=None):
     head = LEAD_WAW.sub('', head.replace('🔴 عاجل | ', '', 1).strip())
     body = LEAD_WAW.sub('', body.strip())   # owner 2026-12-17: posts never begin with و
     esc = lambda t: html.escape(t, quote=False)
-    mark = '🔴' if importance >= 4 else MARKS.get(category, '⚪')
+    mark = '🔴'   # owner 2026-12-24: every news post starts with 🔴; points stay ▪️; no category colours
     out = '<b>' + mark + ' ' + esc(head) + '</b>'
     if body.strip() and not repeats(head, body.replace('**', '')):   # owner 2026-12-15: same as the headline -> headline only
         out += '\n\n' + re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(body.strip()))   # owner 2026-12-16: key facts in bold
