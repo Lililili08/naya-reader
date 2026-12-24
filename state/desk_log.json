@@ -1,13 +1,4 @@
 [
- "11:46:28 SENT alakhbar_news | 🔴 عاجل | الرئيس الإيراني مسعود بزشكيان: طهران تدعم أي مبادرة أو إجراء يسهم في إحلال السلام",
- "11:46:28 hold ISNA writer declined",
- "11:46:30 loop done | mode ON | window True | items 1226 | new alerts 2 | 23s (tg 6 web 0 edit 18)",
- "11:46:33 collected 247 | fresh & unseen 0",
- "11:46:33 loop done | mode ON | window True | items 247 | new alerts 0 | 0s (tg 0 web 0 edit 0)",
- "11:46:43 collected 1384 | fresh & unseen 3",
- "11:46:48 classified 2/3 | importance: 3,3",
- "11:46:55 SENT Africanews | 🔴 عاجل | رئيس المرحلة الانتقالية في غينيا بيساو يعفو عن 9 مسجونين في قضية محاولة انقلاب 20",
- "11:46:55 SENT Africanews | 🔴 عاجل | ليبيا تعيد تشغيل خط أنابيب نفطي رئيسي أُغلق على يد ميليشيا",
  "11:46:57 loop done | mode ON | window True | items 1384 | new alerts 2 | 14s (tg 1 web 0 edit 14)",
  "11:47:13 collected 1087 | fresh & unseen 4",
  "11:47:16 classified 4/4 | importance: 1,1,1,1",
@@ -148,5 +139,14 @@
  "11:59:29 collected 303 | fresh & unseen 0",
  "11:59:29 loop done | mode ON | window True | items 303 | new alerts 0 | 0s (tg 1 web 0 edit 0)",
  "11:59:57 collected 1232 | fresh & unseen 1",
- "11:59:59 classified 1/1 | importance: 1"
+ "11:59:59 classified 1/1 | importance: 1",
+ "12:00:01 loop done | mode ON | window True | items 1232 | new alerts 0 | 22s (tg 19 web 0 edit 4)",
+ "12:00:04 collected 323 | fresh & unseen 1",
+ "12:00:05 classified 1/1 | importance: 2",
+ "12:00:18 loop error, carrying on: ConnectionError ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+ "12:00:18 loop done | mode ON | window True | items 323 | new alerts 0 | 15s (tg 1 web 0 edit 15)",
+ "12:00:28 collected 1317 | fresh & unseen 4",
+ "12:00:32 classified 4/4 | importance: 2,3,1,1",
+ "12:00:47 speech line added netanyahu 5282 | 🔴 عاجل | نتنياهو: هناك محاولات لافتعال استفزازات في الاحتجاجات في إسرا",
+ "12:00:47 hold ISNA FAIL — Adds 'في إيران' (in Iran), which is not in the source. Otherwise magnitude, time, day, and place match and no Per"
 ]
