@@ -556,6 +556,39 @@ def write_article(x, outlet):
     return f'<b>📰 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
 
 
+MORNING_HOUR = 7          # owner 2026-12-24: daily morning words, 7:00 Beirut/Amman time
+MORNING_SYSTEM = '\n'.join([
+    'You write one short opening line for an Arabic news channel\'s daily morning post, placed before a quotation.',
+    'Eloquent Modern Standard Arabic, warm and engaging, 6-16 words, starting with a morning greeting (صباح الخير / صباحكم نور / أسعد الله صباحكم…).',
+    'It may gently echo the quotation\'s idea, but never quote it, never attribute anything, no news, no politics of the day, no emojis, no hashtags.',
+    'Return ONLY JSON: {"line":"..."}'])
+
+
+def morning_post(st):
+    import random
+    now = dt.datetime.now(ZoneInfo('Asia/Beirut'))
+    day = now.strftime('%Y-%m-%d')
+    if now.hour != MORNING_HOUR or st.get('morning_day') == day:
+        return
+    bank = json.load(open('morning_bank.json', encoding='utf-8')).get('items', [])
+    if not bank:
+        return
+    order = st.get('morning_order') or []
+    if len(order) != len(bank) or st.get('morning_i', 0) >= len(order):
+        order = list(range(len(bank))); random.shuffle(order); st['morning_order'] = order; st['morning_i'] = 0
+    q = bank[order[st['morning_i']]]
+    st['morning_i'] += 1
+    st['morning_day'] = day
+    j = parse_json(claude(MORNING_SYSTEM, 'QUOTATION: ' + q['text'] + '\nBY: ' + q['by'], 400, model=WRITER_MODEL)) or {}
+    line = re.sub(r'\s+', ' ', str(j.get('line') or 'صباح الخير')).strip()
+    if re.search(r'[پچژگ]|https?://|#', line) or len(line) > 140:
+        line = 'صباح الخير'
+    e = lambda t: html.escape(t, quote=False)
+    text = f'☀️ <b>{e(line)}</b>\n\n{e(q["text"])}\n— {e(q["by"])}\n\n{SIGN}'
+    if send(text):
+        log('MORNING', q['by'])
+
+
 ARTICLES_PER_DAY = 6       # owner 2026-12-23: a few article posts a day, separate from breaking news
 ARTICLE_GAP_S = 90 * 60
 
@@ -1231,6 +1264,10 @@ async def main():
             n += await flush_groups(st, labels, md, client)
         save_json(STATE, st)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
+        try:
+            await asyncio.to_thread(morning_post, st)
+        except Exception as e:
+            log('morning post failed:', type(e).__name__)
         if n or time.time() - LAST_PUSH[0] > 60:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
             try:
                 git_save(f'desk: {md} {n} new')
