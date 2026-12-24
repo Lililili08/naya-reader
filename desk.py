@@ -36,7 +36,8 @@ WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translatio
 NY = ZoneInfo('America/New_York')
 STATE = 'state/desk_state.json'
 DRAFTS = 'state/drafts.json'
-SIGN = '@GlobeWireNews'
+SIGN = 'متابعة الخبر على قناتنا 👇\nt.me/GlobeWireNews'   # owner 2026-12-23: footer like her model post
+FOOT_MARK = 'متابعة الخبر على قناتنا'
 
 
 LOGBUF = []
@@ -474,7 +475,8 @@ def classify(items, recent_keys, recent_heads=()):
 WRITE_SYSTEM = '\n'.join([
     'You write urgent news alerts in Modern Standard Arabic for an independent, neutral political news service.',
     'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
-    'Wire-agency style: NEVER name the media outlet that carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
+    'Wire-agency style: do not name the media outlet that merely carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
+    'EXCEPTION (owner 2026-12-23, her model post «وول ستريت جورنال عن مصادر: ترامب طلب خيارات جديدة بشأن كوبا…»): when the news IS the outlet\'s own reporting — an exclusive, a leak, «citing sources/officials», its own investigation — the headline starts with the outlet\'s Arabic name and «عن مصادر:» (or «:» if it is not sourced to anonymous people), e.g. «وول ستريت جورنال عن مصادر: …», «أكسيوس عن مسؤولين أمريكيين: …», «هآرتس: …». Official statements are still written in the actor\'s name, not the outlet\'s.',
     "A claim by a government, army, armed group, official or party is written in the actor's name, wire style: start the headline with the actor and a colon, "
     'e.g. الجيش الإيراني: إسقاط مسيّرة أمريكية فوق هرمز — never as established fact without the actor. Unconfirmed reports keep their caution (e.g. أنباء عن ...). '
     'Verified events (votes, official decisions, appointments) are written directly.',
@@ -497,7 +499,8 @@ WRITE_SYSTEM = '\n'.join([
     'Never start the headline or the body with the conjunction و or ف (not "وأفادت", "وقال", "وفي"); start directly with the subject or the verb (owner 2026-12-17).',
     'Body rule (owner 2026-12-15): the body must carry the most important details that are NOT already in the headline (who said it, where, numbers, context from the source). Never restate the headline in other words. If the source has nothing more than the headline, return an EMPTY body.',
     'Length (owner 2026-12-19, replaces 12-14): length is NOT a goal. Write as tightly as a senior wire-agency editor: sober, precise, professional Arabic news prose, no padding, no filler phrases, no repetition, no commentary. Headline 8-14 words carrying the core news. Body only as long as the facts need: one well-built sentence is usually enough, two at most, about 15-35 words; leave the body empty when the headline says it all. Never a sentence fragment.',
-    'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"0-2 tight, complete Arabic sentences from the source only (empty if the headline says it all)"}',
+    'Tags: 1-3 short Arabic hashtag words for the main country and the main person or body, no # sign, single words or joined with _ (e.g. كوبا، ترامب، حزب_الله).',
+    'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"0-2 tight, complete Arabic sentences from the source only (empty if the headline says it all)","tags":["كوبا","ترامب"]}',
     'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
 
 CHECK_SYSTEM = '\n'.join([
@@ -528,6 +531,7 @@ def write(x, fix=None, model=None):
     if body.count('**') % 2 or body.count('**') > 6:   # unbalanced or too much bold: drop the marks
         body = body.replace('**', '')
     body = re.sub(r'(?<!\*)\*(?!\*)', '', body)
+    x['tags'] = [re.sub(r'[^\w]', '', str(t).replace(' ', '_'))[:25] for t in (j.get('tags') or [])][:3]
     return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
 
 
@@ -612,7 +616,7 @@ MARKS = {'military': '🟠', 'politics': '🔵', 'economy': '🟢', 'humanitaria
 FIXED_TERMS = {'القثطرة': 'القسطرة', 'بالقثطرة': 'بالقسطرة', 'قثطرة': 'قسطرة'}
 
 
-def to_html(ar, importance, category='other'):
+def to_html(ar, importance, category='other', tags=None):
     """Owner 2026-12-16: no word 'عاجل'. Red circle for urgent (importance 4-5); otherwise a colour by type of news."""
     for bad, good in FIXED_TERMS.items():          # owner 2026-12-23: known wrong renderings, corrected every time
         ar = ar.replace(bad, good)
@@ -624,7 +628,8 @@ def to_html(ar, importance, category='other'):
     out = '<b>' + mark + ' ' + esc(head) + '</b>'
     if body.strip() and not repeats(head, body.replace('**', '')):   # owner 2026-12-15: same as the headline -> headline only
         out += '\n\n' + re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(body.strip()))   # owner 2026-12-16: key facts in bold
-    return out + '\n\n' + SIGN
+    tagline = ' '.join('#' + t for t in (tags or []) if t)
+    return out + '\n\n' + SIGN + ('\n' + tagline if tagline else '')
 
 
 FILLER = set('''افاد افادت قال قالت ذكر ذكرت اشار اشارت اضاف اضافت اكد اكدت اوضح اوضحت تابع تابعت نقل نقلت مصادر المصادر مصدر وفق بحسب حسب ان بان انه انها الى في من على عن مع اضافه كما الذي التي هذا هذه ذلك تلك وقد قد كان كانت محافظه مدينه منطقه بلده تقارير انباء اليوم امس حيث بعد قبل خلال'''.split())
@@ -831,9 +836,11 @@ def handle_reply(msg, st):
         return
     esc = lambda t: html.escape(t, quote=False)
     bold = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(t))
-    raw = raw.replace('@GlobeWireNews', '').strip()
+    keep = [l for l in raw.split('\n') if not re.match(r'\s*(@GlobeWireNews|t\.me/GlobeWireNews|' + FOOT_MARK + ')', l)]
+    tags = ' '.join(t for l in keep if re.fullmatch(r'\s*(#\S+\s*)+', l) for t in l.split())
+    raw = '\n'.join(l for l in keep if not re.fullmatch(r'\s*(#\S+\s*)+', l)).strip()
     head, _, body = raw.partition('\n')
-    new = '<b>' + esc(head.strip().replace('**', '')) + '</b>' + ('\n\n' + bold(body.strip()) if body.strip() else '') + '\n\n' + SIGN
+    new = '<b>' + esc(head.strip().replace('**', '')) + '</b>' + ('\n\n' + bold(body.strip()) if body.strip() else '') + '\n\n' + SIGN + ('\n' + esc(tags) if tags else '')
     approved = str(ed['mid']) in st.get('approved', {})
     mk = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}) if approved else KEYBOARD
     method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
@@ -904,8 +911,8 @@ def append_line(st, live, ar):
     if not line or line in live['html'] or live['lines'] >= 8:
         return False
     esc = lambda t: html.escape(t, quote=False)
-    sig = '\n\n' + SIGN
-    base = live['html'][:-len(sig)] if live['html'].endswith(sig) else live['html']
+    k = live['html'].find('\n\n' + FOOT_MARK)
+    base, sig = (live['html'][:k], live['html'][k:]) if k >= 0 else (live['html'], '\n\n' + SIGN)
     sep = '\n' if live['lines'] else '\n\n'
     new = base + sep + '▪️ ' + esc(line) + sig
     if len(new) > 1000:
@@ -1133,7 +1140,7 @@ async def process(raw_items, st, labels, md, client):
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar})
                 sent += 1
                 continue
-        text = to_html(ar, c['importance'], c.get('category', 'other'))   # owner 2026-12-18: red only for truly urgent items, statements included
+        text = to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags'))   # owner 2026-12-18: red only for truly urgent items, statements included
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
