@@ -556,7 +556,7 @@ def write_article(x, outlet):
     return f'<b>📰 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
 
 
-MORNING_ON = False        # owner 2026-12-24 «وقف هالفكرة هلأ»: paused; set True to bring the morning post back
+MORNING_ON = True         # owner 2026-12-24: back on in the simple form she showed (text only, ☀️ or 🌸)
 MORNING_HOUR = 7          # owner 2026-12-24: daily morning words, 7:00 Beirut/Amman time
 MORNING_SYSTEM = '\n'.join([
     'You write one short opening line for an Arabic news channel\'s daily morning post, placed before a quotation.',
@@ -580,14 +580,10 @@ def morning_post(st):
     q = bank[order[st['morning_i']]]
     st['morning_i'] += 1
     st['morning_day'] = day
-    j = parse_json(claude(MORNING_SYSTEM, 'QUOTATION: ' + q['text'] + '\nBY: ' + q['by'], 400, model=WRITER_MODEL)) or {}
-    line = re.sub(r'\s+', ' ', str(j.get('line') or 'صباح الخير')).strip()
-    if re.search(r'[پچژگ]|https?://|#', line) or len(line) > 140:
-        line = 'صباح الخير'
     e = lambda t: html.escape(t, quote=False)
-    text = f'☀️ <b>{e(line)}</b>\n\n{e(q["text"])}\n— {e(q["by"])}\n\n{SIGN}'
+    text = f"{'☀️' if st['morning_i'] % 2 else '🌸'} {e(q['text'])}\n\n{SIGN}"   # owner 2026-12-24: simple, text only, ☀️ or 🌸
     if send(text):
-        log('MORNING', q['by'])
+        log('MORNING', q['text'][:40])
 
 
 ARTICLES_PER_DAY = 6       # owner 2026-12-23: a few article posts a day, separate from breaking news
