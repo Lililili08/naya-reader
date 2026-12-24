@@ -1,33 +1,9 @@
 {
- "updated": "2026-12-24T00:05:52.091364+00:00",
+ "updated": "2026-12-24T00:06:27.058009+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 1,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
    "items": 0,
    "member": false
   },
@@ -37,16 +13,28 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
+  "farsna": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "خبرگزاری فارس",
+   "items": 1,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0,
    "member": false
   },
-  "idfofficial": {
+  "SafaPs": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 4,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": false
   },
   "V_Zelenskiy_official": {
@@ -55,21 +43,21 @@
    "items": 3,
    "member": false
   },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 4,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": false
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
-   "items": 6,
-   "member": false
-  },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": false
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -79,9 +67,21 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": false
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
+   "items": 6,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -97,10 +97,10 @@
    "items": 0,
    "member": false
   },
-  "elysee": {
+  "mod_russia": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "Минобороны России",
+   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -109,16 +109,16 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 4,
+   "member": false
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": false
   },
   "wamnews_ar": {
@@ -145,15 +145,21 @@
    "items": 6,
    "member": false
   },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
-  "N12_news_Israel": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -163,15 +169,15 @@
    "items": 0,
    "member": false
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": false
-  },
   "WAFAgency": {
    "ok": true,
    "title": "وكالة وفا",
+   "items": 6,
+   "member": false
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": false
   },
@@ -184,12 +190,6 @@
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
-   "items": 6,
-   "member": false
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
    "items": 6,
    "member": false
   }
