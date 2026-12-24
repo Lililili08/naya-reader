@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-24T07:55:15.070682+00:00",
+ "updated": "2026-12-24T07:56:51.123269+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 4,
    "member": false
   },
   "lebanondebate": {
@@ -25,12 +31,6 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 4,
-   "member": false
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -43,16 +43,16 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3,
-   "member": false
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 4,
+   "member": false
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 3,
    "member": false
   },
   "KyivIndependent_official": {
@@ -79,6 +79,12 @@
    "items": 6,
    "member": false
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": false
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -91,10 +97,16 @@
    "items": 5,
    "member": false
   },
-  "UkraineNow": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": false
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 3,
    "member": false
   },
   "elysee": {
@@ -133,16 +145,16 @@
    "items": 6,
    "member": false
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": false
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
+   "member": false
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "TheTimesOfIsrael2022": {
@@ -163,9 +175,9 @@
    "items": 6,
    "member": false
   },
-  "alakhbar_news": {
+  "France24_en": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": false
   },
@@ -175,22 +187,10 @@
    "items": 1,
    "member": false
   },
-  "France24_en": {
+  "alakhbar_news": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
-   "member": false
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": false
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 3,
    "member": false
   }
  }
