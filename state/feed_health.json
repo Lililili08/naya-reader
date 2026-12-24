@@ -13,7 +13,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 232,
+  "newest_age_min": 233,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 117,
+  "newest_age_min": 118,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,7 +69,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 214,
+  "newest_age_min": 215,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 202,
+  "newest_age_min": 203,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -107,9 +107,7 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-23 20:59",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 53,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -257,7 +255,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -267,7 +265,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -277,7 +275,7 @@
   "access": "summary",
   "http": 200,
   "items": 28,
-  "newest_age_min": 13,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -287,7 +285,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 78,
+  "newest_age_min": 79,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -303,7 +301,9 @@
   "url": "https://www.cbsnews.com/latest/rss/main",
   "checked": "12-23 20:59",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -313,7 +313,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 64,
+  "newest_age_min": 65,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -323,7 +323,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 80,
+  "newest_age_min": 81,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -375,7 +375,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 25,
+  "newest_age_min": 26,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -385,7 +385,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 118,
+  "newest_age_min": 119,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -403,7 +403,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": -1,
+  "newest_age_min": 0,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -413,7 +413,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 22,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -433,7 +433,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -451,7 +451,9 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "12-23 20:59",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 915,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -461,7 +463,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 39,
+  "newest_age_min": 40,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -497,7 +499,7 @@
   "access": "summary",
   "http": 200,
   "items": 9,
-  "newest_age_min": 59,
+  "newest_age_min": 60,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -677,17 +679,17 @@
  },
  "The Atlantic": {
   "url": "https://feeds.feedburner.com/AtlanticPoliticsChannel",
-  "checked": "12-23 20:56",
+  "checked": "12-23 20:59",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 626,
+  "newest_age_min": 629,
   "status": "ok",
   "fails_in_row": 0
  },
  "National Review": {
   "url": "https://www.nationalreview.com/feed/",
-  "checked": "12-23 20:56",
+  "checked": "12-23 20:59",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -695,7 +697,7 @@
  },
  "The Nation": {
   "url": "https://www.thenation.com/feed/?post_type=article",
-  "checked": "12-23 20:56",
+  "checked": "12-23 20:59",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -713,21 +715,19 @@
  },
  "Ynet Opinions": {
   "url": "https://www.ynet.co.il/Integration/StoryRss194.xml",
-  "checked": "12-23 20:56",
+  "checked": "12-23 20:59",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 234,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "Maariv Opinions": {
   "url": "https://www.maariv.co.il/Rss/RssFeedsDeot",
-  "checked": "12-23 20:56",
+  "checked": "12-23 20:59",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 230,
+  "newest_age_min": 234,
   "status": "ok",
   "fails_in_row": 0
  },
