@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 35,
+  "newest_age_min": 36,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,9 +105,7 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-23 19:37",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 36,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -245,7 +243,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-23 19:36",
+  "checked": "12-23 19:37",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -267,7 +265,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -277,7 +275,7 @@
   "access": "summary",
   "http": 200,
   "items": 28,
-  "newest_age_min": 43,
+  "newest_age_min": 44,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -287,7 +285,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 20,
+  "newest_age_min": 21,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -303,7 +301,9 @@
   "url": "https://www.cbsnews.com/latest/rss/main",
   "checked": "12-23 19:37",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -313,7 +313,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 41,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -331,7 +331,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -373,7 +373,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 792,
+  "newest_age_min": 793,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -383,7 +383,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 36,
+  "newest_age_min": 37,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -401,7 +401,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 0,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -421,7 +421,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 0,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -431,7 +431,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 0,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -441,7 +441,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -449,9 +449,7 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "12-23 19:37",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 832,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -471,7 +469,7 @@
   "access": "summary",
   "http": 200,
   "items": 19,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -559,7 +557,7 @@
  },
  "Nakilat": {
   "url": "https://www.nakilat.com/rss",
-  "checked": "12-23 19:36",
+  "checked": "12-23 19:37",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -623,7 +621,7 @@
   "access": "summary",
   "http": 200,
   "items": 16,
-  "newest_age_min": 64,
+  "newest_age_min": 65,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -647,17 +645,17 @@
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "12-23 19:36",
+  "checked": "12-23 19:37",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 266,
+  "newest_age_min": 267,
   "status": "ok",
   "fails_in_row": 0
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "12-23 19:36",
+  "checked": "12-23 19:37",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -665,7 +663,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "12-23 19:36",
+  "checked": "12-23 19:37",
   "access": "summary",
   "http": 304,
   "status": "ok",
