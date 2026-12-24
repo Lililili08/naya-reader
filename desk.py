@@ -36,8 +36,8 @@ WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translatio
 NY = ZoneInfo('America/New_York')
 STATE = 'state/desk_state.json'
 DRAFTS = 'state/drafts.json'
-SIGN = 'متابعة الخبر على قناتنا 👇\nt.me/GlobeWireNews'   # owner 2026-12-23: footer like her model post
-FOOT_MARK = 'متابعة الخبر على قناتنا'
+SIGN = '@GlobeWireNews'   # owner 2026-12-23: «ارجع على @GlobeWireNews»
+FOOT_MARK = '@GlobeWireNews'
 
 
 LOGBUF = []
