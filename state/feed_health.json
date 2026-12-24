@@ -13,7 +13,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 41,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 135,
+  "newest_age_min": 136,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,7 +69,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 9,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 13,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,7 +87,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-24 09:15",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 135,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -97,7 +99,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -152,17 +154,15 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-24 09:14",
+  "checked": "12-24 09:15",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 8,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-24 09:14",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -198,17 +198,17 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-24 09:14",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 359,
+  "newest_age_min": 360,
   "status": "ok",
   "fails_in_row": 0
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-24 09:14",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -216,11 +216,11 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-24 09:14",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1241,
+  "newest_age_min": 1242,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -243,7 +243,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-24 09:13",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -633,27 +633,27 @@
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-24 09:14",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 74,
+  "newest_age_min": 75,
   "status": "ok",
   "fails_in_row": 0
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "12-24 09:13",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1083,
+  "newest_age_min": 1085,
   "status": "ok",
   "fails_in_row": 0
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "12-24 09:13",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -661,7 +661,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "12-24 09:13",
+  "checked": "12-24 09:15",
   "access": "summary",
   "http": 304,
   "status": "ok",
