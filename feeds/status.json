@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-24T18:47:58.351267+00:00",
+ "updated": "2026-12-24T18:49:27.262213+00:00",
  "channels": {
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
@@ -19,16 +19,16 @@
    "items": 0,
    "member": false
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": false
   },
   "AlMamlakaTV": {
@@ -37,22 +37,16 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 2,
-   "member": false
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3,
    "member": false
   },
-  "KyivIndependent_official": {
+  "farsna": {
    "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
+   "title": "خبرگزاری فارس",
+   "items": 2,
    "member": false
   },
   "V_Zelenskiy_official": {
@@ -61,21 +55,9 @@
    "items": 6,
    "member": false
   },
-  "tass_agency": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": false
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
@@ -85,15 +67,39 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
+  "tass_agency": {
    "ok": true,
-   "title": "Ukraine NOW",
+   "title": "ТАСС",
+   "items": 6,
+   "member": false
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
+   "items": 6,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -109,12 +115,6 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -127,21 +127,15 @@
    "items": 4,
    "member": false
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
-   "member": false
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": false
   },
-  "almanarnews": {
+  "financialjuice": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
@@ -157,16 +151,16 @@
    "items": 6,
    "member": false
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": false
+  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
-   "member": false
-  },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
    "member": false
   },
   "WAFAgency": {
@@ -175,9 +169,15 @@
    "items": 4,
    "member": false
   },
-  "France24_en": {
+  "inainaiq": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": false
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
    "items": 6,
    "member": false
   },
@@ -187,9 +187,9 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
+  "France24_en": {
    "ok": true,
-   "title": "BBCPersian",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": false
   }
