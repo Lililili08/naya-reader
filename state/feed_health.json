@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 39,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,9 +87,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-24 02:54",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 53,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -107,7 +105,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-24 02:54",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 55,
   "status": "ok",
   "fails_in_row": 0
  },
