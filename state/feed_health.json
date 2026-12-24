@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 11,
-  "newest_age_min": 686,
+  "newest_age_min": 687,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1157,
+  "newest_age_min": 1158,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -79,7 +79,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,7 +87,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-24 02:17",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 17,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -97,7 +99,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 134,
+  "newest_age_min": 135,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,7 +107,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-24 02:17",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -241,11 +245,9 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-24 02:16",
+  "checked": "12-24 02:17",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 435,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -651,31 +653,27 @@
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "12-24 02:16",
+  "checked": "12-24 02:17",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 666,
+  "newest_age_min": 667,
   "status": "ok",
   "fails_in_row": 0
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "12-24 02:16",
+  "checked": "12-24 02:17",
   "access": "summary",
-  "http": 200,
-  "items": 25,
-  "newest_age_min": 134,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "12-24 02:16",
+  "checked": "12-24 02:17",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 826,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
