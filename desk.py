@@ -556,6 +556,7 @@ def write_article(x, outlet):
     return f'<b>📰 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
 
 
+MORNING_ON = False        # owner 2026-12-24 «وقف هالفكرة هلأ»: paused; set True to bring the morning post back
 MORNING_HOUR = 7          # owner 2026-12-24: daily morning words, 7:00 Beirut/Amman time
 MORNING_SYSTEM = '\n'.join([
     'You write one short opening line for an Arabic news channel\'s daily morning post, placed before a quotation.',
@@ -568,7 +569,7 @@ def morning_post(st):
     import random
     now = dt.datetime.now(ZoneInfo('Asia/Beirut'))
     day = now.strftime('%Y-%m-%d')
-    if now.hour != MORNING_HOUR or st.get('morning_day') == day:
+    if not MORNING_ON or now.hour != MORNING_HOUR or st.get('morning_day') == day:
         return
     bank = json.load(open('morning_bank.json', encoding='utf-8')).get('items', [])
     if not bank:
