@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-24T14:11:05.354630+00:00",
+ "updated": "2026-12-24T14:12:39.298186+00:00",
  "channels": {
-  "idfarabic": {
+  "ynetalerts": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "lebanondebate": {
@@ -13,10 +13,10 @@
    "items": 6,
    "member": false
   },
-  "ynetalerts": {
+  "idfarabic": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": false
   },
   "i24news_AR": {
@@ -43,10 +43,10 @@
    "items": 0,
    "member": false
   },
-  "idfofficial": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 2,
+   "title": "Zelenskiy / Official",
+   "items": 4,
    "member": false
   },
   "KyivIndependent_official": {
@@ -55,27 +55,15 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4,
-   "member": false
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
+   "title": "Israel Defense Forces",
+   "items": 2,
    "member": false
   },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
-   "items": 6,
-   "member": false
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
    "items": 6,
    "member": false
   },
@@ -91,10 +79,22 @@
    "items": 3,
    "member": false
   },
-  "elysee": {
+  "rian_ru": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "РИА Новости",
+   "items": 6,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": false
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": false
   },
   "IsraelMFA": {
@@ -109,16 +109,16 @@
    "items": 4,
    "member": false
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": false
+  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 3,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
    "member": false
   },
   "wamnews_ar": {
@@ -133,6 +133,12 @@
    "items": 0,
    "member": false
   },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
+   "member": false
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
@@ -143,12 +149,6 @@
    "ok": true,
    "title": "FinancialJuice",
    "items": 6,
-   "member": false
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
    "member": false
   },
   "N12_news_Israel": {
