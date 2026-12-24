@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 308,
+  "newest_age_min": 309,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,7 +69,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 76,
+  "newest_age_min": 77,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -107,15 +107,13 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-24 12:08",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 8,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "headline",
   "http": 200,
   "file": "20261224171500.gkg.csv.zip",
@@ -153,7 +151,7 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -161,7 +159,7 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -197,17 +195,17 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 532,
+  "newest_age_min": 534,
   "status": "ok",
   "fails_in_row": 0
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -215,11 +213,11 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1414,
+  "newest_age_min": 1415,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -244,7 +242,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -256,7 +254,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -266,7 +264,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -276,7 +274,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -340,7 +338,7 @@
   "access": "summary",
   "http": 200,
   "items": 19,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -348,7 +346,9 @@
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511",
   "checked": "12-24 12:08",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 342,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -374,7 +374,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 319,
+  "newest_age_min": 320,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -384,7 +384,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 28,
+  "newest_age_min": 29,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -402,7 +402,7 @@
   "access": "summary",
   "http": 200,
   "items": 48,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -422,7 +422,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -450,7 +450,9 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "12-24 12:08",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 369,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -460,7 +462,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 80,
+  "newest_age_min": 81,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -470,7 +472,7 @@
   "access": "summary",
   "http": 200,
   "items": 18,
-  "newest_age_min": 3,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -478,9 +480,7 @@
   "url": "https://sana.sy/?feed=rss2",
   "checked": "12-24 12:08",
   "access": "summary",
-  "http": 200,
-  "items": 50,
-  "newest_age_min": 1,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -622,7 +622,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 173,
+  "newest_age_min": 174,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -636,27 +636,27 @@
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1256,
+  "newest_age_min": 1258,
   "status": "ok",
   "fails_in_row": 0
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -664,7 +664,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "12-24 12:07",
+  "checked": "12-24 12:08",
   "access": "summary",
   "http": 304,
   "status": "ok",
