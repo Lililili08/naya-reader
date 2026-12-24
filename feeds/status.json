@@ -1,15 +1,9 @@
 {
- "updated": "2026-12-24T03:26:25.784149+00:00",
+ "updated": "2026-12-24T03:27:28.054271+00:00",
  "channels": {
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
@@ -19,9 +13,9 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
@@ -31,16 +25,16 @@
    "items": 0,
    "member": false
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
-   "member": false
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": false
   },
   "SafaPs": {
@@ -61,6 +55,12 @@
    "items": 4,
    "member": false
   },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
+   "member": false
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
@@ -73,15 +73,21 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": false
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": false
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
    "items": 6,
    "member": false
   },
@@ -89,6 +95,12 @@
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
+   "member": false
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": false
   },
   "IsraelMFA": {
@@ -109,22 +121,16 @@
    "items": 6,
    "member": false
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": false
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 4,
+   "member": false
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "petranews": {
@@ -133,10 +139,10 @@
    "items": 0,
    "member": false
   },
-  "almanarnews": {
+  "iraqipmo": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "financialjuice": {
@@ -151,10 +157,10 @@
    "items": 6,
    "member": false
   },
-  "iraqipmo": {
+  "WAFAgency": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "وكالة وفا",
+   "items": 6,
    "member": false
   },
   "inainaiq": {
@@ -166,12 +172,6 @@
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
-   "items": 6,
-   "member": false
-  },
-  "WAFAgency": {
-   "ok": true,
-   "title": "وكالة وفا",
    "items": 6,
    "member": false
   },
