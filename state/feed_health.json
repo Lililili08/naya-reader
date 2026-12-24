@@ -85,9 +85,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-24 13:23",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 383,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,9 +93,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "12-24 13:23",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 257,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -111,7 +107,7 @@
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-24 13:22",
+  "checked": "12-24 13:23",
   "access": "headline",
   "http": 200,
   "file": "20261224183000.gkg.csv.zip",
@@ -518,11 +514,9 @@
  },
  "ABC Politics": {
   "url": "https://abcnews.go.com/abcnews/politicsheadlines",
-  "checked": "12-24 13:22",
+  "checked": "12-24 13:23",
   "access": "summary",
-  "http": 200,
-  "items": 25,
-  "newest_age_min": 32,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -558,7 +552,7 @@
  },
  "Nakilat": {
   "url": "https://www.nakilat.com/rss",
-  "checked": "12-24 13:22",
+  "checked": "12-24 13:23",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -682,7 +676,7 @@
  },
  "National Review": {
   "url": "https://www.nationalreview.com/feed/",
-  "checked": "12-24 13:20",
+  "checked": "12-24 13:23",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -690,7 +684,7 @@
  },
  "The Nation": {
   "url": "https://www.thenation.com/feed/?post_type=article",
-  "checked": "12-24 13:20",
+  "checked": "12-24 13:23",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -706,9 +700,11 @@
  },
  "Ynet Opinions": {
   "url": "https://www.ynet.co.il/Integration/StoryRss194.xml",
-  "checked": "12-24 13:20",
+  "checked": "12-24 13:23",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 450,
   "status": "ok",
   "fails_in_row": 0
  },
