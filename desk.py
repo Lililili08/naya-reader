@@ -185,6 +185,8 @@ def read_rss(sources):
                         'access': src.get('access', 'summary')}
         if src.get('format') == 'gdelt-gkg':
             return read_gkg(src, rec)
+        if src.get('format') == 'sitemap':
+            return read_sitemap(src, rec)
         try:
             hd = {'User-Agent': 'NAYA-news-monitor/1.0 (RSS reader; github.com/Lililili08/naya-reader)'}
             v = FEED_VALIDATORS.get(src['short'], {})
@@ -252,6 +254,43 @@ def read_rss(sources):
 GKG_LAST = {'url': ''}
 LAST_PUSH = [0.0]
 FEED_VALIDATORS = {}   # ETag / Last-Modified per feed: polite conditional requests, so feeds can be checked often
+
+
+SITEMAP_MAX = {}
+
+
+def read_sitemap(src, rec):
+    """Owner 2026-12-23 (Elnashra): no RSS, but robots.txt allows /sitemap.xml. New article URLs are read from it,
+    then each new article page is opened once for its title and summary (og tags). Politely: at most 5 pages per check."""
+    out = []
+    hd = {'User-Agent': 'NAYA-news-monitor/1.0 (sitemap reader; github.com/Lililili08/naya-reader)'}
+    try:
+        r = requests.get(src['url'], timeout=15, headers=hd)
+        rec['http'] = r.status_code
+        if r.status_code != 200:
+            rec['status'] = 'blocked' if r.status_code in (401, 403, 451) else 'broken'
+            return out, rec
+        locs = re.findall(r'<loc>\s*(https?://[^<\s]+/news/show/(\d+)/[^<\s]*)\s*</loc>', r.text)[:60]
+        ids = [int(i) for _, i in locs]
+        last = SITEMAP_MAX.get(src['short'])
+        SITEMAP_MAX[src['short']] = max(ids + [last or 0])
+        if last is None:                                 # first look after a restart: remember where we are, post nothing old
+            rec['status'], rec['items'] = 'ok', 0
+            return out, rec
+        for url, i in sorted([(u, int(i)) for u, i in locs if int(i) > last], key=lambda p: -p[1])[:5]:
+            time.sleep(1)
+            p = requests.get(url, timeout=15, headers=hd)
+            if p.status_code != 200:
+                continue
+            meta = lambda k: html.unescape((re.search(r'<meta[^>]+property=["\']og:' + k + r'["\'][^>]+content=["\']([^"\']*)', p.text) or [None, ''])[1]).strip()
+            title = meta('title') or requests.utils.unquote(url.rsplit('/', 1)[-1]).replace('-', ' ')
+            out.append({'src': src['short'], 'kind': 'rss', 'title': re.sub(r'\s*-\s*النشرة.*$', '', title)[:300],
+                        'text': meta('description')[:1500], 'link': url, 'date': dt.datetime.now(dt.timezone.utc),
+                        'access': 'summary'})
+        rec['status'], rec['items'], rec['newest_age_min'] = 'ok', len(out), 0
+    except Exception as e:
+        rec['status'], rec['error'] = 'broken', type(e).__name__
+    return out, rec
 
 
 def read_gkg(src, rec):
