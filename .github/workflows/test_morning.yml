@@ -1,0 +1,18 @@
+name: test morning greeting
+on: workflow_dispatch
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send one test greeting to the owner chat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          kb = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'ok'}, {'text': '✏️ Edit', 'callback_data': 'ed'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
+          data = urllib.parse.urlencode({'chat_id': os.environ['TELEGRAM_CHAT_ID'].strip(), 'text': '☀️ صبّحكم الله بما يسرّكم ويسعدكم', 'reply_markup': kb}).encode()
+          r = urllib.request.urlopen('https://api.telegram.org/bot' + os.environ['TELEGRAM_BOT_TOKEN'].strip() + '/sendMessage', data, timeout=30)
+          print('sent ok' if json.load(r).get('ok') else 'failed')
+          PY
