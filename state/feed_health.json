@@ -105,7 +105,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-24 13:47",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -129,7 +131,7 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -137,11 +139,11 @@
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 237,
+  "newest_age_min": 238,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -163,21 +165,21 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 257,
+  "newest_age_min": 258,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 117,
+  "newest_age_min": 118,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -492,7 +494,7 @@
  },
  "CBS Politics": {
   "url": "https://www.cbsnews.com/latest/rss/politics",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -500,15 +502,17 @@
  },
  "CBS World": {
   "url": "https://www.cbsnews.com/latest/rss/world",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 53,
   "status": "ok",
   "fails_in_row": 0
  },
  "ABC Politics": {
   "url": "https://abcnews.go.com/abcnews/politicsheadlines",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -516,31 +520,29 @@
  },
  "ABC International": {
   "url": "https://abcnews.go.com/abcnews/internationalheadlines",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
-  "http": 200,
-  "items": 25,
-  "newest_age_min": 235,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "NBC Politics": {
   "url": "https://feeds.nbcnews.com/nbcnews/public/politics",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 68,
+  "newest_age_min": 69,
   "status": "ok",
   "fails_in_row": 0
  },
  "NBC World": {
   "url": "https://feeds.nbcnews.com/nbcnews/public/world",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 246,
+  "newest_age_min": 247,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -586,21 +588,21 @@
  },
  "NPR Politics": {
   "url": "https://feeds.npr.org/1014/rss.xml",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 527,
+  "newest_age_min": 528,
   "status": "ok",
   "fails_in_row": 0
  },
  "NPR": {
   "url": "https://feeds.npr.org/1001/rss.xml",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 246,
+  "newest_age_min": 247,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -686,11 +688,11 @@
  },
  "Maariv News": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-24 13:46",
+  "checked": "12-24 13:47",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 16,
+  "newest_age_min": 17,
   "status": "ok",
   "fails_in_row": 0
  },
