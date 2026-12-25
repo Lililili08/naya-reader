@@ -557,7 +557,7 @@ def write_article(x, outlet):
     return f'<b>📰 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
 
 
-MORNING_ON = True         # owner 2026-12-24: back on in the simple form she showed (text only, ☀️ or 🌸)
+MORNING_ON = False        # owner 2026-12-25: «الغي صباحات نايا» — cancelled
 MORNING_HOUR = 7          # owner 2026-12-24: daily morning words, 7:00 Beirut/Amman time
 MORNING_SYSTEM = '\n'.join([
     'You write one short opening line for an Arabic news channel\'s daily morning post, placed before a quotation.',
