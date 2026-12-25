@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-25T20:09:12.134866+00:00",
+ "updated": "2026-12-25T20:09:38.271085+00:00",
  "channels": {
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "SafaPs": {
+  "idfarabic": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": false
   },
   "farsna": {
@@ -19,10 +19,22 @@
    "items": 4,
    "member": false
   },
-  "idfarabic": {
+  "SafaPs": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "وكالة صفا",
+   "items": 6,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 4,
    "member": false
   },
   "i24news_AR": {
@@ -37,28 +49,16 @@
    "items": 0,
    "member": false
   },
-  "lebanondebate": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 4,
+   "title": "The Kyiv Independent",
+   "items": 5,
    "member": false
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 1,
-   "member": false
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 5,
    "member": false
   },
   "ukrinform_news": {
@@ -79,12 +79,6 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -94,6 +88,12 @@
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
+   "items": 6,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -109,21 +109,15 @@
    "items": 6,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0,
-   "member": false
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": false
   },
-  "petranews": {
+  "RTErdogan": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "Recep Tayyip Erdoğan",
    "items": 0,
    "member": false
   },
@@ -133,16 +127,22 @@
    "items": 2,
    "member": false
   },
-  "financialjuice": {
+  "petranews": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 4,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
+   "member": false
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 4,
    "member": false
   },
   "N12_news_Israel": {
