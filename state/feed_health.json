@@ -67,7 +67,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -77,7 +77,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 46,
+  "newest_age_min": 47,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,9 +105,7 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-25 09:35",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 35,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -149,13 +147,13 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 200,
+  "newest_age_min": 201,
   "status": "ok",
   "fails_in_row": 0
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-25 09:34",
+  "checked": "12-25 09:35",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -185,7 +183,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1305,
+  "newest_age_min": 1306,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -209,7 +207,7 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-25 09:34",
+  "checked": "12-25 09:35",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -217,21 +215,21 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-25 09:34",
+  "checked": "12-25 09:35",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 185,
+  "newest_age_min": 186,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-25 09:34",
+  "checked": "12-25 09:35",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 351,
+  "newest_age_min": 352,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -258,7 +256,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 10,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -288,7 +286,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 155,
+  "newest_age_min": 156,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -314,7 +312,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 142,
+  "newest_age_min": 143,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -324,7 +322,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 35,
+  "newest_age_min": 21,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -334,7 +332,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 35,
+  "newest_age_min": 36,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -344,7 +342,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -368,7 +366,9 @@
   "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
   "checked": "12-25 09:35",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -378,7 +378,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 314,
+  "newest_age_min": 315,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -388,7 +388,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 65,
+  "newest_age_min": 66,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -406,7 +406,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 11,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -416,7 +416,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 51,
+  "newest_age_min": 52,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -446,7 +446,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -454,9 +454,7 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "12-25 09:35",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 35,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -466,7 +464,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 49,
+  "newest_age_min": 50,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -526,7 +524,9 @@
   "url": "https://abcnews.go.com/abcnews/politicsheadlines",
   "checked": "12-25 09:35",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 25,
+  "newest_age_min": 1047,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -534,7 +534,9 @@
   "url": "https://abcnews.go.com/abcnews/internationalheadlines",
   "checked": "12-25 09:35",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 25,
+  "newest_age_min": 142,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -544,7 +546,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 149,
+  "newest_age_min": 150,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -554,7 +556,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 35,
+  "newest_age_min": 36,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -604,7 +606,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 218,
+  "newest_age_min": 219,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -614,7 +616,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 133,
+  "newest_age_min": 134,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -624,7 +626,7 @@
   "access": "summary",
   "http": 200,
   "items": 14,
-  "newest_age_min": 275,
+  "newest_age_min": 276,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -638,11 +640,11 @@
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-25 09:34",
+  "checked": "12-25 09:35",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1289,
+  "newest_age_min": 1290,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -768,7 +770,7 @@
  },
  "In-Cyprus": {
   "url": "https://in-cyprus.philenews.com/feed/",
-  "checked": "12-25 09:34",
+  "checked": "12-25 09:35",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -780,13 +782,13 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 14,
+  "newest_age_min": 15,
   "status": "ok",
   "fails_in_row": 0
  },
  "Politis": {
   "url": "https://politis.com.cy/feed/",
-  "checked": "12-25 09:34",
+  "checked": "12-25 09:35",
   "access": "summary",
   "http": 304,
   "status": "ok",
