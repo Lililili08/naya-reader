@@ -518,6 +518,30 @@
       "url": "https://www.elnashra.com/sitemap.xml",
       "format": "sitemap",
       "every_s": 30
+    },
+    {
+      "short": "Cyprus Mail",
+      "label": "سايبرس ميل",
+      "url": "https://cyprus-mail.com/feed/",
+      "every_s": 30
+    },
+    {
+      "short": "In-Cyprus",
+      "label": "إن سايبرس",
+      "url": "https://in-cyprus.philenews.com/feed/",
+      "every_s": 60
+    },
+    {
+      "short": "Sigmalive",
+      "label": "سيغما لايف",
+      "url": "https://www.sigmalive.com/rss",
+      "every_s": 30
+    },
+    {
+      "short": "Politis",
+      "label": "بوليتيس",
+      "url": "https://politis.com.cy/feed/",
+      "every_s": 60
     }
   ],
   "telegram_labels": {
@@ -594,7 +618,8 @@
     "2026-12-23 miqdad origins": "Checked Mumen Miqdad (channel not added): added Maariv breaking + news RSS. Army Radio (Galatz) and Kan feeds 404, Channel 13 site 403. Channel 12, Yedioth, Haaretz, IDF already read.",
     "2026-12-23 eabrigraph origins": "Checked EabriGraph (channel not added): added Ynet main + opinions, Maariv opinions, Epoch (analysis feed for 📰 article posts). TheMarker feed stale since May; Haaretz Hebrew 404 (English Haaretz already read); Kan/Channel 12 TV analysis not available as feeds.",
     "2026-12-23 maqadma origins": "Checked Ahmad Al-Maqadma (channel not added): added Israel Hayom (Hebrew) and Arutz Sheva (English). Arutz Sheva Hebrew and Channel 14 sites 403.",
-    "2026-12-23 elnashra": "Owner asked to add Elnashra. No RSS or Telegram; robots.txt explicitly allows /sitemap.xml (disallows only /news/print/ and /relateNews/). Reader takes new article URLs from the sitemap and opens each new article once for og:title/og:description, max 5 pages per check."
+    "2026-12-23 elnashra": "Owner asked to add Elnashra. No RSS or Telegram; robots.txt explicitly allows /sitemap.xml (disallows only /news/print/ and /relateNews/). Reader takes new article URLs from the sitemap and opens each new article once for og:title/og:description, max 5 pages per check.",
+    "2026-12-24 cyprus": "Owner wanted Cypriot sources after a late Akrotiri alert relay: added Cyprus Mail, In-Cyprus, Sigmalive, Politis. Philenews robots disallow; Kathimerini CY feed empty; CNA Cyprus no feed; Reporter 404."
   },
   "telegram_corroborate": []
 }
