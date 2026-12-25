@@ -1,21 +1,27 @@
 {
- "updated": "2026-12-25T09:29:15.732753+00:00",
+ "updated": "2026-12-25T09:30:17.858142+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
+   "items": 0,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0,
    "member": false
   },
@@ -25,10 +31,10 @@
    "items": 0,
    "member": false
   },
-  "AlMamlakaTV": {
+  "SafaPs": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": false
   },
   "ynetalerts": {
@@ -43,21 +49,15 @@
    "items": 4,
    "member": false
   },
-  "SafaPs": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": false
   },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
-   "items": 6,
-   "member": false
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
    "items": 6,
    "member": false
   },
@@ -91,22 +91,16 @@
    "items": 6,
    "member": false
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": false
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
+  "tass_world": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 1,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -121,16 +115,28 @@
    "items": 0,
    "member": false
   },
-  "wamnews_ar": {
+  "RTErdogan": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 3,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
    "member": false
   },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": false
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 3,
+   "member": false
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "financialjuice": {
@@ -143,12 +149,6 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
-   "member": false
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
    "member": false
   },
   "N12_news_Israel": {
