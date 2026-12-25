@@ -1,7 +1,63 @@
 [
  {
-  "name": "RAW UKMTO incidents",
-  "url": "https://www.ukmto.org/recent-incidents",
+  "name": "Cyprus Mail",
+  "url": "https://cyprus-mail.com/feed/",
+  "robots_ok": true,
+  "http": 200,
+  "items": 20,
+  "newest_utc": "2026-12-25T02:24:00",
+  "min_age_min": 64,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Christmas dinner takes a bigger bite || Our View: Inflation need not spoil Christmas || Spending Christmas in Omodos? Here’s what to do"
+ },
+ {
+  "name": "In-Cyprus",
+  "url": "https://in-cyprus.philenews.com/feed/",
+  "robots_ok": true,
+  "http": 200,
+  "items": 10,
+  "newest_utc": "2026-12-24T17:00:00",
+  "min_age_min": 628,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Man who raped Danish tourist in Ayia Napa loses appeal || No threat to Cyprus after Akrotiri air raid alert, government says || Akrotiri alert ends after suspicious object reportedly heads towards Cyprus"
+ },
+ {
+  "name": "Philenews",
+  "url": "https://www.philenews.com/feed/",
+  "robots_ok": false,
+  "http": 200,
+  "items": 20,
+  "newest_utc": "2026-12-24T21:39:31",
+  "min_age_min": 348,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "«Είμαστε κακά παιδιά;»: Συνέλαβαν μεθυσμένο «Άγιο Βασίλη» μετά από τροχαίο – Οι απίθανοι δ || Λιβύη: Ο Χαφτάρ παραδίδει τον στρατό στον γιο του – Ο Σαντάμ αναλαμβάνει παρά τις αντιδράσ || Τουρκία: Φεύγουν οι ρωσικοί S-400 με προορισμό την Ινδονησία – Ανοίγει ο δρόμος για τα αμε"
+ },
+ {
+  "name": "Sigmalive",
+  "url": "https://www.sigmalive.com/rss",
+  "robots_ok": true,
+  "http": 200,
+  "items": 25,
+  "newest_utc": "2026-12-24T22:43:48",
+  "min_age_min": 284,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Reuters: Στην Ινδονησία μεταφέρονται τις επόμενες ώρες οι τουρκικοί S-400 || Περού: Σε 64 ανήλθε ο αριθμός των νεκρών από την κατολίσθηση λάσπης || Γερμανία: Ένοπλος πυροβόλησε έναν 33χρονο έξω από γυμναστήριο"
+ },
+ {
+  "name": "Kathimerini CY",
+  "url": "https://www.kathimerini.com.cy/gr/rss",
   "robots_ok": true,
   "http": 200,
   "items": 0,
@@ -9,6 +65,37 @@
   "min_age_min": null,
   "under_60min": 0,
   "src_tags": [],
-  "sample": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><title data-next-head=\"\">Maritime Security Alerts</title><meta name=\"description\" content=\"View the latest verified maritime security incidents, warnings, and advisories reported within the UKMTO Voluntary Reporting Area (VRA)\" data-next-head=\"\"/><link rel=\"icon\" type=\"image/x-icon\" sizes=\"32x32 48x48\" href=\"https://www.ukmto.org/favicon.ico?v=2\" data-next-head=\"\"/><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"https://www.ukmto.org/favicon-96x96.png?v=2\" data-next-head=\"\"/><link rel=\"icon\" type=\"image/svg+xml\" href=\"https://www.ukmto.org/favicon.svg?v=2\" data-next-head=\"\"/><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.ukmto.org/apple-touch-icon.png?v=2\" data-next-head=\"\"/><meta name=\"apple-mobile-web-app-title\" content=\"UKMTO\" data-next-head=\"\"/><link rel=\"manifest\" href=\"https://www.ukmto.org/site.webmanifest?v=2\" data-next-head=\"\"/><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"/><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\"/><link rel=\"preload\" href=\"https://www.ukmto.org/_next/static/css/f4a3e34036a60e21.css\" as=\"style\"/><link rel=\"preload\" href=\"https://www.ukmto.org/_next/static/css/add7bc1eb72bb153.css\" as=\"style\"/><link rel=\"preload\" href=\"https://www.ukmto.org/_next/static/css/2838e9af42bb9f06.css\" as=\"style\"/><link href=\"https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;family=Big+Shoulders+Display:wght@900&amp;family=Big+Shoulders+Text:wght@700&amp;display=swap\" rel=\"stylesheet\"/><link rel=\"stylesheet\" href=\"https://www.ukmto.org/_next/static/css/f4a3e34036a60e21.css\" data-n-g=\"\"/><link rel=\"stylesheet\" href=\"https://www.ukmto.org/_next/static/css/add7bc1eb72bb153.css\" data-n-p=\"\"/><link rel=\"stylesheet\" href=\"https://www.ukmto.org/_next/static/css/2838e9af42bb9f06.css\" data-n-p=\"\"/><noscript data-n-css=\"\"></noscript><script defer=\"\" noModule=\"\" src=\"https://www.ukmto.org/_next/static/chunks/polyfills-42372ed130431b0a.js\"></script><script id=\"civic\" src=\"/cookieControl-9.10.min.js\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/webpack-bcf6375d23efcb92.js\" defer=\"\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/framework-d8fb619e85097dbd.js\" defer=\"\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/main-b3489401b6c1f186.js\" defer=\"\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/pages/_app-4fab683a7dd5c70e.js\" defer=\"\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/2bd5674f-0e9c32e8c7af2474.js\" defer=\"\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/07c2d338-88ac0acddb7e4336.js\" defer=\"\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/670-ae9317776179a5ca.js\" defer=\"\"></script><script src=\"https://www.ukmto.org/_next/static/chunks/46-171999d33"
+  "sample": "<!DOCTYPE HTML> <html> <head> <base href=\"/\"> <title>Kathimerini.com.cy</title> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\"> <meta name=\"description\" content=\"Kathimerini.com.cy\" /> <meta name=\"keywords\" content=\"Kathimerini.com.cy\" /> <meta name=\"author\" content=\"BDigital Web Solutions\" /> <meta name=\"copyright\" content=\"Copyright Â© 2017, Kathimerini.com.cy\" /> <meta charset=\"utf-8\" /> <meta http-equiv=\"refresh\" content=\"5;url=https://www.kathimerini.com.cy/gr/?\" /> <link href=\"https://fonts.googleapis.com/css?family=Roboto:100|Open+Sans+Condensed:300,700|Open+Sans:300,400,600,700,800&subset=greek-ext\" rel=\"stylesheet\"> <link rel=\"stylesheet\" type=\"text/css\" href=\"layout/bootstrap.css\"> <link rel=\"stylesheet\" type=\"text/css\" href=\"layout/style.css\"> <link rel=\"stylesheet\" type=\"text/css\" href=\"layout/site.css?20170306\"> <script type=\"text/javascript\" src=\"includes/modernizr.js\"></script> <!--Start of Google Analytics Script--> <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-MWNMMF6W');</script> <!-- End Google Tag Manager --> <!--End of Google Analytics Script--> </head> <body> <!-- Google Tag Manager (noscript) --> <noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-MWNMMF6W\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript> <!-- End Google Tag Manager (noscript) --> <a name=\"top\" id=\"top\"></a> <header id=\"page_h\"> <div class=\"container\"> <div class=\"main-r\"> <div class=\"r1 clearfix\"> <div class=\"logo-box\"> <a href=\"/\" class=\"wlogo\"></a> </div> </div> </div> </div> </header> <section class=\"standard-page\"> <div class=\"container\"> <div class=\"w-body\"> <h1 class=\"title-a fs_xxl\">H Î£ÎµÎ»Î¯Î´Î± Î´ÎµÎ½ Î²ÏÎ­Î¸Î·ÎºÎµ</h1> <div class=\"mar-top-d ed_body\"> <p>The reasons that you cannot see this page may be one of the following:</p> <ul> <li>the requested page is not published or has been deleted</li> <li>you have an out-of-date bookmark or favorite</li> <li>a search engine that has an out-of-date listing for this site</li> <li>you have mistyped the address</li> </ul> <p>Please return back to our <a href=\"/\">Home Page</a></p> </div> </div> </div> </section> </body> </html> "
+ },
+ {
+  "name": "CNA Cyprus",
+  "url": "https://www.cna.org.cy/rss",
+  "error": "SSLError"
+ },
+ {
+  "name": "Politis",
+  "url": "https://politis.com.cy/feed/",
+  "robots_ok": true,
+  "http": 200,
+  "items": 6,
+  "newest_utc": "2026-12-24T19:50:00",
+  "min_age_min": 458,
+  "under_60min": 0,
+  "src_tags": [
+   ""
+  ],
+  "sample": "Ευρωπαίοι ηγέτες ζητούν πλήρη εκεχειρία στην Ουκρανία έως τις 8 Ιανουαρίου – «Μοναδική ευκ || Αρχηγός ΓΕΕΘΑ: Ευχαριστίες στα στελέχη των Ενόπλων Δυνάμεων για την προσφορά και την αφοσί || Τουρκία: Ξεκινά την αποδέσμευση από τους S-400 με αντάλλαγμα την επιστροφή στα F-35"
+ },
+ {
+  "name": "Reporter CY",
+  "url": "https://www.reporter.com.cy/rss",
+  "robots_ok": true,
+  "http": 404,
+  "items": 0,
+  "newest_utc": "",
+  "min_age_min": null,
+  "under_60min": 0,
+  "src_tags": [],
+  "sample": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-fd3078c54b728c37.js\"/><script src=\"/_next/static/chunks/4bd1b696-93bf506b236d6248.js\" async=\"\"></script><script src=\"/_next/static/chunks/3794-a5847af9175ef2fe.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-689f1e1d79ed426e.js\" async=\"\"></script><meta name=\"robots\" content=\"noindex\"/><script src=\"/_next/static/chunks/polyfills-42372ed130431b0a.js\" noModule=\"\"></script></head><body><div hidden=\"\"><!--$--><!--/$--></div><script src=\"/_next/static/chunks/webpack-fd3078c54b728c37.js\" id=\"_R_\" async=\"\"></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,\"1:\\\"$Sreact.fragment\\\"\\n3:I[7121,[],\\\"\\\"]\\n4:I[4581,[],\\\"\\\"]\\n6:I[484,[],\\\"OutletBoundary\\\"]\\n7:\\\"$Sreact.suspense\\\"\\na:I[484,[],\\\"ViewportBoundary\\\"]\\nc:I[484,[],\\\"MetadataBoundary\\\"]\\ne:I[7123,[],\\\"default\\\",1]\\n:HL[\\\"/_next/static/css/bc169afbd65e428a.css\\\",\\\"style\\\"]\\n:HL[\\\"/_next/static/css/169fa355949a6f60.css\\\",\\\"style\\\"]\\n:HL[\\\"/_next/static/css/703d583f5749dd7b.css\\\",\\\"style\\\"]\\n:HL[\\\"/_next/static/css/b77d1ed363cb0a1f.css\\\",\\\"style\\\"]\\n:HL[\\\"/_next/static/css/cb600e533308005f.css\\\",\\\"style\\\"]\\n9:X\\n0:{\\\"P\\\":null,\\\"c\\\":[\\\"\\\",\\\"rss\\\"],\\\"q\\\":\\\"\\\",\\\"i\\\":false,\\\"f\\\":[[[\\\"\\\",{\\\"children\\\":[[\\\"pages\\\",\\\"rss\\\",\\\"c\\\",[\\\"_not-found\\\",\\\"_global-error\\\",\\\"api\\\",\\\"article\\\",\\\"authors\\\",\\\"categories\\\",\\\"feed\\\",\\\"newsletters\\\",\\\"preview\\\",\\\"search\\\",\\\"tag\\\"]],{\\\"children\\\":[\\\"__PAGE__\\\",{},\\\"$undefined\\\",\\\"$undefined\\\",4096]},\\\"$undefined\\\",\\\"$undefined\\\",4096]},\\\"$undefined\\\",\\\"$undefined\\\",4112],[[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[[[\\\"$\\\",\\\"link\\\",\\\"0\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/css/bc169afbd65e428a.css\\\",\\\"precedence\\\":\\\"next\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"}],[\\\"$\\\",\\\"link\\\",\\\"1\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/css/169fa355949a6f60.css\\\",\\\"precedence\\\":\\\"next\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/css/703d583f5749dd7b.css\\\",\\\"precedence\\\":\\\"next\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"}]],\\\"$L2\\\"]}],{\\\"children\\\":[[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[null,[\\\"$\\\",\\\"$L3\\\",null,{\\\"parallelRouterKey\\\":\\\"children\\\",\\\"error\\\":\\\"$undefined\\\",\\\"errorStyles\\\":\\\"$undefined\\\",\\\"errorScripts\\\":\\\"$undefined\\\",\\\"template\\\":[\\\"$\\\",\\\"$L4\\\",null,{}],\\\"templateStyles\\\":\\\"$undefined\\\",\\\"templateScripts\\\":\\\"$undefined\\\",\\\"notFound\\\":\\\"$undefined\\\",\\\"forbidden\\\":\\\"$undefined\\\",\\\"unauthorized\\\":\\\"$undefined\\\"}]]}],{\\\"children\\\":[[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[\\\"$L5\\\",[[\\\"$\\\",\\\"link\\\",\\\"0\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/css/b77d1ed363cb0a1f.css\\\",\\\"precedence\\\":\\\"next\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"}],[\\\"$\\\",\\\"link\\\",\\\"1\\"
  }
 ]
