@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-25T17:17:30.384863+00:00",
+ "updated": "2026-12-25T17:18:33.493895+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -19,28 +19,10 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
+  "idfarabic": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "IDFArabic",
    "items": 0,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
    "member": false
   },
   "idfofficial": {
@@ -49,10 +31,22 @@
    "items": 4,
    "member": false
   },
-  "V_Zelenskiy_official": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 1,
+   "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
    "member": false
   },
   "KyivIndependent_official": {
@@ -61,9 +55,27 @@
    "items": 5,
    "member": false
   },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 1,
+   "member": false
+  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6,
+   "member": false
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -71,12 +83,6 @@
    "ok": true,
    "title": "Ukraine NOW",
    "items": 3,
-   "member": false
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
    "member": false
   },
   "rian_ru": {
@@ -97,12 +103,6 @@
    "items": 0,
    "member": false
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": false
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
@@ -112,7 +112,7 @@
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
-   "items": 1,
+   "items": 0,
    "member": false
   },
   "WhiteHouse": {
@@ -127,6 +127,24 @@
    "items": 2,
    "member": false
   },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": false
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
@@ -139,27 +157,9 @@
    "items": 6,
    "member": false
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": false
-  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
-   "items": 6,
-   "member": false
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
@@ -175,15 +175,15 @@
    "items": 2,
    "member": false
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": false
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
