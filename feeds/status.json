@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-25T05:10:49.545942+00:00",
+ "updated": "2026-12-25T05:12:11.076176+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": false
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -13,21 +19,9 @@
    "items": 6,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
    "items": 0,
    "member": false
   },
@@ -35,6 +29,12 @@
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": false
   },
   "SafaPs": {
@@ -79,12 +79,6 @@
    "items": 6,
    "member": false
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": false
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -103,10 +97,16 @@
    "items": 6,
    "member": false
   },
-  "elysee": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
    "member": false
   },
   "WhiteHouse": {
@@ -115,10 +115,10 @@
    "items": 6,
    "member": false
   },
-  "RTErdogan": {
+  "elysee": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 1,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": false
   },
   "wamnews_ar": {
@@ -133,27 +133,15 @@
    "items": 0,
    "member": false
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 6,
    "member": false
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": false
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": false
   },
@@ -166,6 +154,18 @@
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
