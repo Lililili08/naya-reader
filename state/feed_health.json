@@ -31,7 +31,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 703,
+  "newest_age_min": 704,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1123,
+  "newest_age_min": 1124,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,7 +87,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-25 01:43",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 43,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -127,7 +129,7 @@
  },
  "EU Council": {
   "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -135,11 +137,11 @@
  },
  "Kremlin": {
   "url": "http://en.kremlin.ru/events/president/news/feed",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 953,
+  "newest_age_min": 954,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -161,21 +163,21 @@
  },
  "Pentagon News": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 973,
+  "newest_age_min": 974,
   "status": "ok",
   "fails_in_row": 0
  },
  "Pentagon Releases": {
   "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 833,
+  "newest_age_min": 834,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -490,7 +492,7 @@
  },
  "CBS Politics": {
   "url": "https://www.cbsnews.com/latest/rss/politics",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -498,7 +500,7 @@
  },
  "CBS World": {
   "url": "https://www.cbsnews.com/latest/rss/world",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -506,41 +508,37 @@
  },
  "ABC Politics": {
   "url": "https://abcnews.go.com/abcnews/politicsheadlines",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
-  "http": 200,
-  "items": 25,
-  "newest_age_min": 574,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "ABC International": {
   "url": "https://abcnews.go.com/abcnews/internationalheadlines",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
-  "http": 200,
-  "items": 25,
-  "newest_age_min": 295,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "NBC Politics": {
   "url": "https://feeds.nbcnews.com/nbcnews/public/politics",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 410,
+  "newest_age_min": 411,
   "status": "ok",
   "fails_in_row": 0
  },
  "NBC World": {
   "url": "https://feeds.nbcnews.com/nbcnews/public/world",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 962,
+  "newest_age_min": 963,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -586,21 +584,21 @@
  },
  "NPR Politics": {
   "url": "https://feeds.npr.org/1014/rss.xml",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1243,
+  "newest_age_min": 1244,
   "status": "ok",
   "fails_in_row": 0
  },
  "NPR": {
   "url": "https://feeds.npr.org/1001/rss.xml",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 102,
+  "newest_age_min": 103,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -686,11 +684,11 @@
  },
  "Maariv News": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 12,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -734,11 +732,11 @@
  },
  "Arutz Sheva": {
   "url": "https://www.israelnationalnews.com/Rss.aspx",
-  "checked": "12-25 01:42",
+  "checked": "12-25 01:43",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
