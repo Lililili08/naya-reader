@@ -255,6 +255,37 @@ def read_rss(sources):
 GKG_LAST = {'url': ''}
 LAST_PUSH = [0.0]
 USAGE = {'in': 0, 'cached': 0, 'out': 0, 'calls': 0}   # owner 2026-12-26: track API use
+# Owner 2026-12-26: «I want the monthly subscription full cycle to be enough» — the $100 Max credit must last a month.
+# Daily budget in USD (100 / 31 days, with a small margin). From 80% of it NAYA keeps only urgent news (4-5/5);
+# at 100% it pauses all AI work until midnight New York time. Prices per million tokens, from Anthropic's price list.
+DAILY_BUDGET = 3.00
+PRICES = {'claude-haiku-5-5': (0.10, 0.125, 0.01, 0.50), 'claude-sonnet-5-5': (2.00, 2.50, 0.10, 10.00)}   # input, cache write, cache read, output
+SPEND_FILE = 'state/spend.json'
+
+
+def _spend():
+    day = dt.datetime.now(NY).strftime('%Y-%m-%d')
+    sp = SPEND.get('day') == day and SPEND or None
+    if not sp:
+        SPEND.clear(); SPEND.update({'day': day, 'usd': 0.0, 'calls': 0})
+    return SPEND
+
+
+def add_cost(model, u):
+    p = PRICES.get(model, PRICES['claude-sonnet-5-5'])
+    usd = (u.get('input_tokens', 0) * p[0] + u.get('cache_creation_input_tokens', 0) * p[1]
+           + u.get('cache_read_input_tokens', 0) * p[2] + u.get('output_tokens', 0) * p[3]) / 1e6
+    sp = _spend()
+    sp['usd'] = round(sp['usd'] + usd, 5); sp['calls'] += 1
+
+
+def budget_level():
+    """0 = normal, 1 = urgent only, 2 = paused for today."""
+    usd = _spend()['usd']
+    return 2 if usd >= DAILY_BUDGET else 1 if usd >= 0.8 * DAILY_BUDGET else 0
+
+
+SPEND = {}
 CLASSIFIED = []       # (time, title tokens) of items sent to the classifier in the last 2 h
 FEED_VALIDATORS = {}   # ETag / Last-Modified per feed: polite conditional requests, so feeds can be checked often
 
@@ -409,6 +440,7 @@ def _claude(system, user, max_tokens, model):
             u = j.get('usage') or {}
             USAGE['in'] += u.get('input_tokens', 0); USAGE['cached'] += u.get('cache_read_input_tokens', 0)
             USAGE['out'] += u.get('output_tokens', 0); USAGE['calls'] += 1
+            add_cost(model, u)
             return ''.join(c.get('text', '') for c in j.get('content', []) if c.get('type') == 'text')
         if r.status_code in (429, 529) or r.status_code >= 500:
             time.sleep(5 * (attempt + 1))
@@ -454,6 +486,8 @@ def classify(items, recent_keys, recent_heads=()):
         'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false,"article":0}]} with one entry per item.'])
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
+    if budget_level() >= 2:
+        raise RuntimeError('daily budget reached')
     raw = claude(system, user, 600 + 130 * len(items))
     j = parse_json(raw)
     rows = (j or {}).get('items') or []
@@ -1089,8 +1123,11 @@ async def process(raw_items, st, labels, md, client):
     ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
+    lvl = budget_level()
     for x, c in ranked:
         tt = tokens(x['title'])
+        if lvl >= 1 and c['importance'] < 4:          # near the daily budget: urgent news only
+            continue
         arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
         if c.get('article', 0) >= 4 and not c.get('hostile') and len(x.get('text') or '') >= 150 \
                 and len(arts) < ARTICLES_PER_DAY and (not arts or time.time() - max(arts) > ARTICLE_GAP_S):
@@ -1251,6 +1288,10 @@ async def main():
         raise SystemExit('Telegram session is not authorized')
     start = time.time()
     st = load_state()
+    try:
+        SPEND.update(json.load(open(SPEND_FILE, encoding='utf-8')))
+    except Exception:
+        pass
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
 
@@ -1280,6 +1321,7 @@ async def main():
                 n = 0
             n += await flush_groups(st, labels, md, client)
         save_json(STATE, st)
+        save_json(SPEND_FILE, _spend())            # today's API spend (owner 2026-12-26: daily budget)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
         try:
             await asyncio.to_thread(morning_post, st)
@@ -1303,6 +1345,7 @@ async def main():
     listener.cancel()
     poller.terminate()
     save_json(STATE, st)
+    save_json(SPEND_FILE, _spend())
     save_json('state/desk_log.json', LOGBUF)
     git_save('desk: end of run')
     await client.disconnect()
