@@ -1,27 +1,15 @@
 {
- "updated": "2026-12-26T22:14:06.921527+00:00",
+ "updated": "2026-12-26T22:15:09.147227+00:00",
  "channels": {
-  "idfarabic": {
+  "i24news_AR": {
    "ok": true,
-   "title": "IDFArabic",
+   "title": "i24NEWS Arabic",
    "items": 0,
-   "member": false
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
    "member": false
   },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -31,9 +19,15 @@
    "items": 0,
    "member": false
   },
-  "i24news_AR": {
+  "ynetalerts": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
    "items": 0,
    "member": false
   },
@@ -49,22 +43,28 @@
    "items": 5,
    "member": false
   },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": false
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3,
-   "member": false
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 2,
+   "member": false
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 3,
    "member": false
   },
   "tass_agency": {
@@ -79,10 +79,10 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "tass_world": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
+   "title": "ТАСС / Мир",
+   "items": 4,
    "member": false
   },
   "UkraineNow": {
@@ -91,10 +91,16 @@
    "items": 6,
    "member": false
   },
-  "tass_world": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 4,
+   "title": "Минобороны России",
+   "items": 6,
+   "member": false
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 3,
    "member": false
   },
   "IsraelMFA": {
@@ -109,28 +115,10 @@
    "items": 0,
    "member": false
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": false
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 3,
-   "member": false
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 4,
-   "member": false
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
    "member": false
   },
   "petranews": {
@@ -139,10 +127,10 @@
    "items": 0,
    "member": false
   },
-  "financialjuice": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 2,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
    "member": false
   },
   "almanarnews": {
@@ -151,16 +139,28 @@
    "items": 6,
    "member": false
   },
-  "N12_news_Israel": {
+  "financialjuice": {
    "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
+   "title": "FinancialJuice",
+   "items": 2,
+   "member": false
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": false
   },
   "TheTimesOfIsrael2022": {
@@ -175,21 +175,15 @@
    "items": 5,
    "member": false
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
-   "member": false
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 4,
-   "member": false
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
    "items": 6,
    "member": false
   },
@@ -197,6 +191,12 @@
    "ok": true,
    "title": "Open Source Intel",
    "items": 6,
+   "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 4,
    "member": false
   }
  }
