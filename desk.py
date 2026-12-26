@@ -486,6 +486,7 @@ def classify(items, recent_keys, recent_heads=()):
         'SAFA (owner 2026-12-26, src SafaPs): only important field news from Gaza and the West Bank (killings, strikes, major raids and arrests, demolitions, settler attacks, crossings and aid). Statements, condemnations and calls by factions, officials, groups or activists are 1 unless the statement itself is a major development (ceasefire, deal, leadership decision). Items about other places are 1.',
         'MINOR ACCIDENTS (owner 2026-12-26): carbon-monoxide poisoning, household fires, gas leaks, drownings, ordinary road accidents and similar local incidents are 1, unless they are mass-casualty disasters.',
         'FAMILY AND PUNDITS (owner 2026-12-26, «نجل ترامب: لست مؤيداً لشن حرب على إيران»): opinions of leaders\' relatives, former officials without a role, commentators and celebrities are 1.',
+        'UPDATES (owner 2026-12-26): set update=true when a report adds a major new fact to a story already published: the NAME or rank of the person targeted or killed, a confirmed death toll, official confirmation, who carried it out, or the event actually happening after it was announced (e.g. protesters now blocking a road after a call to block it).',
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
         'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: who the victims or targets were, a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
@@ -1229,7 +1230,7 @@ async def process(raw_items, st, labels, md, client):
             ar = write(x, model=None)
             if not ar:
                 return None, 'writer declined'
-            if not x.get('update_of') and same_story(ar, st):
+            if same_story(ar, st):   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
                 return None, 'duplicate of a post in the last 3 h'
             bad = validate(x, ar, label)
             if bad:
