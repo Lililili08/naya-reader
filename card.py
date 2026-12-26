@@ -10,7 +10,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
-W, H = 1280, 640
+W, H = 1280, 440   # owner 2026-12-26: a shorter header
 FONT_DIRS = ['/usr/share/fonts/truetype/noto', '/usr/share/fonts/opentype/noto', os.path.dirname(__file__) + '/fonts']
 STYLES = {
     'urgent': {'label': 'عاجل', 'c1': (214, 40, 57), 'c2': (150, 18, 36), 'accent': (214, 40, 57)},
@@ -51,7 +51,7 @@ def render(kind, headline, keyline=''):
         return None
     bold = ['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf', 'NotoNaskhArabic-Bold.ttf']
     reg = ['NotoKufiArabic-Regular.ttf', 'NotoSansArabic-Regular.ttf', 'NotoNaskhArabic-Regular.ttf']
-    f_head, f_pill, f_key = _font(bold, 60), _font(bold, 30), _font(bold, 34)
+    f_head, f_pill, f_key = _font(bold, 50), _font(bold, 28), _font(bold, 30)
     f_small = _font(['NotoSans-Medium.ttf', 'NotoSans-Regular.ttf'], 26)      # Latin text needs a Latin font
     if not all([f_head, f_pill, f_key, f_small]):
         return None
@@ -64,35 +64,35 @@ def render(kind, headline, keyline=''):
     deco = Image.new('L', (W, H), 0)                      # soft circles, as on DAPHNE's cards
     dd = ImageDraw.Draw(deco)
     dd.ellipse((-160, -220, 260, 200), fill=40)
-    dd.ellipse((W - 420, H - 160, W - 120, H + 140), fill=30)
+    dd.ellipse((W - 380, H - 120, W - 120, H + 140), fill=30)
     img.paste((255, 255, 255), (0, 0), deco.filter(ImageFilter.GaussianBlur(2)))
     d = ImageDraw.Draw(img)
     R = W - 70                                            # right margin (RTL)
     # logo tile + label pill + date
-    d.rounded_rectangle((R - 110, 60, R, 170), 24, fill=(255, 255, 255))
-    d.text((R - 55, 115), 'GWN', font=_font(['NotoSans-Bold.ttf', 'NotoKufiArabic-Bold.ttf'], 34) or f_pill,
+    d.rounded_rectangle((R - 90, 36, R, 126), 20, fill=(255, 255, 255))
+    d.text((R - 45, 81), 'GWN', font=_font(['NotoSans-Bold.ttf', 'NotoKufiArabic-Bold.ttf'], 28) or f_pill,
            fill=s['accent'], anchor='mm')
     pill_w = d.textlength(s['label'], font=f_pill, direction='rtl') + 60
-    d.rounded_rectangle((R - 140 - pill_w, 66, R - 140, 116), 25, fill=(255, 255, 255))
-    d.text((R - 140 - pill_w / 2, 90), s['label'], font=f_pill, fill=s['accent'], anchor='mm', direction='rtl')
+    d.rounded_rectangle((R - 115 - pill_w, 40, R - 115, 84), 22, fill=(255, 255, 255))
+    d.text((R - 115 - pill_w / 2, 62), s['label'], font=f_pill, fill=s['accent'], anchor='mm', direction='rtl')
     when = dt.datetime.utcnow().strftime('%Y/%m/%d')
-    d.text((R - 140, 150), 'GlobeWire News  •  ' + when, font=f_small, fill=(255, 255, 255, 220), anchor='rm')
+    d.text((R - 115, 110), 'GlobeWire News  •  ' + when, font=f_small, fill=(255, 255, 255, 220), anchor='rm')
     # headline
-    lines = _wrap(d, headline, f_head, W - 140, 3)
-    y = 215
+    lines = _wrap(d, headline, f_head, W - 140, 2)
+    y = 150
     for ln in lines:
         d.text((R, y), ln, font=f_head, fill=(255, 255, 255), anchor='ra', direction='rtl')
-        y += 84
+        y += 70
     # key line box
     if keyline:
         kl = _wrap(d, keyline, f_key, W - 220, 1)[0]
         bw = min(W - 140, d.textlength(kl, font=f_key, direction='rtl') + 70)
-        by = max(y + 14, 470)
-        d.rounded_rectangle((R - bw, by, R, by + 74), 18, fill=(255, 255, 255))
-        d.text((R - 35, by + 37), kl, font=f_key, fill=(30, 30, 30), anchor='rm', direction='rtl')
+        by = y + 16
+        d.rounded_rectangle((R - bw, by, R, by + 62), 16, fill=(255, 255, 255))
+        d.text((R - 35, by + 31), kl, font=f_key, fill=(30, 30, 30), anchor='rm', direction='rtl')
     # footer
-    d.text((R, H - 40), 'GlobeWire News', font=f_small, fill=(255, 255, 255), anchor='rm')
-    d.text((70, H - 40), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')
+    d.text((R, H - 30), 'GlobeWire News', font=f_small, fill=(255, 255, 255), anchor='rm')
+    d.text((70, H - 30), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')
     out = io.BytesIO()
     img.save(out, 'PNG')
     return out.getvalue()
