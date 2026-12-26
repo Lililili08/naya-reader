@@ -51,7 +51,8 @@ def render(kind, headline, keyline=''):
         return None
     bold = ['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf', 'NotoNaskhArabic-Bold.ttf']
     reg = ['NotoKufiArabic-Regular.ttf', 'NotoSansArabic-Regular.ttf', 'NotoNaskhArabic-Regular.ttf']
-    f_head, f_pill, f_key, f_small = _font(bold, 60), _font(bold, 30), _font(bold, 34), _font(reg, 26)
+    f_head, f_pill, f_key = _font(bold, 60), _font(bold, 30), _font(bold, 34)
+    f_small = _font(['NotoSans-Medium.ttf', 'NotoSans-Regular.ttf'], 26)      # Latin text needs a Latin font
     if not all([f_head, f_pill, f_key, f_small]):
         return None
     s = STYLES.get(kind, STYLES['news'])
