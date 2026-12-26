@@ -138,6 +138,8 @@ async def read_telegram(client, names):
                     text = (m.message or '').strip()
                     if not text or m.date < cutoff:
                         continue
+                    if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
+                        pool_media(m, text)
                     got.append({'title': text.split('\n', 1)[0][:200], 'text': text[:3000],
                                 'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
                 with open(f'feeds/{name}.xml', 'w', encoding='utf-8') as f:
@@ -810,9 +812,48 @@ def same_story(ar, st):
     return 'SAME' in (r or '').upper()
 
 
+MEDIA_POOL = {}   # link -> (time, word set, message): recent Telegram posts that carry a photo or video
+
+
+def _norm_words(s):
+    out = set()
+    s = re.sub('[أإآ]', 'ا', str(s)).replace('ة', 'ه').replace('ى', 'ي')
+    for w in re.sub(r'<[^>]+>|[^\w\s]', ' ', s.lower()).split():
+        w = re.sub(r'^(وال|بال|فال|لل|ال|و)(?=\w{3})', '', w)
+        if len(w) >= 3 and not w.isdigit():
+            out.add(w)
+    return out
+
+
+def pool_media(m, text):
+    link = f'{getattr(m, "chat_id", "")}/{m.id}'
+    if link not in MEDIA_POOL:
+        MEDIA_POOL[link] = (time.time(), _norm_words(text[:600]), m)
+    for k in [k for k, v in MEDIA_POOL.items() if v[0] < time.time() - 3600]:
+        del MEDIA_POOL[k]
+
+
+def borrow_media(x, text):
+    """Owner 2026-12-26 («الheader ما بيغني عن الصور»): a story from a text-only source takes the photo/video
+    another channel published for the same story in the last hour; the header card is the last resort."""
+    mine = _norm_words(x.get('title', '')) | _norm_words(x.get('text', '')[:600]) | _norm_words(text[:500])
+    best, score = None, 0
+    for t, words, m in MEDIA_POOL.values():
+        shared = len(mine & words)
+        sc = shared / max(1, min(len(mine), len(words)))
+        if shared >= 4 and sc >= 0.3 and sc > score:
+            best, score = m, sc
+    return best
+
+
 async def send_with_media(client, x, text):
     """Owner 2026-12-12: attach the original photo/video (as published, untouched) when the post has one."""
     m = x.get('msg')
+    if m is None or m.media is None or (getattr(m, 'video', None) is None and getattr(m, 'photo', None) is None):
+        b = borrow_media(x, text)
+        if b is not None:
+            log('media borrowed', getattr(b, 'chat_id', ''), b.id, 'for', x.get('src'))
+            m = b
     kind = None
     if m is not None and m.media is not None:
         if getattr(m, 'video', None) is not None:
@@ -1071,7 +1112,8 @@ async def flush_groups(st, labels, md, client, force=False):
         tt = tokens(items[0]['title'])
         rec = {'t': time.time(), 'key': g['key'], 'tok': sorted(tt), 'src': items[0]['src'], 'link': items[0]['link'], 'text': text}
         if md == 'ON':
-            mid = await send_with_media(client, items[0], text)
+            withm = next((i for i in items if i.get('msg') is not None and (getattr(i['msg'], 'photo', None) is not None or getattr(i['msg'], 'video', None) is not None)), items[0])
+            mid = await send_with_media(client, withm, text)
             if mid in ('refused', 'uncertain'):
                 log('group not sent', sp, mid); continue
             rec['message_id'] = mid
