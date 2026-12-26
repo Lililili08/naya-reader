@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-26T09:16:52.205452+00:00",
+ "updated": "2026-12-26T09:17:57.431846+00:00",
  "channels": {
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -19,21 +25,9 @@
    "items": 0,
    "member": false
   },
-  "AlMamlakaTV": {
+  "SafaPs": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
@@ -43,10 +37,16 @@
    "items": 2,
    "member": false
   },
-  "SafaPs": {
+  "farsna": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "خبرگزاری فارس",
    "items": 6,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": false
   },
   "KyivIndependent_official": {
@@ -73,15 +73,15 @@
    "items": 6,
    "member": false
   },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
-   "items": 6,
-   "member": false
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": false
+  },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
    "items": 6,
    "member": false
   },
@@ -109,15 +109,15 @@
    "items": 3,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 0,
-   "member": false
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
    "items": 0,
    "member": false
   },
@@ -133,18 +133,6 @@
    "items": 6,
    "member": false
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 2,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
@@ -157,10 +145,16 @@
    "items": 0,
    "member": false
   },
-  "WAFAgency": {
+  "financialjuice": {
    "ok": true,
-   "title": "وكالة وفا",
-   "items": 6,
+   "title": "FinancialJuice",
+   "items": 2,
+   "member": false
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "TheTimesOfIsrael2022": {
@@ -175,9 +169,21 @@
    "items": 0,
    "member": false
   },
+  "WAFAgency": {
+   "ok": true,
+   "title": "وكالة وفا",
+   "items": 6,
+   "member": false
+  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
@@ -185,12 +191,6 @@
    "ok": true,
    "title": "BBCPersian",
    "items": 1,
-   "member": false
-  },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
    "member": false
   }
  }
