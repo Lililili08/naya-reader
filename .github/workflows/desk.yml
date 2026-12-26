@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install telethon==1.46.0 feedparser requests pillow
-      - run: sudo apt-get install -y -qq fonts-noto-core libraqm0 >/dev/null || true   # Arabic header cards (owner 2026-12-26)
+      - run: sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji libraqm0 >/dev/null || true   # Arabic header cards (owner 2026-12-26)
       - run: |
           git config user.name "naya-desk"
           git config user.email "naya-desk@users.noreply.github.com"

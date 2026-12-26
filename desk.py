@@ -555,7 +555,7 @@ WRITE_SYSTEM = '\n'.join([
     'Body rule (owner 2026-12-15): the body must carry the most important details that are NOT already in the headline (who said it, where, numbers, context from the source). Never restate the headline in other words. If the source has nothing more than the headline, return an EMPTY body.',
     'Length (owner 2026-12-19, replaces 12-14): length is NOT a goal. Write as tightly as a senior wire-agency editor: sober, precise, professional Arabic news prose, no padding, no filler phrases, no repetition, no commentary. Headline 8-14 words carrying the core news. Body only as long as the facts need: one well-built sentence is usually enough, two at most, about 15-35 words; leave the body empty when the headline says it all. Never a sentence fragment.',
     'Tags: 1-3 short Arabic hashtag words for the main country and the main person or body, no # sign, single words or joined with _ (e.g. كوبا، ترامب، حزب_الله).',
-    'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"0-2 tight, complete Arabic sentences from the source only (empty if the headline says it all)","tags":["كوبا","ترامب"]}',
+    'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"0-2 tight, complete Arabic sentences from the source only (empty if the headline says it all)","tags":["كوبا","ترامب"],"country":"CU"}  — country: ISO 3166 alpha-2 code of the one country the news is mainly about (PS for Gaza/West Bank/Palestinians, IL for Israel, LB Lebanon, IQ Iraq...), or "" if global/several.',
     'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
 
 CHECK_SYSTEM = '\n'.join([
@@ -587,6 +587,8 @@ def write(x, fix=None, model=None):
         body = body.replace('**', '')
     body = re.sub(r'(?<!\*)\*(?!\*)', '', body)
     x['tags'] = [re.sub(r'[^\w]', '', str(t).replace(' ', '_'))[:25] for t in (j.get('tags') or [])][:3]
+    cc = str(j.get('country') or '').strip().upper()
+    x['country'] = cc if re.fullmatch(r'[A-Z]{2}', cc) else ''
     return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
 
 
@@ -895,7 +897,7 @@ def send_card(text, x):
         try:
             import card
             kind = 'article' if '🟠 مقال' in text else 'urgent' if text.startswith('<b>🔴') else 'news'
-            png = card.render(kind)
+            png = card.render(kind, flag=x.get('country', ''))   # owner 2026-12-26: the country's flag on the header
             if png:
                 tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
                 payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
