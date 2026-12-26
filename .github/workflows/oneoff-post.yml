@@ -2,12 +2,18 @@ name: oneoff-post
 on:
   push:
     paths: ['oneoff/send_post.py']
+permissions:
+  contents: write
 jobs:
   send:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python oneoff/send_post.py
+      - run: sudo apt-get install -y -qq fonts-noto-core libraqm0 >/dev/null || true
+      - run: pip install -q requests pillow && PYTHONPATH=. python oneoff/send_post.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - run: |
+          git config user.name naya-reader && git config user.email naya-reader@users.noreply.github.com
+          git checkout --orphan card-out-tmp && git rm -rq --cached . && git add -f lebanon_header.png && git commit -qm preview && git push -fq origin card-out-tmp:card-out
