@@ -10,7 +10,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
-W, H = 1280, 470   # owner 2026-12-26: a shorter header
+W, H = 1280, 200   # owner 2026-12-26: slim header, category only
 FONT_DIRS = ['/usr/share/fonts/truetype/noto', '/usr/share/fonts/opentype/noto', os.path.dirname(__file__) + '/fonts']
 STYLES = {
     'urgent': {'label': 'عاجل', 'c1': (214, 40, 57), 'c2': (150, 18, 36), 'accent': (214, 40, 57)},
@@ -46,52 +46,33 @@ def _wrap(draw, text, font, width, max_lines):
     return lines
 
 
-def render(kind, headline, keyline=''):
+def render(kind, headline='', keyline=''):
+    """Owner 2026-12-26: a slim header with the category only (عاجل / خبر / مقال); the news itself stays as normal text."""
     if not features.check('raqm'):
         return None
-    bold = ['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf', 'NotoNaskhArabic-Bold.ttf']
-    reg = ['NotoKufiArabic-Regular.ttf', 'NotoSansArabic-Regular.ttf', 'NotoNaskhArabic-Regular.ttf']
-    f_head, f_pill, f_key = _font(bold, 50), _font(bold, 28), _font(bold, 30)
-    f_small = _font(['NotoSans-Medium.ttf', 'NotoSans-Regular.ttf'], 26)      # Latin text needs a Latin font
-    if not all([f_head, f_pill, f_key, f_small]):
+    f_label = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 64)
+    f_logo = _font(['NotoSans-Bold.ttf'], 30)
+    f_small = _font(['NotoSans-Medium.ttf', 'NotoSans-Regular.ttf'], 26)
+    if not all([f_label, f_logo, f_small]):
         return None
     s = STYLES.get(kind, STYLES['news'])
     img = Image.new('RGB', (W, H))
     g = ImageDraw.Draw(img)
-    for x in range(W):                                    # diagonal-ish gradient
+    for x in range(W):
         t = x / W
         g.line([(x, 0), (x, H)], fill=tuple(int(s['c2'][i] + (s['c1'][i] - s['c2'][i]) * t) for i in range(3)))
-    deco = Image.new('L', (W, H), 0)                      # soft circles, as on DAPHNE's cards
+    deco = Image.new('L', (W, H), 0)
     dd = ImageDraw.Draw(deco)
-    dd.ellipse((-160, -220, 260, 200), fill=40)
-    dd.ellipse((W - 380, H - 120, W - 120, H + 140), fill=30)
+    dd.ellipse((-120, -160, 200, 160), fill=40)
+    dd.ellipse((W - 300, H - 70, W - 80, H + 150), fill=30)
     img.paste((255, 255, 255), (0, 0), deco.filter(ImageFilter.GaussianBlur(2)))
     d = ImageDraw.Draw(img)
-    R = W - 70                                            # right margin (RTL)
-    # logo tile + label pill + date
-    d.rounded_rectangle((R - 90, 36, R, 126), 20, fill=(255, 255, 255))
-    d.text((R - 45, 81), 'GWN', font=_font(['NotoSans-Bold.ttf', 'NotoKufiArabic-Bold.ttf'], 28) or f_pill,
-           fill=s['accent'], anchor='mm')
-    pill_w = d.textlength(s['label'], font=f_pill, direction='rtl') + 60
-    d.rounded_rectangle((R - 115 - pill_w, 40, R - 115, 84), 22, fill=(255, 255, 255))
-    d.text((R - 115 - pill_w / 2, 62), s['label'], font=f_pill, fill=s['accent'], anchor='mm', direction='rtl')
-    when = dt.datetime.utcnow().strftime('%Y/%m/%d')
-    d.text((R - 115, 110), 'GlobeWire News  •  ' + when, font=f_small, fill=(255, 255, 255, 220), anchor='rm')
-    # headline
-    lines = _wrap(d, headline, f_head, W - 140, 2)
-    y = 150
-    for ln in lines:
-        d.text((R, y), ln, font=f_head, fill=(255, 255, 255), anchor='ra', direction='rtl')
-        y += 70
-    # key line box
-    if keyline:
-        kl = _wrap(d, keyline, f_key, W - 220, 1)[0]
-        bw = min(W - 140, d.textlength(kl, font=f_key, direction='rtl') + 70)
-        by = y + 30
-        d.rounded_rectangle((R - bw, by, R, by + 62), 16, fill=(255, 255, 255))
-        d.text((R - 35, by + 31), kl, font=f_key, fill=(30, 30, 30), anchor='rm', direction='rtl')
-    # footer
-    d.text((70, H - 30), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')
+    R = W - 60
+    d.rounded_rectangle((R - 96, 52, R, 148), 22, fill=(255, 255, 255))
+    d.text((R - 48, 100), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
+    d.text((R - 130, 96), s['label'], font=f_label, fill=(255, 255, 255), anchor='rm', direction='rtl')
+    d.text((60, 78), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')
+    d.text((60, 122), dt.datetime.utcnow().strftime('%Y/%m/%d'), font=f_small, fill=(255, 255, 255), anchor='lm')
     out = io.BytesIO()
     img.save(out, 'PNG')
     return out.getvalue()
