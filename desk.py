@@ -131,7 +131,8 @@ async def read_telegram(client, names):
     async def one(name):
         async with sem:
             try:
-                ent = await client.get_entity(name)
+                ent = ENTS.get(name) or await client.get_entity(name)   # resolved once, reused (fewer Telegram requests)
+                ENTS[name] = ent
                 got = []
                 async for m in client.iter_messages(ent, limit=6):
                     text = (m.message or '').strip()
@@ -254,6 +255,7 @@ def read_rss(sources):
 
 GKG_LAST = {'url': ''}
 LAST_PUSH = [0.0]
+ENTS = {}
 USAGE = {'in': 0, 'cached': 0, 'out': 0, 'calls': 0}   # owner 2026-12-26: track API use
 # Owner 2026-12-26: «I want the monthly subscription full cycle to be enough» — the $100 Max credit must last a month.
 # Daily budget in USD (100 / 31 days, with a small margin). From 80% of it NAYA keeps only urgent news (4-5/5);
