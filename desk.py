@@ -24,11 +24,13 @@ LOOP_S = 10             # Telegram throttles faster reading (6 s caused 20 s for
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
-REGION_CAPS = {'russia_ukraine': 3}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
+REGION_CAPS = {'russia_ukraine': 3, 'israel_palestine': 12, 'lebanon': 10, 'syria_iraq': 10, 'iran': 9}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
 SOURCE_CAP = 6    # per source per hour, unless 5/5
-ARAB_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
+TOP_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'iran', 'sudan'}   # owner 2026-12-26 (channel views): Palestine/Israel first, then Lebanon, Iraq, Iran, Sudan
+LOW_REGIONS = {'usa', 'americas'}   # owner 2026-12-26: US domestic and Latin America only when important (4/5+)
+ARAB_REGIONS = {'sudan', 'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
@@ -482,6 +484,7 @@ def classify(items, recent_keys, recent_heads=()):
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'LOCAL ACHIEVEMENTS (owner 2026-12-23): «firsts» and milestones of hospitals, universities, factories or ministries (first surgery of its kind, a new clinic, an inauguration, an award) are 1, in any country.',
+        'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran and Sudan — real developments there deserve one point more than the same news elsewhere. US domestic politics and Latin America interest the audience little: only major events there score 4+.',
         'PROTOCOL MESSAGES (owner 2026-12-26, «هاي الأخبار مش ضرورية» about Angola\'s president sending solidarity to DR Congo over floods): messages, cables or calls of solidarity, condolence, congratulation, greeting or thanks between leaders or governments are 1, unless the message itself carries a major political move (recognition, a break in relations, a mediation offer in an active war, a public warning).',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
         'article: 0 unless the item is an opinion, analysis, column or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
@@ -490,9 +493,9 @@ def classify(items, recent_keys, recent_heads=()):
         'MINOR ACCIDENTS (owner 2026-12-26): carbon-monoxide poisoning, household fires, gas leaks, drownings, ordinary road accidents and similar local incidents are 1, unless they are mass-casualty disasters.',
         'FAMILY AND PUNDITS (owner 2026-12-26, «نجل ترامب: لست مؤيداً لشن حرب على إيران»): opinions of leaders\' relatives, former officials without a role, commentators and celebrities are 1.',
         'UPDATES (owner 2026-12-26): set update=true only when a report adds a major new fact to a story already published: first deaths, official confirmation, who carried it out, or the event actually happening after it was announced. A name or biography of someone already reported killed, and rising injury counts, are NOT updates — rate them 1.',
-        'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, turkey, usa, europe, asia, africa, americas, global.',
+        'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, sudan, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
-        'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: who the victims or targets were, a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
+        'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
         'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false,"article":0}]} with one entry per item.'])
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
@@ -1198,7 +1201,7 @@ async def process(raw_items, st, labels, md, client):
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
             st['events'].setdefault(c['key'], time.time())
-    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[0]['src'] not in PRIORITY_SOURCES))
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[1].get('region') != 'israel_palestine', p[1].get('region') not in TOP_REGIONS, p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     lvl = budget_level()
@@ -1218,6 +1221,8 @@ async def process(raw_items, st, labels, md, client):
                     log('ARTICLE', x['src'], x['title'][:70])
             continue
         if x['src'] == 'SafaPs' and c['importance'] < 3:      # owner 2026-12-26: from Safa only the important Gaza/West Bank news
+            continue
+        if c.get('region') in LOW_REGIONS and c['importance'] < 4 and x['src'] not in PRIORITY_SOURCES:
             continue
         if c['importance'] < (2 if x['src'] in PRIORITY_SOURCES or c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
