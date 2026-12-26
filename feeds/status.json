@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-26T14:11:29.118405+00:00",
+ "updated": "2026-12-26T14:12:30.896474+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -17,6 +11,18 @@
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "i24news_AR": {
@@ -37,18 +43,6 @@
    "items": 0,
    "member": false
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 1,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
@@ -61,10 +55,10 @@
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "idfofficial": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 2,
+   "title": "Israel Defense Forces",
+   "items": 1,
    "member": false
   },
   "tass_agency": {
@@ -79,16 +73,10 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": false
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
+   "title": "Укрінформ | Новини України",
+   "items": 2,
    "member": false
   },
   "UkraineNow": {
@@ -103,16 +91,22 @@
    "items": 6,
    "member": false
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 3,
+   "member": false
+  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 0,
    "member": false
   },
-  "WhiteHouse": {
+  "mod_russia": {
    "ok": true,
-   "title": "The White House",
-   "items": 3,
+   "title": "Минобороны России",
+   "items": 6,
    "member": false
   },
   "elysee": {
@@ -121,16 +115,22 @@
    "items": 0,
    "member": false
   },
-  "wamnews_ar": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 1,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": false
   },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": false
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 1,
    "member": false
   },
   "almanarnews": {
@@ -142,12 +142,6 @@
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
-   "items": 0,
-   "member": false
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
@@ -163,9 +157,9 @@
    "items": 6,
    "member": false
   },
-  "inainaiq": {
+  "iraqipmo": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
@@ -185,6 +179,12 @@
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
+   "member": false
+  },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
    "member": false
   },
   "BBCPersian": {
