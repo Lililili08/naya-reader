@@ -10,7 +10,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
-W, H = 1280, 440   # owner 2026-12-26: a shorter header
+W, H = 1280, 470   # owner 2026-12-26: a shorter header
 FONT_DIRS = ['/usr/share/fonts/truetype/noto', '/usr/share/fonts/opentype/noto', os.path.dirname(__file__) + '/fonts']
 STYLES = {
     'urgent': {'label': 'عاجل', 'c1': (214, 40, 57), 'c2': (150, 18, 36), 'accent': (214, 40, 57)},
@@ -87,11 +87,10 @@ def render(kind, headline, keyline=''):
     if keyline:
         kl = _wrap(d, keyline, f_key, W - 220, 1)[0]
         bw = min(W - 140, d.textlength(kl, font=f_key, direction='rtl') + 70)
-        by = y + 16
+        by = y + 30
         d.rounded_rectangle((R - bw, by, R, by + 62), 16, fill=(255, 255, 255))
         d.text((R - 35, by + 31), kl, font=f_key, fill=(30, 30, 30), anchor='rm', direction='rtl')
     # footer
-    d.text((R, H - 30), 'GlobeWire News', font=f_small, fill=(255, 255, 255), anchor='rm')
     d.text((70, H - 30), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')
     out = io.BytesIO()
     img.save(out, 'PNG')
