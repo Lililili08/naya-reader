@@ -655,8 +655,8 @@ def validate(x, ar, label):
     bad = []
     if not ar.startswith('🔴 عاجل | '):
         bad.append('wrong header')
-    if label and label in ar:
-        bad.append('names the media outlet')
+    if label and label in ar and not re.search(r'عن (مصادر|مسؤول|مسؤولين|دبلوماسي|مصدر)|' + re.escape(label) + r'\s*:', ar.split('\n')[0]):
+        bad.append('names the media outlet')   # owner 2026-12-23: naming the outlet is right only for its own reporting («X عن مصادر:»)
     if re.search(r'https?://|www\.|#', ar):
         bad.append('URL or hashtag')
     if len(ar) > 900:
