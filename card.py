@@ -71,8 +71,7 @@ def render(kind, headline='', keyline=''):
     d.rounded_rectangle((R - 96, 52, R, 148), 22, fill=(255, 255, 255))
     d.text((R - 48, 100), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
     d.text((R - 130, 96), s['label'], font=f_label, fill=(255, 255, 255), anchor='rm', direction='rtl')
-    d.text((60, 78), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')
-    d.text((60, 122), dt.datetime.utcnow().strftime('%Y/%m/%d'), font=f_small, fill=(255, 255, 255), anchor='lm')
+    d.text((60, 100), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')   # owner 2026-12-26: no date
     out = io.BytesIO()
     img.save(out, 'PNG')
     return out.getvalue()
