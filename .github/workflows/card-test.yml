@@ -1,0 +1,19 @@
+name: card test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get install -y -qq fonts-noto-core libraqm0 >/dev/null
+      - run: pip install -q pillow
+      - run: python card.py && ls -la card_*.png
+      - run: |
+          git config user.name naya-reader; git config user.email naya-reader@users.noreply.github.com
+          git checkout -q --orphan card-out; git rm -q -rf --cached . >/dev/null
+          git add -f card_*.png; git commit -qm "card previews"; git push -q -f origin HEAD:refs/heads/card-out
