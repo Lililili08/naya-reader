@@ -10,7 +10,7 @@ permissions:
   actions: write
 concurrency:
   group: telegram-session     # only one job may use the Telegram login at a time
-  cancel-in-progress: false   # a new run waits for the running one (only one waits); no job is cut off
+  cancel-in-progress: true
 jobs:
   desk:
     runs-on: ubuntu-latest
@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install telethon==1.46.0 feedparser requests
+      - run: pip install telethon==1.46.0 feedparser requests pillow
+      - run: sudo apt-get install -y -qq fonts-noto-core libraqm0 >/dev/null || true   # Arabic header cards (owner 2026-12-26)
       - run: |
           git config user.name "naya-desk"
           git config user.email "naya-desk@users.noreply.github.com"

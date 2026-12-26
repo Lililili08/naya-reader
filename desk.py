@@ -832,6 +832,29 @@ async def send_with_media(client, x, text):
                 log('media send refused', r.status_code, 'falling back to text')
         except Exception as e:
             log('media failed', type(e).__name__, 'falling back to text')
+    return send_card(text, x)
+
+
+def send_card(text, x):
+    """Owner 2026-12-26: posts without their own photo/video go out under a slim coloured header with the
+    category only (red عاجل, blue خبر, orange مقال), like DAPHNE's cards. Falls back to plain text."""
+    if len(text) <= 1024:
+        try:
+            import card
+            kind = 'article' if '🟠 مقال' in text else 'urgent' if text.startswith('<b>🔴') else 'news'
+            png = card.render(kind)
+            if png:
+                tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
+                payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
+                r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', data=payload,
+                                  files={'photo': ('header.png', png)}, timeout=60)
+                if r.status_code == 200 and r.json().get('ok'):
+                    return r.json()['result']['message_id']
+                if r.status_code >= 500:
+                    return 'uncertain'
+                log('header send refused', r.status_code, 'falling back to text')
+        except Exception as e:
+            log('header failed', type(e).__name__, 'falling back to text')
     return send(text)
 
 
@@ -1138,7 +1161,7 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time()
             art = await asyncio.to_thread(write_article, x, labels.get(x['src'], x['src']))
             if art:
-                mid = await asyncio.to_thread(send, art)
+                mid = await asyncio.to_thread(send_card, art, x)
                 if mid:
                     st['articles'] = arts + [time.time()]
                     log('ARTICLE', x['src'], x['title'][:70])
