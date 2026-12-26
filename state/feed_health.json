@@ -41,7 +41,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1227,
+  "newest_age_min": 1228,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,7 +69,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 50,
+  "newest_age_min": 51,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,7 +87,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-26 03:27",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 87,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -105,15 +107,13 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-26 03:27",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 11,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "GDELT": {
   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-  "checked": "12-26 03:25",
+  "checked": "12-26 03:27",
   "access": "headline",
   "http": 200,
   "file": "20261226083000.gkg.csv.zip",
@@ -151,7 +151,7 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-26 03:26",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -213,11 +213,11 @@
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-26 03:26",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1257,
+  "newest_age_min": 1258,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -242,7 +242,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-26 03:25",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -634,11 +634,11 @@
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-26 03:26",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1007,
+  "newest_age_min": 1008,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -654,7 +654,7 @@
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "12-26 03:25",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -662,7 +662,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "12-26 03:25",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -770,7 +770,7 @@
  },
  "In-Cyprus": {
   "url": "https://in-cyprus.philenews.com/feed/",
-  "checked": "12-26 03:26",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -786,7 +786,7 @@
  },
  "Politis": {
   "url": "https://politis.com.cy/feed/",
-  "checked": "12-26 03:26",
+  "checked": "12-26 03:27",
   "access": "summary",
   "http": 304,
   "status": "ok",
