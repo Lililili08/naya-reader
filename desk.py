@@ -254,6 +254,8 @@ def read_rss(sources):
 
 GKG_LAST = {'url': ''}
 LAST_PUSH = [0.0]
+USAGE = {'in': 0, 'cached': 0, 'out': 0, 'calls': 0}   # owner 2026-12-26: track API use
+CLASSIFIED = []       # (time, title tokens) of items sent to the classifier in the last 2 h
 FEED_VALIDATORS = {}   # ETag / Last-Modified per feed: polite conditional requests, so feeds can be checked often
 
 
@@ -396,12 +398,17 @@ def claude(system, user, max_tokens, model=None):
 
 def _claude(system, user, max_tokens, model):
     key = os.environ['ANTHROPIC_API_KEY'].strip()
-    body = {'model': model, 'max_tokens': max_tokens, 'system': system, 'messages': [{'role': 'user', 'content': user}]}
+    # owner 2026-12-26 «same quality, cheaper»: the long, unchanging instructions are cached by the API and re-read at a fraction of the price
+    body = {'model': model, 'max_tokens': max_tokens, 'system': [{'type': 'text', 'text': system, 'cache_control': {'type': 'ephemeral'}}],
+            'messages': [{'role': 'user', 'content': user}]}
     for attempt in range(3):
         r = requests.post('https://api.anthropic.com/v1/messages', json=body, timeout=90,
                           headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
         if r.status_code == 200:
             j = r.json()
+            u = j.get('usage') or {}
+            USAGE['in'] += u.get('input_tokens', 0); USAGE['cached'] += u.get('cache_read_input_tokens', 0)
+            USAGE['out'] += u.get('output_tokens', 0); USAGE['calls'] += 1
             return ''.join(c.get('text', '') for c in j.get('content', []) if c.get('type') == 'text')
         if r.status_code in (429, 529) or r.status_code >= 500:
             time.sleep(5 * (attempt + 1))
@@ -1049,7 +1056,19 @@ async def process(raw_items, st, labels, md, client):
         x.setdefault('detected', FIRST_SEEN.setdefault(k, time.time()))
         fresh.append(x)
     fresh.sort(key=lambda x: x['date'], reverse=True)
+    # owner 2026-12-26 «same quality, cheaper»: the same story from another outlet minutes later is not sent to the AI again
+    cut = time.time() - 2 * 3600
+    CLASSIFIED[:] = [(t, tt) for t, tt in CLASSIFIED if t > cut]
+    kept = []
+    for x in fresh:
+        tt = tokens(x['title'])
+        if len(tt) >= 4 and any(jaccard(tt, o) >= 0.7 for _, o in CLASSIFIED):
+            st['seen'][x['h']] = time.time()
+            continue
+        kept.append(x)
+    fresh = kept
     fresh = fresh[:25]
+    CLASSIFIED.extend((time.time(), tokens(x['title'])) for x in fresh)
     log(f'collected {len(raw_items)} | fresh & unseen {len(fresh)}')
     if not fresh:
         return 0
@@ -1272,6 +1291,8 @@ async def main():
             except Exception as e:
                 log('state save failed, carrying on:', type(e).__name__)
             LAST_PUSH[0] = time.time()
+        if USAGE['calls'] and USAGE['calls'] % 50 == 0:
+            log('api use', USAGE)
         log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
         await asyncio.sleep(max(2, LOOP_S - (time.time() - t0)))
     try:

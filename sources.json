@@ -62,17 +62,6 @@
       "url": "https://www.theguardian.com/world/rss"
     },
     {
-      "short": "GDELT",
-      "label": "",
-      "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
-      "access": "headline",
-      "every_s": 90,
-      "outlet": "domain",
-      "format": "gdelt-gkg",
-      "max": 60,
-      "match": "\\b(israel|gaza|iran|lebanon|syria|yemen|iraq|saudi|qatar|egypt|jordan|turkey|ukraine|russia|nato|china|taiwan|trump|white house|pentagon|sanction|ceasefire|missile|strike|earthquake|hurricane|oil|opec)"
-    },
-    {
       "short": "UN Press",
       "label": "",
       "url": "https://press.un.org/en/rss.xml",
@@ -619,7 +608,8 @@
     "2026-12-23 eabrigraph origins": "Checked EabriGraph (channel not added): added Ynet main + opinions, Maariv opinions, Epoch (analysis feed for 📰 article posts). TheMarker feed stale since May; Haaretz Hebrew 404 (English Haaretz already read); Kan/Channel 12 TV analysis not available as feeds.",
     "2026-12-23 maqadma origins": "Checked Ahmad Al-Maqadma (channel not added): added Israel Hayom (Hebrew) and Arutz Sheva (English). Arutz Sheva Hebrew and Channel 14 sites 403.",
     "2026-12-23 elnashra": "Owner asked to add Elnashra. No RSS or Telegram; robots.txt explicitly allows /sitemap.xml (disallows only /news/print/ and /relateNews/). Reader takes new article URLs from the sitemap and opens each new article once for og:title/og:description, max 5 pages per check.",
-    "2026-12-24 cyprus": "Owner wanted Cypriot sources after a late Akrotiri alert relay: added Cyprus Mail, In-Cyprus, Sigmalive, Politis. Philenews robots disallow; Kathimerini CY feed empty; CNA Cyprus no feed; Reporter 404."
+    "2026-12-24 cyprus": "Owner wanted Cypriot sources after a late Akrotiri alert relay: added Cyprus Mail, In-Cyprus, Sigmalive, Politis. Philenews robots disallow; Kathimerini CY feed empty; CNA Cyprus no feed; Reporter 404.",
+    "2026-12-26 cost": "GDELT removed to save API credit: headline-only flood, no post in 8 days. Prompt caching and a cross-source duplicate filter added."
   },
   "telegram_corroborate": []
 }
