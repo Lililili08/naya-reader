@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get install -y -qq fonts-noto-core libraqm0 >/dev/null
+      - run: sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji libraqm0 >/dev/null
       - run: pip install -q pillow
       - run: python card.py && ls -la card_*.png
       - run: |

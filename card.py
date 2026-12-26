@@ -46,7 +46,29 @@ def _wrap(draw, text, font, width, max_lines):
     return lines
 
 
-def render(kind, headline='', keyline=''):
+def _flag(cc, height):
+    """Owner 2026-12-26: the country's flag (colour emoji font), so the reader sees where the news is from before reading."""
+    if not cc:
+        return None
+    for d in ['/usr/share/fonts/truetype/noto', '/usr/share/fonts/noto']:
+        p = os.path.join(d, 'NotoColorEmoji.ttf')
+        if os.path.exists(p):
+            try:
+                f = ImageFont.truetype(p, 109)
+                em = ''.join(chr(0x1F1E6 + ord(ch) - 65) for ch in cc)
+                im = Image.new('RGBA', (180, 160), (0, 0, 0, 0))
+                ImageDraw.Draw(im).text((10, 10), em, font=f, embedded_color=True)
+                bb = im.getbbox()
+                if not bb:
+                    return None
+                im = im.crop(bb)
+                return im.resize((int(im.width * height / im.height), height), Image.LANCZOS)
+            except Exception:
+                return None
+    return None
+
+
+def render(kind, headline='', keyline='', flag=''):
     """Owner 2026-12-26: a slim header with the category only (عاجل / خبر / مقال); the news itself stays as normal text."""
     if not features.check('raqm'):
         return None
@@ -70,7 +92,12 @@ def render(kind, headline='', keyline=''):
     R = W - 60
     d.rounded_rectangle((R - 96, 52, R, 148), 22, fill=(255, 255, 255))
     d.text((R - 48, 100), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
-    d.text((R - 130, 96), s['label'], font=f_label, fill=(255, 255, 255), anchor='rm', direction='rtl')
+    x_label = R - 130
+    fl = _flag(flag, 84)
+    if fl is not None:
+        img.paste(fl, (x_label - fl.width, 100 - fl.height // 2), fl)
+        x_label -= fl.width + 26
+    d.text((x_label, 96), s['label'], font=f_label, fill=(255, 255, 255), anchor='rm', direction='rtl')
     d.text((60, 100), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')   # owner 2026-12-26: no date
     out = io.BytesIO()
     img.save(out, 'PNG')
@@ -81,5 +108,5 @@ if __name__ == '__main__':                                # preview: python card
     for k, h, kl in [('urgent', 'الجيش الإسرائيلي يعلن اعتراض صاروخ أُطلق من اليمن باتجاه وسط إسرائيل', 'صفارات الإنذار دوّت في تل أبيب ومحيطها'),
                      ('news', 'وزير الخارجية التركي يلتقي نظيره الإيراني في أنقرة لبحث الملف السوري', 'المباحثات تناولت أمن الحدود والتجارة'),
                      ('article', 'هآرتس: الحرب على إيران غيّرت قواعد الردع في المنطقة لسنوات', 'يرى الكاتب أن حلفاء طهران باتوا أضعف')]:
-        b = render(k, h, kl)
+        b = render(k, h, kl, flag={'urgent': 'PS', 'news': 'LB', 'article': 'IL'}[k])
         open(f'card_{k}.png', 'wb').write(b) if b else print('no fonts/raqm')
