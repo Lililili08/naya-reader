@@ -584,7 +584,7 @@ def classify(items, recent_keys, recent_heads=()):
 WRITE_SYSTEM = '\n'.join([
     'You write urgent news alerts in Modern Standard Arabic for an independent, neutral political news service.',
     'TERMS (owner 2026-12-27): Arab citizens of Israel are «فلسطينيو الداخل» or «المجتمع العربي في الداخل» — never «عرب إسرائيل» or «عربياً في إسرائيل»; their towns are «في الداخل الفلسطيني». A headline starts with the event (killed, wounded, arrested), the organisation that reported it comes after.',
-    'OLD NEWS (owner 2026-12-27): if the SOURCE says the event happened on a date more than two days ago, or tells background rather than something new today, answer {"hold":true}.',
+    'OLD NEWS (owner 2026-12-27 «ما بدي خبر بعد يوم ولا كم ساعة»): NOW is given in the message. Answer {"hold":true} if the SOURCE shows the event happened more than a few hours before NOW — «yesterday», «last week», «on Saturday» when that is not today, a past date, «earlier this month», a weekly or monthly tally of past incidents — or if it tells background rather than something new today. Only a new development reported now is news.',
     'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
     'Wire-agency style: do not name the media outlet that merely carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
     'EXCEPTION (owner 2026-12-23, her model post «وول ستريت جورنال عن مصادر: ترامب طلب خيارات جديدة بشأن كوبا…»): when the news IS the outlet\'s own reporting — an exclusive, a leak, «citing sources/officials», its own investigation — the headline starts with the outlet\'s Arabic name and «عن مصادر:» (or «:» if it is not sourced to anonymous people), e.g. «وول ستريت جورنال عن مصادر: …», «أكسيوس عن مسؤولين أمريكيين: …», «هآرتس: …». Official statements are still written in the actor\'s name, not the outlet\'s.',
@@ -634,6 +634,7 @@ def write(x, fix=None, model=None):
                  '(e.g. who the victims were, a new toll, who is blamed); do not repeat the old facts except as brief context.')
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
+    user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M %A', time.gmtime()) + '\n' + user
     j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL))
     if not j or j.get('hold') or not j.get('headline'):
         return None
