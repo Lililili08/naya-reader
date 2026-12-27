@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-27T12:53:54.977596+00:00",
+ "updated": "2026-12-27T12:54:58.755229+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "idfofficial": {
+  "farsna": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 6,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "خبرگزاری فارس",
+   "items": 3,
    "member": false
   },
   "i24news_AR": {
@@ -25,15 +25,15 @@
    "items": 0,
    "member": false
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
-   "items": 0,
-   "member": false
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
    "items": 0,
    "member": false
   },
@@ -43,10 +43,10 @@
    "items": 6,
    "member": false
   },
-  "farsna": {
+  "idfofficial": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 3,
+   "title": "Israel Defense Forces",
+   "items": 6,
    "member": false
   },
   "KyivIndependent_official": {
@@ -61,22 +61,16 @@
    "items": 4,
    "member": false
   },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": false
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "tass_agency": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 1,
+   "title": "ТАСС",
+   "items": 6,
    "member": false
   },
   "rian_ru": {
@@ -85,16 +79,10 @@
    "items": 6,
    "member": false
   },
-  "wamnews_ar": {
+  "mod_russia": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
+   "title": "Минобороны России",
+   "items": 1,
    "member": false
   },
   "tass_world": {
@@ -115,16 +103,16 @@
    "items": 0,
    "member": false
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 1,
+   "member": false
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": false
   },
   "RTErdogan": {
@@ -133,10 +121,22 @@
    "items": 4,
    "member": false
   },
-  "iraqipmo": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
+   "member": false
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": false
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "financialjuice": {
@@ -145,10 +145,10 @@
    "items": 3,
    "member": false
   },
-  "TheTimesOfIsrael2022": {
+  "iraqipmo": {
    "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "N12_news_Israel": {
@@ -157,9 +157,9 @@
    "items": 6,
    "member": false
   },
-  "almanarnews": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -181,16 +181,16 @@
    "items": 6,
    "member": false
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 3,
-   "member": false
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 6,
+   "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 3,
    "member": false
   },
   "osint613": {
@@ -199,15 +199,15 @@
    "items": 6,
    "member": false
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": false
-  },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": false
   },
