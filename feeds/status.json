@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-27T05:03:43.016960+00:00",
+ "updated": "2026-12-27T05:05:18.756959+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": false
   },
@@ -19,27 +25,15 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
+  "ynetalerts": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -49,10 +43,10 @@
    "items": 5,
    "member": false
   },
-  "KyivIndependent_official": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": false
   },
   "V_Zelenskiy_official": {
@@ -61,10 +55,22 @@
    "items": 3,
    "member": false
   },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
+   "member": false
+  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 2,
+   "member": false
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 6,
    "member": false
   },
   "rian_ru": {
@@ -79,27 +85,15 @@
    "items": 6,
    "member": false
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": false
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
-  "IsraelMFA": {
+  "petranews": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": false
   },
@@ -109,16 +103,16 @@
    "items": 6,
    "member": false
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": false
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
-   "member": false
-  },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
    "member": false
   },
   "WhiteHouse": {
@@ -127,16 +121,10 @@
    "items": 1,
    "member": false
   },
-  "wamnews_ar": {
+  "RTErdogan": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
    "member": false
   },
   "financialjuice": {
@@ -145,9 +133,15 @@
    "items": 3,
    "member": false
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": false
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
@@ -155,6 +149,12 @@
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
+   "member": false
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "inainaiq": {
