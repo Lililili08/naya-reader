@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-27T19:38:04.582837+00:00",
+ "updated": "2026-12-27T19:39:16.482646+00:00",
  "channels": {
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
@@ -19,6 +25,18 @@
    "items": 0,
    "member": false
   },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 6,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": false
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
@@ -31,21 +49,9 @@
    "items": 6,
    "member": false
   },
-  "farsna": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 6,
-   "member": false
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
@@ -53,12 +59,6 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 3,
-   "member": false
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
    "member": false
   },
   "tass_agency": {
@@ -79,6 +79,18 @@
    "items": 3,
    "member": false
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": false
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": false
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -89,18 +101,6 @@
    "ok": true,
    "title": "Минобороны России",
    "items": 5,
-   "member": false
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -133,21 +133,15 @@
    "items": 0,
    "member": false
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 5,
-   "member": false
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 1,
    "member": false
   },
-  "OSINTLive": {
+  "almanarnews": {
    "ok": true,
-   "title": "OSINT",
+   "title": "قناة المنار - Al Manar TV",
    "items": 5,
    "member": false
   },
@@ -175,15 +169,15 @@
    "items": 0,
    "member": false
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": false
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
@@ -193,9 +187,15 @@
    "items": 5,
    "member": false
   },
-  "alakhbar_news": {
+  "OSINTLive": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "OSINT",
+   "items": 5,
+   "member": false
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": false
   },
