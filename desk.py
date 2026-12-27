@@ -816,12 +816,13 @@ MAX_MEDIA_BYTES = 49 * 1024 * 1024   # Telegram bot upload limit is 50 MB
 def same_story(ar, st):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     heads = [p['text'].split('\n')[0].replace('🔴 عاجل | ', '')[:160] for p in st.get('published', [])
-             if p.get('text') and p['t'] > time.time() - 6 * 3600][-60:]
+             if p.get('text') and p['t'] > time.time() - 48 * 3600][-140:]   # owner 2026-12-26 «مكرر كتير»: stories run over days
     if not heads:
         return False
     sys_ = ('You compare a new Arabic news headline with headlines already published. Answer SAME if it reports the same event '
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
+            'Stories last for days: a report that repeats what was already published in the last two days (a denial already reported, the same plan or deal again, another outlet citing the same report) is SAME. '
             'Also SAME (owner 2026-12-26 «مكرر»): the name, biography or record of a person already reported killed or targeted, and updated injury counts. '
             'Answer NEW only if it is a different event or a major turn of the same one: first deaths, official confirmation of something only reported, who is responsible, or escalation to a new place or level. When unsure, answer SAME. '
             'Reply with one word: SAME or NEW.')
