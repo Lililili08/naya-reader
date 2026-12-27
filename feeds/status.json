@@ -1,16 +1,22 @@
 {
- "updated": "2026-12-27T23:12:50.077244+00:00",
+ "updated": "2026-12-27T23:13:51.922649+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "idfarabic": {
+  "farsna": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "خبرگزاری فارس",
+   "items": 5,
    "member": false
   },
   "i24news_AR": {
@@ -25,16 +31,16 @@
    "items": 6,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
-   "member": false
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": false
   },
   "idfofficial": {
@@ -55,24 +61,6 @@
    "items": 3,
    "member": false
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": false
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
@@ -85,10 +73,16 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "rian_ru": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 5,
+   "title": "РИА Новости",
+   "items": 6,
+   "member": false
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": false
   },
   "IsraelMFA": {
@@ -97,16 +91,16 @@
    "items": 0,
    "member": false
   },
-  "rian_ru": {
+  "UkraineNow": {
    "ok": true,
-   "title": "РИА Новости",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
-  "WhiteHouse": {
+  "mod_russia": {
    "ok": true,
-   "title": "The White House",
-   "items": 3,
+   "title": "Минобороны России",
+   "items": 5,
    "member": false
   },
   "RTErdogan": {
@@ -115,21 +109,15 @@
    "items": 1,
    "member": false
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 3,
+   "member": false
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": false
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": false
   },
@@ -139,10 +127,22 @@
    "items": 1,
    "member": false
   },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": false
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
+   "member": false
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
    "member": false
   },
   "N12_news_Israel": {
@@ -181,27 +181,15 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
-   "member": false
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": false
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 4,
    "member": false
   },
-  "ALYEMENnet": {
+  "BBCPersian": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
+   "title": "BBCPersian",
    "items": 6,
    "member": false
   },
@@ -211,9 +199,15 @@
    "items": 6,
    "member": false
   },
-  "Zeteobot": {
+  "osint613": {
    "ok": true,
-   "title": "",
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": false
   },
@@ -221,6 +215,12 @@
    "ok": true,
    "title": "Southern Press",
    "items": 1,
+   "member": false
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
    "member": false
   }
  }
