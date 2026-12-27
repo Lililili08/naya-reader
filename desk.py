@@ -29,7 +29,7 @@ REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, 
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
 SOURCE_CAP = 6    # per source per hour, unless 5/5
 TOP_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'iran', 'yemen', 'sudan'}   # owner 2026-12-26 (channel views): Palestine/Israel first, then Lebanon, Iraq, Iran, Sudan
-LOW_REGIONS = {'usa', 'americas'}   # owner 2026-12-26: US domestic and Latin America only when important (4/5+)
+LOW_REGIONS = {'usa': 3, 'americas': 4}   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
 ARAB_REGIONS = {'sudan', 'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
@@ -484,10 +484,11 @@ def classify(items, recent_keys, recent_heads=()):
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'LOCAL ACHIEVEMENTS (owner 2026-12-23): «firsts» and milestones of hospitals, universities, factories or ministries (first surgery of its kind, a new clinic, an inauguration, an award) are 1, in any country.',
-        'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. US domestic politics and Latin America interest the audience little: only major events there score 4+.',
+        'ORDER OF FOCUS (owner 2026-12-26): 1) the Middle East first; 2) then international and world news; 3) the most important US domestic and foreign affairs; 4) the global economy — markets, oil and gas, central banks and interest rates, trade wars and tariffs, major company or currency moves — rate significant ones 3, market-moving ones 4.',
+        'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. Latin America interests the audience little: only major events there score 4+. US domestic politics: only the important (3+), not partisan noise.',
         'PROTOCOL MESSAGES (owner 2026-12-26, «هاي الأخبار مش ضرورية» about Angola\'s president sending solidarity to DR Congo over floods): messages, cables or calls of solidarity, condolence, congratulation, greeting or thanks between leaders or governments are 1, unless the message itself carries a major political move (recognition, a break in relations, a mediation offer in an active war, a public warning).',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
-        'article: 0 unless the item is an opinion, analysis, column or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
+        'article: 0 unless the item is an opinion, analysis, column, in-depth or investigative report, or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
         'IRANIAN AGENCIES (owner 2026-12-24, a Cyprus alert relayed hours late by ISNA): items from IRNA, ISNA, Mehr or Fars that only relay what foreign media or other countries reported (Cypriot, Western, Israeli or Arab media, «according to…») are 1 — they arrive late. Use these sources only for Iran itself: Iranian officials, the Iranian army and IRGC, events inside Iran. Owner 2026-12-26: any non-Iranian story from them (US, Lebanon, Israel, world) is 1 even when they do not say «according to» — world news comes from the main outlets.',
         'SAFA (owner 2026-12-26, src SafaPs): only important field news from Gaza and the West Bank (killings, strikes, major raids and arrests, demolitions, settler attacks, crossings and aid). Statements, condemnations and calls by factions, officials, groups or activists are 1 unless the statement itself is a major development (ceasefire, deal, leadership decision). Items about other places are 1.',
         'MINOR ACCIDENTS (owner 2026-12-26): carbon-monoxide poisoning, household fires, gas leaks, drownings, ordinary road accidents and similar local incidents are 1, unless they are mass-casualty disasters.',
@@ -643,8 +644,8 @@ def morning_post(st):
         log('MORNING', q['text'][:40])
 
 
-ARTICLES_PER_DAY = 6       # owner 2026-12-23: a few article posts a day, separate from breaking news
-ARTICLE_GAP_S = 90 * 60
+ARTICLES_PER_DAY = 8       # owner 2026-12-23: a few article posts a day, separate from breaking news
+ARTICLE_GAP_S = 60 * 60   # owner 2026-12-26: «لا تنسى المقالات والتقارير»
 
 
 GROUP_SYSTEM_EXTRA = '\n'.join([
@@ -1212,7 +1213,7 @@ async def process(raw_items, st, labels, md, client):
         if lvl >= 1 and c['importance'] < 4:          # near the daily budget: urgent news only
             continue
         arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
-        if c.get('article', 0) >= 4 and not c.get('hostile') and len(x.get('text') or '') >= 150 \
+        if (c.get('article', 0) >= 4 or (c.get('article', 0) >= 3 and c.get('region') in TOP_REGIONS)) and not c.get('hostile') and len(x.get('text') or '') >= 100 \
                 and len(arts) < ARTICLES_PER_DAY and (not arts or time.time() - max(arts) > ARTICLE_GAP_S):
             st['seen'][x['h']] = time.time()
             art = await asyncio.to_thread(write_article, x, labels.get(x['src'], x['src']))
@@ -1224,7 +1225,7 @@ async def process(raw_items, st, labels, md, client):
             continue
         if x['src'] == 'SafaPs' and c['importance'] < 3:      # owner 2026-12-26: from Safa only the important Gaza/West Bank news
             continue
-        if c.get('region') in LOW_REGIONS and c['importance'] < 4 and x['src'] not in PRIORITY_SOURCES:
+        if c.get('region') in LOW_REGIONS and c['importance'] < LOW_REGIONS[c['region']] and x['src'] not in PRIORITY_SOURCES:
             continue
         if c['importance'] < (2 if x['src'] in PRIORITY_SOURCES or c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
