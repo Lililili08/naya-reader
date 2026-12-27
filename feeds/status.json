@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:21:51.985768+00:00",
+ "updated": "2026-12-27T13:22:55.750515+00:00",
  "channels": {
   "lebanondebate": {
    "ok": true,
@@ -10,6 +10,12 @@
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": false
   },
@@ -25,10 +31,10 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
+  "ynetalerts": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "idfofficial": {
@@ -55,9 +61,15 @@
    "items": 5,
    "member": false
   },
-  "ynetalerts": {
+  "mod_russia": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "Минобороны России",
+   "items": 1,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -73,21 +85,21 @@
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "tass_world": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
-  "wamnews_ar": {
+  "UkraineNow": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
+   "title": "Ukraine NOW",
+   "items": 4,
    "member": false
   },
-  "petranews": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": false
   },
@@ -103,40 +115,22 @@
    "items": 1,
    "member": false
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": false
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": false
   },
-  "UkraineNow": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
    "member": false
   },
-  "mod_russia": {
+  "petranews": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 1,
-   "member": false
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "financialjuice": {
@@ -148,6 +142,12 @@
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": false
   },
@@ -169,15 +169,21 @@
    "items": 0,
    "member": false
   },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
-  "France24_en": {
+  "BBCPersian": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "BBCPersian",
    "items": 6,
    "member": false
   },
@@ -193,18 +199,6 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
-   "member": false
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
-   "member": false
-  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
@@ -215,6 +209,12 @@
    "ok": true,
    "title": "Southern Press",
    "items": 0,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
    "member": false
   }
  }
