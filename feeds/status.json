@@ -1,27 +1,15 @@
 {
- "updated": "2026-12-27T20:39:53.847073+00:00",
+ "updated": "2026-12-27T20:41:15.622478+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "ynetalerts": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
+   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -37,6 +25,12 @@
    "items": 0,
    "member": false
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -46,6 +40,12 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
    "items": 6,
    "member": false
   },
@@ -64,12 +64,6 @@
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
    "items": 6,
    "member": false
   },
@@ -97,10 +91,22 @@
    "items": 6,
    "member": false
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": false
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
    "member": false
   },
   "elysee": {
@@ -115,16 +121,10 @@
    "items": 3,
    "member": false
   },
-  "RTErdogan": {
+  "financialjuice": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
+   "title": "FinancialJuice",
    "items": 1,
-   "member": false
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
    "member": false
   },
   "petranews": {
@@ -133,15 +133,9 @@
    "items": 0,
    "member": false
   },
-  "financialjuice": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 1,
-   "member": false
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
@@ -149,6 +143,12 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
+   "member": false
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "N12_news_Israel": {
@@ -163,27 +163,21 @@
    "items": 6,
    "member": false
   },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
-   "member": false
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": false
+  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
-   "items": 6,
-   "member": false
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
    "items": 6,
    "member": false
   },
@@ -199,15 +193,21 @@
    "items": 6,
    "member": false
   },
-  "almasirahnews": {
+  "osint613": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "Open Source Intel",
    "items": 6,
    "member": false
   },
   "Zeteobot": {
    "ok": true,
    "title": "",
+   "items": 6,
+   "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": false
   },
