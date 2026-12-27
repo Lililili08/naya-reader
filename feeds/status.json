@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-27T06:11:01.955617+00:00",
+ "updated": "2026-12-27T06:12:35.949288+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "lebanondebate": {
@@ -28,12 +34,6 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -85,6 +85,18 @@
    "items": 6,
    "member": false
   },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
+   "member": false
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": false
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -95,12 +107,6 @@
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
-   "member": false
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": false
   },
   "elysee": {
@@ -121,22 +127,10 @@
    "items": 4,
    "member": false
   },
-  "wamnews_ar": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
    "member": false
   },
   "financialjuice": {
@@ -145,10 +139,10 @@
    "items": 3,
    "member": false
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "N12_news_Israel": {
@@ -157,16 +151,22 @@
    "items": 6,
    "member": false
   },
-  "TheTimesOfIsrael2022": {
+  "iraqipmo": {
    "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
+   "member": false
+  },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
    "member": false
   },
   "France24_en": {
@@ -181,16 +181,16 @@
    "items": 5,
    "member": false
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 5,
-   "member": false
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 6,
+   "member": false
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 5,
    "member": false
   },
   "osint613": {
