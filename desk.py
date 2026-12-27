@@ -60,18 +60,18 @@ def mode():
         return 'TEST'
 
 
-WINDOW_START_H = 0    # owner 2026-12-27 14:25: around the clock again — NAYA 11 AM-midnight, @Zeteobot midnight-11 AM
+WINDOW_START_H = 11   # owner 2026-12-27: NAYA posts 11 AM - midnight New York; @Zeteobot keeps its own program and schedule
 NAYA_FROM_H = 11
 
 
 def in_window(now=None):
-    return True
+    now = now or dt.datetime.now(ZoneInfo('America/New_York'))
+    return now.hour >= WINDOW_START_H
 
 
 def shift(now=None):
-    """Which bot carries the posts now: 'zeteo' from midnight to 11 AM New York, else 'naya'."""
-    now = now or dt.datetime.now(ZoneInfo('America/New_York'))
-    return 'zeteo' if now.hour < NAYA_FROM_H and os.environ.get('ZETEO_BOT_TOKEN', '').strip() else 'naya'
+    """Owner 2026-12-27 «No interference with their schedule»: NAYA never posts through @Zeteobot."""
+    return 'naya'
 
 
 def bot_token(which=None):
@@ -1533,8 +1533,7 @@ async def main():
         pass
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
-    if os.environ.get('ZETEO_BOT_TOKEN', '').strip():   # owner 2026-12-27: @Zeteobot's buttons work all day too
-        listener2 = asyncio.create_task(button_listener(st, start + RUN_MIN * 60, 'zeteo'))
+    # owner 2026-12-27: no listener on @Zeteobot — its own program reads its buttons
 
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
