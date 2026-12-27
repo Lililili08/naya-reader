@@ -1,0 +1,15 @@
+name: oneoff-tgcheck
+on:
+  push:
+    paths: ['oneoff/tgcheck.py']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python oneoff/tgcheck.py
+      - run: |
+          git config user.name naya-reader && git config user.email naya-reader@users.noreply.github.com
+          git checkout --orphan v-tmp && git rm -rq --cached . && git add -f tgcheck.json && git commit -qm views && git push -fq origin v-tmp:probe-tg
