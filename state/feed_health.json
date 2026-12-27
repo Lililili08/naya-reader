@@ -3,7 +3,9 @@
   "url": "https://masa-press.net/feed/",
   "checked": "12-27 15:11",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 0,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -71,7 +73,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 45,
+  "newest_age_min": 46,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -89,9 +91,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-27 15:11",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 109,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -107,7 +107,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-27 15:11",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -143,11 +145,9 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-27 15:10",
+  "checked": "12-27 15:11",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 527,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -638,11 +638,11 @@
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-27 15:10",
+  "checked": "12-27 15:11",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -782,11 +782,9 @@
  },
  "In-Cyprus": {
   "url": "https://in-cyprus.philenews.com/feed/",
-  "checked": "12-27 15:10",
+  "checked": "12-27 15:11",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 261,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -802,11 +800,9 @@
  },
  "Politis": {
   "url": "https://politis.com.cy/feed/",
-  "checked": "12-27 15:10",
+  "checked": "12-27 15:11",
   "access": "summary",
-  "http": 200,
-  "items": 8,
-  "newest_age_min": 56,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -854,11 +850,11 @@
  },
  "DW Espanol": {
   "url": "https://rss.dw.com/xml/rss-sp-all",
-  "checked": "12-27 15:10",
+  "checked": "12-27 15:11",
   "access": "summary",
   "http": 200,
   "items": 11,
-  "newest_age_min": 41,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
