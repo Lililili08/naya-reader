@@ -1440,6 +1440,13 @@ async def process(raw_items, st, labels, md, client):
         keys.append(c['key']); titles.append(tt)
         chosen.append((x, c, tt))
 
+    # owner 2026-12-27 «بدون تكرار هاد اهم شي»: @Zeteobot may put the same story on the channel at the same moment,
+    # so the channel is re-read right before its items are written
+    if any(x['src'] == 'Zeteobot' for x, c, tt in chosen):
+        try:
+            await asyncio.wait_for(read_channel(client, st), 20)
+        except Exception as e:
+            log('channel re-read failed', type(e).__name__)
     # 2) write + check all chosen items at the same time (owner 2026-12-13: speed)
     def compose(x, c):
         label = labels.get(x['src'], '')
