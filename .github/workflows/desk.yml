@@ -10,7 +10,7 @@ permissions:
   actions: write
 concurrency:
   group: telegram-session     # only one job may use the Telegram login at a time
-  cancel-in-progress: false   # a new run waits for the running one (only one waits); no job is cut off
+  cancel-in-progress: true
 jobs:
   desk:
     runs-on: ubuntu-latest
@@ -32,6 +32,7 @@ jobs:
           TG_SESSION: ${{ secrets.TG_SESSION }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ZETEO_BOT_TOKEN: ${{ secrets.ZETEO_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Restart the desk if this run crashed

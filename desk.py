@@ -60,12 +60,23 @@ def mode():
         return 'TEST'
 
 
-WINDOW_START_H = 11   # owner 2026-12-27: posting 11 AM - midnight New York time (was around the clock)
+WINDOW_START_H = 0    # owner 2026-12-27 14:25: around the clock again — NAYA 11 AM-midnight, @Zeteobot midnight-11 AM
+NAYA_FROM_H = 11
 
 
 def in_window(now=None):
+    return True
+
+
+def shift(now=None):
+    """Which bot carries the posts now: 'zeteo' from midnight to 11 AM New York, else 'naya'."""
     now = now or dt.datetime.now(ZoneInfo('America/New_York'))
-    return now.hour >= WINDOW_START_H
+    return 'zeteo' if now.hour < NAYA_FROM_H and os.environ.get('ZETEO_BOT_TOKEN', '').strip() else 'naya'
+
+
+def bot_token(which=None):
+    which = which or shift()
+    return (os.environ.get('ZETEO_BOT_TOKEN', '') if which == 'zeteo' else os.environ['TELEGRAM_BOT_TOKEN']).strip()
 
 
 def h(s):
@@ -826,7 +837,7 @@ KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_da
 
 
 def send(text):
-    tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
+    tok, chat = bot_token(), post_chat()
     for _ in range(3):
         r = requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', timeout=30,
                           data={'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true',
@@ -967,7 +978,7 @@ async def send_with_media(client, x, text):
                 if kind == 'photo' and stock_photo(data):
                     log('photo is a repeated stock/logo image — header instead')
                     return send_card(text, x)
-                tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
+                tok, chat = bot_token(), post_chat()
                 method, field, fname = ('sendVideo', 'video', 'video.mp4') if kind == 'video' else ('sendPhoto', 'photo', 'photo.jpg')
                 payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
                 if kind == 'video':
@@ -993,7 +1004,7 @@ def send_card(text, x):
             kind = 'article' if '🟠 مقال' in text else 'urgent' if text.startswith('<b>🔴') else 'news'
             png = card.render(kind, flag=x.get('country', ''))   # owner 2026-12-26: the country's flag on the header
             if png:
-                tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
+                tok, chat = bot_token(), post_chat()
                 payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
                 r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', data=payload,
                                   files={'photo': ('header.png', png)}, timeout=60)
@@ -1007,8 +1018,12 @@ def send_card(text, x):
     return send(text)
 
 
-def bot_api(method, **data):
-    tok = os.environ['TELEGRAM_BOT_TOKEN'].strip()
+import threading
+TL = threading.local()   # the bot whose button/reply is being handled in this thread
+
+
+def bot_api(method, _tok=None, **data):
+    tok = _tok or getattr(TL, 'tok', None) or bot_token()
     r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=data, timeout=40)
     try:
         return r.status_code, r.json()
@@ -1026,15 +1041,16 @@ def handle_click(q, st):
         bot_api('answerCallbackQuery', callback_query_id=q['id']); return
     log('button tap', str(q.get('data'))[:10], m.get('message_id'))
     mid, what = m.get('message_id'), q.get('data')
+    mk = ('z:' if getattr(TL, 'tok', None) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip() else '') + str(mid)   # the two bots number their messages separately
     done = st.setdefault('approved', {})
     if what == 'ok':
-        if str(mid) in done:
+        if mk in done:
             bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Already published'); return
         code, j = bot_api('copyMessage', chat_id=CHANNEL, from_chat_id=chat, message_id=mid,
                           reply_markup=json.dumps({'inline_keyboard': []}))
         if j.get('ok'):
-            done[str(mid)] = time.time()
-            st.setdefault('chan_ids', {})[str(mid)] = (j.get('result') or {}).get('message_id')
+            done[mk] = time.time()
+            st.setdefault('chan_ids', {})[mk] = (j.get('result') or {}).get('message_id')
             bot_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                     reply_markup=json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}))
             bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
@@ -1090,7 +1106,7 @@ def handle_reply(msg, st):
     mk = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}) if approved else KEYBOARD
     method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
     code, j = bot_api(method, chat_id=chat, message_id=ed['mid'], parse_mode='HTML', reply_markup=mk, **{field: new})
-    ch = st.get('chan_ids', {}).get(str(ed['mid']))
+    ch = st.get('chan_ids', {}).get(('z:' if getattr(TL, 'tok', None) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip() else '') + str(ed['mid']))
     if j.get('ok') and approved and ch:
         bot_api(method, chat_id=CHANNEL, message_id=ch, parse_mode='HTML', **{field: new})
     for x in (ed.get('prompt'), msg.get('message_id')):
@@ -1104,12 +1120,12 @@ def handle_reply(msg, st):
     st.pop('editing', None)
 
 
-async def button_listener(st, stop_at):
+async def button_listener(st, stop_at, which='naya'):
     """Owner 2026-12-27 «الapproval bottom مش شغالة»: the listener could die on one network error during start-up and
     the buttons stayed dead for the whole run. It is now restarted whenever it fails."""
     while time.time() < stop_at:
         try:
-            await _button_listener(st, stop_at)
+            await _button_listener(st, stop_at, which)
             if not BUTTONS:
                 return
         except Exception as e:
@@ -1117,39 +1133,55 @@ async def button_listener(st, stop_at):
         await asyncio.sleep(5)
 
 
-async def _button_listener(st, stop_at):
-    """Long-polls the bot for button taps, so Approve publishes within seconds."""
+async def _button_listener(st, stop_at, which='naya'):
+    """Long-polls one bot for button taps, so Approve publishes within seconds."""
     global BUTTONS
-    code, j = await asyncio.to_thread(bot_api, 'getWebhookInfo')
+    tok = bot_token(which)
+    api = lambda m, **d: bot_api(m, _tok=tok, **d)
+    okey = 'tg_offset' if which == 'naya' else 'tg_offset_zeteo'
+
+    def run(fn, *a):
+        TL.tok = tok
+        try:
+            return fn(*a)
+        finally:
+            TL.tok = None
+    code, j = await asyncio.to_thread(api, 'getWebhookInfo')
     if (j.get('result') or {}).get('url'):
-        BUTTONS = False
-        log('buttons off: the bot has a webhook set elsewhere'); return
-    if not COMMUNITY:
+        if which == 'naya':
+            BUTTONS = False
+        log('buttons off for', which, ': the bot has a webhook set elsewhere'); return
+    if which != 'naya':
+        c, status = {}, None
+    elif not COMMUNITY:
         c = {}
     else:
         code, c = await asyncio.to_thread(bot_api, 'getChat', chat_id=COMMUNITY)
-    me = (await asyncio.to_thread(bot_api, 'getMe'))[1].get('result', {}).get('id')
-    code2, mem = await asyncio.to_thread(bot_api, 'getChatMember', chat_id=COMMUNITY, user_id=me)
-    status = (mem.get('result') or {}).get('status')
-    if c.get('ok') and status in ('administrator', 'creator', 'member'):
+    if which == 'naya':
+        me = (await asyncio.to_thread(api, 'getMe'))[1].get('result', {}).get('id')
+        code2, mem = await asyncio.to_thread(api, 'getChatMember', chat_id=COMMUNITY, user_id=me)
+        status = (mem.get('result') or {}).get('status')
+    if which != 'naya':
+        pass
+    elif c.get('ok') and status in ('administrator', 'creator', 'member'):
         TARGET['chat'], TARGET['id'] = COMMUNITY, (c.get('result') or {}).get('id')
         log('posting to community', COMMUNITY, (c.get('result') or {}).get('title'), status)
     else:
         log('community not reachable, posting to owner chat', COMMUNITY, str(c.get('description'))[:60], status)
-    log('button listener ready')
+    log('button listener ready', which)
     while time.time() < stop_at:
         try:
-            code, j = await asyncio.to_thread(bot_api, 'getUpdates', offset=st.get('tg_offset', 0), timeout=25,
+            code, j = await asyncio.to_thread(api, 'getUpdates', offset=st.get(okey, 0), timeout=25,
                                               allowed_updates=json.dumps(['callback_query', 'message']))
             if code == 409:   # previous job's poll still open, or another program reads this bot's updates
                 log('button listener: conflict (409), retrying in 30 s')
                 await asyncio.sleep(30); continue
             for u in j.get('result', []):
-                st['tg_offset'] = u['update_id'] + 1
+                st[okey] = u['update_id'] + 1
                 if u.get('callback_query'):
-                    await asyncio.to_thread(handle_click, u['callback_query'], st)
+                    await asyncio.to_thread(run, handle_click, u['callback_query'], st)
                 elif u.get('message'):
-                    await asyncio.to_thread(handle_reply, u['message'], st)
+                    await asyncio.to_thread(run, handle_reply, u['message'], st)
         except Exception as e:
             log('button listener', type(e).__name__)
             await asyncio.sleep(5)
@@ -1341,6 +1373,9 @@ async def process(raw_items, st, labels, md, client):
             continue
         if c.get('region') in LOW_REGIONS and c['importance'] < LOW_REGIONS[c['region']] and x['src'] not in PRIORITY_SOURCES:
             continue
+        if shift() == 'zeteo' and (c['importance'] < (2 if x['src'] in PRIORITY_SOURCES else 3)
+                                   or (c.get('category') not in ('politics', 'military', 'humanitarian') and c['importance'] < 4)):
+            continue   # owner 2026-12-27: @Zeteobot (midnight-11 AM) posts the efficient political news only, nothing extra
         if c['importance'] < (2 if x['src'] in PRIORITY_SOURCES or c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
@@ -1498,6 +1533,8 @@ async def main():
         pass
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
+    if os.environ.get('ZETEO_BOT_TOKEN', '').strip():   # owner 2026-12-27: @Zeteobot's buttons work all day too
+        listener2 = asyncio.create_task(button_listener(st, start + RUN_MIN * 60, 'zeteo'))
 
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
