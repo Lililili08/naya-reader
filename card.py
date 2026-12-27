@@ -10,7 +10,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
-W, H = 1280, 200   # owner 2026-12-26: slim header, category only
+W, H = 1200, 400   # owner 2026-12-27: 3:1 so every Telegram app (Android, desktop) shows it whole; 6.4:1 was cropped on some
 FONT_DIRS = ['/usr/share/fonts/truetype/noto', '/usr/share/fonts/opentype/noto', os.path.dirname(__file__) + '/fonts']
 STYLES = {
     'urgent': {'label': 'عاجل', 'c1': (214, 40, 57), 'c2': (150, 18, 36), 'accent': (214, 40, 57)},
@@ -72,9 +72,9 @@ def render(kind, headline='', keyline='', flag=''):
     """Owner 2026-12-26: a slim header with the category only (عاجل / خبر / مقال); the news itself stays as normal text."""
     if not features.check('raqm'):
         return None
-    f_label = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 64)
-    f_logo = _font(['NotoSans-Bold.ttf'], 30)
-    f_small = _font(['NotoSans-Medium.ttf', 'NotoSans-Regular.ttf'], 26)
+    f_label = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 104)
+    f_logo = _font(['NotoSans-Bold.ttf'], 46)
+    f_small = _font(['NotoSans-Medium.ttf', 'NotoSans-Regular.ttf'], 36)
     if not all([f_label, f_logo, f_small]):
         return None
     s = STYLES.get(kind, STYLES['news'])
@@ -85,20 +85,21 @@ def render(kind, headline='', keyline='', flag=''):
         g.line([(x, 0), (x, H)], fill=tuple(int(s['c2'][i] + (s['c1'][i] - s['c2'][i]) * t) for i in range(3)))
     deco = Image.new('L', (W, H), 0)
     dd = ImageDraw.Draw(deco)
-    dd.ellipse((-120, -160, 200, 160), fill=40)
-    dd.ellipse((W - 300, H - 70, W - 80, H + 150), fill=30)
+    dd.ellipse((-160, -220, 280, 220), fill=40)
+    dd.ellipse((W - 420, H - 120, W - 100, H + 200), fill=30)
     img.paste((255, 255, 255), (0, 0), deco.filter(ImageFilter.GaussianBlur(2)))
     d = ImageDraw.Draw(img)
-    R = W - 60
-    d.rounded_rectangle((R - 96, 52, R, 148), 22, fill=(255, 255, 255))
-    d.text((R - 48, 100), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
-    x_label = R - 130
-    fl = _flag(flag, 84)
+    cy = H // 2 - 20                                   # main row; the handle sits under it, everything well inside the edges
+    R = W - 90
+    d.rounded_rectangle((R - 140, cy - 70, R, cy + 70), 32, fill=(255, 255, 255))
+    d.text((R - 70, cy), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
+    x_label = R - 185
+    fl = _flag(flag, 120)
     if fl is not None:
-        img.paste(fl, (x_label - fl.width, 100 - fl.height // 2), fl)
-        x_label -= fl.width + 26
-    d.text((x_label, 96), s['label'], font=f_label, fill=(255, 255, 255), anchor='rm', direction='rtl')
-    d.text((60, 100), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='lm')   # owner 2026-12-26: no date
+        img.paste(fl, (x_label - fl.width, cy - fl.height // 2), fl)
+        x_label -= fl.width + 36
+    d.text((x_label, cy - 6), s['label'], font=f_label, fill=(255, 255, 255), anchor='rm', direction='rtl')
+    d.text((R, cy + 120), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='rm')   # owner 2026-12-26: no date
     out = io.BytesIO()
     img.save(out, 'PNG')
     return out.getvalue()
