@@ -279,10 +279,12 @@ def _spend():
 
 def add_cost(model, u):
     p = PRICES.get(model, PRICES['claude-sonnet-5-5'])
-    usd = (u.get('input_tokens', 0) * p[0] + u.get('cache_creation_input_tokens', 0) * p[1]
+    h1 = ((u.get('cache_creation') or {}).get('ephemeral_1h_input_tokens') or 0)
+    usd = (u.get('input_tokens', 0) * p[0] + (u.get('cache_creation_input_tokens', 0) - h1) * p[1] + h1 * 2 * p[0]
            + u.get('cache_read_input_tokens', 0) * p[2] + u.get('output_tokens', 0) * p[3]) / 1e6
     sp = _spend()
     sp['usd'] = round(sp['usd'] + usd, 5); sp['calls'] += 1
+    sp.setdefault('by_model', {})[model] = round(sp.get('by_model', {}).get(model, 0) + usd, 5)
 
 
 def budget_level():
@@ -433,20 +435,26 @@ def parse_json(raw):
 
 
 # ---------- Claude ----------
-def claude(system, user, max_tokens, model=None):
+def claude(system, user, max_tokens, model=None, context=None):
     if model and model != MODEL:
         try:
-            return _claude(system, user, max_tokens, model)
+            return _claude(system, user, max_tokens, model, context)
         except Exception as e:
             log('writer model failed, using', MODEL, str(e)[:60])
-    return _claude(system, user, max_tokens, MODEL)
+    return _claude(system, user, max_tokens, MODEL, context)
 
 
-def _claude(system, user, max_tokens, model):
+CACHE_TTL = ['1h']   # owner 2026-12-27: posts come every few minutes, so a 5-minute cache kept expiring; 1 hour keeps it warm
+
+
+def _claude(system, user, max_tokens, model, context=None):
     key = os.environ['ANTHROPIC_API_KEY'].strip()
     # owner 2026-12-26 «same quality, cheaper»: the long, unchanging instructions are cached by the API and re-read at a fraction of the price
-    body = {'model': model, 'max_tokens': max_tokens, 'system': [{'type': 'text', 'text': system, 'cache_control': {'type': 'ephemeral'}}],
-            'messages': [{'role': 'user', 'content': user}]}
+    cc = {'type': 'ephemeral', 'ttl': CACHE_TTL[0]} if CACHE_TTL[0] else {'type': 'ephemeral'}
+    blocks = [{'type': 'text', 'text': system, 'cache_control': cc}]
+    if context:
+        blocks.append({'type': 'text', 'text': context, 'cache_control': {'type': 'ephemeral'}})
+    body = {'model': model, 'max_tokens': max_tokens, 'system': blocks, 'messages': [{'role': 'user', 'content': user}]}
     for attempt in range(3):
         r = requests.post('https://api.anthropic.com/v1/messages', json=body, timeout=90,
                           headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -464,6 +472,10 @@ def _claude(system, user, max_tokens, model):
             err = (r.json().get('error') or {}).get('message', '')[:160]
         except Exception:
             err = ''
+        if r.status_code == 400 and 'ttl' in err.lower() and CACHE_TTL[0]:
+            CACHE_TTL[0] = None
+            log('1-hour cache not accepted, using the 5-minute cache')
+            return _claude(system, user, max_tokens, model, context)
         raise RuntimeError(f'Claude API {r.status_code}: {err}')
     raise RuntimeError('Claude API unavailable')
 
@@ -508,11 +520,14 @@ def classify(items, recent_keys, recent_heads=()):
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
         'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
         'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false,"article":0}]} with one entry per item.'])
-    user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nRECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)') + '\n\nITEMS:\n' + '\n'.join(
+    # owner 2026-12-27 (budget gone by 6 AM): the recent-keys/headlines list changes only when something is published,
+    # so it goes in a second cached block instead of being paid in full on every call
+    context = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)')
+    user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + '\n\nITEMS:\n' + '\n'.join(
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     if budget_level() >= 2:
         raise RuntimeError('daily budget reached')
-    raw = claude(system, user, 600 + 130 * len(items))
+    raw = claude(system, user, 600 + 130 * len(items), context=context)
     j = parse_json(raw)
     rows = (j or {}).get('items') or []
     if not rows:   # salvage complete objects from a cut-off reply
