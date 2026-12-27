@@ -89,26 +89,29 @@ def render(kind, headline='', keyline='', flag=''):
     dd.ellipse((W - 420, H - 120, W - 100, H + 200), fill=30)
     img.paste((255, 255, 255), (0, 0), deco.filter(ImageFilter.GaussianBlur(2)))
     d = ImageDraw.Draw(img)
-    cy = H // 2 - 20                                   # main row; the handle sits under it, everything well inside the edges
-    R = W - 90
-    d.rounded_rectangle((R - 140, cy - 70, R, cy + 70), 32, fill=(255, 255, 255))
-    d.text((R - 70, cy), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
-    x_label = R - 185
+    # owner 2026-12-27: Telegram's Media tab shows a square from the middle of each picture, so the flag and the
+    # category sit in the centre (they fill that square); GWN and the handle go to the sides
+    CX = W // 2
+    d.rounded_rectangle((70, H // 2 - 70, 210, H // 2 + 70), 32, fill=(255, 255, 255))
+    d.text((140, H // 2), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
+    d.text((W - 70, H // 2), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='rm')
+    top = None
     if flag == 'IL':   # owner 2026-12-27: a map pin and the country's name instead of the Israeli flag
-        pin = _flag('📍', 96)
-        f_place = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 60)
+        pin = _flag('📍', 84)
+        f_place = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 56)
         if pin is not None and f_place:
-            img.paste(pin, (x_label - pin.width, cy - pin.height // 2), pin)
-            x_label -= pin.width + 12
-            d.text((x_label, cy - 4), 'إسرائيل', font=f_place, fill=(255, 255, 255), anchor='rm', direction='rtl')
-            x_label -= int(d.textlength('إسرائيل', font=f_place, direction='rtl')) + 44
-        flag = ''
-    fl = _flag(flag, 120)
-    if fl is not None:
-        img.paste(fl, (x_label - fl.width, cy - fl.height // 2), fl)
-        x_label -= fl.width + 36
-    d.text((x_label, cy - 6), s['label'], font=f_label, fill=(255, 255, 255), anchor='rm', direction='rtl')
-    d.text((R, cy + 120), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='rm')   # owner 2026-12-26: no date
+            tw = int(d.textlength('إسرائيل', font=f_place, direction='rtl'))
+            total = pin.width + 10 + tw
+            x0 = CX + total // 2
+            img.paste(pin, (x0 - pin.width, 112 - pin.height // 2), pin)
+            d.text((x0 - pin.width - 10, 108), 'إسرائيل', font=f_place, fill=(255, 255, 255), anchor='rm', direction='rtl')
+            top = True
+    elif flag:
+        fl = _flag(flag, 100)
+        if fl is not None:
+            img.paste(fl, (CX - fl.width // 2, 112 - fl.height // 2), fl)
+            top = True
+    d.text((CX, 262 if top else H // 2 - 8), s['label'], font=f_label, fill=(255, 255, 255), anchor='mm', direction='rtl')
     out = io.BytesIO()
     img.save(out, 'PNG')
     return out.getvalue()
@@ -118,5 +121,5 @@ if __name__ == '__main__':                                # preview: python card
     for k, h, kl in [('urgent', 'الجيش الإسرائيلي يعلن اعتراض صاروخ أُطلق من اليمن باتجاه وسط إسرائيل', 'صفارات الإنذار دوّت في تل أبيب ومحيطها'),
                      ('news', 'وزير الخارجية التركي يلتقي نظيره الإيراني في أنقرة لبحث الملف السوري', 'المباحثات تناولت أمن الحدود والتجارة'),
                      ('article', 'هآرتس: الحرب على إيران غيّرت قواعد الردع في المنطقة لسنوات', 'يرى الكاتب أن حلفاء طهران باتوا أضعف')]:
-        b = render(k, h, kl, flag={'urgent': 'PS', 'news': 'LB', 'article': 'IL'}[k])
+        b = render(k, h, kl, flag={'urgent': 'PS', 'news': 'IL', 'article': ''}[k])
         open(f'card_{k}.png', 'wb').write(b) if b else print('no fonts/raqm')
