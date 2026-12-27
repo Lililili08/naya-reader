@@ -846,13 +846,25 @@ def borrow_media(x, text):
     """Owner 2026-12-26 («الheader ما بيغني عن الصور»): a story from a text-only source takes the photo/video
     another channel published for the same story in the last hour; the header card is the last resort."""
     mine = _norm_words(x.get('title', '')) | _norm_words(x.get('text', '')[:600]) | _norm_words(text[:500])
-    best, score = None, 0
+    cands = []
     for t, words, m in MEDIA_POOL.values():
         shared = len(mine & words)
         sc = shared / max(1, min(len(mine), len(words)))
-        if shared >= 4 and sc >= 0.3 and sc > score:
-            best, score = m, sc
-    return best
+        if shared >= 4 and sc >= 0.3 and t > time.time() - 1800:
+            cands.append((sc, m))
+    for sc, m in sorted(cands, key=lambda c: -c[0])[:2]:
+        # owner 2026-12-26 («الخبر ما خصه بالفيديو»): a cheap check that the photo/video really shows THIS event
+        cap = (getattr(m, 'message', '') or '')[:400]
+        try:
+            ans = claude('You decide whether a photo/video caption belongs to a news item. Answer YES only if the caption describes '
+                         'the very same specific event (same incident, place and people); a related story, the same war or the same '
+                         'country is NO. Answer one word: YES or NO.',
+                         f'NEWS: {re.sub(r"<[^>]+>", "", text)[:500]}\n\nCAPTION: {cap}', 5)
+        except Exception:
+            return None
+        if ans and ans.strip().upper().startswith('YES'):
+            return m
+    return None
 
 
 async def send_with_media(client, x, text):
