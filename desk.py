@@ -865,7 +865,7 @@ async def read_channel(client, st):
     """Reads the last posts of @GlobeWireNews (public). Posts NAYA did not publish — @Zeteobot's or the owner's — are
     remembered for two days, so NAYA never repeats a story already on the channel."""
     mine = {v for v in (st.get('chan_ids') or {}).values() if v}
-    cp = [p for p in st.get('channel_posts', []) if p['t'] > time.time() - 48 * 3600]
+    cp = [p for p in st.get('channel_posts', []) if p['t'] > time.time() - 7 * 86400]
     have = {p['id'] for p in cp}
     for m in await client.get_messages(CHANNEL, limit=40):
         txt = (m.message or '').strip()
@@ -882,10 +882,10 @@ def same_story(ar, st):
     mine = _norm_words(ar.split('\n')[0])
     heads = []
     for p in st.get('published', []) + st.get('channel_posts', []):   # channel_posts: what @Zeteobot (or anyone) already put on the channel
-        if not p.get('text') or p['t'] < time.time() - 48 * 3600:
+        if not p.get('text') or p['t'] < time.time() - 7 * 86400:   # owner 2026-12-27 «مكرر»: a story can come back a week later
             continue
         h = p['text'].split('\n')[0].replace('🔴 عاجل | ', '')[:160]
-        if p['t'] > time.time() - 6 * 3600 or len(mine & _norm_words(h)) >= 2:
+        if p['t'] > time.time() - 6 * 3600 or len(mine & _norm_words(h)) >= (2 if p['t'] > time.time() - 48 * 3600 else 3):
             heads.append(h)
     heads = heads[-120:]
     if not heads:
@@ -893,6 +893,7 @@ def same_story(ar, st):
     sys_ = ('You compare a new Arabic news headline with headlines already published. Answer SAME if it reports the same event '
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
+            'Follow-ups days later are SAME too (owner 2026-12-27): an apology, regret, condolence, inquiry or reaction about an incident already published (e.g. the army apologising for UN peacekeepers it killed days ago). '
             'Stories last for days: a report that repeats what was already published in the last two days (a denial already reported, the same plan or deal again, another outlet citing the same report) is SAME. '
             'Also SAME (owner 2026-12-26 «مكرر», 2026-12-27 «هالخبر تنعاد كتير»): extra name, biography or record of a person whose identity or post was already published, and updated death or injury counts of an event already published (9 dead, then 21 dead is SAME). '
             'But (owner 2026-12-26 «بكير» — Hezbollah\'s chief of staff was named 9 hours late): when the published headline only said «a senior commander / a leader / a target» without saying who, the first report of WHO was targeted or killed (name and post) is NEW and urgent. '
