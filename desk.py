@@ -287,10 +287,17 @@ def add_cost(model, u):
     sp.setdefault('by_model', {})[model] = round(sp.get('by_model', {}).get(model, 0) + usd, 5)
 
 
+DAY_EXTRA = {'2026-12-27': 2.00}   # owner 2026-12-27: one-off extra for today only (budget ran out at 5:43 AM)
+
+
+def day_budget():
+    return DAILY_BUDGET + DAY_EXTRA.get(_spend().get('day', ''), 0)
+
+
 def budget_level():
     """0 = normal, 1 = urgent only, 2 = paused for today."""
     usd = _spend()['usd']
-    return 2 if usd >= DAILY_BUDGET else 1 if usd >= 0.95 * DAILY_BUDGET else 0
+    return 2 if usd >= day_budget() else 1 if usd >= 0.95 * day_budget() else 0
 
 
 def over_pace():
@@ -298,7 +305,7 @@ def over_pace():
     by evening and going quiet. Ahead of pace -> only news rated 3+ is written; the flow slows a little but never stops."""
     now = dt.datetime.now(ZoneInfo('America/New_York'))
     frac = (now.hour * 3600 + now.minute * 60) / 86400
-    return _spend()['usd'] > DAILY_BUDGET * min(1.0, frac + 0.06)
+    return _spend()['usd'] > day_budget() * min(1.0, frac + 0.06)
 
 
 SPEND = {}
