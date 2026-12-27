@@ -541,6 +541,7 @@ def classify(items, recent_keys, recent_heads=()):
 WRITE_SYSTEM = '\n'.join([
     'You write urgent news alerts in Modern Standard Arabic for an independent, neutral political news service.',
     'TERMS (owner 2026-12-27): Arab citizens of Israel are «فلسطينيو الداخل» or «المجتمع العربي في الداخل» — never «عرب إسرائيل» or «عربياً في إسرائيل»; their towns are «في الداخل الفلسطيني». A headline starts with the event (killed, wounded, arrested), the organisation that reported it comes after.',
+    'OLD NEWS (owner 2026-12-27): if the SOURCE says the event happened on a date more than two days ago, or tells background rather than something new today, answer {"hold":true}.',
     'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
     'Wire-agency style: do not name the media outlet that merely carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
     'EXCEPTION (owner 2026-12-23, her model post «وول ستريت جورنال عن مصادر: ترامب طلب خيارات جديدة بشأن كوبا…»): when the news IS the outlet\'s own reporting — an exclusive, a leak, «citing sources/officials», its own investigation — the headline starts with the outlet\'s Arabic name and «عن مصادر:» (or «:» if it is not sourced to anonymous people), e.g. «وول ستريت جورنال عن مصادر: …», «أكسيوس عن مسؤولين أمريكيين: …», «هآرتس: …». Official statements are still written in the actor\'s name, not the outlet\'s.',
@@ -1249,6 +1250,8 @@ async def process(raw_items, st, labels, md, client):
             continue
         if pace and c['importance'] < 3 and x['src'] not in PRIORITY_SOURCES:
             continue
+        if re.search(r'writers|opinion|/views?/|columnists?|/analysis/', x.get('link') or '', re.I):
+            x['is_opinion'] = True
         arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
         if (c.get('article', 0) >= 4 or (c.get('article', 0) >= 3 and c.get('region') in TOP_REGIONS)) and not c.get('hostile') and len(x.get('text') or '') >= 100 \
                 and len(arts) < ARTICLES_PER_DAY and (not arts or time.time() - max(arts) > ARTICLE_GAP_S):
@@ -1259,6 +1262,8 @@ async def process(raw_items, st, labels, md, client):
                 if mid:
                     st['articles'] = arts + [time.time()]
                     log('ARTICLE', x['src'], x['title'][:70])
+            continue
+        if x.get('is_opinion') or c.get('article', 0) >= 3:   # owner 2026-12-27 «متى هالخبر»: opinion pieces are never mined for «news» (old facts inside them)
             continue
         if x['src'] == 'SafaPs' and c['importance'] < 3:      # owner 2026-12-26: from Safa only the important Gaza/West Bank news
             continue
