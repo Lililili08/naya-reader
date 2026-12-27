@@ -492,6 +492,7 @@ def classify(items, recent_keys, recent_heads=()):
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'LOCAL ACHIEVEMENTS (owner 2026-12-23): «firsts» and milestones of hospitals, universities, factories or ministries (first surgery of its kind, a new clinic, an inauguration, an award) are 1, in any country.',
+        'YEMEN (owner 2026-12-26 «ركز على الطرفين»): cover both sides equally — Sanaa (Ansar Allah / Houthis) and the internationally recognised government, the Southern Transitional Council and the Saudi-led coalition. Each side\'s claims are attributed to it.',
         'ORDER OF FOCUS (owner 2026-12-26): 1) the Middle East first; 2) then international and world news; 3) the most important US domestic and foreign affairs; 4) the global economy — markets, oil and gas, central banks and interest rates, trade wars and tariffs, major company or currency moves — rate significant ones 3, market-moving ones 4.',
         'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. Latin America interests the audience little: only major events there score 4+. The USA is the second priority after the Middle East: important US politics, policy and decisions are rated normally; partisan noise and minor local stories are 1.',
         'PROTOCOL MESSAGES (owner 2026-12-26, «هاي الأخبار مش ضرورية» about Angola\'s president sending solidarity to DR Congo over floods): messages, cables or calls of solidarity, condolence, congratulation, greeting or thanks between leaders or governments are 1, unless the message itself carries a major political move (recognition, a break in relations, a mediation offer in an active war, a public warning).',
@@ -815,8 +816,17 @@ MAX_MEDIA_BYTES = 49 * 1024 * 1024   # Telegram bot upload limit is 50 MB
 
 def same_story(ar, st):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
-    heads = [p['text'].split('\n')[0].replace('🔴 عاجل | ', '')[:160] for p in st.get('published', [])
-             if p.get('text') and p['t'] > time.time() - 48 * 3600][-140:]   # owner 2026-12-26 «مكرر كتير»: stories run over days
+    # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
+    # that shares names/words with the new headline (so an old story is never pushed out of the list)
+    mine = _norm_words(ar.split('\n')[0])
+    heads = []
+    for p in st.get('published', []):
+        if not p.get('text') or p['t'] < time.time() - 48 * 3600:
+            continue
+        h = p['text'].split('\n')[0].replace('🔴 عاجل | ', '')[:160]
+        if p['t'] > time.time() - 6 * 3600 or len(mine & _norm_words(h)) >= 2:
+            heads.append(h)
+    heads = heads[-120:]
     if not heads:
         return False
     sys_ = ('You compare a new Arabic news headline with headlines already published. Answer SAME if it reports the same event '
