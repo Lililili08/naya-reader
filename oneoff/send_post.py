@@ -1,23 +1,14 @@
-"""One-off: owner 2026-12-26 — Lebanon discussion post, now with a header carrying the Lebanese flag."""
+"""One-off: owner 2026-12-27 — corrected post (فلسطينيو الداخل) with the new header (map pin instead of the Israeli flag)."""
 import io, os, json, subprocess, requests
 from PIL import Image, ImageDraw, ImageFilter
 import card
 
-TEXT = """<b>🇱🇧 سؤال للنقاش</b>
+TEXT = """<b>🌐 مقتل 225 من فلسطينيي الداخل في جرائم عنف منذ مطلع 2026</b>
 
-احتجاجات منذ أسابيع، وطرق مقطوعة، ومطار يعلّق رحلاته، وانقسام حول السلاح والقضاء ودور الدولة.
-
-<b>إلى أين يتجه لبنان برأيكم؟</b>
-
-1️⃣ تسوية سياسية تهدّئ الشارع
-2️⃣ استمرار الشلل دون حسم
-3️⃣ تصعيد أوسع في الداخل
-4️⃣ بداية فعلية لتثبيت سلطة الدولة
-
-💬 شاركونا رأيكم في التعليقات
+أعلنت منظمة «مبادرات إبراهيم» الحصيلة بعد وفاة الفتى هاشم حمد (17 عاماً) متأثراً بإصابته بطعنات في بلدة عيلوط، ومن بين الضحايا <b>20 امرأة وفتاة</b>. وسُجّلت في الفترة نفسها من العام الماضي 251 ضحية، أي بتراجع نحو 10%.
 
 @GlobeWireNews
-#لبنان #سؤال_للنقاش"""
+#فلسطينيو_الداخل #الداخل_الفلسطيني #مبادرات_إبراهيم"""
 
 
 def flag(w, h):
@@ -74,8 +65,8 @@ def header():
     return out.getvalue()
 
 
-png = header()
-open('lebanon_header.png', 'wb').write(png)
+png = card.render('news', flag='IL')
+open('lebanon_header.png', 'wb').write(png or b'')
 KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'ok'}, {'text': '✏️ Edit', 'callback_data': 'ed'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
 tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), os.environ['TELEGRAM_CHAT_ID'].strip()
 r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', data={'chat_id': chat, 'caption': TEXT, 'parse_mode': 'HTML', 'reply_markup': KEYBOARD},
