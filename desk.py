@@ -876,7 +876,7 @@ async def read_channel(client, st):
     st['channel_posts'] = cp[-400:]
 
 
-def same_story(ar, st):
+def same_story(ar, st, src=''):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
     # that shares names/words with the new headline (so an old story is never pushed out of the list)
@@ -891,6 +891,16 @@ def same_story(ar, st):
     heads = heads[-120:]
     if not heads:
         return False
+    # owner 2026-12-27 «لشو كررت الأخبار»: a headline sharing most of its words with one from the last 24 hours is a
+    # repeat outright (catches the same story worded slightly differently, before asking the model)
+    for p in st.get('published', []) + st.get('channel_posts', []):
+        if p.get('text') and p['t'] > time.time() - 86400:
+            w = _norm_words(p['text'].split('\n')[0])
+            sh = len(mine & w)
+            r = sh / max(1, min(len(mine), len(w)))
+            if sh >= 5 or (sh >= 4 and r >= 0.5) or (src == 'Zeteobot' and p['t'] > time.time() - 6 * 3600 and sh >= 3 and r >= 0.3):
+                log('repeat (same words as a post from', time.strftime('%H:%M', time.localtime(p['t'])) + ')')
+                return True
     sys_ = ('You compare a new Arabic news headline with headlines already published. Answer SAME if it reports the same event '
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
@@ -1417,7 +1427,7 @@ async def process(raw_items, st, labels, md, client):
             pass   # same official still talking: goes into the pending group below
         elif is_live and not any(jaccard(tt, t) >= 0.7 for t in titles):
             pass   # same official, new line: added to the existing post (repeats are dropped in append_line)
-        elif c.get('update') and c['importance'] >= 3 and c['key'] not in [k for k, *_ in [(y.get('upd_key'),) for y, d, *_ in chosen]] \
+        elif c.get('update') and c['importance'] >= 3 and x['src'] != 'Zeteobot' and c['key'] not in [k for k, *_ in [(y.get('upd_key'),) for y, d, *_ in chosen]] \
                 and sum(1 for p in st['published'] if p.get('key') == c['key'] and p['t'] > time.time() - 6 * 3600) < 4 \
                 and not any(jaccard(tt, t) >= 0.6 for t in titles):
             # owner 2026-12-20: hot developing story, important new facts get their own post (max 3 updates in 6 h)
@@ -1457,7 +1467,7 @@ async def process(raw_items, st, labels, md, client):
             ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
-            if same_story(ar, st):   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
+            if same_story(ar, st, x['src']):   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
                 return None, 'duplicate of a post in the last 3 h'
             bad = validate(x, ar, label)
             if bad:
