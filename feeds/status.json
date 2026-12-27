@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27T20:20:42.549206+00:00",
+ "updated": "2026-12-27T20:22:15.369460+00:00",
  "channels": {
-  "ynetalerts": {
+  "idfarabic": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": false
   },
   "lebanondebate": {
@@ -13,21 +13,9 @@
    "items": 6,
    "member": false
   },
-  "idfarabic": {
+  "farsna": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 6,
-   "member": false
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
@@ -37,21 +25,27 @@
    "items": 0,
    "member": false
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
    "member": false
   },
-  "farsna": {
+  "SafaPs": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
-  "KyivIndependent_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Israel Defense Forces",
    "items": 6,
    "member": false
   },
@@ -61,9 +55,9 @@
    "items": 3,
    "member": false
   },
-  "ukrinform_news": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
@@ -73,9 +67,9 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Ukraine NOW",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -85,15 +79,21 @@
    "items": 5,
    "member": false
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": false
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 5,
    "member": false
   },
-  "tass_world": {
+  "UkraineNow": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -103,10 +103,10 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 1,
+   "title": "The White House",
+   "items": 3,
    "member": false
   },
   "elysee": {
@@ -115,22 +115,16 @@
    "items": 0,
    "member": false
   },
-  "WhiteHouse": {
+  "RTErdogan": {
    "ok": true,
-   "title": "The White House",
-   "items": 3,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
    "member": false
   },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
-   "member": false
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 1,
    "member": false
   },
   "petranews": {
@@ -145,15 +139,27 @@
    "items": 3,
    "member": false
   },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 1,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
-  "N12_news_Israel": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -163,39 +169,21 @@
    "items": 0,
    "member": false
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": false
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
-   "member": false
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
+  "ALYEMENnet": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 5,
    "member": false
   },
-  "OSINTLive": {
+  "France24_en": {
    "ok": true,
-   "title": "OSINT",
-   "items": 4,
-   "member": false
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": false
   },
@@ -205,22 +193,34 @@
    "items": 6,
    "member": false
   },
-  "southernpress": {
+  "OSINTLive": {
    "ok": true,
-   "title": "Southern Press",
-   "items": 0,
+   "title": "OSINT",
+   "items": 4,
    "member": false
   },
-  "ALYEMENnet": {
+  "BBCPersian": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 5,
+   "title": "BBCPersian",
+   "items": 6,
    "member": false
   },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
+   "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": false
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 0,
    "member": false
   }
  }
