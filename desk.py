@@ -29,7 +29,7 @@ REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, 
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
 SOURCE_CAP = 6    # per source per hour, unless 5/5
 TOP_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'iran', 'yemen', 'sudan'}   # owner 2026-12-26 (channel views): Palestine/Israel first, then Lebanon, Iraq, Iran, Sudan
-LOW_REGIONS = {'usa': 3, 'americas': 4}   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
+LOW_REGIONS = {'americas': 4}   # owner 2026-12-26 22:10: USA is a priority again (Middle East, USA, then major world news)   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
 ARAB_REGIONS = {'sudan', 'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
@@ -264,7 +264,7 @@ USAGE = {'in': 0, 'cached': 0, 'out': 0, 'calls': 0}   # owner 2026-12-26: track
 # Owner 2026-12-26: «I want the monthly subscription full cycle to be enough» — the $100 Max credit must last a month.
 # Daily budget in USD (100 / 31 days, with a small margin). From 80% of it NAYA keeps only urgent news (4-5/5);
 # at 100% it pauses all AI work until midnight New York time. Prices per million tokens, from Anthropic's price list.
-DAILY_BUDGET = 3.00
+DAILY_BUDGET = 3.20   # owner: the $100 monthly credit must last the whole cycle (100 / 31 days)
 PRICES = {'claude-haiku-5-5': (0.10, 0.125, 0.01, 0.50), 'claude-sonnet-5-5': (2.00, 2.50, 0.10, 10.00)}   # input, cache write, cache read, output
 SPEND_FILE = 'state/spend.json'
 
@@ -288,7 +288,15 @@ def add_cost(model, u):
 def budget_level():
     """0 = normal, 1 = urgent only, 2 = paused for today."""
     usd = _spend()['usd']
-    return 2 if usd >= DAILY_BUDGET else 1 if usd >= 0.8 * DAILY_BUDGET else 0
+    return 2 if usd >= DAILY_BUDGET else 1 if usd >= 0.95 * DAILY_BUDGET else 0
+
+
+def over_pace():
+    """Owner 2026-12-26 «a fast steady news flow»: spread the day's budget across the whole day instead of spending it
+    by evening and going quiet. Ahead of pace -> only news rated 3+ is written; the flow slows a little but never stops."""
+    now = dt.datetime.now(ZoneInfo('America/New_York'))
+    frac = (now.hour * 3600 + now.minute * 60) / 86400
+    return _spend()['usd'] > DAILY_BUDGET * min(1.0, frac + 0.06)
 
 
 SPEND = {}
@@ -485,7 +493,7 @@ def classify(items, recent_keys, recent_heads=()):
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
         'LOCAL ACHIEVEMENTS (owner 2026-12-23): «firsts» and milestones of hospitals, universities, factories or ministries (first surgery of its kind, a new clinic, an inauguration, an award) are 1, in any country.',
         'ORDER OF FOCUS (owner 2026-12-26): 1) the Middle East first; 2) then international and world news; 3) the most important US domestic and foreign affairs; 4) the global economy — markets, oil and gas, central banks and interest rates, trade wars and tariffs, major company or currency moves — rate significant ones 3, market-moving ones 4.',
-        'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. Latin America interests the audience little: only major events there score 4+. US domestic politics: only the important (3+), not partisan noise.',
+        'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. Latin America interests the audience little: only major events there score 4+. The USA is the second priority after the Middle East: important US politics, policy and decisions are rated normally; partisan noise and minor local stories are 1.',
         'PROTOCOL MESSAGES (owner 2026-12-26, «هاي الأخبار مش ضرورية» about Angola\'s president sending solidarity to DR Congo over floods): messages, cables or calls of solidarity, condolence, congratulation, greeting or thanks between leaders or governments are 1, unless the message itself carries a major political move (recognition, a break in relations, a mediation offer in an active war, a public warning).',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
         'article: 0 unless the item is an opinion, analysis, column, in-depth or investigative report, or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
@@ -1216,13 +1224,16 @@ async def process(raw_items, st, labels, md, client):
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
             st['events'].setdefault(c['key'], time.time())
-    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[1].get('region') != 'israel_palestine', p[1].get('region') not in TOP_REGIONS, p[0]['src'] not in PRIORITY_SOURCES))
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[1].get('region') != 'israel_palestine', p[1].get('region') not in TOP_REGIONS, p[1].get('region') != 'usa', p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     lvl = budget_level()
+    pace = over_pace()
     for x, c in ranked:
         tt = tokens(x['title'])
         if lvl >= 1 and c['importance'] < 4:          # near the daily budget: urgent news only
+            continue
+        if pace and c['importance'] < 3 and x['src'] not in PRIORITY_SOURCES:
             continue
         arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
         if (c.get('article', 0) >= 4 or (c.get('article', 0) >= 3 and c.get('region') in TOP_REGIONS)) and not c.get('hostile') and len(x.get('text') or '') >= 100 \
