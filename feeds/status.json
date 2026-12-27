@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-27T20:09:44.621926+00:00",
+ "updated": "2026-12-27T20:10:47.871259+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
-  "SafaPs": {
+  "lebanondebate": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "idfofficial": {
+  "idfarabic": {
    "ok": true,
-   "title": "Israel Defense Forces",
+   "title": "IDFArabic",
+   "items": 0,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
@@ -31,21 +31,21 @@
    "items": 0,
    "member": false
   },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": false
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
-  "lebanondebate": {
+  "i24news_AR": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
    "items": 6,
    "member": false
   },
@@ -73,28 +73,10 @@
    "items": 6,
    "member": false
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 5,
-   "member": false
-  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
    "items": 5,
-   "member": false
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
    "member": false
   },
   "IsraelMFA": {
@@ -103,10 +85,22 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
+  "tass_world": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 1,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": false
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 5,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -121,15 +115,45 @@
    "items": 0,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
+   "member": false
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 1,
+   "member": false
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": false
+  },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
+   "member": false
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 0,
    "member": false
   },
@@ -139,33 +163,27 @@
    "items": 0,
    "member": false
   },
-  "almanarnews": {
+  "inainaiq": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": false
   },
-  "financialjuice": {
+  "alakhbar_news": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 1,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": false
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": false
   },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
-   "items": 6,
-   "member": false
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": false
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -175,27 +193,15 @@
    "items": 4,
    "member": false
   },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
-   "member": false
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": false
-  },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": false
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
+   "items": 6,
+   "member": false
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
    "items": 6,
    "member": false
   },
@@ -205,16 +211,16 @@
    "items": 6,
    "member": false
   },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 5,
-   "member": false
-  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 0,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 5,
    "member": false
   }
  }
