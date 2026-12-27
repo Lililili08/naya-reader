@@ -14,5 +14,13 @@ else:
     if not u:
         g = api('getUpdates', timeout=0, limit=1)
         out['getUpdates'] = 'ok' if g.get('ok') else (g.get('description') or '')[:80]
+    me_id = (me.get('result') or {}).get('id')
+    cm = api('getChatMember', chat_id='@GlobeWireNews', user_id=me_id)
+    r = cm.get('result') or {}
+    out['channel_status'] = r.get('status') if cm.get('ok') else (cm.get('description') or '')[:80]
+    out['can_post'] = r.get('can_post_messages')
+    owner = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
+    ca = api('sendChatAction', chat_id=owner, action='typing')   # harmless: shows "typing" only; fails if the owner never pressed Start
+    out['owner_chat_ok'] = ca.get('ok'); out['owner_chat_note'] = '' if ca.get('ok') else (ca.get('description') or '')[:80]
 json.dump(out, open('zeteo.json', 'w'), indent=1)
 print(json.dumps(out))

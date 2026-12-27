@@ -12,6 +12,7 @@ jobs:
       - run: pip install -q requests && python oneoff/zeteo_check.py
         env:
           ZETEO_BOT_TOKEN: ${{ secrets.ZETEO_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - run: |
           git config user.name naya-reader && git config user.email naya-reader@users.noreply.github.com
           git checkout --orphan z-tmp && git rm -rq --cached . && git add -f zeteo.json && git commit -qm z && git push -fq origin z-tmp:probe-zeteo
