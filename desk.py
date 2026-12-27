@@ -35,6 +35,7 @@ MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
 WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translation and wording (falls back to MODEL)
+ROUTINE_WRITER = 'claude-haiku-5-5'   # owner 2026-12-27 «let's try it»: one-day trial — routine 🌐 posts by Haiku; set to WRITER_MODEL to undo
 NY = ZoneInfo('America/New_York')
 STATE = 'state/desk_state.json'
 DRAFTS = 'state/drafts.json'
@@ -1350,8 +1351,10 @@ async def process(raw_items, st, labels, md, client):
     # 2) write + check all chosen items at the same time (owner 2026-12-13: speed)
     def compose(x, c):
         label = labels.get(x['src'], '')
+        # owner 2026-12-27 trial: routine 🌐 posts are written by Haiku (about 1/20 of the price); 🔴 urgent posts keep Sonnet
+        wm = WRITER_MODEL if c['importance'] >= 4 else ROUTINE_WRITER
         try:
-            ar = write(x, model=None)
+            ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
             if same_story(ar, st):   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
@@ -1361,7 +1364,7 @@ async def process(raw_items, st, labels, md, client):
                 return None, 'validate: ' + str(bad)[:120]
             ok, note = check(x, ar)
             if not ok and note.startswith('FAIL'):
-                ar2 = write(x, note[7:], model=None)
+                ar2 = write(x, note[7:], model=wm)
                 if ar2 and not validate(x, ar2, label):
                     ok2, note2 = check(x, ar2)
                     if ok2:
