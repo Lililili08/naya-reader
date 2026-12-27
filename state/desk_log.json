@@ -1,15 +1,4 @@
 [
- "02:03:26 loop done | mode ON | window True | items 289 | new alerts 0 | 5s (tg 0 web 0 edit 5)",
- "02:03:47 collected 478 | fresh & unseen 5",
- "02:03:50 classified 5/5 | importance: 1,1,1,1,1",
- "02:03:50 loop done | mode ON | window True | items 478 | new alerts 0 | 20s (tg 17 web 0 edit 3)",
- "02:03:53 collected 1163 | fresh & unseen 9",
- "02:03:59 classified 9/9 | importance: 1,1,2,1,1,1,1,1,4",
- "02:03:59 update allowed Epoch idf strike senior hezbollah commander lebanon",
- "02:04:21 button tap ok 6269",
- "02:04:23 approved -> channel 6269",
- "02:04:25 hold Epoch FAIL — The killing of Abu Issa is stated as fact in the headline and body, though the source reports it as an Israeli-si",
- "02:04:25 loop done | mode ON | window True | items 1163 | new alerts 0 | 32s (tg 1 web 0 edit 32)",
  "02:04:27 collected 290 | fresh & unseen 6",
  "02:04:32 classified 6/6 | importance: 2,1,2,1,1,1",
  "02:04:33 loop done | mode ON | window True | items 290 | new alerts 0 | 6s (tg 0 web 0 edit 6)",
@@ -148,5 +137,16 @@
  "02:17:37 collected 291 | fresh & unseen 8",
  "02:17:42 classified 8/8 | importance: 5,1,1,1,1,2,1,1",
  "02:17:42 update allowed lebanondebate idf strike senior hezbollah commander lebanon",
- "02:17:45 hold lebanondebate writer declined"
+ "02:17:45 hold lebanondebate writer declined",
+ "02:17:47 loop done | mode ON | window True | items 291 | new alerts 0 | 23s (tg 14 web 0 edit 10)",
+ "02:18:03 button listener ConnectionError",
+ "02:18:07 collected 1321 | fresh & unseen 13",
+ "02:18:14 classified 13/13 | importance: 2,5,1,1,1,1,1,1,1,1,1,1,1",
+ "02:18:14 duplicate N12_news_Israel 5 idf strike senior hezbollah commander lebanon",
+ "02:18:14 loop done | mode ON | window True | items 1321 | new alerts 0 | 25s (tg 19 web 0 edit 7)",
+ "02:18:17 collected 311 | fresh & unseen 9",
+ "02:18:23 classified 9/9 | importance: 2,2,1,5,1,1,1,1,1",
+ "02:18:23 update allowed ynetalerts idf strike senior hezbollah commander lebanon",
+ "02:18:47 hold ynetalerts FAIL — Headline states the killing as fact without attribution to the IDF claim. Eisenkot/Lieberman quote is reworded as",
+ "02:18:47 hold lebanondebate duplicate of a post in the last 3 h"
 ]
