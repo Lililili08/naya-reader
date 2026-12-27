@@ -55,7 +55,7 @@ def _flag(cc, height):
         if os.path.exists(p):
             try:
                 f = ImageFont.truetype(p, 109)
-                em = ''.join(chr(0x1F1E6 + ord(ch) - 65) for ch in cc)
+                em = cc if len(cc) != 2 else ''.join(chr(0x1F1E6 + ord(ch) - 65) for ch in cc)
                 im = Image.new('RGBA', (180, 160), (0, 0, 0, 0))
                 ImageDraw.Draw(im).text((10, 10), em, font=f, embedded_color=True)
                 bb = im.getbbox()
@@ -94,6 +94,15 @@ def render(kind, headline='', keyline='', flag=''):
     d.rounded_rectangle((R - 140, cy - 70, R, cy + 70), 32, fill=(255, 255, 255))
     d.text((R - 70, cy), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
     x_label = R - 185
+    if flag == 'IL':   # owner 2026-12-27: a map pin and the country's name instead of the Israeli flag
+        pin = _flag('📍', 96)
+        f_place = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 60)
+        if pin is not None and f_place:
+            img.paste(pin, (x_label - pin.width, cy - pin.height // 2), pin)
+            x_label -= pin.width + 12
+            d.text((x_label, cy - 4), 'إسرائيل', font=f_place, fill=(255, 255, 255), anchor='rm', direction='rtl')
+            x_label -= int(d.textlength('إسرائيل', font=f_place, direction='rtl')) + 44
+        flag = ''
     fl = _flag(flag, 120)
     if fl is not None:
         img.paste(fl, (x_label - fl.width, cy - fl.height // 2), fl)
