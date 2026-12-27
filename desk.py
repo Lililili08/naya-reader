@@ -866,12 +866,34 @@ def same_story(ar, st):
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
             'Stories last for days: a report that repeats what was already published in the last two days (a denial already reported, the same plan or deal again, another outlet citing the same report) is SAME. '
-            'Also SAME (owner 2026-12-26 «مكرر»): extra name, biography or record of a person whose identity or post was already published, and updated injury counts. '
+            'Also SAME (owner 2026-12-26 «مكرر», 2026-12-27 «هالخبر تنعاد كتير»): extra name, biography or record of a person whose identity or post was already published, and updated death or injury counts of an event already published (9 dead, then 21 dead is SAME). '
             'But (owner 2026-12-26 «بكير» — Hezbollah\'s chief of staff was named 9 hours late): when the published headline only said «a senior commander / a leader / a target» without saying who, the first report of WHO was targeted or killed (name and post) is NEW and urgent. '
-            'Answer NEW only if it is a different event or a major turn of the same one: first deaths, official confirmation of something only reported, who is responsible, or escalation to a new place or level. When unsure, answer SAME. '
+            'Answer NEW only if it is a different event or a major turn of the same one: first deaths (when the published post had none), official confirmation of something only reported, who is responsible, or escalation to a new place or level. When unsure, answer SAME. '
             'Reply with one word: SAME or NEW.')
     r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nNEW: ' + ar.split('\n')[0].replace('🔴 عاجل | ', ''), 5)
     return 'SAME' in (r or '').upper()
+
+
+MEDIA_SEEN_FILE = 'state/media_seen.json'
+
+
+def stock_photo(data):
+    """Owner 2026-12-27 («ازا مافي صورة الها علاقة بالخبر ما بدي صورة القناة»): a channel's logo or stock picture is posted
+    again and again, a news photo only once. A photo already seen before is not sent; the header card goes instead."""
+    try:
+        seen = json.load(open(MEDIA_SEEN_FILE))
+    except Exception:
+        seen = {}
+    k = hashlib.md5(data).hexdigest()
+    again = k in seen
+    seen[k] = time.time()
+    if len(seen) > 4000:
+        seen = dict(sorted(seen.items(), key=lambda kv: kv[1])[-3000:])
+    try:
+        json.dump(seen, open(MEDIA_SEEN_FILE, 'w'))
+    except Exception:
+        pass
+    return again
 
 
 MEDIA_POOL = {}   # link -> (time, word set, message): recent Telegram posts that carry a photo or video
@@ -939,6 +961,9 @@ async def send_with_media(client, x, text):
             size = getattr(m.file, 'size', 0) or 0
             if size and size <= MAX_MEDIA_BYTES:
                 data = await client.download_media(m, file=bytes)
+                if kind == 'photo' and stock_photo(data):
+                    log('photo is a repeated stock/logo image — header instead')
+                    return send_card(text, x)
                 tok, chat = os.environ['TELEGRAM_BOT_TOKEN'].strip(), post_chat()
                 method, field, fname = ('sendVideo', 'video', 'video.mp4') if kind == 'video' else ('sendPhoto', 'photo', 'photo.jpg')
                 payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
