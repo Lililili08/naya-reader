@@ -291,6 +291,7 @@ def add_cost(model, u):
     sp.setdefault('by_model', {})[model] = round(sp.get('by_model', {}).get(model, 0) + usd, 5)
 
 
+NO_PAUSE_DAYS = {'2026-12-27'}   # owner 2026-12-27 12:58 «لا توقف حتى لو استهلكت ال 2 دولارات»: today NAYA never pauses
 DAY_EXTRA = {'2026-12-27': 2.00}   # owner 2026-12-27: one-off extra for today only (budget ran out at 5:43 AM)
 
 
@@ -300,6 +301,8 @@ def day_budget():
 
 def budget_level():
     """0 = normal, 1 = urgent only, 2 = paused for today."""
+    if _spend().get('day', '') in NO_PAUSE_DAYS:
+        return 0
     usd = _spend()['usd']
     return 2 if usd >= day_budget() else 1 if usd >= 0.95 * day_budget() else 0
 
