@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:04:02.671181+00:00",
+ "updated": "2026-12-27T20:05:35.664704+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -7,21 +7,21 @@
    "items": 0,
    "member": false
   },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": false
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 6,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
@@ -37,15 +37,21 @@
    "items": 6,
    "member": false
   },
-  "SafaPs": {
+  "i24news_AR": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "idfofficial": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "Israel Defense Forces",
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
@@ -55,22 +61,16 @@
    "items": 3,
    "member": false
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
-   "member": false
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": false
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
    "items": 5,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": false
   },
   "rian_ru": {
@@ -85,9 +85,9 @@
    "items": 5,
    "member": false
   },
-  "UkraineNow": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Ukraine NOW",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -121,21 +121,15 @@
    "items": 3,
    "member": false
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "title": "قناة المنار - Al Manar TV",
    "items": 0,
    "member": false
   },
@@ -145,21 +139,27 @@
    "items": 1,
    "member": false
   },
-  "almanarnews": {
+  "iraqipmo": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
-  "TheTimesOfIsrael2022": {
+  "petranews": {
    "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
@@ -175,15 +175,9 @@
    "items": 6,
    "member": false
   },
-  "alakhbar_news": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": false
-  },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
+   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -193,9 +187,9 @@
    "items": 4,
    "member": false
   },
-  "almasirahnews": {
+  "BBCPersian": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "BBCPersian",
    "items": 6,
    "member": false
   },
@@ -209,6 +203,12 @@
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
    "items": 5,
+   "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
    "member": false
   },
   "southernpress": {
