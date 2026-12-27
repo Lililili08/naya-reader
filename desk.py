@@ -7,7 +7,7 @@ Every LOOP_S seconds, for up to RUN_MIN minutes per job:
   4. sends passing alerts to the owner's chat with the NAYA bot (mode ON) or saves them as drafts (mode TEST).
 Also rewrites feeds/<channel>.xml so GWN's Apps Script keeps working.
 
-Mode: desk_mode.txt = ON | TEST | OFF. Posting window: 12:00-24:00 New York time.
+Mode: desk_mode.txt = ON | TEST | OFF. Posting window: 11:00-24:00 New York time.
 Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 No secret is ever printed.
 """
@@ -59,8 +59,12 @@ def mode():
         return 'TEST'
 
 
+WINDOW_START_H = 11   # owner 2026-12-27: posting 11 AM - midnight New York time (was around the clock)
+
+
 def in_window(now=None):
-    return True   # owner 2026-12-13 23:14: news around the clock, no pause (was 12 PM - 12 AM New York)
+    now = now or dt.datetime.now(ZoneInfo('America/New_York'))
+    return now.hour >= WINDOW_START_H
 
 
 def h(s):
@@ -304,7 +308,7 @@ def over_pace():
     """Owner 2026-12-26 «a fast steady news flow»: spread the day's budget across the whole day instead of spending it
     by evening and going quiet. Ahead of pace -> only news rated 3+ is written; the flow slows a little but never stops."""
     now = dt.datetime.now(ZoneInfo('America/New_York'))
-    frac = (now.hour * 3600 + now.minute * 60) / 86400
+    frac = max(0.0, (now.hour - WINDOW_START_H) * 3600 + now.minute * 60) / ((24 - WINDOW_START_H) * 3600)   # spread over the posting hours
     return _spend()['usd'] > day_budget() * min(1.0, frac + 0.06)
 
 
