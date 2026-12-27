@@ -1102,6 +1102,19 @@ def handle_reply(msg, st):
 
 
 async def button_listener(st, stop_at):
+    """Owner 2026-12-27 «الapproval bottom مش شغالة»: the listener could die on one network error during start-up and
+    the buttons stayed dead for the whole run. It is now restarted whenever it fails."""
+    while time.time() < stop_at:
+        try:
+            await _button_listener(st, stop_at)
+            if not BUTTONS:
+                return
+        except Exception as e:
+            log('button listener restarted after', type(e).__name__)
+        await asyncio.sleep(5)
+
+
+async def _button_listener(st, stop_at):
     """Long-polls the bot for button taps, so Approve publishes within seconds."""
     global BUTTONS
     code, j = await asyncio.to_thread(bot_api, 'getWebhookInfo')
@@ -1120,6 +1133,7 @@ async def button_listener(st, stop_at):
         log('posting to community', COMMUNITY, (c.get('result') or {}).get('title'), status)
     else:
         log('community not reachable, posting to owner chat', COMMUNITY, str(c.get('description'))[:60], status)
+    log('button listener ready')
     while time.time() < stop_at:
         try:
             code, j = await asyncio.to_thread(bot_api, 'getUpdates', offset=st.get('tg_offset', 0), timeout=25,
