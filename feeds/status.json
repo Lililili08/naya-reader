@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:25:52.565454+00:00",
+ "updated": "2026-12-27T12:27:23.067341+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -13,9 +13,15 @@
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "ynetalerts": {
    "ok": true,
-   "title": "المملكة",
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": false
   },
@@ -25,16 +31,10 @@
    "items": 0,
    "member": false
   },
-  "i24news_AR": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "المملكة",
    "items": 0,
-   "member": false
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
    "member": false
   },
   "SafaPs": {
@@ -49,22 +49,22 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4,
-   "member": false
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
-  "mod_russia": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 1,
+   "title": "Zelenskiy / Official",
+   "items": 4,
+   "member": false
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
+   "items": 4,
    "member": false
   },
   "ukrinform_news": {
@@ -79,10 +79,10 @@
    "items": 6,
    "member": false
   },
-  "tass_agency": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС",
-   "items": 4,
+   "title": "Минобороны России",
+   "items": 1,
    "member": false
   },
   "UkraineNow": {
@@ -103,12 +103,6 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
-   "member": false
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
@@ -121,16 +115,22 @@
    "items": 1,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
+   "member": false
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
-  "financialjuice": {
+  "iraqipmo": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 3,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "petranews": {
@@ -145,16 +145,28 @@
    "items": 6,
    "member": false
   },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 3,
+   "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 6,
+   "member": false
+  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
    "member": false
   },
-  "iraqipmo": {
+  "osint613": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "Open Source Intel",
+   "items": 6,
    "member": false
   },
   "TheTimesOfIsrael2022": {
@@ -181,28 +193,16 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 4,
-   "member": false
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": false
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": false
-  },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
+   "member": false
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 4,
    "member": false
   },
   "almasirahnews": {
