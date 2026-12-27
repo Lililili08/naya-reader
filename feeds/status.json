@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-27T08:49:02.879299+00:00",
+ "updated": "2026-12-27T08:50:26.687269+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": false
   },
   "lebanondebate": {
@@ -25,12 +31,6 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -49,15 +49,21 @@
    "items": 5,
    "member": false
   },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
+   "member": false
+  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 3,
    "member": false
   },
-  "KyivIndependent_official": {
+  "tass_agency": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "ТАСС",
    "items": 6,
    "member": false
   },
@@ -73,10 +79,16 @@
    "items": 6,
    "member": false
   },
-  "tass_agency": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "ТАСС",
-   "items": 6,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
+   "member": false
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "mod_russia": {
@@ -97,16 +109,16 @@
    "items": 5,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
+   "member": false
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
-   "member": false
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -115,33 +127,15 @@
    "items": 1,
    "member": false
   },
-  "RTErdogan": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
-   "member": false
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": false
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": false
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
    "items": 6,
    "member": false
   },
@@ -155,6 +149,12 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": false
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": false
   },
   "inainaiq": {
@@ -187,15 +187,15 @@
    "items": 1,
    "member": false
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": false
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
+   "items": 6,
+   "member": false
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": false
   },
@@ -205,16 +205,16 @@
    "items": 6,
    "member": false
   },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 0,
-   "member": false
-  },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
+   "member": false
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 0,
    "member": false
   }
  }
