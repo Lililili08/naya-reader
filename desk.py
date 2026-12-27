@@ -226,6 +226,8 @@ def read_rss(sources):
                 headline_only = src.get('access') == 'headline'
                 out.append({'src': src['short'], 'kind': 'rss', 'title': clean(e.get('title'))[:300],
                             'text': '' if headline_only else clean(e.get('summary') or e.get('description'))[:900],
+                            # owner 2026-12-27: the fuller text a feed itself publishes (content:encoded), used only for article posts
+                            'full': '' if headline_only else clean(((e.get('content') or [{}])[0] or {}).get('value', ''))[:5000],
                             'link': e.get('link') or '', 'date': d, 'access': 'headline' if headline_only else 'summary',
                             'outlet': (re.sub(r'^www\\.', '', (e.get('link') or '').split('/')[2]) if src.get('outlet') == 'domain' and (e.get('link') or '').count('/') >= 2 else (src.get('outlet') or src['short']))})
             rec['items'] = len(out)
@@ -636,16 +638,17 @@ def write(x, fix=None, model=None):
 
 
 ARTICLE_SYSTEM = '\n'.join([
-    'You write short Arabic summaries of analysis and opinion articles for a news channel (owner 2026-12-23: separate article posts).',
+    'You write Arabic summaries of analysis and opinion articles for a news channel (owner 2026-12-23: separate article posts).',
     'Headline: a clear Arabic title that states the article\'s main argument or finding (max 14 words). Do not translate the original title literally.',
-    'Body: 2-3 short sentences in professional Modern Standard Arabic, entirely in your own words: the main argument, the key evidence, and the conclusion. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact.',
+    'Body (owner 2026-12-27 «اطول مش لدرجة الملل لكن بكل ما هو مهم»): two short paragraphs, 5-7 sentences in all, 90-140 words, in professional Modern Standard Arabic, entirely in your own words: the main argument; the key facts, figures and evidence the writer gives; the important names; and the conclusion or what the writer expects next. Every sentence carries something important — no filler, no repetition, no generic background. Use only what the SOURCE says; if it is short, write less rather than invent. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact. The whole post must stay under 900 characters.',
     'No quotations longer than 10 words; at most one. No URLs. No Persian words. Never start with و.',
     'If the summary is too thin to say what the article argues, return {"hold":true}.',
     'Return ONLY JSON: {"headline":"...","body":"...","writer":"name of the author if given, else empty"}'])
 
 
 def write_article(x, outlet):
-    user = f'OUTLET: {outlet}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
+    full = x.get('full') or ''
+    user = f'OUTLET: {outlet}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}' + (f'\nARTICLE TEXT (as published in the feed): {full}' if len(full) > len(x.get('text') or '') + 200 else '')
     j = parse_json(claude(ARTICLE_SYSTEM, user, 1500, model=WRITER_MODEL))
     if not j or j.get('hold') or not j.get('headline') or not j.get('body'):
         return None
