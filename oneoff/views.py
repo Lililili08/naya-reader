@@ -1,7 +1,7 @@
 """One-off: owner 2026-12-26 — which posts on her own channel @GlobeWireNews get the most views (public t.me/s preview)."""
 import re, json, time, html, requests
 posts, before = {}, None
-for _ in range(25):
+for _ in range(40):
     url = 'https://t.me/s/GlobeWireNews' + (f'?before={before}' if before else '')
     r = requests.get(url, timeout=30, headers={'User-Agent': 'naya-reader (owner channel stats)'})
     blocks = re.split(r'<div class="tgme_widget_message_wrap', r.text)[1:]
@@ -23,3 +23,4 @@ for _ in range(25):
     time.sleep(2)
 json.dump(sorted(posts.values(), key=lambda p: p['id']), open('views.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(posts))
+# rerun 1798399395
