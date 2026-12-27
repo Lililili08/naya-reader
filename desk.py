@@ -861,13 +861,27 @@ def send(text):
 MAX_MEDIA_BYTES = 49 * 1024 * 1024   # Telegram bot upload limit is 50 MB
 
 
+async def read_channel(client, st):
+    """Reads the last posts of @GlobeWireNews (public). Posts NAYA did not publish — @Zeteobot's or the owner's — are
+    remembered for two days, so NAYA never repeats a story already on the channel."""
+    mine = {v for v in (st.get('chan_ids') or {}).values() if v}
+    cp = [p for p in st.get('channel_posts', []) if p['t'] > time.time() - 48 * 3600]
+    have = {p['id'] for p in cp}
+    for m in await client.get_messages(CHANNEL, limit=40):
+        txt = (m.message or '').strip()
+        if not txt or m.id in mine or m.id in have:
+            continue
+        cp.append({'id': m.id, 't': m.date.timestamp(), 'text': txt[:300]})
+    st['channel_posts'] = cp[-400:]
+
+
 def same_story(ar, st):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
     # that shares names/words with the new headline (so an old story is never pushed out of the list)
     mine = _norm_words(ar.split('\n')[0])
     heads = []
-    for p in st.get('published', []):
+    for p in st.get('published', []) + st.get('channel_posts', []):   # channel_posts: what @Zeteobot (or anyone) already put on the channel
         if not p.get('text') or p['t'] < time.time() - 48 * 3600:
             continue
         h = p['text'].split('\n')[0].replace('🔴 عاجل | ', '')[:160]
@@ -1535,9 +1549,16 @@ async def main():
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
     # owner 2026-12-27: no listener on @Zeteobot — its own program reads its buttons
 
+    last_chan = 0.0
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
         md = mode()
+        if time.time() - last_chan > 90:   # owner 2026-12-27: NAYA and @Zeteobot complete each other — no story twice on the channel
+            last_chan = time.time()
+            try:
+                await asyncio.wait_for(read_channel(client, st), 30)
+            except Exception as e:
+                log('channel read failed', type(e).__name__)
         try:
             items = await asyncio.wait_for(read_telegram(client, names), 90)   # owner 2026-12-23: a hung Telegram read froze the desk for 10 min
         except Exception as e:
