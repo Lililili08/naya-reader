@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-27T09:59:37.445096+00:00",
+ "updated": "2026-12-27T10:00:15.739958+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "lebanondebate": {
@@ -25,10 +31,10 @@
    "items": 5,
    "member": false
   },
-  "ynetalerts": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": false
   },
   "SafaPs": {
@@ -37,16 +43,16 @@
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": false
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 5,
+   "member": false
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 4,
    "member": false
   },
   "KyivIndependent_official": {
@@ -55,10 +61,10 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
+  "rian_ru": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4,
+   "title": "РИА Новости",
+   "items": 6,
    "member": false
   },
   "tass_agency": {
@@ -73,15 +79,15 @@
    "items": 6,
    "member": false
   },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
-   "items": 6,
-   "member": false
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
+   "items": 5,
+   "member": false
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 5,
    "member": false
   },
@@ -97,16 +103,16 @@
    "items": 0,
    "member": false
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 5,
-   "member": false
-  },
   "RTErdogan": {
    "ok": true,
    "title": "Recep Tayyip Erdoğan",
    "items": 4,
+   "member": false
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": false
   },
   "WhiteHouse": {
@@ -118,18 +124,6 @@
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": false
   },
@@ -145,28 +139,10 @@
    "items": 6,
    "member": false
   },
-  "osint613": {
+  "petranews": {
    "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": false
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
-   "member": false
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
-   "member": false
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
    "member": false
   },
   "N12_news_Israel": {
@@ -181,6 +157,24 @@
    "items": 0,
    "member": false
   },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
+   "member": false
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
+   "member": false
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
@@ -193,15 +187,21 @@
    "items": 3,
    "member": false
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": false
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
+   "items": 6,
+   "member": false
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": false
   },
