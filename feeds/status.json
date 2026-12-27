@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-27T16:05:13.104013+00:00",
+ "updated": "2026-12-27T16:05:40.656557+00:00",
  "channels": {
-  "idfarabic": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "IDFArabic",
+   "title": "المملكة",
    "items": 0,
    "member": false
   },
@@ -13,9 +13,9 @@
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "i24news_AR": {
    "ok": true,
-   "title": "المملكة",
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": false
   },
@@ -31,9 +31,9 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
+  "idfarabic": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "IDFArabic",
    "items": 0,
    "member": false
   },
@@ -43,10 +43,10 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4,
+   "title": "Israel Defense Forces",
+   "items": 6,
    "member": false
   },
   "KyivIndependent_official": {
@@ -55,28 +55,10 @@
    "items": 6,
    "member": false
   },
-  "idfofficial": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 6,
-   "member": false
-  },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": false
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
+   "title": "Zelenskiy / Official",
    "items": 4,
-   "member": false
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
-   "items": 6,
    "member": false
   },
   "ukrinform_news": {
@@ -85,9 +67,27 @@
    "items": 5,
    "member": false
   },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
+   "items": 6,
+   "member": false
+  },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
+   "items": 6,
+   "member": false
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 4,
+   "member": false
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
    "items": 4,
    "member": false
   },
@@ -103,12 +103,6 @@
    "items": 6,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -121,16 +115,16 @@
    "items": 0,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
+   "member": false
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
-   "member": false
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 2,
    "member": false
   },
   "almanarnews": {
@@ -145,16 +139,10 @@
    "items": 0,
    "member": false
   },
-  "OSINTLive": {
+  "financialjuice": {
    "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": false
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "FinancialJuice",
+   "items": 2,
    "member": false
   },
   "N12_news_Israel": {
@@ -163,10 +151,10 @@
    "items": 6,
    "member": false
   },
-  "osint613": {
+  "iraqipmo": {
    "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "TheTimesOfIsrael2022": {
@@ -181,9 +169,9 @@
    "items": 0,
    "member": false
   },
-  "ALYEMENnet": {
+  "France24_en": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": false
   },
@@ -193,21 +181,33 @@
    "items": 6,
    "member": false
   },
-  "France24_en": {
+  "BBCPersian": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "BBCPersian",
+   "items": 6,
+   "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 6,
+   "member": false
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": false
   },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": false
-  },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
    "items": 6,
    "member": false
   },
