@@ -1,22 +1,16 @@
 {
- "updated": "2026-12-27T05:48:00.297777+00:00",
+ "updated": "2026-12-27T05:49:03.711439+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": false
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": false
   },
   "i24news_AR": {
@@ -37,16 +31,22 @@
    "items": 0,
    "member": false
   },
-  "idfofficial": {
+  "farsna": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 5,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": false
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 5,
    "member": false
   },
   "KyivIndependent_official": {
@@ -79,6 +79,12 @@
    "items": 6,
    "member": false
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": false
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -97,28 +103,22 @@
    "items": 0,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 1,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
-   "member": false
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
    "member": false
   },
   "wamnews_ar": {
@@ -133,10 +133,10 @@
    "items": 3,
    "member": false
   },
-  "almanarnews": {
+  "iraqipmo": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": false
   },
   "petranews": {
@@ -145,10 +145,10 @@
    "items": 0,
    "member": false
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "N12_news_Israel": {
@@ -169,16 +169,16 @@
    "items": 0,
    "member": false
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 5,
-   "member": false
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
    "items": 6,
+   "member": false
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 5,
    "member": false
   },
   "BBCPersian": {
@@ -187,15 +187,15 @@
    "items": 4,
    "member": false
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": false
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
+   "items": 6,
+   "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
    "items": 6,
    "member": false
   },
