@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T22:41:57.561933+00:00",
+ "updated": "2026-12-27T22:43:31.801556+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -13,16 +13,16 @@
    "items": 6,
    "member": false
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
-   "member": false
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
    "member": false
   },
   "ynetalerts": {
@@ -31,22 +31,16 @@
    "items": 6,
    "member": false
   },
-  "AlMamlakaTV": {
+  "farsna": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "خبرگزاری فارس",
+   "items": 5,
    "member": false
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 5,
    "member": false
   },
   "KyivIndependent_official": {
@@ -59,6 +53,12 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 3,
+   "member": false
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 5,
    "member": false
   },
   "tass_agency": {
@@ -79,16 +79,16 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": false
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 5,
+   "member": false
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": false
   },
   "IsraelMFA": {
@@ -103,10 +103,10 @@
    "items": 6,
    "member": false
   },
-  "WhiteHouse": {
+  "RTErdogan": {
    "ok": true,
-   "title": "The White House",
-   "items": 3,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
    "member": false
   },
   "elysee": {
@@ -115,16 +115,10 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 1,
-   "member": false
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
+   "title": "The White House",
+   "items": 3,
    "member": false
   },
   "petranews": {
@@ -133,10 +127,10 @@
    "items": 0,
    "member": false
   },
-  "almanarnews": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
    "member": false
   },
   "financialjuice": {
@@ -145,15 +139,21 @@
    "items": 1,
    "member": false
   },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": false
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
-  "N12_news_Israel": {
+  "almanarnews": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": false
   },
@@ -175,12 +175,6 @@
    "items": 6,
    "member": false
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": false
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
@@ -193,21 +187,21 @@
    "items": 4,
    "member": false
   },
-  "osint613": {
+  "alakhbar_news": {
    "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": false
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": false
   },
   "Zeteobot": {
    "ok": true,
    "title": "",
+   "items": 6,
+   "member": false
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": false
   },
@@ -221,6 +215,12 @@
    "ok": true,
    "title": "Southern Press",
    "items": 0,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
    "member": false
   }
  }
