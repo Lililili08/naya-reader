@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-27T13:22:55.750515+00:00",
+ "updated": "2026-12-27T13:24:27.024725+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": false
   },
   "i24news_AR": {
@@ -25,21 +25,9 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": false
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
-   "items": 6,
-   "member": false
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
    "items": 6,
    "member": false
   },
@@ -49,9 +37,9 @@
    "items": 6,
    "member": false
   },
-  "KyivIndependent_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Israel Defense Forces",
    "items": 6,
    "member": false
   },
@@ -61,10 +49,16 @@
    "items": 5,
    "member": false
   },
-  "mod_russia": {
+  "farsna": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 1,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": false
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
    "member": false
   },
   "ukrinform_news": {
@@ -85,6 +79,12 @@
    "items": 6,
    "member": false
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 1,
+   "member": false
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -103,16 +103,16 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
-   "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 4,
-   "member": false
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 1,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 4,
    "member": false
   },
   "elysee": {
@@ -127,6 +127,12 @@
    "items": 0,
    "member": false
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": false
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
@@ -139,15 +145,15 @@
    "items": 3,
    "member": false
   },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": false
+  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
-   "items": 6,
-   "member": false
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": false
   },
@@ -157,16 +163,22 @@
    "items": 0,
    "member": false
   },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": false
+  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
-  "inainaiq": {
+  "ALYEMENnet": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
    "member": false
   },
   "France24_en": {
@@ -175,22 +187,16 @@
    "items": 6,
    "member": false
   },
-  "alakhbar_news": {
+  "OSINTLive": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
+   "title": "OSINT",
+   "items": 5,
    "member": false
   },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 6,
-   "member": false
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 5,
    "member": false
   },
   "osint613": {
@@ -209,12 +215,6 @@
    "ok": true,
    "title": "Southern Press",
    "items": 0,
-   "member": false
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
    "member": false
   }
  }
