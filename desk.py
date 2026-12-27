@@ -154,7 +154,7 @@ async def read_telegram(client, names):
                 got = []
                 async for m in client.iter_messages(ent, limit=6):
                     text = (m.message or '').strip()
-                    if not text or m.date < cutoff:
+                    if not text or m.date < cutoff or getattr(m, 'out', False):   # 'out': the owner's own messages in a bot chat
                         continue
                     if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
                         pool_media(m, text)
