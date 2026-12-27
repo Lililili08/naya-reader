@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T10:24:15.621123+00:00",
+ "updated": "2026-12-27T10:25:17.295760+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -10,6 +10,18 @@
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": false
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -25,16 +37,10 @@
    "items": 5,
    "member": false
   },
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 6,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": false
   },
   "idfofficial": {
@@ -43,10 +49,10 @@
    "items": 5,
    "member": false
   },
-  "SafaPs": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "Zelenskiy / Official",
+   "items": 4,
    "member": false
   },
   "KyivIndependent_official": {
@@ -55,21 +61,9 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4,
-   "member": false
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
-   "items": 6,
-   "member": false
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": false
   },
@@ -79,16 +73,16 @@
    "items": 6,
    "member": false
   },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 0,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
    "member": false
   },
   "UkraineNow": {
@@ -109,9 +103,9 @@
    "items": 0,
    "member": false
   },
-  "petranews": {
+  "elysee": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": false
   },
@@ -127,16 +121,16 @@
    "items": 4,
    "member": false
   },
-  "elysee": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
-  "almanarnews": {
+  "petranews": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "financialjuice": {
@@ -145,10 +139,10 @@
    "items": 3,
    "member": false
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": false
   },
   "N12_news_Israel": {
@@ -157,9 +151,9 @@
    "items": 6,
    "member": false
   },
-  "inainaiq": {
+  "iraqipmo": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": false
   },
@@ -169,10 +163,22 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
+  "inainaiq": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 3,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": false
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 6,
    "member": false
   },
   "alakhbar_news": {
@@ -181,9 +187,15 @@
    "items": 6,
    "member": false
   },
-  "OSINTLive": {
+  "BBCPersian": {
    "ok": true,
-   "title": "OSINT",
+   "title": "BBCPersian",
+   "items": 3,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": false
   },
@@ -196,18 +208,6 @@
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": false
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": false
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": false
   },
