@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-27T20:28:02.173031+00:00",
+ "updated": "2026-12-27T20:28:44.732707+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": false
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": false
   },
   "ynetalerts": {
@@ -19,18 +25,6 @@
    "items": 0,
    "member": false
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": false
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": false
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
@@ -40,6 +34,12 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": false
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6,
    "member": false
   },
@@ -73,10 +73,10 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
+  "mod_russia": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "Минобороны России",
+   "items": 5,
    "member": false
   },
   "rian_ru": {
@@ -85,16 +85,10 @@
    "items": 5,
    "member": false
   },
-  "tass_world": {
+  "UkraineNow": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Ukraine NOW",
    "items": 6,
-   "member": false
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 5,
    "member": false
   },
   "IsraelMFA": {
@@ -103,10 +97,10 @@
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
+  "tass_world": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 1,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": false
   },
   "WhiteHouse": {
@@ -119,6 +113,12 @@
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
+   "member": false
+  },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
    "member": false
   },
   "wamnews_ar": {
@@ -139,6 +139,12 @@
    "items": 4,
    "member": false
   },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
+   "member": false
+  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
@@ -151,22 +157,16 @@
    "items": 6,
    "member": false
   },
-  "iraqipmo": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "The Times of Israel",
+   "items": 6,
    "member": false
   },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
-   "member": false
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
    "member": false
   },
   "alakhbar_news": {
@@ -187,18 +187,6 @@
    "items": 6,
    "member": false
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": false
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -211,16 +199,28 @@
    "items": 6,
    "member": false
   },
-  "southernpress": {
+  "almasirahnews": {
    "ok": true,
-   "title": "Southern Press",
-   "items": 0,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
    "member": false
   },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
+   "member": false
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 0,
    "member": false
   }
  }
