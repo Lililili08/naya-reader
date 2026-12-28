@@ -8,7 +8,8 @@ Every LOOP_S seconds, for up to RUN_MIN minutes per job:
 Also rewrites feeds/<channel>.xml so GWN's Apps Script keeps working.
 
 Mode: desk_mode.txt = ON | TEST | OFF. Posting window: 11:00-24:00 New York time.
-Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+Each post also goes to the owner as a short draft for X, through a separate bot (X_BOT_TOKEN, @TeleXBridge_bot).
+Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, X_BOT_TOKEN.
 No secret is ever printed.
 """
 import threading
@@ -29,6 +30,7 @@ MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
 REGION_CAPS = {'russia_ukraine': 3, 'israel_palestine': 15, 'lebanon': 15, 'syria_iraq': 10, 'iran': 9, 'yemen': 9}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
+ECON_CAP = 4      # owner 2026-12-28 «yes add economy»: when a region is full (US politics fills it daily), economy news still gets this many places an hour
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
 SOURCE_CAP = 6    # per source per hour, unless 5/5
@@ -101,6 +103,10 @@ def load_state():
         st = {}
     st.setdefault('seen', {})
     st.setdefault('published', [])
+    st.setdefault('x', {})        # drafts for X: message id in the X bot -> its text and status
+    st.setdefault('x_edit', None)
+    st.setdefault('tg_offset_x', 0)
+    st['x'] = {k: v for k, v in st['x'].items() if v['t'] > time.time() - 7 * 86400}
     st.setdefault('events', {})   # event key -> first time any source reported it (owner 2026-12-15: no late re-reports)
     st['events'] = {k: v for k, v in st['events'].items() if v > time.time() - 36 * 3600}
     cutoff = time.time() - 48 * 3600
@@ -611,7 +617,8 @@ def classify(items, recent_keys, recent_heads=()):
         'FAR-AWAY DOMESTIC NEWS (owner 2026-12-27 «بتزيد علي المصاريف»): domestic politics, courts, executions, scandals, festivals, studies and local measures in East Asia, South Asia, Oceania, Africa and Latin America (e.g. a Japanese minister resigning, an execution in Japan, an Australian festival cancelled, a Malaysian coalition vote, a chip-smuggling charge in Singapore, a chatbot study) are 1. Only big international events from those regions count: wars, coups, major disasters, or anything involving the Middle East, the USA, Russia or China at a world level.',
         'OSINT ACCOUNTS (owner 2026-12-28): OSINTdefender and OSINTtechnical are fast monitoring accounts (flight tracking, military movements), not news agencies. A concrete military movement or strike they report can be 3-4; their speculation, commentary and retweets of opinions are 1.',
         'NOT NEWS (owner 2026-12-28): reports that an investigation is ongoing or «focuses on» something, without a finding, are 1.',
-        'GLOBAL ECONOMY (owner 2026-12-28 «مافي أخبار اقتصاد ابدًا»): the audience wants economy news too — oil and gas prices, stock markets and big moves, central banks and interest rates, inflation, the dollar and major currencies, gold, trade wars and tariffs, sanctions with economic effect, big company news (Nvidia, Apple, Aramco, Tesla...). Rate a significant one 3 and a market-moving one 4; routine market chatter stays 1.',
+        'GLOBAL ECONOMY (owner 2026-12-28 «مافي أخبار اقتصاد ابدًا», «yes add economy»): major economic news is wanted every day, as much as politics. Rate 3: a clear daily move in oil, gold, the dollar or the main stock indexes (S&P 500, Nasdaq, Dow, big Asian, European or Gulf markets), above all when it is tied to a war, a strike, sanctions or a decision (e.g. «Oil futures fall after US strikes on Cuba», «US stocks sink on Cuba strikes», «Gold slips ahead of Fed minutes»); inflation, jobs and growth figures of the USA, China, the eurozone or a Middle East state; tariffs and export controls; OPEC+ news; major news of the biggest companies (Nvidia, Apple, Aramco, Tesla...). Rate 4: interest-rate decisions of the Fed or the ECB, a market crash or a jump of about 5% or more, a new tariff or sanctions package, a halt in oil or gas supply, a default or a bank collapse. Rate 1: analyst opinions and forecasts, stock tips, technical levels, bond-auction and other minor data lines, moves of a small company or a minor commodity (soybeans, cattle), local consumer prices.',
+        'MARKET KEYS: for a market move, event_key carries the asset, the direction and the date (e.g. "oil falls dec 28", "us stocks fall dec 28"), so tomorrow\'s move is not mistaken for a repeat.',
         'POLITICS ONLY (owner 2026-12-28 «بهمني السياسة»): the audience wants politics, war, security, diplomacy and the economy that moves markets. Domestic everyday news is 1 in EVERY country, Israel, Syria, Lebanon and the Gulf included: tourism figures and visitor numbers, education and schools, nurseries and child-abuse cases, health services, transport, weather, crime and court cases of businessmen or ordinary people (e.g. «Syrian tourism ministry: 6.2 million visitors», «Israeli education minister holds emergency meeting on abuse in nurseries», «Israel acquits former Bezeq owner Elovitch on two counts»). A domestic item is political only when it concerns the government, the army, elections, the coalition, the war or a leader personally (a verdict against Netanyahu himself is political; one against a businessman is not).',
         'HOT NOW (owner 2026-12-27 «ركز على لبنان»): Lebanon and Israel are the hottest stories — protests, road closures, the airport road, clashes and the security situation in Lebanon; unrest, violence and politics inside Israel (politics only — see POLITICS ONLY). Do not miss a real development there (rate it at least 3), but small repeats of the same scene are still 1.',
         'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. Latin America interests the audience little: only major events there score 4+. The USA is the second priority after the Middle East: important US politics, policy and decisions are rated normally; partisan noise and minor local stories are 1.',
@@ -685,6 +692,7 @@ WRITE_SYSTEM = '\n'.join([
     'NEWS ANCHOR, NOT COMMENTATOR (owner 2026-12-20): the headline states the FACT — who did or said what, about which event, where. Never build a headline from a slogan or a rhetorical phrase («لن تثنينا»، «جريمة فتنوية»، «منسوب الأهداف»). Loaded words from a statement stay inside quotation marks and attributed, never as our own voice. If the source does not make clear which event a statement refers to, return {"hold": true}. No adjectives or judgments of our own.',
     'Never refer to the source text itself: no «المادة»، «المقال»، «التقرير»، «النص»، «تشير المادة»، «بحسب المقال». Report the news directly, attributing claims to the people or bodies who made them (owner 2026-12-20).',
     'WHERE (owner 2026-12-18): every headline must say where it happened (country, and city if relevant), e.g. «أستراليا: ...» or «... في ولاية فيكتوريا الأسترالية». If the source does not make the place clear, return {"hold": true}. Never guess the place.',
+    'MARKETS (owner 2026-12-28): for global market news the WHERE rule does not apply and is never a reason to hold: name the market or the benchmark instead (خام برنت، الذهب، «وول ستريت»، مؤشر «ستاندرد آند بورز 500»), then the move, the figure if the source gives one, and the reason if the source gives one, e.g. «تراجع أسعار النفط بعد الضربات الأمريكية على كوبا».',
     'Names (owner 2026-12-18): the first time a person appears, give the full name and role, e.g. «نائبة الرئيس الأمريكي السابقة كامالا هاريس», «المعلّق السياسي آرون بارناس»; in a "<speaker>: <quote>" headline use the full name (كامالا هاريس:), never a bare surname, except the best-known leaders (ترامب، بوتين، نتنياهو، زيلينسكي، أردوغان). Avoid vague time words like «هذا الأسبوع» when the source gives a day.',
     'Medical terms (owner 2026-12-23): catheter/catheterization = القسطرة (never القثطرة); use the standard Arabic medical term as used in Arab newsrooms.',
     'Terms (owner 2026-12-18): never translate legal or technical terms word for word. wire fraud = الاحتيال الإلكتروني; money laundering = غسل الأموال; indictment = لائحة اتهام; plea deal = اتفاق إقرار بالذنب; acquitted = برّأت; convicted = أدانت/إدانة; grand jury = هيئة محلفين كبرى; prediction market = منصة مراهنات/أسواق التنبؤ; Special Forces = القوات الخاصة. Brand names are one Arabic word as pronounced, with a short description the first time: Polymarket = منصة المراهنات «بوليماركت»; Kalshi = «كالشي». Headlines start with a verb or a verbal noun (أدانت محكمة... / إدانة جندي...), never with an adjective like «مدان».',
@@ -990,6 +998,7 @@ def same_story(ar, st, src='', words_only=False):
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
             'Investigation status is SAME too (owner 2026-12-28 «هل هذا خبر منطقي»): «the investigation focuses on…», «authorities are examining…», «the probe continues» about an incident already published. '
+            'Market prices (owner 2026-12-28): a move on another day, or in the other direction, is NEW; the same day\'s same move is SAME. '
             'Follow-ups days later are SAME too (owner 2026-12-27): an apology, regret, condolence, inquiry or reaction about an incident already published (e.g. the army apologising for UN peacekeepers it killed days ago). '
             'Stories last for days: a report that repeats what was already published in the last two days (a denial already reported, the same plan or deal again, another outlet citing the same report) is SAME. '
             'Also SAME (owner 2026-12-26 «مكرر», 2026-12-27 «هالخبر تنعاد كتير»): extra name, biography or record of a person whose identity or post was already published, and updated death or injury counts of an event already published (9 dead, then 21 dead is SAME). '
@@ -1089,6 +1098,9 @@ def photo_fits(data, text):
         return True
 
 
+FOOTAGE = re.compile(r'(?<!\w)(?:مشاهد|فيديو|بالفيديو|بالصور|يُظهر|يظهر|تظهر|توثّق|توثق|شاهدوا|لحظة)')
+
+
 async def send_with_media(client, x, text):
     """Owner 2026-12-12: attach the original photo/video (as published, untouched) when the post has one."""
     m = x.get('msg')
@@ -1105,7 +1117,7 @@ async def send_with_media(client, x, text):
             kind = 'photo'
     # owner 2026-12-27 «ازا خبر في مشاهد ومافي ڤيديو لا تنشره»: a post that announces footage goes out only with the video
     head = re.sub(r'<[^>]+>', '', text.split('\n')[0])
-    if kind != 'video' and re.search(r'(?<!\w)(?:مشاهد|فيديو|بالفيديو|بالصور|يُظهر|يظهر|تظهر|توثّق|توثق|شاهدوا|لحظة)', head):
+    if kind != 'video' and FOOTAGE.search(head):
         log('no video for a footage post — not sent', x.get('src'), head[:60])
         return 'no_video'
     if kind and len(text) <= 1024:
@@ -1127,6 +1139,7 @@ async def send_with_media(client, x, text):
                 r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=payload,
                                   files={field: (fname, data)}, timeout=180)
                 if r.status_code == 200 and r.json().get('ok'):
+                    x['sent_media'] = (kind, data)   # the X draft reuses the same checked photo/video
                     return r.json()['result']['message_id']
                 if r.status_code >= 500:
                     return 'uncertain'
@@ -1328,6 +1341,201 @@ async def _button_listener(st, stop_at, which='naya'):
             await asyncio.sleep(5)
 
 
+# ---------- drafts for X ----------
+# Owner 2026-12-28 («لا ل X», «عندي @TeleXBridge_bot»): news for X reaches the owner on a separate bot, as a short version
+# without the header card, with its own Approve / Edit / Reject. This code never writes to the Telegram channel and does not
+# post to X: IFTTT is not set up yet, so an approval is only recorded and says so.
+X_LIMIT = 280
+X_KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'xok'}, {'text': '✏️ Edit', 'callback_data': 'xed'}, {'text': '❌ Reject', 'callback_data': 'xno'}]]})
+X_BOT = {'ok': True, 'buttons': True}   # set by the listener: token refused / buttons unusable
+X_TASKS = set()
+X_ORDER = asyncio.Lock()                # drafts go out one at a time, in the order of the Telegram posts
+
+
+def x_token():
+    return os.environ.get('X_BOT_TOKEN', '').strip()
+
+
+def x_len(t):
+    """Length as X counts it: Arabic, Latin and common punctuation 1 each, emoji and the rest 2."""
+    return sum(1 if ord(c) <= 4351 or 8192 <= ord(c) <= 8205 or 8208 <= ord(c) <= 8223 or 8242 <= ord(c) <= 8247 else 2 for c in t)
+
+
+def x_text(text):
+    """The Telegram post as an X post: plain text, no channel name, whole sentences only, at most 280 characters."""
+    lines = html.unescape(re.sub(r'<[^>]+>', '', text)).split('\n')
+    tags = [t for l in lines if re.fullmatch(r'\s*(#\S+\s*)+', l) for t in l.split()][:2]
+    lines = [l for l in lines if l.strip() != SIGN and not re.fullmatch(r'\s*(#\S+\s*)+', l)]
+    head, body = lines[0].strip(), '\n'.join(lines[1:]).strip()
+    if x_len(head) > X_LIMIT:
+        while x_len(head) > X_LIMIT - 1:
+            head = head.rsplit(None, 1)[0] if ' ' in head else head[:-1]
+        return head + '…'
+    out = head
+    for i, part in enumerate(re.split(r'(?<=[.؟!؛])\s+|\n+', body) if body else []):
+        cand = out + ('\n\n' if i == 0 else ' ') + part
+        if x_len(cand) > X_LIMIT:
+            break
+        out = cand
+    out = out.rstrip('؛ ')
+    for n in range(len(tags), 0, -1):
+        if x_len(out + '\n\n' + ' '.join(tags[:n])) <= X_LIMIT:
+            return out + '\n\n' + ' '.join(tags[:n])
+    return out
+
+
+def send_x(text, media):
+    """Sends one draft to the owner's chat with the X bot. Returns (message id, kind) or None."""
+    data = {'chat_id': os.environ['TELEGRAM_CHAT_ID'].strip(), **({'reply_markup': X_KEYBOARD} if X_BOT['buttons'] else {})}
+    ways = [('sendMessage', {**data, 'text': text, 'disable_web_page_preview': 'true'}, None)]
+    if media:
+        kind, blob = media
+        ways.insert(0, ('sendVideo', {**data, 'caption': text, 'supports_streaming': 'true'}, {'video': ('video.mp4', blob)}) if kind == 'video'
+                    else ('sendPhoto', {**data, 'caption': text}, {'photo': ('photo.jpg', blob)}))
+        if kind == 'video' and FOOTAGE.search(text.split('\n')[0]):
+            ways.pop()   # a footage post never goes out without its video
+    for method, payload, files in ways:
+        for _ in range(2):
+            r = requests.post(f'https://api.telegram.org/bot{x_token()}/{method}', data=payload, files=files, timeout=180)
+            if r.status_code == 429:
+                time.sleep(int((r.json().get('parameters') or {}).get('retry_after', 5)) + 1)
+                continue
+            break
+        if r.status_code == 200 and r.json().get('ok'):
+            return r.json()['result']['message_id'], 'caption' if files else 'text'
+        if r.status_code >= 500:
+            return None      # delivery uncertain: never retried, to avoid duplicates
+        log('x draft refused', method, r.status_code)
+    return None
+
+
+def queue_x(x, text, st):
+    """Runs beside the desk, so a slow or failing X bot never delays or stops the Telegram drafts."""
+    media = x.pop('sent_media', None)
+    if not x_token() or not X_BOT['ok']:
+        return
+    if media is None and FOOTAGE.search(re.sub(r'<[^>]+>', '', text.split('\n')[0])):
+        return
+
+    async def go():
+        try:
+            async with X_ORDER:
+                t = x_text(text)
+                sent = await asyncio.to_thread(send_x, t, media)
+            if sent:
+                st['x'][str(sent[0])] = {'t': time.time(), 'text': t, 'status': 'waiting'}
+                log('X draft', sent[0], '|', t.split('\n')[0][:70])
+        except Exception as e:
+            log('x draft failed', type(e).__name__)
+    task = asyncio.create_task(go())
+    X_TASKS.add(task)
+    task.add_done_callback(X_TASKS.discard)
+
+
+def x_status(st, mid, status, text=None):
+    rec = st['x'].get(str(mid))
+    if rec:
+        rec['status'] = status
+        if text:
+            rec['text'] = text
+
+
+def handle_x_click(q, st):
+    """A tap under a draft for X. Only the owner's own taps count. Nothing here posts anywhere."""
+    api = lambda m, **d: bot_api(m, _tok=x_token(), **d)
+    owner = os.environ['TELEGRAM_CHAT_ID'].strip()
+    m = q.get('message') or {}
+    chat, mid, what = str((m.get('chat') or {}).get('id')), m.get('message_id'), q.get('data')
+    if str((q.get('from') or {}).get('id')) != owner or chat != owner:
+        api('answerCallbackQuery', callback_query_id=q['id']); return
+    log('x button tap', str(what)[:10], mid)
+    label = lambda t: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': 'xdone'}]]})
+    if what == 'xok':
+        x_status(st, mid, 'approved')
+        api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=label('✅ Approved (not posted: X not connected)'))
+        api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true',
+            text='Approved. Nothing was posted: X is not connected yet (waiting for IFTTT).')
+    elif what == 'xno':
+        x_status(st, mid, 'rejected')
+        api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=label('❌ Rejected'))
+        api('answerCallbackQuery', callback_query_id=q['id'], text='Rejected')
+    elif what == 'xed':
+        old = m.get('text') or m.get('caption') or ''
+        code, j = api('sendMessage', chat_id=chat, text=f'✏️ Send the corrected post (max {X_LIMIT} characters). Current text:\n\n' + old,
+                      reply_markup=json.dumps({'force_reply': True, 'input_field_placeholder': 'Corrected post'}))
+        if st.get('x_edit'):   # an older edit is still open: remove its prompt
+            api('deleteMessage', chat_id=chat, message_id=st['x_edit']['prompt'])
+        st['x_edit'] = {'mid': mid, 'kind': 'text' if 'text' in m else 'caption', 'prompt': (j.get('result') or {}).get('message_id')}
+        api('answerCallbackQuery', callback_query_id=q['id'], text='Send the corrected text')
+    else:
+        api('answerCallbackQuery', callback_query_id=q['id'])
+
+
+def handle_x_reply(msg, st):
+    """The owner's corrected text for the X draft being edited."""
+    api = lambda m, **d: bot_api(m, _tok=x_token(), **d)
+    owner = os.environ['TELEGRAM_CHAT_ID'].strip()
+    raw = (msg.get('text') or '').strip()
+    if str((msg.get('from') or {}).get('id')) != owner or str((msg.get('chat') or {}).get('id')) != owner or not raw or raw.startswith('/start'):
+        return
+    ed = st.get('x_edit')
+    if not ed:
+        api('sendMessage', chat_id=owner, text='To change a post, tap ✏️ Edit under it first, then send the new text.')
+        return
+    if x_len(raw) > X_LIMIT:
+        api('sendMessage', chat_id=owner, text=f'Too long for X by {x_len(raw) - X_LIMIT} characters. Send a shorter version.')
+        return
+    method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
+    code, j = api(method, chat_id=owner, message_id=ed['mid'], reply_markup=X_KEYBOARD, **{field: raw})
+    if not j.get('ok'):
+        log('x edit failed', ed['mid'], str(j.get('description'))[:80])
+        api('sendMessage', chat_id=owner, text='Edit failed: ' + str(j.get('description'))[:150])
+        return
+    for i in (ed.get('prompt'), msg.get('message_id')):
+        if i:
+            api('deleteMessage', chat_id=owner, message_id=i)
+    x_status(st, ed['mid'], 'waiting', raw)
+    st['x_edit'] = None
+    log('x draft edited', ed['mid'])
+
+
+async def x_listener(st, stop_at):
+    """Long-polls the X bot for button taps, apart from NAYA's own listener. Restarts after any network error."""
+    if not x_token():
+        log('x bot: X_BOT_TOKEN is missing, no drafts for X'); return
+    api = lambda m, **d: bot_api(m, _tok=x_token(), **d)
+    ready = False
+    while time.time() < stop_at:
+        try:
+            if not ready:
+                code, me = await asyncio.to_thread(api, 'getMe')
+                if code in (401, 404):
+                    X_BOT['ok'] = False
+                    log('x bot: Telegram refused X_BOT_TOKEN, no drafts for X'); return
+                code, wh = await asyncio.to_thread(api, 'getWebhookInfo')
+                if (wh.get('result') or {}).get('url'):   # another program receives this bot's taps: never take it over
+                    X_BOT['buttons'] = False
+                    log('x bot: a webhook is set elsewhere, drafts go out without buttons'); return
+                ready = True
+                log('x bot ready', (me.get('result') or {}).get('username'))
+            code, j = await asyncio.to_thread(api, 'getUpdates', offset=st['tg_offset_x'], timeout=25,
+                                              allowed_updates=json.dumps(['callback_query', 'message']))
+            if code == 409:
+                log('x bot: conflict (409), retrying in 30 s')
+                await asyncio.sleep(30); continue
+            if not j.get('ok'):
+                await asyncio.sleep(5); continue
+            for u in j.get('result', []):
+                st['tg_offset_x'] = u['update_id'] + 1
+                if u.get('callback_query'):
+                    await asyncio.to_thread(handle_x_click, u['callback_query'], st)
+                elif u.get('message'):
+                    await asyncio.to_thread(handle_x_reply, u['message'], st)
+        except Exception as e:
+            log('x listener', type(e).__name__)
+            await asyncio.sleep(5)
+
+
 LIVE_WINDOW_S = 1800   # owner 2026-12-20: an official's later lines within 30 min are added to the same post (fast AND one post)
 
 
@@ -1471,7 +1679,6 @@ async def process(raw_items, st, labels, md, client):
     if fresh and len(fresh) < 4 and not any(x['src'] in PRIORITY_SOURCES for x in fresh) \
             and max(time.time() - x['detected'] for x in fresh) < 15:   # 15 s at most (owner: speed)
         return 0
-    CLASSIFIED.extend((time.time(), tokens(x['title'])) for x in fresh)
     log(f'collected {len(raw_items)} | fresh & unseen {len(fresh)}')
     if not fresh:
         return 0
@@ -1484,6 +1691,9 @@ async def process(raw_items, st, labels, md, client):
     except Exception as e:
         log('classify failed:', type(e).__name__, str(e)[:80])
         return 0   # items stay unseen: retried next loop
+    CLASSIFIED.extend((time.time(), tokens(x['title'])) for x in fresh)   # only once sorted, or a failed call would drop them
+    for x in fresh:
+        x['sorted'] = True
     log(f'classified {len(cls)}/{len(fresh)} | importance: ' + ','.join(str(int(c["importance"])) for c in cls.values()))
     for i, x in enumerate(fresh):   # items the classifier left out were rated 1: never sent to it again
         if i not in cls:
@@ -1540,7 +1750,12 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time(); continue
         # owner 2026-12-17: variety. Below 5/5, at most REGION_CAP posts per region and SOURCE_CAP per source in the last hour.
         recent = [r for r in st.setdefault('mix', []) if r[0] > time.time() - 3600]
-        if not is_live and c['importance'] < 5 and sum(1 for r in recent if r[1] == c.get('region')) + sum(1 for y, d, *_ in chosen if d.get('region') == c.get('region')) >= REGION_CAPS.get(c.get('region'), REGION_CAP):
+        in_mix = lambda b: sum(1 for r in recent if r[1] == b) + sum(1 for y, d, *_ in chosen if d['bucket'] == b)
+        c['bucket'] = c.get('region', 'global')
+        full = in_mix(c['bucket']) >= REGION_CAPS.get(c['bucket'], REGION_CAP)
+        if full and c.get('category') == 'economy' and in_mix('economy') < ECON_CAP:
+            c['bucket'], full = 'economy', False   # economy news has places of its own when its region is full
+        if not is_live and c['importance'] < 5 and full:
             log('variety: region full this hour', c.get('region'), x['src'])
             st['seen'][x['h']] = time.time(); continue
         if not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
@@ -1640,6 +1855,7 @@ async def process(raw_items, st, labels, md, client):
             if mid == 'no_video':
                 continue
             rec['message_id'] = mid
+            queue_x(x, text, st)
             if sp and isinstance(mid, int):
                 st['live'][sp] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'html': text, 'lines': 0}
         else:
@@ -1652,7 +1868,7 @@ async def process(raw_items, st, labels, md, client):
                         'importance': c['importance'], 'check': note, 'alert': text}] + drafts)[:60]
             save_json(DRAFTS, drafts)
         st['published'].append(rec)
-        st.setdefault('mix', []).append([time.time(), c.get('region', 'global'), x['src']])
+        st.setdefault('mix', []).append([time.time(), c['bucket'], x['src']])
         st['mix'] = [r for r in st['mix'] if r[0] > time.time() - 7200]
         log_published(x, rec)
         sent += 1
@@ -1669,6 +1885,21 @@ def web_process(rss, q):
         except Exception as e:
             print('website read failed', type(e).__name__, flush=True)
         time.sleep(3)
+
+
+WEB_HOLD = {}   # website items handed over but not sorted yet
+
+
+def keep_web(web, st):
+    """2026-12-28: a feed that has not changed answers «304» and does not send its items again, so an item set aside for the
+    next round (small batch, full batch, failed call) was lost — Investing.com and MarketWatch most often. It is kept here
+    until it has been sorted or is too old."""
+    limit = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=MAX_AGE_MIN)
+    key = lambda i: h(i['link'] or (i['src'] + i['title']))
+    WEB_HOLD.update({key(i): i for i in web if key(i) not in WEB_HOLD})
+    for k in [k for k, i in WEB_HOLD.items() if k in st['seen'] or i.get('sorted') or i['date'] < limit]:
+        del WEB_HOLD[k]
+    return list(WEB_HOLD.values())
 
 
 async def main():
@@ -1698,6 +1929,7 @@ async def main():
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
     global WAKE
     WAKE = asyncio.Event()
+    x_task = asyncio.create_task(x_listener(st, start + RUN_MIN * 60))
     client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
     joiner = asyncio.create_task(ensure_joined(client, names, st))
     # owner 2026-12-27: no listener on @Zeteobot — its own program reads its buttons
@@ -1735,6 +1967,7 @@ async def main():
                     web += webq.get_nowait()
                 except queue.Empty:
                     break
+            web = keep_web(web, st)
             items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + web
             t2 = time.time()
             try:
@@ -1768,7 +2001,9 @@ async def main():
         save_json(STATE, st)
     except Exception as e:
         log('final flush failed', type(e).__name__)
-    listener.cancel()
+    if X_TASKS:
+        await asyncio.wait(set(X_TASKS), timeout=60)   # drafts for X still on their way
+    listener.cancel(); x_task.cancel()
     poller.terminate()
     save_json(STATE, st)
     save_json(SPEND_FILE, _spend())
