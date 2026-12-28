@@ -1,0 +1,15 @@
+name: x-bot-check
+on:
+  push:
+    paths: ['oneoff/x_check.sh']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash oneoff/x_check.sh
+        env:
+          IFTTT_KEY: ${{ secrets.IFTTT_KEY }}
