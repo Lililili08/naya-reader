@@ -988,11 +988,43 @@ async def read_channel(client, st):
     st['channel_posts'] = cp[-400:]
 
 
+# owner 2026-12-28 «لشو بتكرر هالخبر» (the Yaounde stampede went out four times in two days): an accident is told once.
+ACCIDENT = re.compile(r'(?<!\w)(?:وال|بال|لل|ال|و|ب|ل)?(تدافع(?! عن)|انهيار|حريق|حرائق|فيضان|تحطم|غرق|تصادم|اصطدام|انزلاق|انقلاب حافلة)')
+# not accidents: tankers and mines at Hormuz, strikes, shells — each of those can be a new event
+WAR = re.compile(r'ناقل|سفين|لغم|ألغام|مقذوف|صاروخ|مسي[ّ]?رة|غارة|غارات|قصف|هجوم|الجيش|الحرس الثوري')
+PLAIN_WORDS = set('امطار غزيره مبني سكني شخص شخصا شخصين اشخاص اثنين ثلاثه اربعه خمسه سته سبعه ثمانيه تسعه عشره ايام علي الاقل جراء مقتل اصابه مدينه ولايه ارتفاع حصيله قتلي ضحايا وفاه بسبب خلال بعد قبل طوابق انباء'.split())
+DEATHS = re.compile(r'مقتل|قتلى|قتيل|وفاة|وفيات|مصرع|ضحايا|جثث|جثة')
+
+
+def same_accident(ar, st):
+    """The earlier headline when this is another report of an accident already published in the last 7 days: the same kind of
+    accident and two more rare words in common (the town, the event). A new toll is a repeat; the first deaths are not."""
+    plain = lambda t: re.sub(r'<[^>]+>', '', t.split('\n')[0])
+    head = plain(ar)
+    kinds = set(ACCIDENT.findall(head))
+    if not kinds or WAR.search(head):
+        return None
+    old = [plain(p['text']) for p in st.get('published', []) + st.get('channel_posts', []) if p.get('text') and p['t'] > time.time() - 7 * 86400]
+    seen = {}
+    for w in (w for t in old for w in _norm_words(t)):
+        seen[w] = seen.get(w, 0) + 1
+    generic = PLAIN_WORDS | {w for k in kinds for w in _norm_words(k)}
+    mine = {w for w in _norm_words(head) - generic if seen.get(w, 0) <= 12}
+    for t in old:
+        if kinds & set(ACCIDENT.findall(t)) and len(mine & _norm_words(t)) >= 2 and (DEATHS.search(t) or not DEATHS.search(head)):
+            return t
+    return None
+
+
 def same_story(ar, st, src='', words_only=False):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
     # that shares names/words with the new headline (so an old story is never pushed out of the list)
     mine = _norm_words(ar.split('\n')[0])
+    again = same_accident(ar, st)
+    if again:
+        log('repeat of accident:', again[:80])
+        return True
     heads = []
     for p in st.get('published', []) + st.get('channel_posts', []):   # channel_posts: what @Zeteobot (or anyone) already put on the channel
         if not p.get('text') or p['t'] < time.time() - 7 * 86400:   # owner 2026-12-27 «مكرر»: a story can come back a week later
