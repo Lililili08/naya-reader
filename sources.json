@@ -579,6 +579,36 @@
       "label": "خبر تورك",
       "url": "https://www.haberturk.com/rss",
       "every_s": 45
+    },
+    {
+      "short": "CNBC World",
+      "label": "سي إن بي سي",
+      "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+      "every_s": 60
+    },
+    {
+      "short": "CNBC Economy",
+      "label": "سي إن بي سي",
+      "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+      "every_s": 60
+    },
+    {
+      "short": "MarketWatch",
+      "label": "ماركت ووتش",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "every_s": 60
+    },
+    {
+      "short": "Investing AR",
+      "label": "إنفستنغ",
+      "url": "https://sa.investing.com/rss/news.rss",
+      "every_s": 60
+    },
+    {
+      "short": "OilPrice",
+      "label": "أويل برايس",
+      "url": "https://oilprice.com/rss/main",
+      "every_s": 60
     }
   ],
   "telegram_labels": {
@@ -659,7 +689,8 @@
     "2026-12-26 cost": "GDELT removed to save API credit: headline-only flood, no post in 8 days. Prompt caching and a cross-source duplicate filter added.",
     "2026-12-26 latam": "Owner wanted fast Latin America news: added Prensa Latina (Cuban state agency), CiberCuba (Cuban opposition), Folha (Brazil), Clarín (Argentina), France 24 Spanish, DW Spanish. Telesur and El Universal robots disallow; Infobae no feed; BBC Mundo/El País/MercoPress slow.",
     "2026-12-26 yemen": "Owner: Yemen both sides. Added Saba (Sanaa, sabanew.net RSS) plus Telegram Yemen Net, Al-Masirah, Southern Press. Saba (Aden, saba.ye) answers 403 to every feed URL; Al-Masirah site 403 — not bypassed.",
-    "2026-12-27 haberturk": "Owner asked for Habertürk. No official Telegram channel found; its site feed (robots allowed, very fresh) is used instead."
+    "2026-12-27 haberturk": "Owner asked for Habertürk. No official Telegram channel found; its site feed (robots allowed, very fresh) is used instead.",
+    "2026-12-28 economy": "Owner: no economy news at all — added CNBC World/Economy, MarketWatch, Investing.com Arabic, OilPrice (robots allowed). Asharq Business 403, Yahoo Finance 404, Argaam empty."
   },
   "telegram_corroborate": []
 }
