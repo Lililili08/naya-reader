@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:55:36.736554+00:00",
+ "updated": "2026-12-28T07:56:39.069902+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -10,6 +10,12 @@
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -25,9 +31,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -37,28 +43,22 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 4,
    "member": true
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3,
-   "member": true
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 3,
    "member": true
   },
   "tass_agency": {
@@ -145,9 +145,9 @@
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -157,15 +157,9 @@
    "items": 0,
    "member": true
   },
-  "N12_news_Israel": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -175,21 +169,27 @@
    "items": 6,
    "member": true
   },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 3,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
+   "items": 4,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -199,17 +199,17 @@
    "items": 6,
    "member": true
   },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
-   "member": true
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
   },
   "southernpress": {
    "ok": true,
