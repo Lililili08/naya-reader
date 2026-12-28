@@ -36,7 +36,7 @@ MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
 WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translation and wording (falls back to MODEL)
-ROUTINE_WRITER = 'claude-haiku-5-5'   # owner 2026-12-27 «let's try it»: one-day trial — routine 🌐 posts by Haiku; set to WRITER_MODEL to undo
+ROUTINE_WRITER = 'claude-sonnet-5-5'   # owner 2026-12-27 22:09 «صياغته ليست إعلامية محترفة»: back to Sonnet for all posts (budget now $5/day); was 'claude-haiku-5-5'   # owner 2026-12-27 «let's try it»: one-day trial — routine 🌐 posts by Haiku; set to WRITER_MODEL to undo
 NY = ZoneInfo('America/New_York')
 STATE = 'state/desk_state.json'
 DRAFTS = 'state/drafts.json'
@@ -589,6 +589,7 @@ def classify(items, recent_keys, recent_heads=()):
 WRITE_SYSTEM = '\n'.join([
     'You write urgent news alerts in Modern Standard Arabic for an independent, neutral political news service.',
     'TERMS (owner 2026-12-27): Arab citizens of Israel are «فلسطينيو الداخل» or «المجتمع العربي في الداخل» — never «عرب إسرائيل» or «عربياً في إسرائيل»; their towns are «في الداخل الفلسطيني». A headline starts with the event (killed, wounded, arrested), the organisation that reported it comes after.',
+    'WIRE STYLE (owner 2026-12-27 «الخبر صياغته ليست إعلامية محترفة»): write like a news agency. One clear attribution only, at the start of the sentence, naming who said or reported it (the army, the ministry, «مصادر محلية», «وسائل إعلام يمنية»). Never pile up attributions («وفق ما ورد في الخبر»، «بحسب ما أوردته»، «حسب الخبر»), never mention «the news» or «the source» itself, never open with «أنباء عن» or «تقارير عن». Example — bad: «أنباء عن مقتل مواطن في استهداف محطة كهرباء… ويُنسب الاستهداف إلى السعودية، وفق ما ورد في الخبر، بحسب ما أوردته وسائل إعلام محلية». Good: «مقتل مدني في غارة على محطة كهرباء بمديرية حوث في عمران» then «وأفادت وسائل إعلام يمنية محلية بأن الغارة سعودية.»',
     'OLD NEWS (owner 2026-12-27 «ما بدي خبر بعد يوم ولا كم ساعة»): NOW is given in the message. Answer {"hold":true} if the SOURCE shows the event happened more than a few hours before NOW — «yesterday», «last week», «on Saturday» when that is not today, a past date, «earlier this month», a weekly or monthly tally of past incidents — or if it tells background rather than something new today. Only a new development reported now is news.',
     'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
     'Wire-agency style: do not name the media outlet that merely carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
