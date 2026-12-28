@@ -1,7 +1,7 @@
 """One-off: owner 2026-12-27 — whose news does Shajab (شعجب نيوز) relay? (public preview pages only)"""
 import re, json, html, time, requests, collections
 out = {}
-for n in ['OSINTdefender', 'sentdefender', 'osintdefender_tg', 'TheIntelFrog', 'IntelFrog', 'theintelfrog_tg', 'SimplynewR', 'OSINTWatcher', 'IntelSky', 'intelslava', 'Faytuks', 'FaytuksNetwork', 'AuroraIntel', 'Global_Mil_Info', 'clashreport', 'War_Monitors']:
+for n in ['liveuamap', 'Liveuamap', 'liveuamap_en', 'ReutersWorldChannel', 'reuters', 'AFPnews', 'AFP_Arabic', 'afparabic', 'APNews', 'apnews', 'Faytuks', 'FaytuksNews', 'AuroraIntel', 'BNONews', 'bnonews', 'IntelCrab']:
     fw, ments, pages, last = collections.Counter(), collections.Counter(), 0, None
     before = None
     for _ in range(1):
@@ -18,3 +18,4 @@ for n in ['OSINTdefender', 'sentdefender', 'osintdefender_tg', 'TheIntelFrog', '
     out[n] = {'title': html.unescape(t.group(1)) if t else None, 'pages': pages, 'last': last, 'forwarded': fw.most_common(25), 'mentions': ments.most_common(30)}
 json.dump(out, open('tgcheck.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # 1798437057
+# 1798440319
