@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:10:27.938209+00:00",
+ "updated": "2026-12-28T07:11:29.415755+00:00",
  "channels": {
   "lebanondebate": {
    "ok": true,
@@ -7,10 +7,10 @@
    "items": 6,
    "member": true
   },
-  "ynetalerts": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "idfarabic": {
@@ -19,10 +19,16 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
+  "ynetalerts": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "i24news_AR": {
@@ -37,16 +43,10 @@
    "items": 6,
    "member": true
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
-   "items": 6,
+   "items": 5,
    "member": true
   },
   "KyivIndependent_official": {
@@ -61,6 +61,12 @@
    "items": 3,
    "member": true
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 2,
+   "member": true
+  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
@@ -71,12 +77,6 @@
    "ok": true,
    "title": "РИА Новости",
    "items": 6,
-   "member": true
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 2,
    "member": true
   },
   "UkraineNow": {
@@ -91,27 +91,15 @@
    "items": 5,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
-  "WhiteHouse": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "The White House",
-   "items": 5,
-   "member": true
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": true
   },
@@ -121,16 +109,28 @@
    "items": 0,
    "member": true
   },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
+   "member": true
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
-  "almanarnews": {
+  "financialjuice": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "FinancialJuice",
+   "items": 0,
    "member": true
   },
   "iraqipmo": {
@@ -145,16 +145,10 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
+  "almanarnews": {
    "ok": true,
-   "title": "OSINT",
-   "items": 5,
-   "member": true
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -163,9 +157,9 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
+  "France24_en": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -175,16 +169,16 @@
    "items": 0,
    "member": true
   },
-  "France24_en": {
+  "osint613": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
-  "ALYEMENnet": {
+  "BBCPersian": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
+   "title": "BBCPersian",
+   "items": 2,
    "member": true
   },
   "alakhbar_news": {
@@ -193,10 +187,16 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
+  "OSINTLive": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 2,
+   "title": "OSINT",
+   "items": 5,
+   "member": true
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
    "member": true
   },
   "almasirahnews": {
@@ -211,16 +211,16 @@
    "items": 6,
    "member": false
   },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
-   "items": 6,
-   "member": true
-  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 3,
+   "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
    "member": true
   }
  }
