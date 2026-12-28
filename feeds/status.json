@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:08:03.332840+00:00",
+ "updated": "2026-12-28T12:09:07.022778+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -7,10 +7,22 @@
    "items": 0,
    "member": true
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -25,18 +37,6 @@
    "items": 5,
    "member": true
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
@@ -47,12 +47,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
@@ -67,10 +61,10 @@
    "items": 4,
    "member": true
   },
-  "WhiteHouse": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The White House",
-   "items": 1,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -79,9 +73,9 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -97,16 +91,22 @@
    "items": 6,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "The White House",
+   "items": 1,
    "member": true
   },
   "elysee": {
@@ -127,9 +127,9 @@
    "items": 0,
    "member": true
   },
-  "financialjuice": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -139,9 +139,9 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
+  "financialjuice": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
@@ -163,12 +163,6 @@
    "items": 0,
    "member": true
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 4,
-   "member": true
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
@@ -181,22 +175,16 @@
    "items": 6,
    "member": true
   },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 4,
+   "member": true
+  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 5,
-   "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
    "member": true
   },
   "osint613": {
@@ -204,6 +192,18 @@
    "title": "Open Source Intel",
    "items": 6,
    "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "ALYEMENnet": {
    "ok": true,
