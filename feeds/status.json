@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-28T21:29:20.852530+00:00",
+ "updated": "2026-12-28T21:29:51.590774+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -31,10 +13,10 @@
    "items": 0,
    "member": true
   },
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "i24news_AR": {
@@ -49,10 +31,22 @@
    "items": 0,
    "member": true
   },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5,
+   "member": true
+  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 0,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
@@ -61,9 +55,27 @@
    "items": 6,
    "member": true
   },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 3,
+   "member": true
+  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6,
+   "member": true
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 6,
+   "member": true
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -73,9 +85,9 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "rian_ru": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "РИА Новости",
    "items": 6,
    "member": true
   },
@@ -88,18 +100,6 @@
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": true
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
    "items": 6,
    "member": true
   },
@@ -121,12 +121,6 @@
    "items": 2,
    "member": true
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": true
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
@@ -139,21 +133,21 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "petranews": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -163,9 +157,9 @@
    "items": 0,
    "member": true
   },
-  "alakhbar_news": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -181,6 +175,12 @@
    "items": 6,
    "member": true
   },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
+  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
@@ -193,15 +193,21 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -216,12 +222,6 @@
    "title": "Liveuamap",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   }
  }
 }

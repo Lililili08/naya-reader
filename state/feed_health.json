@@ -3,9 +3,7 @@
   "url": "https://nypost.com/news/feed/",
   "checked": "12-28 16:29",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 17,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -45,7 +43,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-28 16:29",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 253,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -69,7 +69,7 @@
  },
  "UK FCDO": {
   "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -111,21 +111,21 @@
  },
  "German Government": {
   "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 583,
+  "newest_age_min": 584,
   "status": "ok",
   "fails_in_row": 0
  },
  "EU Commission": {
   "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 378,
+  "newest_age_min": 379,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -225,17 +225,17 @@
  },
  "CNBC Economy": {
   "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1057,
+  "newest_age_min": 1058,
   "status": "ok",
   "fails_in_row": 0
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -263,17 +263,17 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 13,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
  "DW Espanol": {
   "url": "https://rss.dw.com/xml/rss-sp-all",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 43,
+  "newest_age_min": 44,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -287,11 +287,9 @@
  },
  "Bloomberg Markets": {
   "url": "https://feeds.bloomberg.com/markets/news.rss",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 49,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -345,7 +343,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 17,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -393,17 +391,17 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 989,
+  "newest_age_min": 990,
   "status": "ok",
   "fails_in_row": 0
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 710,
+  "newest_age_min": 711,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -431,7 +429,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 8,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -441,7 +439,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -449,7 +447,9 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "12-28 16:29",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 645,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -459,7 +459,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -487,7 +487,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 25,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -531,9 +531,11 @@
  },
  "In-Cyprus": {
   "url": "https://in-cyprus.philenews.com/feed/",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 240,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -565,11 +567,11 @@
  },
  "CNN Breaking": {
   "url": "https://rss.app/feeds/qcg4jAdTOhZn6AGG.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 364,
+  "newest_age_min": 365,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -585,21 +587,21 @@
  },
  "OSINTdefender": {
   "url": "https://rss.app/feeds/RDQc72b84X8yhFfZ.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 14,
+  "newest_age_min": 15,
   "status": "ok",
   "fails_in_row": 0
  },
  "OSINTtechnical": {
   "url": "https://rss.app/feeds/L0oqK6JZOmCH3wYJ.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -621,11 +623,11 @@
  },
  "Flightradar24 Bluesky": {
   "url": "https://bsky.app/profile/flightradar24.com/rss",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 28,
-  "newest_age_min": 407,
+  "newest_age_min": 408,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -678,7 +680,7 @@
   "access": "summary",
   "http": 200,
   "items": 11,
-  "newest_age_min": 160,
+  "newest_age_min": 161,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -692,7 +694,7 @@
  },
  "Investing AR": {
   "url": "https://sa.investing.com/rss/news.rss",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -700,11 +702,9 @@
  },
  "MarketWatch": {
   "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 30,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -722,17 +722,17 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
  "Politico Congress": {
   "url": "https://rss.politico.com/congress.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 54,
+  "newest_age_min": 55,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -772,11 +772,11 @@
  },
  "Defense Arabia": {
   "url": "https://rss.app/feeds/WBS3uHM3R0MwT5Ie.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 131,
+  "newest_age_min": 132,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -786,7 +786,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -796,7 +796,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 54,
+  "newest_age_min": 55,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -806,23 +806,21 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 62,
+  "newest_age_min": 63,
   "status": "ok",
   "fails_in_row": 0
  },
  "Bloomberg Politics": {
   "url": "https://feeds.bloomberg.com/politics/news.rss",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 35,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "Politis": {
   "url": "https://politis.com.cy/feed/",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -830,11 +828,11 @@
  },
  "OilPrice": {
   "url": "https://oilprice.com/rss/main",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 89,
+  "newest_age_min": 90,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -854,17 +852,17 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 11,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
  "Investing X": {
   "url": "https://rss.app/feeds/t38eSmfDw3sfnxpj.xml",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 25,
+  "newest_age_min": 26,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -872,15 +870,13 @@
   "url": "https://thehill.com/news/feed/",
   "checked": "12-28 16:29",
   "access": "summary",
-  "http": 200,
-  "items": 15,
-  "newest_age_min": 45,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "Flightradar24": {
   "url": "https://www.flightradar24.com/blog/feed/",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -892,7 +888,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 214,
+  "newest_age_min": 215,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -924,7 +920,7 @@
  },
  "AeroTime": {
   "url": "https://www.aerotime.aero/feed",
-  "checked": "12-28 16:28",
+  "checked": "12-28 16:29",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -942,9 +938,7 @@
   "url": "https://sana.sy/?feed=rss2",
   "checked": "12-28 16:29",
   "access": "summary",
-  "http": 200,
-  "items": 50,
-  "newest_age_min": 1,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
