@@ -25,7 +25,7 @@ from telethon.tl.types import InputNotifyPeer, InputPeerNotifySettings
 from telethon.sessions import StringSession
 
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
-LOOP_S = 10             # Telegram throttles faster reading (6 s caused 20 s forced waits)
+LOOP_S = 5              # new website items are picked up this often (Telegram's own full round has its own pace: FULL_EVERY_S)
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
@@ -200,7 +200,9 @@ async def read_telegram(client, names):
     return items
 
 
-LAST_FULL = [0.0]    # when all channels were last read in full (at least every 30 s, so nothing is missed)
+LAST_FULL = [0.0]    # when the last full round of all channels began
+FULL_EVERY_S = 30    # owner 2026-12-28 «سرع بالأخبار»: new posts are pushed by Telegram; the full round is only a safety net, in the background
+BATCH_WAIT_S = 15    # how long a small handful of routine items waits for company, so they share one AI call
 PUSH = []            # owner 2026-12-27: news pushed by Telegram the moment a joined channel posts it
 WAKE = None          # asyncio.Event set by the push handler, so the loop reacts at once
 
@@ -269,10 +271,10 @@ FEED_NEXT = {}          # source short name -> earliest next fetch time
 STALE_H = 24            # a feed whose newest item is older than this is "stale"
 
 
-def read_rss(sources):
+def read_rss(sources, emit=None):
     """All due feeds at the same time. Tracks health: ok / stale / broken / blocked; backs off failing feeds.
     Never retries around a refusal (403/401/429 = access refused or rate limit -> long back-off)."""
-    from concurrent.futures import ThreadPoolExecutor
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     now = time.time()
     due = [s for s in sources if FEED_NEXT.get(s['short'], 0) <= now]
 
@@ -328,7 +330,9 @@ def read_rss(sources):
 
     items = []
     with ThreadPoolExecutor(max_workers=len(due) or 1) as ex:
-        for src, (out, rec) in zip(due, ex.map(one, due)):
+        jobs = {ex.submit(one, s): s for s in due}
+        for job in as_completed(jobs):   # owner 2026-12-28 «سرع بالأخبار»: a slow site no longer holds up the others
+            src, (out, rec) = jobs[job], job.result()
             prev = FEED_HEALTH.get(src['short'], {})
             rec['fails_in_row'] = 0 if rec.get('status') == 'ok' else prev.get('fails_in_row', 0) + 1
             FEED_HEALTH[src['short']] = rec
@@ -344,6 +348,8 @@ def read_rss(sources):
                 FEED_NEXT[src['short']] = now + min(3600, max(base, 300) * (2 ** min(rec['fails_in_row'], 4)))
             if rec['status'] in ('ok', 'stale'):
                 items += out
+                if emit and out:
+                    emit(out)
     if due:
         save_json('state/feed_health.json', FEED_HEALTH)
     return items
@@ -1734,11 +1740,11 @@ async def process(raw_items, st, labels, md, client):
     # owner 2026-12-27 «full flow, cut cost elsewhere»: a small handful of new items waits up to 15 s so they are sorted
     # together in one call instead of one call each; priority sources are never held back
     if fresh and len(fresh) < 4 and not any(x['src'] in PRIORITY_SOURCES for x in fresh) \
-            and max(time.time() - x['detected'] for x in fresh) < 15:   # 15 s at most (owner: speed)
+            and max(time.time() - x['detected'] for x in fresh) < BATCH_WAIT_S:
         return 0
-    log(f'collected {len(raw_items)} | fresh & unseen {len(fresh)}')
     if not fresh:
         return 0
+    log(f'collected {len(raw_items)} | fresh & unseen {len(fresh)}')
     recent = [p for p in st['published'] if p['t'] > time.time() - RECENT_H * 3600]
     keys = [p['key'] for p in recent if p.get('key')]
     titles = [set(p['tok']) for p in recent]
@@ -1877,11 +1883,12 @@ async def process(raw_items, st, labels, md, client):
             return (ar, note) if ok else (None, note)
         except Exception as e:
             return None, 'error ' + type(e).__name__
-    results = await asyncio.gather(*[asyncio.to_thread(compose, x, c) for x, c, tt in chosen])
+    jobs = [asyncio.create_task(asyncio.to_thread(compose, x, c)) for x, c, tt in chosen]
 
-    # 3) send in order of importance
+    # 3) send in order of importance, each as soon as it is ready (an urgent post does not wait for the routine ones)
     sent = 0
-    for (x, c, tt), (ar, note) in zip(chosen, results):
+    for (x, c, tt), job in zip(chosen, jobs):
+        ar, note = await job
         if not ar:
             log('hold', x['src'], str(note)[:120])
             if c['key'] in keys: keys.remove(c['key'])
@@ -1940,13 +1947,13 @@ def web_process(rss, q):
     while True:
         try:
             if mode() != 'OFF' and in_window():
-                q.put(read_rss(rss))
+                read_rss(rss, emit=q.put)
         except Exception as e:
             print('website read failed', type(e).__name__, flush=True)
         time.sleep(3)
 
 
-WEB_HOLD = {}   # website items handed over but not sorted yet
+WEB_HOLD = {}   # website items and pushed Telegram posts handed over but not sorted yet
 
 
 def keep_web(web, st):
@@ -1959,6 +1966,33 @@ def keep_web(web, st):
     for k in [k for k, i in WEB_HOLD.items() if k in st['seen'] or i.get('sorted') or i['date'] < limit]:
         del WEB_HOLD[k]
     return list(WEB_HOLD.values())
+
+
+def waiting():
+    """A small batch is waiting to be sorted: the next round starts sooner."""
+    return any(time.time() - i['detected'] < BATCH_WAIT_S + 5 for i in WEB_HOLD.values() if i.get('detected') and not i.get('sorted'))
+
+
+async def full_round(client, names, st):
+    """Our own channel first (for the repeat check), then all source channels. Runs beside the desk: Telegram often makes this
+    take 20 s, and nothing waits for it any more."""
+    items = []
+    if time.time() - LAST_CHAN[0] > 90:   # owner 2026-12-27: NAYA and @Zeteobot complete each other — no story twice on the channel
+        LAST_CHAN[0] = time.time()
+        try:
+            await asyncio.wait_for(read_channel(client, st), 30)
+        except Exception as e:
+            log('channel read failed', type(e).__name__)
+    try:
+        items = await asyncio.wait_for(read_telegram(client, names), 90)   # owner 2026-12-23: a hung Telegram read froze the desk for 10 min
+    except Exception as e:
+        log('telegram read failed, carrying on:', type(e).__name__)
+    if WAKE:
+        WAKE.set()
+    return items
+
+
+LAST_CHAN = [0.0]
 
 
 async def main():
@@ -1993,30 +2027,22 @@ async def main():
     joiner = asyncio.create_task(ensure_joined(client, names, st))
     # owner 2026-12-27: no listener on @Zeteobot — its own program reads its buttons
 
-    last_chan = 0.0
+    reader = None      # the full round of all channels, running in the background
     while time.time() - start < RUN_MIN * 60:
         t0 = time.time()
         md = mode()
-        if time.time() - last_chan > 90:   # owner 2026-12-27: NAYA and @Zeteobot complete each other — no story twice on the channel
-            last_chan = time.time()
-            try:
-                await asyncio.wait_for(read_channel(client, st), 30)
-            except Exception as e:
-                log('channel read failed', type(e).__name__)
         pushed = []
-        if WAKE.is_set():      # Telegram pushed new posts: handle them now, without the slow round of all channels
+        if WAKE.is_set():      # Telegram pushed new posts, or the background round has finished
             WAKE.clear()
             pushed, PUSH[:] = PUSH[:], []
-        if pushed and time.time() - LAST_FULL[0] < 30:
-            items = pushed
-            log('pushed', len(pushed), 'from', ','.join(sorted({p['src'] for p in pushed}))[:80])
-        else:
-            try:
-                items = await asyncio.wait_for(read_telegram(client, names), 90) + pushed   # owner 2026-12-23: a hung Telegram read froze the desk for 10 min
-                LAST_FULL[0] = time.time()
-            except Exception as e:
-                log('telegram read failed, carrying on:', type(e).__name__)
-                items = []
+            if pushed:
+                log('pushed', len(pushed), 'from', ','.join(sorted({p['src'] for p in pushed}))[:80])
+        items = []
+        if reader and reader.done():
+            items, reader = reader.result(), None
+        if not reader and time.time() - LAST_FULL[0] >= FULL_EVERY_S:
+            LAST_FULL[0] = time.time()
+            reader = asyncio.create_task(full_round(client, names, st))
         t1 = time.time(); t2 = t1
         n = 0
         if md != 'OFF' and in_window():
@@ -2026,8 +2052,10 @@ async def main():
                     web += webq.get_nowait()
                 except queue.Empty:
                     break
-            web = keep_web(web, st)
-            items = [i for i in items if i['src'] not in src.get('telegram_skip', [])] + web
+            skip = src.get('telegram_skip', [])
+            held = keep_web(web + [i for i in pushed if i['src'] not in skip], st)
+            links = {i['link'] for i in held if i['link']}
+            items = [i for i in items if i['src'] not in skip and i['link'] not in links] + held
             t2 = time.time()
             try:
                 n = await process(items, st, labels, md, client)
@@ -2042,7 +2070,8 @@ async def main():
             await asyncio.to_thread(morning_post, st)
         except Exception as e:
             log('morning post failed:', type(e).__name__)
-        if n or time.time() - LAST_PUSH[0] > 60:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
+        saved = n or time.time() - LAST_PUSH[0] > 60
+        if saved:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
             try:
                 git_save(f'desk: {md} {n} new')
             except Exception as e:
@@ -2050,9 +2079,10 @@ async def main():
             LAST_PUSH[0] = time.time()
         if USAGE['calls'] and USAGE['calls'] % 50 == 0:
             log('api use', USAGE)
-        log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
+        if saved or time.time() - t0 >= 2:   # quiet rounds: one line a minute is enough
+            log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
         try:   # wait for the next round, or less if Telegram pushes something
-            await asyncio.wait_for(WAKE.wait(), max(1, LOOP_S - (time.time() - t0)))
+            await asyncio.wait_for(WAKE.wait(), max(1, (3 if waiting() else LOOP_S) - (time.time() - t0)))
         except asyncio.TimeoutError:
             pass
     try:
@@ -2062,6 +2092,8 @@ async def main():
         log('final flush failed', type(e).__name__)
     if X_TASKS:
         await asyncio.wait(set(X_TASKS), timeout=60)   # drafts for X still on their way
+    if reader:
+        reader.cancel()
     listener.cancel(); x_task.cancel()
     poller.terminate()
     save_json(STATE, st)
