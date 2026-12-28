@@ -1068,6 +1068,27 @@ def borrow_media(x, text):
     return None
 
 
+def photo_fits(data, text):
+    """Owner 2026-12-28 («الصورة ما خصها بالخبر»: a Syrian minister's story went out with an Iranian official's photo):
+    Haiku looks at a small copy of the photo and says whether it fits the story. Any doubt or error keeps the photo."""
+    try:
+        import io, base64
+        from PIL import Image
+        im = Image.open(io.BytesIO(data)).convert('RGB')
+        im.thumbnail((512, 512))
+        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=80)
+        img = base64.b64encode(buf.getvalue()).decode()
+        ans = claude('You check whether a news photo fits its story. Answer NO only when the photo clearly belongs to something else: '
+                     'it shows a different identifiable person than the one the story is about (e.g. an official with another '
+                     "country's flag or insignia), a different country, or an unrelated scene. A generic or file photo of the right "
+                     'person, place or subject is YES. When unsure, YES. Answer one word: YES or NO.',
+                     [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': img}},
+                      {'type': 'text', 'text': 'STORY: ' + re.sub(r'<[^>]+>', '', text)[:500]}], 5, tag='check')
+        return not (ans or '').strip().upper().startswith('NO')
+    except Exception:
+        return True
+
+
 async def send_with_media(client, x, text):
     """Owner 2026-12-12: attach the original photo/video (as published, untouched) when the post has one."""
     m = x.get('msg')
@@ -1094,6 +1115,9 @@ async def send_with_media(client, x, text):
                 data = await client.download_media(m, file=bytes)
                 if kind == 'photo' and stock_photo(data):
                     log('photo is a repeated stock/logo image — header instead')
+                    return send_card(text, x)
+                if kind == 'photo' and not photo_fits(data, text):
+                    log('photo does not match the story — header instead', x.get('src'))
                     return send_card(text, x)
                 tok, chat = bot_token(), post_chat()
                 method, field, fname = ('sendVideo', 'video', 'video.mp4') if kind == 'video' else ('sendPhoto', 'photo', 'photo.jpg')
