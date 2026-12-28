@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:16:06.032158+00:00",
+ "updated": "2026-12-28T10:17:30.724763+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -19,16 +19,16 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 4,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "ynetalerts": {
@@ -79,12 +79,6 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -95,6 +89,12 @@
    "ok": true,
    "title": "Минобороны России",
    "items": 5,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": true
   },
   "IsraelMFA": {
@@ -109,16 +109,28 @@
    "items": 1,
    "member": true
   },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": true
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
-  "petranews": {
+  "financialjuice": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "wamnews_ar": {
@@ -127,9 +139,9 @@
    "items": 2,
    "member": true
   },
-  "financialjuice": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -139,9 +151,9 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -151,27 +163,9 @@
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
-   "member": true
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -184,12 +178,18 @@
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
-   "items": 5,
+   "items": 4,
    "member": true
   },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
+   "items": 6,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
