@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-28T06:49:12.998001+00:00",
+ "updated": "2026-12-28T06:50:45.783337+00:00",
  "channels": {
-  "ynetalerts": {
+  "idfarabic": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "lebanondebate": {
@@ -19,9 +13,9 @@
    "items": 6,
    "member": true
   },
-  "idfarabic": {
+  "i24news_AR": {
    "ok": true,
-   "title": "IDFArabic",
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -31,27 +25,33 @@
    "items": 4,
    "member": true
   },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
    "member": true
   },
-  "KyivIndependent_official": {
+  "SafaPs": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 6,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
@@ -79,12 +79,6 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -97,10 +91,22 @@
    "items": 6,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "elysee": {
@@ -115,22 +121,10 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
+  "petranews": {
    "ok": true,
-   "title": "The White House",
-   "items": 5,
-   "member": true
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
-   "member": true
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
    "member": true
   },
   "iraqipmo": {
@@ -139,9 +133,9 @@
    "items": 0,
    "member": true
   },
-  "petranews": {
+  "financialjuice": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "FinancialJuice",
    "items": 0,
    "member": true
   },
@@ -151,16 +145,22 @@
    "items": 6,
    "member": true
   },
-  "inainaiq": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
+   "member": true
+  },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
    "member": true
   },
   "France24_en": {
@@ -181,12 +181,6 @@
    "items": 2,
    "member": true
   },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
-   "items": 6,
-   "member": false
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
@@ -205,23 +199,29 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 3,
    "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
+   "member": false
   }
  }
 }
