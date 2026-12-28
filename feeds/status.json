@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-28T15:34:17.267744+00:00",
+ "updated": "2026-12-28T15:35:39.636586+00:00",
  "channels": {
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 3,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -13,39 +49,9 @@
    "items": 2,
    "member": true
   },
-  "AlMamlakaTV": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 3,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
@@ -55,9 +61,9 @@
    "items": 2,
    "member": true
   },
-  "KyivIndependent_official": {
+  "tass_agency": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -70,12 +76,6 @@
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
-   "items": 6,
-   "member": true
-  },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -103,12 +103,6 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -127,6 +121,18 @@
    "items": 6,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": true
+  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
@@ -139,16 +145,28 @@
    "items": 6,
    "member": true
   },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": true
   },
-  "petranews": {
+  "France24_en": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": true
   },
   "inainaiq": {
@@ -157,15 +175,9 @@
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "ALYEMENnet": {
    "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
@@ -181,6 +193,12 @@
    "items": 1,
    "member": true
   },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 3,
+   "member": true
+  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -193,29 +211,11 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
-   "member": true
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
-  },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 3,
-   "member": true
   },
   "liveuamap": {
    "ok": true,
