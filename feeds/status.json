@@ -1,21 +1,9 @@
 {
- "updated": "2026-12-28T14:19:38.792597+00:00",
+ "updated": "2026-12-28T14:21:11.915838+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
    "items": 0,
    "member": true
   },
@@ -37,10 +25,22 @@
    "items": 0,
    "member": true
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
@@ -52,6 +52,12 @@
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 2,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 2,
    "member": true
   },
@@ -67,22 +73,16 @@
    "items": 6,
    "member": true
   },
-  "V_Zelenskiy_official": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 2,
+   "title": "Ukraine NOW",
+   "items": 4,
    "member": true
   },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
    "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4,
    "member": true
   },
   "mod_russia": {
@@ -103,12 +103,6 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -121,9 +115,9 @@
    "items": 2,
    "member": true
   },
-  "petranews": {
+  "elysee": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
@@ -139,6 +133,12 @@
    "items": 6,
    "member": true
   },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": true
+  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
@@ -151,16 +151,22 @@
    "items": 6,
    "member": true
   },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": true
+  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
-  "inainaiq": {
+  "France24_en": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": true
   },
   "alakhbar_news": {
@@ -181,21 +187,9 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
@@ -205,22 +199,28 @@
    "items": 6,
    "member": true
   },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
   },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
-   "items": 6,
-   "member": true
-  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 3,
+   "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
    "member": true
   }
  }
