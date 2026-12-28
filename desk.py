@@ -1358,8 +1358,9 @@ async def _button_listener(st, stop_at, which='naya'):
 
 # ---------- drafts for X ----------
 # Owner 2026-12-28 («لا ل X», «عندي @TeleXBridge_bot»): news for X reaches the owner on a separate bot, as a short version
-# without the header card, with its own Approve / Edit / Reject. This code never writes to the Telegram channel and does not
-# post to X: IFTTT is not set up yet, so an approval is only recorded and says so.
+# without the header card, with its own Approve / Edit / Reject. This code never writes to the Telegram channel.
+# Only the owner's Approve tap posts to X, through her IFTTT applet (event naya_x: Value1 -> post on X, text only for now).
+# Without the IFTTT_KEY secret an approval is only recorded, and says so.
 X_LIMIT = 280
 X_KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'xok'}, {'text': '✏️ Edit', 'callback_data': 'xed'}, {'text': '❌ Reject', 'callback_data': 'xno'}]]})
 X_BOT = {'ok': True, 'buttons': True}   # set by the listener: token refused / buttons unusable
@@ -1447,6 +1448,26 @@ def queue_x(x, text, st):
     task.add_done_callback(X_TASKS.discard)
 
 
+IFTTT_EVENT = 'naya_x'
+
+
+def ifttt_key():
+    return os.environ.get('IFTTT_KEY', '').strip().rstrip('/').split('/')[-1]   # the bare key, or the whole maker.ifttt.com/use/... address
+
+
+def post_to_x(text):
+    """Hands one approved text to IFTTT. 'sent', 'refused' (nothing was posted) or 'uncertain' (never retried, to avoid a double post)."""
+    try:
+        r = requests.post(f'https://maker.ifttt.com/trigger/{IFTTT_EVENT}/with/key/{ifttt_key()}', json={'value1': text}, timeout=30)
+    except requests.exceptions.ConnectTimeout:
+        return 'refused'
+    except Exception as e:
+        log('ifttt', type(e).__name__)   # the type only: the address holds the key
+        return 'uncertain'
+    log('ifttt answered', r.status_code)
+    return 'sent' if r.status_code == 200 else 'uncertain' if r.status_code >= 500 else 'refused'
+
+
 def x_status(st, mid, status, text=None):
     rec = st['x'].get(str(mid))
     if rec:
@@ -1456,7 +1477,7 @@ def x_status(st, mid, status, text=None):
 
 
 def handle_x_click(q, st):
-    """A tap under a draft for X. Only the owner's own taps count. Nothing here posts anywhere."""
+    """A tap under a draft for X. Only the owner's own taps count, and only Approve posts."""
     api = lambda m, **d: bot_api(m, _tok=x_token(), **d)
     owner = os.environ['TELEGRAM_CHAT_ID'].strip()
     m = q.get('message') or {}
@@ -1465,7 +1486,27 @@ def handle_x_click(q, st):
         api('answerCallbackQuery', callback_query_id=q['id']); return
     log('x button tap', str(what)[:10], mid)
     label = lambda t: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': 'xdone'}]]})
-    if what == 'xok':
+    if what == 'xok' and ifttt_key():
+        text = (m.get('text') or m.get('caption') or '').strip()
+        say = lambda t: api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true', text=t)
+        if (st['x'].get(str(mid)) or {}).get('status') in ('sending', 'sent', 'uncertain'):
+            say('Already sent to X.'); return
+        if not text or x_len(text) > X_LIMIT:
+            say('Not posted: the text is empty or too long for X.'); return
+        if FOOTAGE.search(text.split('\n')[0]):   # posts are text only for now, and a footage post needs its video
+            say('Not posted: this post announces footage and video is not supported on X yet. Edit the headline first.'); return
+        x_status(st, mid, 'sending')
+        res = post_to_x(text)
+        x_status(st, mid, 'waiting' if res == 'refused' else res)
+        if res == 'refused':   # the buttons stay, so she can try again
+            say('Not posted: IFTTT refused it. Check the IFTTT_KEY secret.'); return
+        api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
+            reply_markup=label('✅ Sent to X' if res == 'sent' else '⚠️ Check X: delivery not confirmed'))
+        if res == 'sent':
+            api('answerCallbackQuery', callback_query_id=q['id'], text='Sent to X ✅')
+        else:
+            say('IFTTT did not confirm. Check your X account before posting it again.')
+    elif what == 'xok':
         x_status(st, mid, 'approved')
         api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=label('✅ Approved (not posted: X not connected)'))
         api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true',
