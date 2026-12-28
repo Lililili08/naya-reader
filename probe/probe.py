@@ -24,7 +24,7 @@ for line in open('probe/urls.txt', encoding='utf-8'):
         if f.entries:
             t = f.entries[0].get('published_parsed') or f.entries[0].get('updated_parsed')
             newest = dt.datetime(*t[:6]).isoformat() if t else ''
-        sample = ' || '.join(e.get('title', '')[:90] for e in f.entries[:3]) or re.sub(r'\s+', ' ', r.text[:3000])
+        sample = (f.feed.get('title','') + ' ## ') + ' || '.join(e.get('title', '')[:90] for e in f.entries[:3]) or re.sub(r'\s+', ' ', r.text[:3000])
         ages = []
         now = dt.datetime.utcnow()
         for e in f.entries:
