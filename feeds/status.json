@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:55:00.729392+00:00",
+ "updated": "2026-12-28T21:56:01.777225+00:00",
  "channels": {
   "ynetalerts": {
    "ok": true,
@@ -7,10 +7,10 @@
    "items": 6,
    "member": true
   },
-  "lebanondebate": {
+  "idfarabic": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "SafaPs": {
@@ -19,21 +19,21 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
-  "idfarabic": {
+  "idfofficial": {
    "ok": true,
-   "title": "IDFArabic",
+   "title": "Israel Defense Forces",
+   "items": 3,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0,
    "member": true
   },
@@ -43,16 +43,16 @@
    "items": 5,
    "member": true
   },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 0,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,15 +79,15 @@
    "items": 6,
    "member": true
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
    "items": 6,
    "member": true
   },
@@ -103,12 +103,6 @@
    "items": 0,
    "member": true
   },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -119,6 +113,12 @@
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
+   "member": true
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2,
    "member": true
   },
   "petranews": {
@@ -151,27 +151,27 @@
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
-   "member": true
-  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": true
   },
-  "France24_en": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -184,18 +184,6 @@
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 5,
-   "member": true
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
@@ -215,6 +203,18 @@
    "ok": true,
    "title": "قناة المسيرة الفضائية",
    "items": 6,
+   "member": true
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 5,
    "member": true
   },
   "liveuamap": {
