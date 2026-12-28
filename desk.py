@@ -8,7 +8,7 @@ Every LOOP_S seconds, for up to RUN_MIN minutes per job:
 Also rewrites feeds/<channel>.xml so GWN's Apps Script keeps working.
 
 Mode: desk_mode.txt = ON | TEST | OFF. Posting window: 11:00-24:00 New York time.
-Each post also goes to the owner as a short draft for X, through a separate bot (X_BOT_TOKEN, @TeleXBridge_bot).
+Each breaking (🔴) post also goes to the owner as a short draft for X, through a separate bot (X_BOT_TOKEN, @TeleXBridge_bot).
 Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, X_BOT_TOKEN.
 No secret is ever printed.
 """
@@ -1362,6 +1362,7 @@ async def _button_listener(st, stop_at, which='naya'):
 # Only the owner's Approve tap posts to X, through her IFTTT applet (event naya_x: Value1 -> post on X, text only for now).
 # Without the IFTTT_KEY secret an approval is only recorded, and says so.
 X_LIMIT = 280
+X_MIN_IMPORTANCE = 4   # owner 2026-12-28 «لأهم المستجدات فقط»: only breaking (🔴) posts become drafts for X; Telegram is unchanged
 X_KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'xok'}, {'text': '✏️ Edit', 'callback_data': 'xed'}, {'text': '❌ Reject', 'callback_data': 'xno'}]]})
 X_BOT = {'ok': True, 'buttons': True}   # set by the listener: token refused / buttons unusable
 X_TASKS = set()
@@ -1911,7 +1912,9 @@ async def process(raw_items, st, labels, md, client):
             if mid == 'no_video':
                 continue
             rec['message_id'] = mid
-            queue_x(x, text, st)
+            if c['importance'] >= X_MIN_IMPORTANCE:
+                queue_x(x, text, st)
+            x.pop('sent_media', None)
             if sp and isinstance(mid, int):
                 st['live'][sp] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'html': text, 'lines': 0}
         else:
