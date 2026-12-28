@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:22:46.999570+00:00",
+ "updated": "2026-12-28T13:23:48.660937+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -7,9 +7,15 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
+  "ynetalerts": {
    "ok": true,
-   "title": "المملكة",
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 0,
    "member": true
   },
@@ -25,16 +31,16 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "المملكة",
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "خبرگزاری فارس",
+   "items": 3,
    "member": true
   },
   "idfofficial": {
@@ -49,15 +55,15 @@
    "items": 2,
    "member": true
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 3,
-   "member": true
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
+   "items": 6,
+   "member": true
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -67,9 +73,9 @@
    "items": 6,
    "member": true
   },
-  "tass_agency": {
+  "UkraineNow": {
    "ok": true,
-   "title": "ТАСС",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -88,12 +94,6 @@
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -139,12 +139,6 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
@@ -169,15 +163,21 @@
    "items": 0,
    "member": true
   },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
+  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
+  "BBCPersian": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "BBCPersian",
    "items": 6,
    "member": true
   },
@@ -187,9 +187,9 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
+  "osint613": {
    "ok": true,
-   "title": "BBCPersian",
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
