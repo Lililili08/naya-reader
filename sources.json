@@ -639,6 +639,30 @@
       "label": "إنفستنغ",
       "url": "https://rss.app/feeds/t38eSmfDw3sfnxpj.xml",
       "every_s": 60
+    },
+    {
+      "short": "USGS Quakes",
+      "label": "هيئة المسح الجيولوجي الأمريكية",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.atom",
+      "every_s": 60
+    },
+    {
+      "short": "GDACS",
+      "label": "نظام الإنذار العالمي للكوارث",
+      "url": "https://www.gdacs.org/xml/rss.xml",
+      "every_s": 60
+    },
+    {
+      "short": "Bloomberg Politics",
+      "label": "بلومبرغ",
+      "url": "https://feeds.bloomberg.com/politics/news.rss",
+      "every_s": 60
+    },
+    {
+      "short": "Bloomberg Markets",
+      "label": "بلومبرغ",
+      "url": "https://feeds.bloomberg.com/markets/news.rss",
+      "every_s": 60
     }
   ],
   "telegram_labels": {
@@ -721,7 +745,8 @@
     "2026-12-26 yemen": "Owner: Yemen both sides. Added Saba (Sanaa, sabanew.net RSS) plus Telegram Yemen Net, Al-Masirah, Southern Press. Saba (Aden, saba.ye) answers 403 to every feed URL; Al-Masirah site 403 — not bypassed.",
     "2026-12-27 haberturk": "Owner asked for Habertürk. No official Telegram channel found; its site feed (robots allowed, very fresh) is used instead.",
     "2026-12-28 economy": "Owner: no economy news at all — added CNBC World/Economy, MarketWatch, Investing.com Arabic, OilPrice (robots allowed). Asharq Business 403, Yahoo Finance 404, Argaam empty.",
-    "2026-12-28 rss.app": "Owner's own rss.app subscription (X accounts: OSINTdefender, OSINTtechnical, CNN Breaking, Investing.com; plus Defense Arabia). Feed text arrives machine-translated to Arabic. OSINT accounts are monitoring accounts, not agencies: attribute, never state as fact."
+    "2026-12-28 rss.app": "Owner's own rss.app subscription (X accounts: OSINTdefender, OSINTtechnical, CNN Breaking, Investing.com; plus Defense Arabia). Feed text arrives machine-translated to Arabic. OSINT accounts are monitoring accounts, not agencies: attribute, never state as fact.",
+    "2026-12-28 wires/alerts": "Owner list: USGS M4.5+ and GDACS official alert feeds; Bloomberg public RSS (headlines only, robots allow). Reuters/AP/AFP: no public feed or Telegram (AFP Arabic RSS 403). ZeroHedge skipped (unreliable)."
   },
   "telegram_corroborate": []
 }
