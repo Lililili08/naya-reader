@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-28T18:09:56.957441+00:00",
+ "updated": "2026-12-28T18:11:11.390513+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -13,45 +43,15 @@
    "items": 3,
    "member": true
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
-   "items": 6,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -61,9 +61,9 @@
    "items": 3,
    "member": true
   },
-  "ukrinform_news": {
+  "tass_agency": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -73,21 +73,9 @@
    "items": 4,
    "member": true
   },
-  "tass_agency": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 5,
-   "member": true
-  },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -97,22 +85,10 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2,
+   "title": "Ukraine NOW",
+   "items": 5,
    "member": true
   },
   "WhiteHouse": {
@@ -121,21 +97,27 @@
    "items": 6,
    "member": true
   },
-  "petranews": {
+  "mod_russia": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "Минобороны России",
    "items": 6,
    "member": true
   },
-  "financialjuice": {
+  "tass_world": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": true
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -145,10 +127,10 @@
    "items": 0,
    "member": true
   },
-  "N12_news_Israel": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -161,6 +143,24 @@
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": true
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "France24_en": {
@@ -181,27 +181,15 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 5,
    "member": true
   },
-  "ALYEMENnet": {
+  "osint613": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -210,6 +198,18 @@
    "title": "",
    "items": 6,
    "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
   },
   "southernpress": {
    "ok": true,
