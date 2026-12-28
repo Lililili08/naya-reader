@@ -325,6 +325,8 @@ def budget_level():
 def over_pace():
     """Owner 2026-12-26 «a fast steady news flow»: spread the day's budget across the whole day instead of spending it
     by evening and going quiet. Ahead of pace -> only news rated 3+ is written; the flow slows a little but never stops."""
+    if _spend().get('day', '') in NO_PAUSE_DAYS:   # owner 2026-12-27 «النشر بطيء»: on a no-pause day the flow is not slowed either
+        return False
     now = dt.datetime.now(ZoneInfo('America/New_York'))
     frac = max(0.0, (now.hour - WINDOW_START_H) * 3600 + now.minute * 60) / ((24 - WINDOW_START_H) * 3600)   # spread over the posting hours
     return _spend()['usd'] > day_budget() * min(1.0, frac + 0.06)
