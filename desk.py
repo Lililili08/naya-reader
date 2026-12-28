@@ -17,7 +17,10 @@ from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
 import feedparser, requests
-from telethon import TelegramClient
+from telethon import TelegramClient, events
+from telethon.tl.functions.channels import JoinChannelRequest
+from telethon.tl.functions.account import UpdateNotifySettingsRequest
+from telethon.tl.types import InputNotifyPeer, InputPeerNotifySettings
 from telethon.sessions import StringSession
 
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
@@ -189,6 +192,63 @@ async def read_telegram(client, names):
     await asyncio.gather(*[one(n) for n in names])
     save_json('feeds/status.json', {'updated': dt.datetime.now(dt.timezone.utc).isoformat(), 'channels': status})
     return items
+
+
+LAST_FULL = [0.0]    # when all channels were last read in full (at least every 30 s, so nothing is missed)
+PUSH = []            # owner 2026-12-27: news pushed by Telegram the moment a joined channel posts it
+WAKE = None          # asyncio.Event set by the push handler, so the loop reacts at once
+
+
+async def ensure_joined(client, names, st):
+    """Owner 2026-12-27 «أوافق على الإنضمام مع الكتم»: the reading account joins the source channels (read only) and
+    mutes them, so Telegram pushes each new post instantly instead of NAYA asking every few seconds."""
+    joined = set(st.setdefault('joined', []))
+    for name in names:
+        if name.lower() in joined:
+            continue
+        try:
+            ent = ENTS.get(name) or await client.get_entity(name)
+            ENTS[name] = ent
+            if not hasattr(ent, 'broadcast') and not hasattr(ent, 'megagroup'):
+                joined.add(name.lower()); continue          # a bot or person chat (e.g. Zeteobot): nothing to join
+            if getattr(ent, 'left', True):
+                await client(JoinChannelRequest(ent))
+                log('joined (read only, muted)', name)
+            await client(UpdateNotifySettingsRequest(peer=InputNotifyPeer(await client.get_input_entity(ent)),
+                                                     settings=InputPeerNotifySettings(mute_until=2 ** 31 - 1, silent=True)))
+            joined.add(name.lower())
+            st['joined'] = sorted(joined)
+            await asyncio.sleep(5)
+        except Exception as e:
+            log('join paused at', name, type(e).__name__, getattr(e, 'seconds', ''))
+            if type(e).__name__ == 'FloodWaitError':
+                return      # Telegram asks to wait: the rest are joined on a later run
+    st['joined'] = sorted(joined)
+
+
+def push_handler(names):
+    want = {n.lower() for n in names}
+
+    async def on_new(event):
+        try:
+            m = event.message
+            chat = await event.get_chat()
+            name = (getattr(chat, 'username', '') or '')
+            if name.lower() not in want or getattr(m, 'out', False):
+                return
+            text = (m.message or '').strip()
+            if not text:
+                return
+            if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
+                pool_media(m, text)
+            name = next(n for n in names if n.lower() == name.lower())
+            PUSH.append({'src': name, 'kind': 'telegram', 'title': text.split('\n', 1)[0][:200], 'text': text[:3000],
+                         'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
+            if WAKE:
+                WAKE.set()
+        except Exception as e:
+            log('push handler', type(e).__name__)
+    return on_new
 
 
 SOURCE_SCAN = set()   # channels inspected only to discover their original sources
@@ -1600,6 +1660,10 @@ async def main():
         pass
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
+    global WAKE
+    WAKE = asyncio.Event()
+    client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
+    joiner = asyncio.create_task(ensure_joined(client, names, st))
     # owner 2026-12-27: no listener on @Zeteobot — its own program reads its buttons
 
     last_chan = 0.0
@@ -1612,11 +1676,20 @@ async def main():
                 await asyncio.wait_for(read_channel(client, st), 30)
             except Exception as e:
                 log('channel read failed', type(e).__name__)
-        try:
-            items = await asyncio.wait_for(read_telegram(client, names), 90)   # owner 2026-12-23: a hung Telegram read froze the desk for 10 min
-        except Exception as e:
-            log('telegram read failed, carrying on:', type(e).__name__)
-            items = []
+        pushed = []
+        if WAKE.is_set():      # Telegram pushed new posts: handle them now, without the slow round of all channels
+            WAKE.clear()
+            pushed, PUSH[:] = PUSH[:], []
+        if pushed and time.time() - LAST_FULL[0] < 30:
+            items = pushed
+            log('pushed', len(pushed), 'from', ','.join(sorted({p['src'] for p in pushed}))[:80])
+        else:
+            try:
+                items = await asyncio.wait_for(read_telegram(client, names), 90) + pushed   # owner 2026-12-23: a hung Telegram read froze the desk for 10 min
+                LAST_FULL[0] = time.time()
+            except Exception as e:
+                log('telegram read failed, carrying on:', type(e).__name__)
+                items = []
         t1 = time.time(); t2 = t1
         n = 0
         if md != 'OFF' and in_window():
@@ -1650,7 +1723,10 @@ async def main():
         if USAGE['calls'] and USAGE['calls'] % 50 == 0:
             log('api use', USAGE)
         log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
-        await asyncio.sleep(max(2, LOOP_S - (time.time() - t0)))
+        try:   # wait for the next round, or less if Telegram pushes something
+            await asyncio.wait_for(WAKE.wait(), max(1, LOOP_S - (time.time() - t0)))
+        except asyncio.TimeoutError:
+            pass
     try:
         await flush_groups(st, labels, mode(), client, force=True)
         save_json(STATE, st)
