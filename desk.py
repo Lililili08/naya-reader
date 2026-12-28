@@ -1002,6 +1002,11 @@ async def send_with_media(client, x, text):
             kind = 'video'
         elif getattr(m, 'photo', None) is not None:
             kind = 'photo'
+    # owner 2026-12-27 «ازا خبر في مشاهد ومافي ڤيديو لا تنشره»: a post that announces footage goes out only with the video
+    head = re.sub(r'<[^>]+>', '', text.split('\n')[0])
+    if kind != 'video' and re.search(r'(?<!\w)(?:مشاهد|فيديو|بالفيديو|بالصور|يُظهر|يظهر|تظهر|توثّق|توثق|شاهدوا|لحظة)', head):
+        log('no video for a footage post — not sent', x.get('src'), head[:60])
+        return 'no_video'
     if kind and len(text) <= 1024:
         try:
             size = getattr(m.file, 'size', 0) or 0
@@ -1294,7 +1299,7 @@ async def flush_groups(st, labels, md, client, force=False):
         if md == 'ON':
             withm = next((i for i in items if i.get('msg') is not None and (getattr(i['msg'], 'photo', None) is not None or getattr(i['msg'], 'video', None) is not None)), items[0])
             mid = await send_with_media(client, withm, text)
-            if mid in ('refused', 'uncertain'):
+            if mid in ('refused', 'uncertain', 'no_video'):
                 log('group not sent', sp, mid); continue
             rec['message_id'] = mid
         st['published'].append(rec)
@@ -1520,6 +1525,8 @@ async def process(raw_items, st, labels, md, client):
                 break
             if mid == 'uncertain':
                 log('delivery uncertain', x['src']); continue
+            if mid == 'no_video':
+                continue
             rec['message_id'] = mid
             if sp and isinstance(mid, int):
                 st['live'][sp] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'html': text, 'lines': 0}
