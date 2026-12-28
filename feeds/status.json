@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-28T20:28:31.200967+00:00",
+ "updated": "2026-12-28T20:29:39.910488+00:00",
  "channels": {
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "lebanondebate": {
@@ -19,10 +19,16 @@
    "items": 6,
    "member": true
   },
-  "ynetalerts": {
+  "idfofficial": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "Israel Defense Forces",
+   "items": 3,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 0,
    "member": true
   },
   "SafaPs": {
@@ -37,16 +43,16 @@
    "items": 0,
    "member": true
   },
-  "V_Zelenskiy_official": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "Zelenskiy / Official",
+   "title": "المملكة",
    "items": 0,
    "member": true
   },
-  "idfofficial": {
+  "farsna": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
@@ -55,9 +61,9 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -73,15 +79,21 @@
    "items": 6,
    "member": true
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "The White House",
    "items": 6,
    "member": true
   },
@@ -91,22 +103,10 @@
    "items": 0,
    "member": true
   },
-  "UkraineNow": {
+  "tass_world": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
+   "title": "ТАСС / Мир",
+   "items": 3,
    "member": true
   },
   "wamnews_ar": {
@@ -115,9 +115,9 @@
    "items": 2,
    "member": true
   },
-  "petranews": {
+  "elysee": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
@@ -127,22 +127,10 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 3,
-   "member": true
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
-   "member": true
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
    "member": true
   },
   "N12_news_Israel": {
@@ -151,10 +139,16 @@
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "petranews": {
    "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": true
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "inainaiq": {
@@ -163,15 +157,9 @@
    "items": 0,
    "member": true
   },
-  "France24_en": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -181,15 +169,15 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
+  "alakhbar_news": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
-  "ALYEMENnet": {
+  "France24_en": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -205,11 +193,17 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "osint613": {
    "ok": true,
-   "title": "",
+   "title": "Open Source Intel",
    "items": 6,
-   "member": false
+   "member": true
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
   },
   "southernpress": {
    "ok": true,
@@ -222,6 +216,12 @@
    "title": "Liveuamap",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
