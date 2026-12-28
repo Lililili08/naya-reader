@@ -573,6 +573,12 @@
       "label": "سبأ (صنعاء)",
       "url": "https://www.sabanew.net/rss.php",
       "every_s": 45
+    },
+    {
+      "short": "Haberturk",
+      "label": "خبر تورك",
+      "url": "https://www.haberturk.com/rss",
+      "every_s": 45
     }
   ],
   "telegram_labels": {
@@ -652,7 +658,8 @@
     "2026-12-24 cyprus": "Owner wanted Cypriot sources after a late Akrotiri alert relay: added Cyprus Mail, In-Cyprus, Sigmalive, Politis. Philenews robots disallow; Kathimerini CY feed empty; CNA Cyprus no feed; Reporter 404.",
     "2026-12-26 cost": "GDELT removed to save API credit: headline-only flood, no post in 8 days. Prompt caching and a cross-source duplicate filter added.",
     "2026-12-26 latam": "Owner wanted fast Latin America news: added Prensa Latina (Cuban state agency), CiberCuba (Cuban opposition), Folha (Brazil), Clarín (Argentina), France 24 Spanish, DW Spanish. Telesur and El Universal robots disallow; Infobae no feed; BBC Mundo/El País/MercoPress slow.",
-    "2026-12-26 yemen": "Owner: Yemen both sides. Added Saba (Sanaa, sabanew.net RSS) plus Telegram Yemen Net, Al-Masirah, Southern Press. Saba (Aden, saba.ye) answers 403 to every feed URL; Al-Masirah site 403 — not bypassed."
+    "2026-12-26 yemen": "Owner: Yemen both sides. Added Saba (Sanaa, sabanew.net RSS) plus Telegram Yemen Net, Al-Masirah, Southern Press. Saba (Aden, saba.ye) answers 403 to every feed URL; Al-Masirah site 403 — not bypassed.",
+    "2026-12-27 haberturk": "Owner asked for Habertürk. No official Telegram channel found; its site feed (robots allowed, very fresh) is used instead."
   },
   "telegram_corroborate": []
 }
