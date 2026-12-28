@@ -902,8 +902,8 @@ def same_story(ar, st, src='', words_only=False):
             w = _norm_words(p['text'].split('\n')[0])
             sh = len(mine & w)
             r = sh / max(1, min(len(mine), len(w)))
-            if sh >= 5 or (sh >= 4 and r >= 0.5) or (src == 'Zeteobot' and p['t'] > time.time() - 6 * 3600 and sh >= 3 and r >= 0.3):
-                log('repeat (same words as a post from', time.strftime('%H:%M', time.localtime(p['t'])) + ')')
+            if (sh >= 4 and r >= 0.5) or (sh >= 6 and r >= 0.4) or (src == 'Zeteobot' and p['t'] > time.time() - 6 * 3600 and sh >= 3 and r >= 0.3):
+                log('repeat of:', re.sub(r'<[^>]+>', '', p['text'].split('\n')[0])[:80])
                 return True
     if words_only:
         return False
