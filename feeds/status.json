@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-28T17:09:43.915251+00:00",
+ "updated": "2026-12-28T17:10:17.148759+00:00",
  "channels": {
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": true
   },
   "idfarabic": {
@@ -19,10 +13,16 @@
    "items": 0,
    "member": true
   },
-  "lebanondebate": {
+  "idfofficial": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
+   "title": "Israel Defense Forces",
+   "items": 2,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -31,15 +31,21 @@
    "items": 0,
    "member": true
   },
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
-  "SafaPs": {
+  "lebanondebate": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -53,12 +59,6 @@
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 2,
    "member": true
   },
   "tass_agency": {
@@ -79,16 +79,16 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4,
-   "member": true
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 6,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 4,
    "member": true
   },
   "tass_world": {
@@ -127,10 +127,10 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
+  "iraqipmo": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "financialjuice": {
@@ -139,10 +139,10 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "N12_news_Israel": {
@@ -169,21 +169,15 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
-   "member": true
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
-  "ALYEMENnet": {
+  "BBCPersian": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
+   "title": "BBCPersian",
    "items": 6,
    "member": true
   },
@@ -199,21 +193,15 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "ALYEMENnet": {
    "ok": true,
-   "title": "",
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
-   "member": false
+   "member": true
   },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
    "items": 6,
    "member": true
   },
@@ -222,6 +210,18 @@
    "title": "Southern Press",
    "items": 5,
    "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
+   "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
