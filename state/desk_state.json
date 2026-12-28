@@ -11126,7 +11126,11 @@
   "e54ac49390419660d8f7028bf38007ff": 1798496068.3803542,
   "8680c48220d8841ce55b5e5176bfd4da": 1798496089.462603,
   "a5365a4ba439115a40962aa98648a327": 1798496089.4626045,
-  "a054a8f73e30f7b9b34b9c13ff44218a": 1798496089.462667
+  "a054a8f73e30f7b9b34b9c13ff44218a": 1798496089.462667,
+  "32834d0bf51ff1631b41a5374e5cc903": 1798496210.2841208,
+  "2c07d8cd306cb86399bfb7a426c1db7f": 1798496210.2845006,
+  "08fe8e4c572b78e2dc05879728f215d1": 1798496210.2847493,
+  "a36cbeecee05f7725979e40b891297ac": 1798496210.2850199
  },
  "published": [
   {
@@ -82558,6 +82562,70 @@
    "text": "<b>🌐 تراجع أسهم قطاع الدفاع الأمريكي في ختام جلسة الاثنين على خلفية الضربة الأمريكية على كوبا</b>\n\n@GlobeWireNews\n#وول_ستريت #كوبا #الولايات_المتحدة",
    "sp": "",
    "message_id": 6726
+  },
+  {
+   "t": 1798496223.0461729,
+   "key": "us pressures cuba leaders exile",
+   "tok": [
+    "been",
+    "cuba",
+    "exile",
+    "have",
+    "into",
+    "leaders",
+    "officials",
+    "pressuring",
+    "trump"
+   ],
+   "src": "NYT World",
+   "link": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military/trump-officials-have-been-pressuring-cubas-leaders-to-go-into-exile",
+   "text": "<b>🔴 مسؤولون في إدارة ترامب يضغطون على قادة كوبا للتوجه إلى المنفى</b>\n\n@GlobeWireNews\n#كوبا #ترامب",
+   "sp": "",
+   "message_id": 6727
+  },
+  {
+   "t": 1798496223.858602,
+   "key": "shaibani israel attacks 1974 agreement",
+   "tok": [
+    "1974",
+    "إلى",
+    "اتفاق",
+    "الإسرائيلية",
+    "الاعتداءات",
+    "الخارجية",
+    "السوري",
+    "ضرورة",
+    "عام",
+    "والعودة",
+    "وزير",
+    "وقف"
+   ],
+   "src": "Zeteobot",
+   "link": "https://t.me/Zeteobot/1085509",
+   "text": "<b>🌐 وزير الخارجية السوري: يجب وقف الاعتداءات الإسرائيلية والعودة إلى اتفاق عام 1974</b>\n\n@GlobeWireNews\n#سوريا #إسرائيل",
+   "sp": "shaibani",
+   "message_id": 6728
+  },
+  {
+   "t": 1798496224.5513337,
+   "key": "tebboune niger workers kidnapping foiled",
+   "tok": [
+    "إحباط",
+    "اختطاف",
+    "الانتشار",
+    "بالنيجر",
+    "تبون",
+    "جاهزون",
+    "جزائريين",
+    "عمال",
+    "لمد",
+    "يكشف"
+   ],
+   "src": "Zeteobot",
+   "link": "https://t.me/Zeteobot/1085510",
+   "text": "<b>🌐 تبون: إحباط محاولة اختطاف عمال جزائريين في النيجر</b>\n\n@GlobeWireNews\n#الجزائر #النيجر #تبون",
+   "sp": "tebboune",
+   "message_id": 6729
   }
  ],
  "events": {
@@ -87619,7 +87687,10 @@
   "knesset approves deputy speakers appointment": 1798496030.470671,
   "us defense stocks fall dec 28": 1798496068.3799145,
   "colombia espriella supports cuba strikes": 1798496089.4626114,
-  "colombia espriella supports us cuba strikes": 1798496113.078323
+  "colombia espriella supports us cuba strikes": 1798496113.078323,
+  "tebboune niger workers kidnapping foiled": 1798496210.2841275,
+  "shaibani israel attacks 1974 agreement": 1798496210.2841294,
+  "us pressures cuba leaders exile": 1798496210.2841306
  },
  "approved": {
   "3529": 1797890712.2744634,
@@ -88624,16 +88695,6 @@
  "tg_offset": 999936253,
  "mix": [
   [
-   1798488952.4938834,
-   "israel_palestine",
-   "Arutz Sheva"
-  ],
-  [
-   1798489023.2209928,
-   "global",
-   "Ynet"
-  ],
-  [
    1798489041.2156813,
    "lebanon",
    "Zeteobot"
@@ -88862,6 +88923,21 @@
    1798496077.9212093,
    "usa",
    "tass_world"
+  ],
+  [
+   1798496223.7862387,
+   "americas",
+   "NYT World"
+  ],
+  [
+   1798496224.4847505,
+   "syria_iraq",
+   "Zeteobot"
+  ],
+  [
+   1798496230.4143667,
+   "africa",
+   "Zeteobot"
   ]
  ],
  "chan_ids": {
@@ -91126,10 +91202,10 @@
    "lines": 0
   },
   "shaibani": {
-   "mid": 6703,
+   "mid": 6728,
    "chat": "7120232222",
-   "t": 1798491886.3096929,
-   "html": "<b>🌐 وزير الخارجية السوري: كلفة إعادة إعمار سوريا تقدَّر بـ216 مليار دولار</b>\n\nقدّر وزير الخارجية أسعد الشيباني، اليوم، كلفة إعادة الإعمار بـ<b>216 مليار دولار</b>، وأبدى اهتمام دمشق بتوسيع مشاركة الشركات المصرية في مشاريع التعافي.\n\n@GlobeWireNews\n#سوريا #الشيباني #إعادة_الإعمار",
+   "t": 1798496224.4847467,
+   "html": "<b>🌐 وزير الخارجية السوري: يجب وقف الاعتداءات الإسرائيلية والعودة إلى اتفاق عام 1974</b>\n\n@GlobeWireNews\n#سوريا #إسرائيل",
    "lines": 0
   },
   "mcentee": {
@@ -92376,6 +92452,13 @@
    "chat": "7120232222",
    "t": 1798494607.3713257,
    "html": "<b>🌐 نائب وزير الخارجية الروسي: موسكو تستعد للجولة المقبلة من المفاوضات مع جورجيا</b>\n\n@GlobeWireNews\n#روسيا #جورجيا #غالوزين",
+   "lines": 0
+  },
+  "tebboune": {
+   "mid": 6729,
+   "chat": "7120232222",
+   "t": 1798496230.414363,
+   "html": "<b>🌐 تبون: إحباط محاولة اختطاف عمال جزائريين في النيجر</b>\n\n@GlobeWireNews\n#الجزائر #النيجر #تبون",
    "lines": 0
   }
  },
