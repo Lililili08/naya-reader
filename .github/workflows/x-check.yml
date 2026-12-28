@@ -1,0 +1,18 @@
+name: x-bot-check
+on:
+  push:
+    paths: ['oneoff/x_check.py']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python oneoff/x_check.py
+        env:
+          X_BOT_TOKEN: ${{ secrets.X_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ZETEO_BOT_TOKEN: ${{ secrets.ZETEO_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
