@@ -34,6 +34,7 @@ ECON_CAP = 4      # owner 2026-12-28 «yes add economy»: when a region is full 
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
 SOURCE_CAP = 6    # per source per hour, unless 5/5
+SOURCE_CAPS = {'Zeteobot': 10}   # 2026-12-28 (owner «أخبار كاملة»): it gathers many channels, and 6 an hour left out major stories
 HOT_REGIONS = {'lebanon', 'israel_palestine'}   # owner 2026-12-27 «لبنان واسرائيل هنه الخبر الساخن»: first in line, never slowed by pacing
 TOP_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'iran', 'yemen', 'sudan'}   # owner 2026-12-26 (channel views): Palestine/Israel first, then Lebanon, Iraq, Iran, Sudan
 LOW_REGIONS = {'americas': 4}   # owner 2026-12-26 22:10: USA is a priority again (Middle East, USA, then major world news)   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
@@ -1019,6 +1020,10 @@ def same_accident(ar, st):
     return None
 
 
+# field news: the same sentence with another town is another event, so shared words alone do not make it a repeat
+FIELD = re.compile(r'اقتحام|تقتحم|يقتحم|مواجهات|غارة|غارات|قصف|إطلاق نار|تطلق|يطلق|مداهم|تداهم')
+
+
 def same_story(ar, st, src='', words_only=False):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
@@ -1046,7 +1051,7 @@ def same_story(ar, st, src='', words_only=False):
             w = _norm_words(p['text'].split('\n')[0])
             sh = len(mine & w)
             r = sh / max(1, min(len(mine), len(w)))
-            if (sh >= 4 and r >= 0.5) or (sh >= 6 and r >= 0.4):
+            if (sh >= 4 and r >= (0.75 if FIELD.search(ar.split('\n')[0]) else 0.5)) or (sh >= 6 and r >= 0.4 and not FIELD.search(ar.split('\n')[0])):
                 log('repeat of:', re.sub(r'<[^>]+>', '', p['text'].split('\n')[0])[:80], '| new:', ar.split('\n')[0].replace('🔴 عاجل | ', '')[:80])
                 return True
     if words_only:
@@ -1901,7 +1906,7 @@ async def process(raw_items, st, labels, md, client):
         if not is_live and c['importance'] < 5 and full:
             log('variety: region full this hour', c.get('region'), x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
-        if not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
+        if not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAPS.get(x['src'], SOURCE_CAP):
             log('variety: source full this hour', x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
