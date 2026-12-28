@@ -1036,14 +1036,15 @@ def same_story(ar, st, src='', words_only=False):
     if not heads:
         return False
     # owner 2026-12-27 «لشو كررت الأخبار»: a headline sharing most of its words with one from the last 24 hours is a
-    # repeat outright (catches the same story worded slightly differently, before asking the model)
+    # repeat outright (catches the same story worded slightly differently, before asking the model). 2026-12-28: the looser
+    # three-word rule for @Zeteobot items is gone: it took every new Cuba or raid story for a repeat; the model decides those
     for p in st.get('published', []) + st.get('channel_posts', []):
         if p.get('text') and p['t'] > time.time() - 86400:
             w = _norm_words(p['text'].split('\n')[0])
             sh = len(mine & w)
             r = sh / max(1, min(len(mine), len(w)))
-            if (sh >= 4 and r >= 0.5) or (sh >= 6 and r >= 0.4) or (src == 'Zeteobot' and p['t'] > time.time() - 6 * 3600 and sh >= 3 and r >= 0.3):
-                log('repeat of:', re.sub(r'<[^>]+>', '', p['text'].split('\n')[0])[:80])
+            if (sh >= 4 and r >= 0.5) or (sh >= 6 and r >= 0.4):
+                log('repeat of:', re.sub(r'<[^>]+>', '', p['text'].split('\n')[0])[:80], '| new:', ar.split('\n')[0].replace('🔴 عاجل | ', '')[:80])
                 return True
     if words_only:
         return False
@@ -1780,6 +1781,8 @@ async def process(raw_items, st, labels, md, client):
     recent = [p for p in st['published'] if p['t'] > time.time() - RECENT_H * 3600]
     keys = [p['key'] for p in recent if p.get('key')]
     titles = [set(p['tok']) for p in recent]
+    published_keys, published_titles = set(keys), list(titles)
+    spare = {}   # chosen item -> other reports of the same story in this batch, used if the first one cannot be published
     try:
         heads = [f"{p.get('key','')} | {re.sub('<[^>]+>', '', p['text']).split(chr(10))[0][:140]}" for p in recent][-60:]
         cls = classify(fresh, keys, heads)
@@ -1851,10 +1854,10 @@ async def process(raw_items, st, labels, md, client):
         if full and c.get('category') == 'economy' and in_mix('economy') < ECON_CAP:
             c['bucket'], full = 'economy', False   # economy news has places of its own when its region is full
         if not is_live and c['importance'] < 5 and full:
-            log('variety: region full this hour', c.get('region'), x['src'])
+            log('variety: region full this hour', c.get('region'), x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAP:
-            log('variety: source full this hour', x['src'])
+            log('variety: source full this hour', x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
             pass   # same official still talking: goes into the pending group below
@@ -1870,6 +1873,11 @@ async def process(raw_items, st, labels, md, client):
             log('update allowed', x['src'], c['key'][:50])
         elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
+            if c['key'] not in published_keys and not any(jaccard(tt, t) >= 0.5 for t in published_titles) \
+                    and x.get('access') != 'headline' and x['src'] not in CORROBORATE:
+                first = next((y for y, d, t in chosen if (c['key'] and d['key'] == c['key']) or jaccard(tt, t) >= 0.5), None)
+                if first and len(spare.setdefault(first['h'], [])) < 2:
+                    spare[first['h']].append((x, c, tt))
             st['seen'][x['h']] = time.time(); continue
         if (x.get('access') == 'headline' or x['src'] in CORROBORATE) and not corroborated(c['key'], x.get('outlet') or x['src']):
             log('uncorroborated headline-only', x['src'], c['key'][:40])
@@ -1915,14 +1923,25 @@ async def process(raw_items, st, labels, md, client):
             return (ar, note) if ok else (None, note)
         except Exception as e:
             return None, 'error ' + type(e).__name__
-    jobs = [asyncio.create_task(asyncio.to_thread(compose, x, c)) for x, c, tt in chosen]
+    def compose_any(x, c, tt):
+        """2026-12-28 (owner: a lot of news never came): when the first report of a story is declined or fails the check,
+        the next report of it in the same batch is written instead of losing the story."""
+        ar, note = compose(x, c)
+        for x2, c2, tt2 in spare.get(x['h'], []):
+            if ar or str(note).startswith('duplicate'):
+                break
+            log('hold', x['src'], str(note)[:120], '| trying', x2['src'])
+            x, c, tt = x2, c2, tt2
+            ar, note = compose(x, c)
+        return x, c, tt, ar, note
+    jobs = [asyncio.create_task(asyncio.to_thread(compose_any, x, c, tt)) for x, c, tt in chosen]
 
     # 3) send in order of importance, each as soon as it is ready (an urgent post does not wait for the routine ones)
     sent = 0
-    for (x, c, tt), job in zip(chosen, jobs):
-        ar, note = await job
+    for job in jobs:
+        x, c, tt, ar, note = await job
         if not ar:
-            log('hold', x['src'], str(note)[:120])
+            log('hold', x['src'], str(note)[:120], '|', x['title'][:70])
             if c['key'] in keys: keys.remove(c['key'])
             continue
         # owner 2026-12-27 «مكرررر»: the final text (after any rewrite) is checked again, also against posts sent
