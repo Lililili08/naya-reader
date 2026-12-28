@@ -1066,6 +1066,24 @@ def same_story(ar, st, src='', words_only=False):
     return 'SAME' in (r or '').upper()
 
 
+def told_already(x, st):
+    """2026-12-28 (owner: keep the $5 cap): a third of the posts were written by the costly writer and then thrown away as
+    repeats. The cheap model compares the source item with today's headlines first; anything it is not sure of is written."""
+    heads = [re.sub(r'<[^>]+>', '', p['text'].split('\n')[0]).replace('🔴 عاجل | ', '')[:160]
+             for p in st.get('published', []) + st.get('channel_posts', []) if p.get('text') and p['t'] > time.time() - 6 * 3600][-120:]
+    if not heads or x.get('update_of'):
+        return False
+    sys_ = ('You compare a news item (any language) with Arabic headlines already published in the last hours. Answer SAME only if one of the '
+            'headlines already tells this very fact: the same statement by the same person, the same strike, incident, decision or figure. '
+            'Answer NEW if the item has a different place, a different speaker, another statement by the same speaker, a new decision, a new '
+            'figure or a new step, even within the same big story. If you are not sure, answer NEW. Reply with one word: SAME or NEW.')
+    try:
+        r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nITEM: ' + x['title'] + '\n' + (x.get('text') or '')[:400], 5, tag='repeat')
+    except Exception:
+        return False
+    return (r or '').strip().upper().startswith('SAME')
+
+
 MEDIA_SEEN_FILE = 'state/media_seen.json'
 
 
@@ -1404,7 +1422,8 @@ async def _button_listener(st, stop_at, which='naya'):
 # Only the owner's Approve tap posts to X, through her IFTTT applet (event naya_x: Value1 -> post on X, text only for now).
 # Without the IFTTT_KEY secret an approval is only recorded, and says so.
 X_LIMIT = 280
-X_MIN_IMPORTANCE = 4   # owner 2026-12-28 «لأهم المستجدات فقط»: only breaking (🔴) posts become drafts for X; Telegram is unchanged
+X_MIN_IMPORTANCE = 5   # owner 2026-12-28 «ازا في شي عاجل حارق خارق نزله غير هيك ما بدي»: only 5/5 stories, and x_worthy must agree
+X_PER_DAY = 6           # owner 2026-12-28 «كم خبر مهمين باليوم ولو 5-6»: an upper limit, not a target
 X_KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'xok'}, {'text': '✏️ Edit', 'callback_data': 'xed'}, {'text': '❌ Reject', 'callback_data': 'xno'}]]})
 X_BOT = {'ok': True, 'buttons': True}   # set by the listener: token refused / buttons unusable
 X_TASKS = set()
@@ -1468,6 +1487,27 @@ def send_x(text, media):
     return None
 
 
+def x_places(st):
+    """How many more drafts X may get today (New York)."""
+    day0 = dt.datetime.now(NY).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+    return X_PER_DAY - sum(1 for v in st['x'].values() if v.get('pick') and v['t'] >= day0)
+
+
+def x_worthy(text, st):
+    """Is this 5/5 story truly huge, and not already sent to X? When in doubt, no."""
+    day = [v['text'].split('\n')[0][:140] for v in st['x'].values() if v.get('pick') and v['t'] > time.time() - 86400]
+    sys_ = ('You guard the X account of an Arabic political news service. Its owner wants only earth-shaking breaking news there, a few posts a day '
+            'at most and often none. Answer YES only if the story itself is a huge event that would interrupt programmes on every news channel: a war '
+            'starting or ending, a major strike on a country, the killing or fall of a leader, a ceasefire, a break of relations between states, '
+            'a market crash, a disaster with very many dead. Answer NO for statements, threats, reactions, condemnations, follow-ups, details of '
+            'a story, and anything the list already covers. If in doubt, NO. Reply with one word: YES or NO.')
+    try:
+        r = claude(sys_, 'ALREADY ON X:\n' + ('\n'.join(day) or '(none)') + '\n\nSTORY:\n' + text[:500], 5, tag='x')
+    except Exception:
+        return False
+    return (r or '').strip().upper().startswith('YES')
+
+
 def queue_x(x, text, st):
     """Runs beside the desk, so a slow or failing X bot never delays or stops the Telegram drafts."""
     media = x.pop('sent_media', None)
@@ -1480,9 +1520,11 @@ def queue_x(x, text, st):
         try:
             async with X_ORDER:
                 t = x_text(text)
+                if x_places(st) <= 0 or not await asyncio.to_thread(x_worthy, t, st):
+                    return
                 sent = await asyncio.to_thread(send_x, t, media)
             if sent:
-                st['x'][str(sent[0])] = {'t': time.time(), 'text': t, 'status': 'waiting'}
+                st['x'][str(sent[0])] = {'t': time.time(), 'text': t, 'status': 'waiting', 'pick': 1}
                 log('X draft', sent[0], '|', t.split('\n')[0][:70])
         except Exception as e:
             log('x draft failed', type(e).__name__)
@@ -1908,6 +1950,8 @@ async def process(raw_items, st, labels, md, client):
         # owner 2026-12-27 trial: routine 🌐 posts are written by Haiku (about 1/20 of the price); 🔴 urgent posts keep Sonnet
         wm = WRITER_MODEL if c['importance'] >= 4 else ROUTINE_WRITER   # owner 2026-12-27 «بدون التضحية بنوعية الخبر»: urgent posts keep Sonnet
         try:
+            if told_already(x, st):
+                return None, 'duplicate, seen before writing'
             ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
