@@ -312,7 +312,7 @@ def read_rss(sources, emit=None):
                 d = dt.datetime(*t[:6], tzinfo=dt.timezone.utc)
                 newest = d if newest is None or d > newest else newest
                 headline_only = src.get('access') == 'headline'
-                out.append({'src': src['short'], 'kind': 'rss', 'title': clean(e.get('title'))[:300],
+                out.append({'src': src['short'], 'kind': 'rss', 'title': (clean(e.get('title')) or clean((e.get('summary') or '').strip().split('\n')[0]))[:300],   # Bluesky posts carry no title
                             'text': '' if headline_only else clean(e.get('summary') or e.get('description'))[:900],
                             # owner 2026-12-27: the fuller text a feed itself publishes (content:encoded), used only for article posts
                             'full': '' if headline_only else clean(((e.get('content') or [{}])[0] or {}).get('value', ''))[:5000],
@@ -389,7 +389,7 @@ def add_cost(model, u):
 
 
 NO_PAUSE_DAYS = {'2026-12-27'}   # owner 2026-12-27 12:58 «لا توقف حتى لو استهلكت ال 2 دولارات»: today NAYA never pauses
-DAY_EXTRA = {'2026-12-27': 2.00}   # owner 2026-12-27: one-off extra for today only (budget ran out at 5:43 AM)
+DAY_EXTRA = {'2026-12-27': 2.00, '2026-12-28': 5.00}   # one-off extras for that day only. 12-27: ran out at 5:43 AM. 12-28: owner «I APPROVE TO INCREASE THE CEILING», up to $10
 
 
 def day_budget():
