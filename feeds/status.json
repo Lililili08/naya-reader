@@ -1,15 +1,9 @@
 {
- "updated": "2026-12-28T12:43:53.118476+00:00",
+ "updated": "2026-12-28T12:44:56.130196+00:00",
  "channels": {
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -31,21 +25,15 @@
    "items": 0,
    "member": true
   },
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
@@ -59,6 +47,18 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 4,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -103,10 +103,10 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
+  "elysee": {
    "ok": true,
-   "title": "The White House",
-   "items": 1,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "wamnews_ar": {
@@ -115,16 +115,10 @@
    "items": 2,
    "member": true
   },
-  "elysee": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "The White House",
+   "items": 1,
    "member": true
   },
   "petranews": {
@@ -145,6 +139,12 @@
    "items": 0,
    "member": true
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": true
+  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
@@ -157,16 +157,16 @@
    "items": 6,
    "member": true
   },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
-   "member": true
-  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
+   "member": true
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
    "member": true
   },
   "BBCPersian": {
@@ -187,15 +187,15 @@
    "items": 5,
    "member": true
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
@@ -205,17 +205,17 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 3,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "liveuamap": {
    "ok": true,
