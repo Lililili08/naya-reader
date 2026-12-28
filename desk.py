@@ -11,6 +11,7 @@ Mode: desk_mode.txt = ON | TEST | OFF. Posting window: 11:00-24:00 New York time
 Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 No secret is ever printed.
 """
+import threading
 import asyncio, datetime as dt, hashlib, html, json, multiprocessing, os, queue, re, subprocess, time
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
@@ -304,6 +305,8 @@ def add_cost(model, u):
     sp = _spend()
     sp['usd'] = round(sp['usd'] + usd, 5); sp['calls'] += 1
     sp.setdefault('by_model', {})[model] = round(sp.get('by_model', {}).get(model, 0) + usd, 5)
+    t = getattr(TAG, 'name', '') or 'other'
+    sp.setdefault('by_job', {})[t] = round(sp.get('by_job', {}).get(t, 0) + usd, 5)
 
 
 NO_PAUSE_DAYS = {'2026-12-27'}   # owner 2026-12-27 12:58 «لا توقف حتى لو استهلكت ال 2 دولارات»: today NAYA never pauses
@@ -465,7 +468,8 @@ def parse_json(raw):
 
 
 # ---------- Claude ----------
-def claude(system, user, max_tokens, model=None, context=None):
+def claude(system, user, max_tokens, model=None, context=None, tag=''):
+    TAG.name = tag
     if model and model != MODEL:
         try:
             return _claude(system, user, max_tokens, model, context)
@@ -474,6 +478,7 @@ def claude(system, user, max_tokens, model=None, context=None):
     return _claude(system, user, max_tokens, MODEL, context)
 
 
+TAG = threading.local()   # what each call is for, so the spend can be split by job
 CACHE_TTL = ['1h']   # owner 2026-12-27: posts come every few minutes, so a 5-minute cache kept expiring; 1 hour keeps it warm
 
 
@@ -558,7 +563,7 @@ def classify(items, recent_keys, recent_heads=()):
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     if budget_level() >= 2:
         raise RuntimeError('daily budget reached')
-    raw = claude(system, user, 600 + 130 * len(items), context=context)
+    raw = claude(system, user, 600 + 130 * len(items), context=context, tag='sort')
     j = parse_json(raw)
     rows = (j or {}).get('items') or []
     if not rows:   # salvage complete objects from a cut-off reply
@@ -641,7 +646,7 @@ def write(x, fix=None, model=None):
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M %A', time.gmtime()) + '\n' + user
-    j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL))
+    j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL, tag='write'))
     if not j or j.get('hold') or not j.get('headline'):
         return None
     c = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(s or ''))).strip()
@@ -667,7 +672,7 @@ ARTICLE_SYSTEM = '\n'.join([
 def write_article(x, outlet):
     full = x.get('full') or ''
     user = f'OUTLET: {outlet}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}' + (f'\nARTICLE TEXT (as published in the feed): {full}' if len(full) > len(x.get('text') or '') + 200 else '')
-    j = parse_json(claude(ARTICLE_SYSTEM, user, 1500, model=WRITER_MODEL))
+    j = parse_json(claude(ARTICLE_SYSTEM, user, 1500, model=WRITER_MODEL, tag='article'))
     if not j or j.get('hold') or not j.get('headline') or not j.get('body'):
         return None
     c = lambda t: html.escape(re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(t or ''))).strip())
@@ -754,7 +759,7 @@ def validate(x, ar, label):
 def check(x, ar):
     ar = ar.replace('🔴 عاجل | ', '', 1)   # internal marker, never published: the checker must not judge it (it was holding good stories as «adds urgency»)
     user = f'SOURCE ({x["src"]}):\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}\n\nARABIC ALERT:\n{ar}'
-    j = parse_json(claude(CHECK_SYSTEM, user, 1200))
+    j = parse_json(claude(CHECK_SYSTEM, user, 1200, tag='check'))
     if not j or not j.get('verdict'):
         return False, 'no verdict'
     v = str(j['verdict']).upper()
@@ -918,7 +923,7 @@ def same_story(ar, st, src='', words_only=False):
             'But (owner 2026-12-26 «بكير» — Hezbollah\'s chief of staff was named 9 hours late): when the published headline only said «a senior commander / a leader / a target» without saying who, the first report of WHO was targeted or killed (name and post) is NEW and urgent. '
             'Answer NEW only if it is a different event or a major turn of the same one: first deaths (when the published post had none), official confirmation of something only reported, who is responsible, or escalation to a new place or level. When unsure, answer SAME. '
             'Reply with one word: SAME or NEW.')
-    r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nNEW: ' + ar.split('\n')[0].replace('🔴 عاجل | ', ''), 5)
+    r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nNEW: ' + ar.split('\n')[0].replace('🔴 عاجل | ', ''), 5, tag='repeat')
     return 'SAME' in (r or '').upper()
 
 
@@ -1057,7 +1062,7 @@ def send_card(text, x):
     return send(text)
 
 
-import threading
+
 TL = threading.local()   # the bot whose button/reply is being handled in this thread
 
 
