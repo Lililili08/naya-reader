@@ -599,6 +599,7 @@ def classify(items, recent_keys, recent_heads=()):
         'You are the breaking-news editor of an Arabic political news service focused on the Middle East and world politics.',
         'TOP PRIORITY (owner): wars and military developments; major political/diplomatic developments; ceasefires, peace talks, sanctions; major international emergencies; urgent government announcements;',
         'and NEW important statements by: the US president/White House, presidents and prime ministers, Middle East leaders, foreign and defense ministers, Pentagon/CENTCOM, UN/Security Council, NATO, EU, military and government spokespersons. Such statements are importance 4-5 when they say something new and significant; repeated, routine or ceremonial lines are 1-2.',
+        'GENERAL WARNINGS (owner 2026-12-28): a leader\'s general warning, appeal or remark on domestic politics («enemies are watching our divisions», «we may face security challenges», «calm the rhetoric») is at most 3. 4-5 needs a decision, an order, a concrete new position, or a specific threat against a named party.',
         'MINOR VOICES (owner 2026-12-20): statements by small parties, local gatherings («لقاء الأحزاب»، «تجمع»، «هيئة»، «رابطة»), committees, unions, clerics or activists, condemnations and solidarity messages are 1, unless they announce a concrete action with real consequences. Statements count when they come from heads of state or government, ministers, armies, main parties\' leaders, major armed groups or international bodies.',
         'NOT NEWS (owner 2026-12-20): opinion pieces, editorials, columns, analysis, «citizens express anger/discontent» mood pieces, vox-pops, propaganda features and reports about what people think are 1. News is an event, a decision, an official statement or verified figures.',
         'WEATHER (owner 2026-12-18): routine weather, forecasts, rain, snow, cold waves and air-pollution levels are 1. Only disasters count: earthquakes, hurricanes, tornadoes, deadly floods, wildfires, storms causing deaths or mass evacuations.',
@@ -688,6 +689,7 @@ WRITE_SYSTEM = '\n'.join([
     'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
     'Wire-agency style: do not name the media outlet that merely carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
     'EXCEPTION (owner 2026-12-23, her model post «وول ستريت جورنال عن مصادر: ترامب طلب خيارات جديدة بشأن كوبا…»): when the news IS the outlet\'s own reporting — an exclusive, a leak, «citing sources/officials», its own investigation — the headline starts with the outlet\'s Arabic name and «عن مصادر:» (or «:» if it is not sourced to anonymous people), e.g. «وول ستريت جورنال عن مصادر: …», «أكسيوس عن مسؤولين أمريكيين: …», «هآرتس: …». Official statements are still written in the actor\'s name, not the outlet\'s.',
+    'BARE «مصادر» (owner 2026-12-28 «مصدر هالخبر؟؟»): never open a headline with «مصادر:» alone when the SOURCE names the outlet or agency those sources spoke to: write «العربية عن مصادر: …». If the SOURCE names no outlet, keep its own wording for them («مصادر أمنية عراقية», «مصادر محلية») and never guess an outlet.',
     "A claim by a government, army, armed group, official or party is written in the actor's name, wire style: start the headline with the actor and a colon, "
     'e.g. الجيش الإيراني: إسقاط مسيّرة أمريكية فوق هرمز — never as established fact without the actor. Unconfirmed reports keep their caution (e.g. أنباء عن ...). '
     'Verified events (votes, official decisions, appointments) are written directly.',
@@ -1088,6 +1090,37 @@ def same_story(ar, st, src='', words_only=False):
             'Reply with one word: SAME or NEW.')
     r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nNEW: ' + ar.split('\n')[0].replace('🔴 عاجل | ', ''), 5, tag='repeat')
     return 'SAME' in (r or '').upper()
+
+
+def said_before(ar, st, speaker):
+    """Owner 2026-12-28 «تكرر كتير»: Eisenkot's same warning came three times in a day with other words. When the news is a
+    person's statement, the whole new post is compared with that person's posts of the last 24 hours, headlines and bodies."""
+    sp = speaker_id(speaker)
+    if not sp:
+        return False
+    plain = lambda t: re.sub(r'<[^>]+>', '', t).replace('🔴 عاجل | ', '').split(FOOT_MARK)[0].strip()
+    head = plain(ar).split('\n')[0]
+    lead = re.match(r'([^:«]{3,60}?)\s*:', head)
+    words = (lead.group(1).split()[-1:] if lead else re.findall(r'\w+', head)[:1])
+    name = words[0] if words and len(words[0]) >= 4 else ''
+    earlier = [plain(p['text'])[:450] for p in st.get('published', []) if p.get('text') and p['t'] > time.time() - 86400
+               and (p.get('sp') == sp or (name and name in p['text']))][-15:]
+    if not earlier:
+        return False
+    sys_ = ('You compare a new Arabic news post, a statement by one person, with posts already published in the last day. Answer SAME if the '
+            'same person already said its main message in one of them, even in other words, in the body text, or as another quote of the same '
+            'general warning or call. Answer NEW if it is about another subject, or brings a new decision, demand, position, named threat, '
+            'figure or fact. Posts by other people do not count. If unsure, answer SAME only when the subject is the same. '
+            'Reply with one word: SAME or NEW.')
+    try:
+        ans = claude(sys_, 'PUBLISHED:\n' + '\n---\n'.join(earlier) + '\n\nNEW POST: ' + plain(ar)[:600], 5, tag='repeat')
+    except Exception as e:
+        log('speaker repeat check failed', type(e).__name__)
+        return False
+    if (ans or '').strip().upper().startswith('SAME'):
+        log('said before:', sp, '| new:', head[:90])
+        return True
+    return False
 
 
 def told_already(x, st):
@@ -2001,6 +2034,8 @@ async def process(raw_items, st, labels, md, client):
                 return None, 'writer declined'
             if same_story(ar, st, x['src']):   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
                 return None, 'duplicate of a post in the last 3 h'
+            if said_before(ar, st, c.get('speaker')):
+                return None, 'duplicate of an earlier statement by the same person'
             bad = validate(x, ar, label)
             if bad:
                 return None, 'validate: ' + str(bad)[:120]
@@ -2048,11 +2083,11 @@ async def process(raw_items, st, labels, md, client):
         if joins:
             if await asyncio.to_thread(append_line, st, live, ar):
                 log('speech line added', sp, live['mid'], '|', ar.split('\n')[0][:70])
-                st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar})
+                st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
                 continue
         text = to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags'))   # owner 2026-12-18: red only for truly urgent items, statements included
-        rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text}
+        rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text, 'sp': sp}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
             if mid == 'refused':   # bot token or chat id wrong: keep the item for later and stop sending this loop
