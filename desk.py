@@ -283,7 +283,7 @@ USAGE = {'in': 0, 'cached': 0, 'out': 0, 'calls': 0}   # owner 2026-12-26: track
 # Owner 2026-12-26: «I want the monthly subscription full cycle to be enough» — the $100 Max credit must last a month.
 # Daily budget in USD (100 / 31 days, with a small margin). From 80% of it NAYA keeps only urgent news (4-5/5);
 # at 100% it pauses all AI work until midnight New York time. Prices per million tokens, from Anthropic's price list.
-DAILY_BUDGET = 3.20   # owner: the $100 monthly credit must last the whole cycle (100 / 31 days)
+DAILY_BUDGET = 5.00   # owner 2026-12-27 «لخمسة دولار معقول» (was 3.20 = $100 / 31 days)
 PRICES = {'claude-haiku-5-5': (0.10, 0.125, 0.01, 0.50), 'claude-sonnet-5-5': (2.00, 2.50, 0.10, 10.00)}   # input, cache write, cache read, output
 SPEND_FILE = 'state/spend.json'
 
