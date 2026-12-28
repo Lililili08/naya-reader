@@ -1,10 +1,34 @@
 {
- "updated": "2026-12-28T16:30:44.366910+00:00",
+ "updated": "2026-12-28T16:32:05.702441+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5,
    "member": true
   },
   "idfofficial": {
@@ -19,36 +43,6 @@
    "items": 6,
    "member": true
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
@@ -59,12 +53,6 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 2,
-   "member": true
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -79,16 +67,16 @@
    "items": 6,
    "member": true
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": true
+  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 6,
-   "member": true
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": true
   },
   "tass_world": {
@@ -97,10 +85,16 @@
    "items": 6,
    "member": true
   },
-  "wamnews_ar": {
+  "i24news_AR": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "UkraineNow": {
@@ -121,10 +115,10 @@
    "items": 6,
    "member": true
   },
-  "financialjuice": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2,
    "member": true
   },
   "almanarnews": {
@@ -139,6 +133,18 @@
    "items": 0,
    "member": true
   },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": true
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -151,21 +157,15 @@
    "items": 0,
    "member": true
   },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": true
   },
-  "ALYEMENnet": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -178,12 +178,6 @@
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -205,22 +199,28 @@
    "items": 6,
    "member": true
   },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
   },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 3,
-   "member": true
-  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
    "items": 6,
+   "member": true
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 3,
    "member": true
   }
  }
