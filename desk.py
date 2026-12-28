@@ -1024,6 +1024,20 @@ def same_accident(ar, st):
 FIELD = re.compile(r'اقتحام|تقتحم|يقتحم|مواجهات|غارة|غارات|قصف|إطلاق نار|تطلق|يطلق|مداهم|تداهم')
 
 
+def same_fact(new, old):
+    """Do two headlines that share many words tell the same fact? On an error the shared words decide (True)."""
+    plain = lambda t: re.sub(r'<[^>]+>', '', t).replace('🔴 عاجل | ', '')[:200]
+    sys_ = ('Two Arabic news headlines from the same day share many words. Answer SAME if they tell the same fact, also when one is reworded, '
+            'shorter, vaguer or from another outlet. Answer NEW if the second one has a different speaker or country, another town, a new '
+            'decision or vote, or a later step (a meeting requested, then a meeting scheduled; calls planned, then a briefing held; a threat of '
+            'something not said before). Reply with one word: SAME or NEW.')
+    try:
+        return 'NEW' not in (claude(sys_, 'FIRST: ' + plain(old) + '\nSECOND: ' + plain(new), 5, tag='repeat') or '').upper()
+    except Exception as e:
+        log('headline comparison failed', type(e).__name__)
+        return True
+
+
 def same_story(ar, st, src='', words_only=False):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
@@ -1051,7 +1065,12 @@ def same_story(ar, st, src='', words_only=False):
             w = _norm_words(p['text'].split('\n')[0])
             sh = len(mine & w)
             r = sh / max(1, min(len(mine), len(w)))
-            if (sh >= 4 and r >= (0.75 if FIELD.search(ar.split('\n')[0]) else 0.5)) or (sh >= 6 and r >= 0.4 and not FIELD.search(ar.split('\n')[0])):
+            field = FIELD.search(ar.split('\n')[0])
+            if (sh >= 4 and r >= (0.75 if field else 0.5)) or (sh >= 6 and r >= 0.4 and not field):
+                # inside one big story (Cuba, 2026-12-28) every headline shares its words: unless nearly all of them match,
+                # the cheap model compares the two headlines
+                if r < 0.85 and not same_fact(ar.split('\n')[0], p['text'].split('\n')[0]):
+                    continue
                 log('repeat of:', re.sub(r'<[^>]+>', '', p['text'].split('\n')[0])[:80], '| new:', ar.split('\n')[0].replace('🔴 عاجل | ', '')[:80])
                 return True
     if words_only:
@@ -1084,7 +1103,8 @@ def told_already(x, st):
             'figure or a new step, even within the same big story. If you are not sure, answer NEW. Reply with one word: SAME or NEW.')
     try:
         r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nITEM: ' + x['title'] + '\n' + (x.get('text') or '')[:400], 5, tag='repeat')
-    except Exception:
+    except Exception as e:
+        log('early repeat check failed', type(e).__name__)
         return False
     return (r or '').strip().upper().startswith('SAME')
 
@@ -1998,7 +2018,7 @@ async def process(raw_items, st, labels, md, client):
             continue
         # owner 2026-12-27 «مكرررر»: the final text (after any rewrite) is checked again, also against posts sent
         # moments ago in this same round
-        if not (c.get('speaker') and speaker_id(c.get('speaker')) in st.get('live', {})) and same_story(ar, st, x['src'], words_only=True):
+        if not (c.get('speaker') and speaker_id(c.get('speaker')) in st.get('live', {})) and await asyncio.to_thread(same_story, ar, st, x['src'], words_only=True):
             log('hold', x['src'], 'repeat found in the final text')
             continue
         sp = speaker_id(c.get('speaker'))
