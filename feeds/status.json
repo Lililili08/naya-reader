@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-28T07:39:24.648310+00:00",
+ "updated": "2026-12-28T07:40:37.477631+00:00",
  "channels": {
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -13,15 +13,15 @@
    "items": 0,
    "member": true
   },
-  "lebanondebate": {
+  "farsna": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
-  "SafaPs": {
+  "ynetalerts": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -31,22 +31,22 @@
    "items": 0,
    "member": true
   },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 4,
    "member": true
   },
-  "farsna": {
+  "SafaPs": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
    "member": true
   },
   "V_Zelenskiy_official": {
@@ -59,12 +59,6 @@
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
    "member": true
   },
   "tass_agency": {
@@ -85,6 +79,18 @@
    "items": 1,
    "member": true
   },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
+   "items": 5,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -97,28 +103,22 @@
    "items": 0,
    "member": true
   },
-  "mod_russia": {
+  "elysee": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 5,
-   "member": true
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 5,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "petranews": {
@@ -151,16 +151,22 @@
    "items": 6,
    "member": true
   },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "BBCPersian": {
    "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
+   "title": "BBCPersian",
+   "items": 3,
    "member": true
   },
   "France24_en": {
@@ -175,22 +181,10 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 3,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 2,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
    "member": true
   },
   "osint613": {
@@ -202,6 +196,12 @@
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
