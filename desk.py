@@ -325,8 +325,7 @@ def budget_level():
 def over_pace():
     """Owner 2026-12-26 «a fast steady news flow»: spread the day's budget across the whole day instead of spending it
     by evening and going quiet. Ahead of pace -> only news rated 3+ is written; the flow slows a little but never stops."""
-    if _spend().get('day', '') in NO_PAUSE_DAYS:   # owner 2026-12-27 «النشر بطيء»: on a no-pause day the flow is not slowed either
-        return False
+    return False   # owner 2026-12-27 «بدي flow خلال اليوم»: never slow the flow; savings come from cheaper writing and batched sorting
     now = dt.datetime.now(ZoneInfo('America/New_York'))
     frac = max(0.0, (now.hour - WINDOW_START_H) * 3600 + now.minute * 60) / ((24 - WINDOW_START_H) * 3600)   # spread over the posting hours
     return _spend()['usd'] > day_budget() * min(1.0, frac + 0.06)
@@ -1362,6 +1361,11 @@ async def process(raw_items, st, labels, md, client):
         kept.append(x)
     fresh = kept
     fresh = fresh[:25]
+    # owner 2026-12-27 «full flow, cut cost elsewhere»: a small handful of new items waits up to 15 s so they are sorted
+    # together in one call instead of one call each; priority sources are never held back
+    if fresh and len(fresh) < 4 and not any(x['src'] in PRIORITY_SOURCES for x in fresh) \
+            and max(time.time() - x['detected'] for x in fresh) < 15:   # 15 s at most (owner: speed)
+        return 0
     CLASSIFIED.extend((time.time(), tokens(x['title'])) for x in fresh)
     log(f'collected {len(raw_items)} | fresh & unseen {len(fresh)}')
     if not fresh:
@@ -1473,7 +1477,7 @@ async def process(raw_items, st, labels, md, client):
     def compose(x, c):
         label = labels.get(x['src'], '')
         # owner 2026-12-27 trial: routine 🌐 posts are written by Haiku (about 1/20 of the price); 🔴 urgent posts keep Sonnet
-        wm = WRITER_MODEL if c['importance'] >= 4 else ROUTINE_WRITER
+        wm = ROUTINE_WRITER   # owner 2026-12-27: Haiku writes every news post (urgent too); articles keep Sonnet
         try:
             ar = write(x, model=wm)
             if not ar:
