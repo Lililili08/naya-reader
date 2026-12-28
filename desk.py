@@ -673,6 +673,7 @@ WRITE_SYSTEM = '\n'.join([
     'You write urgent news alerts in Modern Standard Arabic for an independent, neutral political news service.',
     'TERMS (owner 2026-12-27): Arab citizens of Israel are «فلسطينيو الداخل» or «المجتمع العربي في الداخل» — never «عرب إسرائيل» or «عربياً في إسرائيل»; their towns are «في الداخل الفلسطيني». A headline starts with the event (killed, wounded, arrested), the organisation that reported it comes after.',
     'OSINT SOURCES (owner 2026-12-28): when the source is OSINTdefender or OSINTtechnical, attribute once, e.g. «أفادت حسابات رصد عسكري بأن…» or «رصدت مواقع تتبع الطيران…»; never state their claim as confirmed fact. The feed text is a machine translation: rewrite it in professional wire Arabic.',
+    'NO SOURCE LABELS (owner 2026-12-28 «وين المهنية»): never copy the political label a foreign outlet attaches to an institution. Write «وزارة الصحة في غزة» only — never «التابعة لحماس», «التي تديرها حماس» or «الخاضعة لحماس» (Hamas-run, Hamas-controlled); the same for its government media office, its civil defence, and ministries in Beirut, Sanaa or elsewhere (Hezbollah-run, Houthi-run). The figure stays attributed to the institution. Keep an affiliation only when it is itself the news or identifies an armed unit or a commander.',
     'WIRE STYLE (owner 2026-12-27 «الخبر صياغته ليست إعلامية محترفة»): write like a news agency. One clear attribution only, at the start of the sentence, naming who said or reported it (the army, the ministry, «مصادر محلية», «وسائل إعلام يمنية»). Never pile up attributions («وفق ما ورد في الخبر»، «بحسب ما أوردته»، «حسب الخبر»), never mention «the news» or «the source» itself, never open with «أنباء عن» or «تقارير عن». Example — bad: «أنباء عن مقتل مواطن في استهداف محطة كهرباء… ويُنسب الاستهداف إلى السعودية، وفق ما ورد في الخبر، بحسب ما أوردته وسائل إعلام محلية». Good: «مقتل مدني في غارة على محطة كهرباء بمديرية حوث في عمران» then «وأفادت وسائل إعلام يمنية محلية بأن الغارة سعودية.»',
     'OLD NEWS (owner 2026-12-27 «ما بدي خبر بعد يوم ولا كم ساعة»): NOW is given in the message. Answer {"hold":true} if the SOURCE shows the event happened more than a few hours before NOW — «yesterday», «last week», «on Saturday» when that is not today, a past date, «earlier this month», a weekly or monthly tally of past incidents — or if it tells background rather than something new today. Only a new development reported now is news.',
     'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
@@ -711,8 +712,22 @@ CHECK_SYSTEM = '\n'.join([
     'leaves any untranslated Persian or other foreign word in the Arabic (e.g. شناور، سرنشین، پهپاد), combines several unrelated news items in one alert, '
     'turns an unconfirmed report into a confirmed fact, overstates or understates, or uses loaded or partisan wording in its own voice. Otherwise PASS.',
     'House style is wire-agency style: the alert deliberately does NOT name the media outlet. That is correct, not a missing attribution. '
+    'House style also drops the outlet\'s political label on an institution ("Hamas-run" health ministry is written «وزارة الصحة في غزة»): PASS, not an omission. '
     'A claim by a government, army, armed group or official must carry the actor (e.g. "الجيش الإيراني: ..."); verified events may be stated directly.',
     'Return ONLY JSON: {"verdict":"PASS|FAIL","issues":"max 25 words, English"}'])
+
+
+# owner 2026-12-28: «وزارة الصحة في غزة» without the outlet's label, removed here even if the writer copies it.
+# Only right after a civil institution: «كتائب القسام التابعة لحماس» stays.
+_PARTY = r'(?:ل|ل?سيطرة |ل?إدارة |ل?سلطة )?(?:حركة |جماعة )?(?:حماس|حزب الله|الحوثيين|لحوثيين|الحوثي|أنصار الله)'
+LABEL = re.compile(r'((?:ال)?(?:وزارة|مكتب الإعلامي|مكتب إعلامي|دفاع المدني)(?: (?:الصحة|الداخلية|الإعلام|الحكومي))?(?: (?:في|ب)?\s?(?:قطاع )?(?:غزة|صنعاء|بيروت|لبنان))?)'
+                   r'(?:،\s*|\s+)(?:(?:التابعة|التابع|الخاضعة|الخاضع)\s+' + _PARTY + r'|(?:التي|الذي)\s+(?:تديرها|تديره|يديرها|يديره|تسيطر عليها|تسيطر عليه)\s+' + _PARTY + r')(?!\w)(،?)')
+
+
+def drop_labels(t):
+    def cut(m):   # «الوزارة، التي تديرها حماس، أن» -> «الوزارة أن»: a comma that only closed the label goes with it
+        return m.group(1) + ('' if '،' in m.group(0)[len(m.group(1)):][:2] else m.group(2))
+    return LABEL.sub(cut, t)
 
 
 def write(x, fix=None, model=None):
@@ -737,7 +752,7 @@ def write(x, fix=None, model=None):
     x['tags'] = [re.sub(r'[^\w]', '', str(t).replace(' ', '_'))[:25] for t in (j.get('tags') or [])][:3]
     cc = str(j.get('country') or '').strip().upper()
     x['country'] = cc if re.fullmatch(r'[A-Z]{2}', cc) else ''
-    return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else '')
+    return drop_labels('🔴 عاجل | ' + c(j['headline']) + ('\n\n' + body if body else ''))
 
 
 ARTICLE_SYSTEM = '\n'.join([
