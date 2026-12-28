@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-28T00:04:58.990277+00:00",
+ "updated": "2026-12-28T00:05:37.126299+00:00",
  "channels": {
-  "idfarabic": {
+  "ynetalerts": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": false
   },
   "lebanondebate": {
@@ -13,22 +13,10 @@
    "items": 6,
    "member": false
   },
-  "i24news_AR": {
+  "idfarabic": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "IDFArabic",
    "items": 0,
-   "member": false
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": false
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
    "member": false
   },
   "SafaPs": {
@@ -37,10 +25,16 @@
    "items": 6,
    "member": false
   },
-  "ynetalerts": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
+   "member": false
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
    "member": false
   },
   "idfofficial": {
@@ -49,16 +43,28 @@
    "items": 5,
    "member": false
   },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 3,
+   "member": false
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
+  "farsna": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3,
+   "title": "خبرگزاری فارس",
+   "items": 5,
+   "member": false
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
    "member": false
   },
   "tass_agency": {
@@ -73,9 +79,9 @@
    "items": 6,
    "member": false
   },
-  "ukrinform_news": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -88,12 +94,6 @@
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
-   "items": 6,
-   "member": false
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": false
   },
@@ -121,21 +121,15 @@
    "items": 1,
    "member": false
   },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
+   "items": 0,
+   "member": false
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
@@ -143,6 +137,12 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 2,
+   "member": false
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": false
   },
   "iraqipmo": {
@@ -154,12 +154,6 @@
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
-   "items": 6,
-   "member": false
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -181,9 +175,9 @@
    "items": 6,
    "member": false
   },
-  "BBCPersian": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "BBCPersian",
+   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -199,15 +193,21 @@
    "items": 6,
    "member": false
   },
-  "southernpress": {
+  "BBCPersian": {
    "ok": true,
-   "title": "Southern Press",
-   "items": 1,
+   "title": "BBCPersian",
+   "items": 6,
    "member": false
   },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": false
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
    "items": 6,
    "member": false
   },
@@ -217,10 +217,10 @@
    "items": 6,
    "member": false
   },
-  "Zeteobot": {
+  "southernpress": {
    "ok": true,
-   "title": "",
-   "items": 6,
+   "title": "Southern Press",
+   "items": 1,
    "member": false
   }
  }
