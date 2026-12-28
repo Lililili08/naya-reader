@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:16:02.273035+00:00",
+ "updated": "2026-12-28T16:16:32.364495+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -19,10 +19,22 @@
    "items": 6,
    "member": true
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "i24news_AR": {
@@ -31,9 +43,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "KyivIndependent_official": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
@@ -43,33 +55,21 @@
    "items": 2,
    "member": true
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 2,
    "member": true
   },
-  "KyivIndependent_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
-   "items": 6,
-   "member": true
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -91,22 +91,16 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 3,
-   "member": true
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": true
   },
-  "elysee": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "Ukraine NOW",
+   "items": 3,
    "member": true
   },
   "wamnews_ar": {
@@ -115,21 +109,15 @@
    "items": 2,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
-   "items": 6,
-   "member": true
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -139,15 +127,33 @@
    "items": 0,
    "member": true
   },
-  "N12_news_Israel": {
+  "almanarnews": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "financialjuice": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -157,15 +163,15 @@
    "items": 0,
    "member": true
   },
-  "iraqipmo": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "The Times of Israel",
+   "items": 6,
    "member": true
   },
-  "France24_en": {
+  "ALYEMENnet": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
@@ -175,9 +181,9 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
+  "France24_en": {
    "ok": true,
-   "title": "BBCPersian",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -187,9 +193,15 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
+  "BBCPersian": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "BBCPersian",
+   "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -199,21 +211,9 @@
    "items": 6,
    "member": false
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
-   "items": 6,
-   "member": true
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
