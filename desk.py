@@ -550,7 +550,7 @@ def classify(items, recent_keys, recent_heads=()):
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, sudan, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
         'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false,"article":0}]} with one entry per item.'])
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false,"article":0}]} with one entry per item — EXCEPT (owner 2026-12-27, to save cost): leave out every item rated 1 whose article score is below 3; those are simply skipped. If every item is like that, return {"items":[]}.'])
     # owner 2026-12-27 (budget gone by 6 AM): the recent-keys/headlines list changes only when something is published,
     # so it goes in a second cached block instead of being paid in full on every call
     context = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)')
@@ -567,6 +567,8 @@ def classify(items, recent_keys, recent_heads=()):
                 rows.append(json.loads(o))
             except Exception:
                 pass
+    if j is None and not rows and '"items"' not in (raw or ''):
+        raise RuntimeError('unreadable classifier reply')   # items stay unseen and are retried
     out = {}
     for r in rows:
         try:
@@ -1380,6 +1382,9 @@ async def process(raw_items, st, labels, md, client):
         log('classify failed:', type(e).__name__, str(e)[:80])
         return 0   # items stay unseen: retried next loop
     log(f'classified {len(cls)}/{len(fresh)} | importance: ' + ','.join(str(int(c["importance"])) for c in cls.values()))
+    for i, x in enumerate(fresh):   # items the classifier left out were rated 1: never sent to it again
+        if i not in cls:
+            st['seen'][x['h']] = time.time()
     for i, c in cls.items():   # remember which outlets reported which event (for corroboration)
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
@@ -1477,7 +1482,7 @@ async def process(raw_items, st, labels, md, client):
     def compose(x, c):
         label = labels.get(x['src'], '')
         # owner 2026-12-27 trial: routine 🌐 posts are written by Haiku (about 1/20 of the price); 🔴 urgent posts keep Sonnet
-        wm = ROUTINE_WRITER   # owner 2026-12-27: Haiku writes every news post (urgent too); articles keep Sonnet
+        wm = WRITER_MODEL if c['importance'] >= 4 else ROUTINE_WRITER   # owner 2026-12-27 «بدون التضحية بنوعية الخبر»: urgent posts keep Sonnet
         try:
             ar = write(x, model=wm)
             if not ar:
