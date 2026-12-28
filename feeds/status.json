@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T06:10:02.956847+00:00",
+ "updated": "2026-12-28T06:11:05.537016+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -31,16 +31,22 @@
    "items": 6,
    "member": true
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 6,
-   "member": true
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
+   "member": true
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
@@ -55,21 +61,15 @@
    "items": 3,
    "member": true
   },
-  "SafaPs": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "Укрінформ | Новини України",
+   "items": 2,
    "member": true
   },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
-   "items": 6,
-   "member": true
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -79,28 +79,28 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
    "items": 4,
    "member": true
   },
-  "IsraelMFA": {
+  "UkraineNow": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": true
   },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "WhiteHouse": {
@@ -115,9 +115,9 @@
    "items": 0,
    "member": true
   },
-  "financialjuice": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": true
   },
@@ -127,16 +127,16 @@
    "items": 0,
    "member": true
   },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 0,
+   "member": true
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
-   "member": true
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
    "member": true
   },
   "iraqipmo": {
@@ -205,17 +205,17 @@
    "items": 6,
    "member": true
   },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 3,
-   "member": true
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 3,
+   "member": true
   }
  }
 }
