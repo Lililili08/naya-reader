@@ -1198,7 +1198,7 @@ def photo_fits(data, text):
         return True
 
 
-FOOTAGE = re.compile(r'(?<!\w)(?:مشاهد|فيديو|بالفيديو|بالصور|يُظهر|يظهر|تظهر|توثّق|توثق|شاهدوا|لحظة)')
+FOOTAGE = re.compile(r'(?<!\w)(?:مشاهد|فيديو|بالفيديو|بالصور|يُظهر|يظهر|تظهر|توثّق|توثق|شاهدوا|لحظة|لقطات|مقطع مصو|مقاطع مصو|(?<!في )(?<!من )(?<!إلى )جانب من(?!\w))')   # 2026-12-28 (owner «وين الجانب»): «جانب من…» promises footage too
 
 
 async def send_with_media(client, x, text):
@@ -1220,6 +1220,7 @@ async def send_with_media(client, x, text):
     if kind != 'video' and FOOTAGE.search(head):
         log('no video for a footage post — not sent', x.get('src'), head[:60])
         return 'no_video'
+    footage = bool(FOOTAGE.search(head))   # such a post never falls back to the header card
     if kind and len(text) <= 1024:
         try:
             size = getattr(m.file, 'size', 0) or 0
@@ -1244,8 +1245,13 @@ async def send_with_media(client, x, text):
                 if r.status_code >= 500:
                     return 'uncertain'
                 log('media send refused', r.status_code, 'falling back to text')
+            else:
+                log('media too large or of unknown size', size, x.get('src'))
         except Exception as e:
             log('media failed', type(e).__name__, 'falling back to text')
+    if footage:
+        log('video could not be attached to a footage post — not sent', x.get('src'), head[:60])
+        return 'no_video'
     return send_card(text, x)
 
 
@@ -1710,8 +1716,24 @@ def speaker_id(sp):
     return sp[-1] if sp else ''
 
 
+def same_talk(live, ar):
+    """2026-12-28 (owner «وشو وجه الشبه»: a Trump line on Cuba was added under a post on Somalia): the same speaker is not
+    enough. Any doubt or error means a post of its own."""
+    plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).split(FOOT_MARK)[0].strip()
+    sys_ = ('An Arabic news post may get one more line under it. Answer YES only if the new line is about the same subject as the post, or is '
+            'clearly another remark by the same person from the very same speech, interview or press conference. The same person speaking about '
+            'another country or another matter is NO, and so is a post that is only about reactions to that person. If in doubt, NO. '
+            'Reply with one word: YES or NO.')
+    try:
+        ans = claude(sys_, 'POST:\n' + plain(live['html'])[:900] + '\n\nNEW LINE: ' + plain(ar.split('\n')[0]).replace('🔴 عاجل | ', ''), 5, tag='repeat')
+    except Exception as e:
+        log('speech line check failed', type(e).__name__)
+        return False
+    return (ans or '').strip().upper().startswith('YES')
+
+
 def append_line(st, live, ar):
-    """Add one new statement as a ▪️ line to the speaker's existing post (and its channel copy if already published)."""
+    """Add one new statement as a ▪️ line to the speaker's existing draft (never to an approved post)."""
     head = ar.split('\n')[0].replace('🔴 عاجل | ', '').strip()
     line = head.split(':', 1)[1].strip() if ':' in head[:40] else head
     if not line or line in live['html'] or live['lines'] >= 8:
@@ -1724,8 +1746,9 @@ def append_line(st, live, ar):
     if len(new) > 1000:
         return False
     chat = str(live.get('chat') or os.environ['TELEGRAM_CHAT_ID'].strip())
-    approved = str(live['mid']) in st.get('approved', {})
-    mk = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}) if approved else KEYBOARD
+    if str(live['mid']) in st.get('approved', {}):   # already public: nothing is added without the owner's approval
+        return False
+    mk = KEYBOARD
     code, j = bot_api('editMessageText', chat_id=chat, message_id=live['mid'], text=new, parse_mode='HTML', reply_markup=mk,
                       disable_web_page_preview='true')
     method = 'editMessageText'
@@ -1734,10 +1757,6 @@ def append_line(st, live, ar):
         code, j = bot_api(method, chat_id=chat, message_id=live['mid'], caption=new, parse_mode='HTML', reply_markup=mk)
     if not j.get('ok'):
         log('speech line not added', str(j.get('description'))[:80]); return False
-    ch = st.get('chan_ids', {}).get(str(live['mid']))
-    if approved and ch:
-        field = 'caption' if method == 'editMessageCaption' else 'text'
-        bot_api(method, chat_id=CHANNEL, message_id=ch, parse_mode='HTML', **{field: new})
     live['html'], live['lines'], live['t'] = new, live['lines'] + 1, time.time()
     return True
 
@@ -2018,12 +2037,15 @@ async def process(raw_items, st, labels, md, client):
             continue
         # owner 2026-12-27 «مكرررر»: the final text (after any rewrite) is checked again, also against posts sent
         # moments ago in this same round
-        if not (c.get('speaker') and speaker_id(c.get('speaker')) in st.get('live', {})) and await asyncio.to_thread(same_story, ar, st, x['src'], words_only=True):
-            log('hold', x['src'], 'repeat found in the final text')
-            continue
         sp = speaker_id(c.get('speaker'))
         live = st.setdefault('live', {}).get(sp) if sp else None
-        if live and md == 'ON' and time.time() - live['t'] < LIVE_WINDOW_S:
+        # an approved post is already public: a new line there would skip the owner's approval, so it becomes a draft of its own
+        joins = bool(live and md == 'ON' and time.time() - live['t'] < LIVE_WINDOW_S and str(live['mid']) not in st.get('approved', {})
+                     and await asyncio.to_thread(same_talk, live, ar))
+        if not joins and await asyncio.to_thread(same_story, ar, st, x['src'], words_only=True):
+            log('hold', x['src'], 'repeat found in the final text')
+            continue
+        if joins:
             if await asyncio.to_thread(append_line, st, live, ar):
                 log('speech line added', sp, live['mid'], '|', ar.split('\n')[0][:70])
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar})
