@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T04:02:14.694727+00:00",
+ "updated": "2026-12-28T04:02:56.135812+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -7,15 +7,15 @@
    "items": 0,
    "member": false
   },
-  "lebanondebate": {
+  "farsna": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": false
   },
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": false
   },
@@ -25,9 +25,9 @@
    "items": 0,
    "member": false
   },
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ynet חדשות",
    "items": 6,
    "member": false
   },
@@ -43,10 +43,10 @@
    "items": 6,
    "member": false
   },
-  "idfofficial": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 4,
+   "title": "Zelenskiy / Official",
+   "items": 3,
    "member": false
   },
   "KyivIndependent_official": {
@@ -55,16 +55,10 @@
    "items": 6,
    "member": false
   },
-  "V_Zelenskiy_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3,
-   "member": false
-  },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
+   "title": "Israel Defense Forces",
+   "items": 4,
    "member": false
   },
   "rian_ru": {
@@ -97,16 +91,22 @@
    "items": 0,
    "member": false
   },
+  "RTErdogan": {
+   "ok": true,
+   "title": "Recep Tayyip Erdoğan",
+   "items": 1,
+   "member": false
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": false
   },
-  "RTErdogan": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Recep Tayyip Erdoğan",
-   "items": 1,
+   "title": "The White House",
+   "items": 5,
    "member": false
   },
   "UkraineNow": {
@@ -115,10 +115,10 @@
    "items": 6,
    "member": false
   },
-  "WhiteHouse": {
+  "tass_agency": {
    "ok": true,
-   "title": "The White House",
-   "items": 5,
+   "title": "ТАСС",
+   "items": 6,
    "member": false
   },
   "wamnews_ar": {
@@ -130,12 +130,6 @@
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": false
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
    "items": 0,
    "member": false
   },
@@ -151,15 +145,15 @@
    "items": 0,
    "member": false
   },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 0,
+   "member": false
+  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
-   "items": 6,
-   "member": false
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
    "items": 6,
    "member": false
   },
@@ -169,21 +163,15 @@
    "items": 0,
    "member": false
   },
-  "BBCPersian": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 2,
+   "title": "The Times of Israel",
+   "items": 6,
    "member": false
   },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": false
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
    "items": 6,
    "member": false
   },
@@ -193,9 +181,15 @@
    "items": 6,
    "member": false
   },
-  "osint613": {
+  "BBCPersian": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "BBCPersian",
+   "items": 2,
+   "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
    "items": 6,
    "member": false
   },
@@ -214,6 +208,12 @@
   "Zeteobot": {
    "ok": true,
    "title": "",
+   "items": 6,
+   "member": false
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": false
   },
