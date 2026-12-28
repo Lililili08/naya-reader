@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-28T21:01:46.852979+00:00",
+ "updated": "2026-12-28T21:02:20.009173+00:00",
  "channels": {
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 0,
    "member": true
   },
   "idfarabic": {
@@ -25,10 +19,16 @@
    "items": 6,
    "member": true
   },
-  "i24news_AR": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "i24NEWS Arabic",
+   "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 3,
    "member": true
   },
   "SafaPs": {
@@ -37,9 +37,9 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
+  "i24news_AR": {
    "ok": true,
-   "title": "المملكة",
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -49,10 +49,10 @@
    "items": 6,
    "member": true
   },
-  "idfofficial": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3,
+   "title": "Zelenskiy / Official",
+   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,9 +79,9 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
+  "UkraineNow": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -91,28 +91,10 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
-   "member": true
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 2,
-   "member": true
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
    "member": true
   },
   "elysee": {
@@ -121,16 +103,34 @@
    "items": 0,
    "member": true
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": true
+  },
+  "wamnews_ar": {
+   "ok": true,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 2,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": true
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
-   "member": true
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
    "member": true
   },
   "almanarnews": {
@@ -145,15 +145,15 @@
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
-  "financialjuice": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -181,28 +181,16 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 4,
-   "member": true
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "OSINTLive": {
    "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
+   "title": "OSINT",
+   "items": 4,
    "member": true
   },
   "almasirahnews": {
@@ -211,11 +199,23 @@
    "items": 6,
    "member": true
   },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 5,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "liveuamap": {
    "ok": true,
