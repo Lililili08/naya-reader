@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:05:50.166576+00:00",
+ "updated": "2026-12-28T07:07:21.316400+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -16,7 +16,7 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 5,
+   "items": 6,
    "member": true
   },
   "i24news_AR": {
@@ -25,16 +25,16 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "SafaPs": {
@@ -49,16 +49,16 @@
    "items": 6,
    "member": true
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3,
-   "member": true
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 3,
    "member": true
   },
   "ukrinform_news": {
@@ -91,21 +91,15 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
-  "elysee": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": true
   },
@@ -115,15 +109,15 @@
    "items": 5,
    "member": true
   },
-  "wamnews_ar": {
+  "elysee": {
    "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
+   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
-  "petranews": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": true
   },
@@ -131,6 +125,12 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": true
   },
   "financialjuice": {
@@ -151,15 +151,33 @@
    "items": 6,
    "member": true
   },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "southernpress": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "Southern Press",
+   "items": 3,
+   "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -169,22 +187,10 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 2,
-   "member": true
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
    "member": true
   },
   "OSINTLive": {
@@ -193,9 +199,9 @@
    "items": 5,
    "member": true
   },
-  "almasirahnews": {
+  "osint613": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -205,10 +211,10 @@
    "items": 6,
    "member": true
   },
-  "southernpress": {
+  "almasirahnews": {
    "ok": true,
-   "title": "Southern Press",
-   "items": 3,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
    "member": true
   },
   "liveuamap": {
@@ -216,12 +222,6 @@
    "title": "Liveuamap",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   }
  }
 }
