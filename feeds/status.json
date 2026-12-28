@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-28T15:35:39.636586+00:00",
+ "updated": "2026-12-28T15:36:41.523903+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -11,12 +17,6 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 3,
    "member": true
   },
   "i24news_AR": {
@@ -31,21 +31,15 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 2,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 2,
    "member": true
   },
@@ -55,21 +49,27 @@
    "items": 6,
    "member": true
   },
-  "V_Zelenskiy_official": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 2,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
-  "tass_agency": {
+  "SafaPs": {
    "ok": true,
-   "title": "ТАСС",
-   "items": 6,
+   "title": "وكالة صفا",
+   "items": 3,
    "member": true
   },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": true
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -103,6 +103,12 @@
    "items": 0,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -115,28 +121,10 @@
    "items": 2,
    "member": true
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
-   "member": true
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
    "member": true
   },
   "almanarnews": {
@@ -145,27 +133,15 @@
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "financialjuice": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -175,9 +151,9 @@
    "items": 0,
    "member": true
   },
-  "ALYEMENnet": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -193,10 +169,10 @@
    "items": 1,
    "member": true
   },
-  "southernpress": {
+  "France24_en": {
    "ok": true,
-   "title": "Southern Press",
-   "items": 3,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": true
   },
   "osint613": {
@@ -211,6 +187,18 @@
    "items": 6,
    "member": true
   },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
+   "member": true
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
   "Zeteobot": {
    "ok": true,
    "title": "",
@@ -221,6 +209,18 @@
    "ok": true,
    "title": "Liveuamap",
    "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 3,
    "member": true
   }
  }
