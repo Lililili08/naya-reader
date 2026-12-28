@@ -24,10 +24,11 @@ LOOP_S = 10             # Telegram throttles faster reading (6 s caused 20 s for
 MAX_AGE_MIN = 60        # fresh news only
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
-REGION_CAPS = {'russia_ukraine': 3, 'israel_palestine': 12, 'lebanon': 10, 'syria_iraq': 10, 'iran': 9, 'yemen': 9}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
+REGION_CAPS = {'russia_ukraine': 3, 'israel_palestine': 15, 'lebanon': 15, 'syria_iraq': 10, 'iran': 9, 'yemen': 9}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
 SOURCE_CAP = 6    # per source per hour, unless 5/5
+HOT_REGIONS = {'lebanon', 'israel_palestine'}   # owner 2026-12-27 «لبنان واسرائيل هنه الخبر الساخن»: first in line, never slowed by pacing
 TOP_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'iran', 'yemen', 'sudan'}   # owner 2026-12-26 (channel views): Palestine/Israel first, then Lebanon, Iraq, Iran, Sudan
 LOW_REGIONS = {'americas': 4}   # owner 2026-12-26 22:10: USA is a priority again (Middle East, USA, then major world news)   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
 ARAB_REGIONS = {'sudan', 'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
@@ -535,6 +536,7 @@ def classify(items, recent_keys, recent_heads=()):
         'DISASTERS AND INCIDENTS (owner 2026-12-26: «زلازل، حوادث وقياسات خطيرة ومهمة نعم، أما المحلية لا»): serious ones anywhere in the world are news — strong earthquakes (magnitude 6+ anywhere, 5+ in the Middle East), tsunami or volcano warnings, plane crashes, major disasters with many dead, dangerous radiation/pollution readings. Small local incidents (a concert stampede with a few dead, a house fire, a local road crash, a minor flood) are 1, unless they have political consequences.',
         'YEMEN (owner 2026-12-26 «ركز على الطرفين»): cover both sides equally — Sanaa (Ansar Allah / Houthis) and the internationally recognised government, the Southern Transitional Council and the Saudi-led coalition. Each side\'s claims are attributed to it.',
         'ORDER OF FOCUS (owner 2026-12-26): 1) the Middle East first; 2) then international and world news; 3) the most important US domestic and foreign affairs; 4) the global economy — markets, oil and gas, central banks and interest rates, trade wars and tariffs, major company or currency moves — rate significant ones 3, market-moving ones 4.',
+        'HOT NOW (owner 2026-12-27 «ركز على لبنان»): Lebanon and Israel are the hottest stories — protests, road closures, the airport road, clashes and the security situation in Lebanon; unrest, violence and politics inside Israel. Do not miss a real development there (rate it at least 3), but small repeats of the same scene are still 1.',
         'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. Latin America interests the audience little: only major events there score 4+. The USA is the second priority after the Middle East: important US politics, policy and decisions are rated normally; partisan noise and minor local stories are 1.',
         'PROTOCOL MESSAGES (owner 2026-12-26, «هاي الأخبار مش ضرورية» about Angola\'s president sending solidarity to DR Congo over floods): messages, cables or calls of solidarity, condolence, congratulation, greeting or thanks between leaders or governments are 1, unless the message itself carries a major political move (recognition, a break in relations, a mediation offer in an active war, a public warning).',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
@@ -876,7 +878,7 @@ async def read_channel(client, st):
     st['channel_posts'] = cp[-400:]
 
 
-def same_story(ar, st, src=''):
+def same_story(ar, st, src='', words_only=False):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
     # that shares names/words with the new headline (so an old story is never pushed out of the list)
@@ -901,6 +903,8 @@ def same_story(ar, st, src=''):
             if sh >= 5 or (sh >= 4 and r >= 0.5) or (src == 'Zeteobot' and p['t'] > time.time() - 6 * 3600 and sh >= 3 and r >= 0.3):
                 log('repeat (same words as a post from', time.strftime('%H:%M', time.localtime(p['t'])) + ')')
                 return True
+    if words_only:
+        return False
     sys_ = ('You compare a new Arabic news headline with headlines already published. Answer SAME if it reports the same event '
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
@@ -1369,7 +1373,7 @@ async def process(raw_items, st, labels, md, client):
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
             st['events'].setdefault(c['key'], time.time())
-    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[1].get('region') != 'israel_palestine', p[1].get('region') not in TOP_REGIONS, p[1].get('region') != 'usa', p[0]['src'] not in PRIORITY_SOURCES))
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[1].get('region') not in HOT_REGIONS, p[1].get('region') not in TOP_REGIONS, p[1].get('region') != 'usa', p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     lvl = budget_level()
@@ -1378,7 +1382,7 @@ async def process(raw_items, st, labels, md, client):
         tt = tokens(x['title'])
         if lvl >= 1 and c['importance'] < 4:          # near the daily budget: urgent news only
             continue
-        if pace and c['importance'] < 3 and x['src'] not in PRIORITY_SOURCES:
+        if pace and c['importance'] < 3 and x['src'] not in PRIORITY_SOURCES and c.get('region') not in HOT_REGIONS:
             continue
         if re.search(r'writers|opinion|/views?/|columnists?|/analysis/', x.get('link') or '', re.I):
             x['is_opinion'] = True
@@ -1490,6 +1494,11 @@ async def process(raw_items, st, labels, md, client):
         if not ar:
             log('hold', x['src'], str(note)[:120])
             if c['key'] in keys: keys.remove(c['key'])
+            continue
+        # owner 2026-12-27 «مكرررر»: the final text (after any rewrite) is checked again, also against posts sent
+        # moments ago in this same round
+        if not (c.get('speaker') and speaker_id(c.get('speaker')) in st.get('live', {})) and same_story(ar, st, x['src'], words_only=True):
+            log('hold', x['src'], 'repeat found in the final text')
             continue
         sp = speaker_id(c.get('speaker'))
         live = st.setdefault('live', {}).get(sp) if sp else None
