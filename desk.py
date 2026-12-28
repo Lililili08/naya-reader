@@ -203,14 +203,14 @@ async def ensure_joined(client, names, st):
     """Owner 2026-12-27 «أوافق على الإنضمام مع الكتم»: the reading account joins the source channels (read only) and
     mutes them, so Telegram pushes each new post instantly instead of NAYA asking every few seconds."""
     joined = set(st.setdefault('joined', []))
-    for name in names:
-        if name.lower() in joined:
-            continue
+    todo = [n for n in names if n.lower() not in joined]
+    while todo:
+        name = todo[0]
         try:
             ent = ENTS.get(name) or await client.get_entity(name)
             ENTS[name] = ent
             if not hasattr(ent, 'broadcast') and not hasattr(ent, 'megagroup'):
-                joined.add(name.lower()); continue          # a bot or person chat (e.g. Zeteobot): nothing to join
+                joined.add(name.lower()); todo.pop(0); continue          # a bot or person chat (e.g. Zeteobot): nothing to join
             if getattr(ent, 'left', True):
                 await client(JoinChannelRequest(ent))
                 log('joined (read only, muted)', name)
@@ -218,11 +218,17 @@ async def ensure_joined(client, names, st):
                                                      settings=InputPeerNotifySettings(mute_until=2 ** 31 - 1, silent=True)))
             joined.add(name.lower())
             st['joined'] = sorted(joined)
-            await asyncio.sleep(5)
+            todo.pop(0)
+            await asyncio.sleep(8)
         except Exception as e:
             log('join paused at', name, type(e).__name__, getattr(e, 'seconds', ''))
             if type(e).__name__ == 'FloodWaitError':
-                return      # Telegram asks to wait: the rest are joined on a later run
+                wait = int(getattr(e, 'seconds', 0) or 0)
+                if wait > 900:
+                    return      # a long wait: the rest are joined on a later run
+                await asyncio.sleep(wait + 10)   # Telegram asks to wait a few minutes: wait, then go on
+            else:
+                todo.pop(0)     # e.g. a channel that does not exist: skip it, try again next run
     st['joined'] = sorted(joined)
 
 
