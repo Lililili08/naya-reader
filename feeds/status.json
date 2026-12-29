@@ -1,21 +1,15 @@
 {
- "updated": "2026-12-29T22:04:30.850662+00:00",
+ "updated": "2026-12-29T22:05:34.305583+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -31,6 +25,12 @@
    "items": 0,
    "member": true
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -40,7 +40,7 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 2,
+   "items": 3,
    "member": true
   },
   "idfofficial": {
@@ -79,6 +79,12 @@
    "items": 6,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -103,9 +109,9 @@
    "items": 0,
    "member": true
   },
-  "IsraelMFA": {
+  "petranews": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -113,12 +119,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
-   "member": true
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
    "member": true
   },
   "financialjuice": {
@@ -139,15 +139,21 @@
    "items": 6,
    "member": true
   },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "France24_en": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -157,21 +163,9 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
-   "items": 6,
-   "member": true
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -179,12 +173,6 @@
    "ok": true,
    "title": "OSINT",
    "items": 4,
-   "member": true
-  },
-  "ALYMENET": {
-   "ok": true,
-   "title": "قناة اليمن نت الرسمية",
-   "items": 6,
    "member": true
   },
   "Zeteobot": {
@@ -196,6 +184,18 @@
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "ALYMENET": {
+   "ok": true,
+   "title": "قناة اليمن نت الرسمية",
    "items": 6,
    "member": true
   },
