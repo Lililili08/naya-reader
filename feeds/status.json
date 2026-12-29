@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-29T09:39:17.644640+00:00",
+ "updated": "2026-12-29T09:40:24.961916+00:00",
  "channels": {
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -13,16 +19,10 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -31,10 +31,10 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
+  "farsna": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -61,15 +61,15 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": true
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6,
+   "member": true
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -85,16 +85,28 @@
    "items": 6,
    "member": false
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": true
   },
-  "UkraineNow": {
+  "wamnews_ar": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "وكالة أنباء الإمارات \"وام\"",
+   "items": 0,
+   "member": false
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "tass_world": {
@@ -103,23 +115,11 @@
    "items": 6,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 6,
    "member": true
-  },
-  "wamnews_ar": {
-   "ok": true,
-   "title": "وكالة أنباء الإمارات \"وام\"",
-   "items": 0,
-   "member": false
   },
   "petranews": {
    "ok": true,
@@ -131,12 +131,6 @@
    "ok": true,
    "title": "FinancialJuice",
    "items": 6,
-   "member": true
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
    "member": true
   },
   "almanarnews": {
@@ -157,15 +151,21 @@
    "items": 0,
    "member": true
   },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
-  "France24_en": {
+  "BBCPersian": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "BBCPersian",
    "items": 6,
    "member": true
   },
@@ -181,21 +181,15 @@
    "items": 5,
    "member": true
   },
-  "BBCPersian": {
+  "iraqipmo": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -205,17 +199,23 @@
    "items": 6,
    "member": true
   },
-  "southernpress": {
+  "almasirahnews": {
    "ok": true,
-   "title": "Southern Press",
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
-   "member": false
+   "member": true
   },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
    "items": 6,
    "member": true
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 6,
+   "member": false
   },
   "Zeteobot": {
    "ok": true,
