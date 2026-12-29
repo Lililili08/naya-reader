@@ -230,8 +230,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -247,7 +247,8 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -517,6 +518,34 @@
    ],
    "median_delay_s": 424,
    "average_delay_s": 424
+  }
+ },
+ "IRNA": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    200
+   ],
+   "median_delay_s": 200,
+   "average_delay_s": 200
+  }
+ },
+ "White House Briefings": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    153
+   ],
+   "median_delay_s": 153,
+   "average_delay_s": 153
   }
  }
 }
