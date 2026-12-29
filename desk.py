@@ -770,8 +770,48 @@ def too_minor(x, c):
     return x['src'] in WEAK_SOURCES or c.get('category') == 'technology' or (c['importance'] < 3 and c.get('region') not in HOT_REGIONS)
 
 
+# owner 2026-12-29: verified Arabic spellings (names.json: Wikidata, checked against the channel). The source text is searched for
+# the foreign names in it, and the writer is told their spelling. A name that is not in the list is never guessed here.
+try:
+    NAMES = json.load(open('names.json', encoding='utf-8'))
+except Exception as e:
+    NAMES = []
+    print('names.json not loaded', type(e).__name__)
+_NAME_KEYS = {}
+for _n in NAMES:
+    for _a in (a for v in _n['aliases'].values() for a in v):
+        _NAME_KEYS.setdefault(tuple(re.findall(r"[\w'’\"-]+", _a if _a.isupper() else _a.lower())), _n)
+_NAME_MAX = max(map(len, _NAME_KEYS), default=0)
+
+
+def verified_names(text, cap=8):
+    """{Arabic spelling: name} for the listed names in a source text; whole words only, the longest name first."""
+    text = str(text or '').replace('\u200c', ' ').replace('’', "'")
+    words = re.findall(r"[\w'\"-]+", text)
+    low = [re.sub(r"'s$", '', w.lower()) for w in words]
+    found, i = {}, 0
+    while i < len(words):
+        step = 1
+        for k in range(min(_NAME_MAX, len(words) - i), 0, -1):
+            keys = [tuple(low[i:i + k]), tuple(words[i:i + k])]
+            if re.match(r'[והבלמשכ][\u05d0-\u05ea]', low[i]):   # Hebrew joins «and, in, to, from» to the name
+                keys.append((low[i][1:],) + tuple(low[i + 1:i + k]))
+            hit = next((_NAME_KEYS[key] for key in keys if key in _NAME_KEYS), None)
+            if hit:
+                found.setdefault(hit['ar'], hit)
+                step = k
+                break
+        i += step
+    first = sorted(found.values(), key=lambda n: n['type'] != 'person')[:cap]
+    return {n['ar']: n['name'] for n in first}
+
+
 def write(x, fix=None, model=None):
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
+    names = verified_names(x['title'] + '\n' + (x['text'] or ''))
+    if names:
+        user += ('\nVERIFIED ARABIC SPELLINGS (use them exactly if you mention these names; they add no fact, title or rank): '
+                 + '; '.join(f'{en} = {ar}' for ar, en in names.items()))
     if HOME.get(x['src']):
         user += (f'\nOUTLET BASED IN: {HOME[x["src"]]}. Its domestic news (ministers, army, courts, parliament, parties, towns there) often leaves the country unsaid: '
                  'for such an item that is the place, so do not hold it for a missing place. For news about other countries the usual rule stays.')
