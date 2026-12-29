@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-29T10:36:09.816672+00:00",
+ "updated": "2026-12-29T10:37:14.778068+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "lebanondebate": {
@@ -19,15 +19,15 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0,
    "member": true
   },
@@ -79,23 +79,17 @@
    "items": 6,
    "member": true
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": false
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
+  "mod_russia": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
+   "title": "Минобороны России",
+   "items": 6,
+   "member": false
   },
   "tass_world": {
    "ok": true,
@@ -109,10 +103,10 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "The White House",
-   "items": 6,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "wamnews_ar": {
@@ -121,10 +115,10 @@
    "items": 0,
    "member": false
   },
-  "petranews": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
+   "title": "The White House",
+   "items": 6,
    "member": true
   },
   "financialjuice": {
@@ -133,10 +127,10 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
+  "petranews": {
    "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": true
   },
   "iraqipmo": {
@@ -151,16 +145,22 @@
    "items": 6,
    "member": true
   },
-  "inainaiq": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
+   "member": true
+  },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
    "member": true
   },
   "alakhbar_news": {
@@ -199,12 +199,6 @@
    "items": 6,
    "member": true
   },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 6,
-   "member": false
-  },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
@@ -214,6 +208,12 @@
   "Zeteobot": {
    "ok": true,
    "title": "",
+   "items": 6,
+   "member": false
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
    "items": 6,
    "member": false
   },
