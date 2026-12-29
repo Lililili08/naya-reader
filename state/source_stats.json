@@ -139,8 +139,8 @@
  },
  "Investing AR": {
   "2026-12-29": {
-   "items": 10,
-   "first": 10,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -154,10 +154,20 @@
     838,
     939,
     1076,
-    1084
+    1084,
+    297,
+    420,
+    425,
+    437,
+    440,
+    443,
+    448,
+    450,
+    458,
+    704
    ],
-   "median_delay_s": 759,
-   "average_delay_s": 635
+   "median_delay_s": 448,
+   "average_delay_s": 543
   }
  },
  "National Review": {
@@ -466,12 +476,13 @@
  },
  "tass_world": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
+    1,
     1,
     1
    ],
@@ -667,8 +678,8 @@
  },
  "Jerusalem Post": {
   "2026-12-29": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -676,10 +687,11 @@
     3207,
     998,
     1302,
-    3513
+    3513,
+    1629
    ],
-   "median_delay_s": 3207,
-   "average_delay_s": 2255
+   "median_delay_s": 1629,
+   "average_delay_s": 2130
   }
  },
  "NYT": {
@@ -708,6 +720,20 @@
    ],
    "median_delay_s": 166,
    "average_delay_s": 166
+  }
+ },
+ "Haberturk": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    504
+   ],
+   "median_delay_s": 504,
+   "average_delay_s": 504
   }
  }
 }
