@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-29T13:48:40.694509+00:00",
+ "updated": "2026-12-29T13:49:42.963016+00:00",
  "channels": {
-  "ynetalerts": {
+  "idfarabic": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "lebanondebate": {
@@ -13,9 +13,21 @@
    "items": 6,
    "member": true
   },
-  "SafaPs": {
+  "farsna": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "خبرگزاری فارس",
+   "items": 5,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -25,22 +37,10 @@
    "items": 0,
    "member": true
   },
-  "i24news_AR": {
+  "SafaPs": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
-   "member": true
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "idfofficial": {
@@ -85,6 +85,12 @@
    "items": 5,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -97,10 +103,10 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
+   "title": "The White House",
+   "items": 6,
    "member": true
   },
   "elysee": {
@@ -115,10 +121,10 @@
    "items": 0,
    "member": false
   },
-  "WhiteHouse": {
+  "petranews": {
    "ok": true,
-   "title": "The White House",
-   "items": 6,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": true
   },
   "financialjuice": {
@@ -127,9 +133,9 @@
    "items": 6,
    "member": true
   },
-  "petranews": {
+  "iraqipmo": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": true
   },
@@ -137,12 +143,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
-   "member": true
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
    "member": true
   },
   "N12_news_Israel": {
@@ -163,15 +163,15 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -181,15 +181,15 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
+   "items": 6,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -198,12 +198,6 @@
    "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
-  },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 6,
-   "member": false
   },
   "ALYEMENnet": {
    "ok": true,
@@ -222,6 +216,12 @@
    "title": "Liveuamap",
    "items": 6,
    "member": true
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 6,
+   "member": false
   }
  }
 }
