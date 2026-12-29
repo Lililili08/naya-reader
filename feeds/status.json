@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:21:04.788340+00:00",
+ "updated": "2026-12-29T20:22:09.280244+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -25,16 +25,16 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "SafaPs": {
@@ -49,16 +49,16 @@
    "items": 3,
    "member": true
   },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
-   "member": true
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 4,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -79,6 +79,12 @@
    "items": 6,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -91,22 +97,10 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 6,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
    "member": true
   },
   "petranews": {
@@ -115,10 +109,10 @@
    "items": 0,
    "member": true
   },
-  "financialjuice": {
+  "elysee": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "almanarnews": {
@@ -127,16 +121,22 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
+  "financialjuice": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "FinancialJuice",
+   "items": 6,
    "member": true
   },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
+   "member": true
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "inainaiq": {
@@ -193,17 +193,17 @@
    "items": 6,
    "member": true
   },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
-   "items": 6,
-   "member": true
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
+   "member": true
   }
  }
 }
