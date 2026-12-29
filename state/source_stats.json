@@ -66,16 +66,17 @@
  },
  "Guardian World": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1494
+    1494,
+    1183
    ],
    "median_delay_s": 1494,
-   "average_delay_s": 1494
+   "average_delay_s": 1338
   }
  },
  "Al-Masaa Press": {
@@ -97,17 +98,18 @@
  },
  "Ynet": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     429,
-    550
+    550,
+    87
    ],
-   "median_delay_s": 550,
-   "average_delay_s": 490
+   "median_delay_s": 429,
+   "average_delay_s": 355
   }
  },
  "Foreign Policy": {
@@ -281,8 +283,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 43,
-   "first": 43,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -329,10 +331,12 @@
     0,
     1,
     1,
-    1
+    1,
+    55,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 1
+   "average_delay_s": 2
   }
  },
  "OSINTtechnical": {
@@ -421,8 +425,8 @@
  },
  "Mehr": {
   "2026-12-29": {
-   "items": 8,
-   "first": 8,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -434,10 +438,14 @@
     205,
     219,
     200,
-    297
+    297,
+    151,
+    281,
+    359,
+    399
    ],
-   "median_delay_s": 205,
-   "average_delay_s": 214
+   "median_delay_s": 219,
+   "average_delay_s": 242
   }
  },
  "The Atlantic": {
@@ -472,8 +480,8 @@
  },
  "Clarin": {
   "2026-12-29": {
-   "items": 5,
-   "first": 5,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -482,10 +490,14 @@
     2711,
     2715,
     3325,
-    3326
+    3326,
+    1455,
+    1853,
+    1914,
+    3114
    ],
-   "median_delay_s": 2715,
-   "average_delay_s": 2951
+   "median_delay_s": 2711,
+   "average_delay_s": 2566
   }
  },
  "ynetalerts": {
@@ -1018,6 +1030,35 @@
    ],
    "median_delay_s": 5,
    "average_delay_s": 5
+  }
+ },
+ "CNBC World": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    122
+   ],
+   "median_delay_s": 122,
+   "average_delay_s": 122
+  }
+ },
+ "Financial Times": {
+  "2026-12-29": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1368,
+    1945
+   ],
+   "median_delay_s": 1945,
+   "average_delay_s": 1656
   }
  }
 }
