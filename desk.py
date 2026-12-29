@@ -43,6 +43,7 @@ MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
 WRITER_MODEL = 'claude-sonnet-5-5'   # owner 2026-12-16: professional translation and wording (falls back to MODEL)
+WRITER_EFFORT = 'low'   # 2026-12-29 (owner «another way to make it cheaper»): on 10 real stories $0.0032 each instead of $0.0086, 2 s instead of 6 s, same model. A draft the checker rejects is rewritten at full effort
 ROUTINE_WRITER = 'claude-sonnet-5-5'   # owner 2026-12-27 22:09 «صياغته ليست إعلامية محترفة»: back to Sonnet for all posts (budget now $5/day); was 'claude-haiku-5-5'   # owner 2026-12-27 «let's try it»: one-day trial — routine 🌐 posts by Haiku; set to WRITER_MODEL to undo
 NY = ZoneInfo('America/New_York')
 STATE = 'state/desk_state.json'
@@ -547,11 +548,11 @@ def parse_json(raw):
 
 
 # ---------- Claude ----------
-def claude(system, user, max_tokens, model=None, context=None, tag=''):
+def claude(system, user, max_tokens, model=None, context=None, tag='', effort=None):
     TAG.name = tag
     if model and model != MODEL:
         try:
-            return _claude(system, user, max_tokens, model, context)
+            return _claude(system, user, max_tokens, model, context, effort)
         except Exception as e:
             log('writer model failed, using', MODEL, str(e)[:60])
     return _claude(system, user, max_tokens, MODEL, context)
@@ -561,7 +562,7 @@ TAG = threading.local()   # what each call is for, so the spend can be split by 
 CACHE_TTL = ['1h']   # owner 2026-12-27: posts come every few minutes, so a 5-minute cache kept expiring; 1 hour keeps it warm
 
 
-def _claude(system, user, max_tokens, model, context=None):
+def _claude(system, user, max_tokens, model, context=None, effort=None):
     key = os.environ['ANTHROPIC_API_KEY'].strip()
     # owner 2026-12-26 «same quality, cheaper»: the long, unchanging instructions are cached by the API and re-read at a fraction of the price
     cc = {'type': 'ephemeral', 'ttl': CACHE_TTL[0]} if CACHE_TTL[0] else {'type': 'ephemeral'}
@@ -574,6 +575,8 @@ def _claude(system, user, max_tokens, model, context=None):
         # the thinking and the answer came back empty: every close pair of headlines counted as a repeat, and all other repeat checks did nothing
         body['max_tokens'] = 1500
         body['output_config'] = {'effort': 'low'}
+    if effort:
+        body['output_config'] = {'effort': effort}
     for attempt in range(3):
         r = requests.post('https://api.anthropic.com/v1/messages', json=body, timeout=90,
                           headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -594,7 +597,7 @@ def _claude(system, user, max_tokens, model, context=None):
         if r.status_code == 400 and 'ttl' in err.lower() and CACHE_TTL[0]:
             CACHE_TTL[0] = None
             log('1-hour cache not accepted, using the 5-minute cache')
-            return _claude(system, user, max_tokens, model, context)
+            return _claude(system, user, max_tokens, model, context, effort)
         raise RuntimeError(f'Claude API {r.status_code}: {err}')
     raise RuntimeError('Claude API unavailable')
 
@@ -824,7 +827,8 @@ def write(x, fix=None, model=None):
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M %A', time.gmtime()) + '\n' + user
-    j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL, tag='write'))
+    j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL, tag='write',
+                          effort=None if fix else WRITER_EFFORT))
     if not j or j.get('hold') or not j.get('headline'):
         log('writer held', x['src'], '|', str((j or {}).get('why') or 'no reason')[:90])
         return None
