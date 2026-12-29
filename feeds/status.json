@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-29T18:17:47.593368+00:00",
+ "updated": "2026-12-29T18:18:49.476611+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
+   "member": true
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "AlMamlakaTV": {
@@ -19,9 +19,9 @@
    "items": 0,
    "member": true
   },
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -31,9 +31,9 @@
    "items": 6,
    "member": true
   },
-  "lebanondebate": {
+  "farsna": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -61,34 +61,10 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 3,
-   "member": true
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
-   "items": 5,
-   "member": true
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
    "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": true
   },
   "tass_world": {
@@ -97,15 +73,27 @@
    "items": 6,
    "member": true
   },
-  "WhiteHouse": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The White House",
+   "title": "Укрінформ | Новини України",
+   "items": 3,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
-  "elysee": {
+  "rian_ru": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "РИА Новости",
+   "items": 5,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": true
   },
@@ -115,15 +103,27 @@
    "items": 0,
    "member": true
   },
-  "financialjuice": {
+  "elysee": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": true
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
@@ -139,27 +139,21 @@
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
-   "member": true
-  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
    "items": 0,
    "member": true
   },
-  "France24_en": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
+  "France24_en": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -169,10 +163,10 @@
    "items": 0,
    "member": true
   },
-  "OSINTLive": {
+  "alakhbar_news": {
    "ok": true,
-   "title": "OSINT",
-   "items": 4,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
    "member": true
   },
   "osint613": {
@@ -181,9 +175,21 @@
    "items": 6,
    "member": true
   },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 4,
+   "member": true
+  },
   "ALYMENET": {
    "ok": true,
    "title": "قناة اليمن نت الرسمية",
+   "items": 6,
+   "member": false
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
    "items": 6,
    "member": false
   },
@@ -192,12 +198,6 @@
    "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   },
   "liveuamap": {
    "ok": true,
