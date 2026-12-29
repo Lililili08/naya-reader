@@ -205,9 +205,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-29 17:13",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 57,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -312,10 +310,12 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
   "checked": "12-29 17:13",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -585,7 +585,7 @@
  },
  "Flightradar24": {
   "url": "https://www.flightradar24.com/blog/feed/",
-  "checked": "12-29 17:12",
+  "checked": "12-29 17:13",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -731,7 +731,9 @@
   "url": "https://masa-press.net/feed/",
   "checked": "12-29 17:13",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 0,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -765,7 +767,7 @@
  },
  "UK PM": {
   "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street.atom",
-  "checked": "12-29 17:12",
+  "checked": "12-29 17:13",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -781,12 +783,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "12-29 16:53",
+  "checked": "12-29 17:13",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 2
+  "fails_in_row": 3
  },
  "MarketWatch": {
   "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
@@ -968,7 +970,7 @@
   "access": "summary",
   "http": 200,
   "items": 16,
-  "newest_age_min": 15,
+  "newest_age_min": 16,
   "status": "ok",
   "fails_in_row": 0
  },
