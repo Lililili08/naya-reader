@@ -1,15 +1,27 @@
 {
- "updated": "2026-12-29T18:12:25.797027+00:00",
+ "updated": "2026-12-29T18:14:02.574665+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
-  "idfarabic": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "IDFArabic",
+   "title": "المملكة",
    "items": 0,
    "member": true
   },
@@ -19,10 +31,10 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
+  "farsna": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -31,22 +43,10 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
@@ -67,10 +67,10 @@
    "items": 3,
    "member": true
   },
-  "rian_ru": {
+  "UkraineNow": {
    "ok": true,
-   "title": "РИА Новости",
-   "items": 5,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -79,10 +79,10 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
+  "rian_ru": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "РИА Новости",
+   "items": 5,
    "member": true
   },
   "IsraelMFA": {
@@ -91,15 +91,9 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
+  "tass_world": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
@@ -109,15 +103,21 @@
    "items": 6,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
-  "tass_world": {
+  "almanarnews": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -133,34 +133,10 @@
    "items": 6,
    "member": true
   },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
-   "member": true
-  },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 0,
-   "member": true
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
-   "member": true
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 4,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -169,10 +145,34 @@
    "items": 6,
    "member": true
   },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
+   "member": true
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 0,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 4,
    "member": true
   },
   "osint613": {
@@ -187,9 +187,9 @@
    "items": 6,
    "member": true
   },
-  "ALYMENET": {
+  "Zeteobot": {
    "ok": true,
-   "title": "قناة اليمن نت الرسمية",
+   "title": "",
    "items": 6,
    "member": false
   },
@@ -199,9 +199,9 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "ALYMENET": {
    "ok": true,
-   "title": "",
+   "title": "قناة اليمن نت الرسمية",
    "items": 6,
    "member": false
   }
