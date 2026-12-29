@@ -31,8 +31,8 @@
  },
  "OSINTLive": {
   "2026-12-29": {
-   "items": 16,
-   "first": 16,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -52,10 +52,12 @@
     1,
     1,
     4,
+    1,
+    1,
     1
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 18
+   "median_delay_s": 1,
+   "average_delay_s": 16
   }
  },
  "Guardian World": {
@@ -259,8 +261,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -286,7 +288,8 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -341,17 +344,18 @@
  },
  "ISNA": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     503,
-    232
+    232,
+    153
    ],
-   "median_delay_s": 503,
-   "average_delay_s": 368
+   "median_delay_s": 232,
+   "average_delay_s": 296
   }
  },
  "Daily Mail US": {
@@ -495,12 +499,13 @@
  },
  "tass_world": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
+    1,
     1,
     1,
     1
@@ -526,16 +531,17 @@
  },
  "France 24 ES": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    132
+    132,
+    553
    ],
-   "median_delay_s": 132,
-   "average_delay_s": 132
+   "median_delay_s": 553,
+   "average_delay_s": 342
   }
  },
  "Times of India": {
