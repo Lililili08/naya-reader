@@ -1,16 +1,22 @@
 {
- "updated": "2026-12-29T10:01:59.465528+00:00",
+ "updated": "2026-12-29T10:03:01.822571+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
-  "idfarabic": {
+  "farsna": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": true
   },
   "ynetalerts": {
@@ -37,22 +43,16 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
+   "title": "Zelenskiy / Official",
+   "items": 0,
    "member": true
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 2,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,12 +79,6 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
   "mod_russia": {
    "ok": true,
    "title": "Минобороны России",
@@ -97,9 +91,21 @@
    "items": 6,
    "member": true
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
@@ -115,9 +121,9 @@
    "items": 6,
    "member": true
   },
-  "elysee": {
+  "petranews": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -127,21 +133,15 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
-  "petranews": {
+  "iraqipmo": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": true
   },
@@ -187,15 +187,15 @@
    "items": 4,
    "member": true
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -204,12 +204,6 @@
    "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   },
   "southernpress": {
    "ok": true,
@@ -222,6 +216,12 @@
    "title": "Liveuamap",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
