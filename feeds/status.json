@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-29T08:21:52.575561+00:00",
+ "updated": "2026-12-29T08:22:59.858781+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "lebanondebate": {
@@ -25,9 +31,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -37,22 +43,16 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "idfofficial": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "Israel Defense Forces",
+   "items": 2,
    "member": true
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 0,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 2,
    "member": true
   },
   "KyivIndependent_official": {
@@ -91,16 +91,16 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "elysee": {
@@ -109,21 +109,15 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
-   "member": true
-  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
   },
-  "almanarnews": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "The White House",
    "items": 6,
    "member": true
   },
@@ -131,6 +125,12 @@
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "financialjuice": {
@@ -143,6 +143,12 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": true
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -187,21 +193,15 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
+  "ALYEMENnet": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   },
