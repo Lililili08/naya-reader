@@ -209,7 +209,7 @@ PUSH = []            # owner 2026-12-27: news pushed by Telegram the moment a jo
 WAKE = None          # asyncio.Event set by the push handler, so the loop reacts at once
 
 
-LEAVE = ('ALYEMENnet',)   # owner 2026-12-29 «امسح وسائط اليمن نت»: the reading account leaves it; the official ALYMENET stays
+LEAVE = ('ALYEMENnet',)   # owner 2026-12-29 «امسح وسائط اليمن نت»: the reading account leaves it
 
 
 async def leave_removed(client, names, st):

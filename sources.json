@@ -569,12 +569,6 @@
       "every_s": 60
     },
     {
-      "short": "Saba Sanaa",
-      "label": "سبأ (صنعاء)",
-      "url": "https://www.sabanew.net/rss.php",
-      "every_s": 45
-    },
-    {
       "short": "Haberturk",
       "label": "خبر تورك",
       "url": "https://www.haberturk.com/rss",
@@ -752,6 +746,7 @@
     "2026-12-26 yemen": "Owner: Yemen both sides. Added Saba (Sanaa, sabanew.net RSS) plus Telegram Yemen Net, Al-Masirah, Southern Press. Saba (Aden, saba.ye) answers 403 to every feed URL; Al-Masirah site 403 — not bypassed.",
     "2026-12-27 haberturk": "Owner asked for Habertürk. No official Telegram channel found; its site feed (robots allowed, very fresh) is used instead.",
     "2026-12-28 economy": "Owner: no economy news at all — added CNBC World/Economy, MarketWatch, Investing.com Arabic, OilPrice (robots allowed). Asharq Business 403, Yahoo Finance 404, Argaam empty.",
+    "2026-12-29 yemen": "Owner «اعتمد مصدر واحد لليمن»: Al-Masirah (Telegram almasirahnews) is the only Yemen outlet. Removed Saba (Sanaa) and Telegram ALYMENET; do not re-add.",
     "2026-12-28 rss.app": "Owner's own rss.app subscription (X accounts: OSINTdefender, OSINTtechnical, CNN Breaking, Investing.com; plus Defense Arabia). Feed text arrives machine-translated to Arabic. OSINT accounts are monitoring accounts, not agencies: attribute, never state as fact.",
     "2026-12-28 wires/alerts": "Bloomberg public RSS (headlines only, robots allow). USGS and GDACS removed by owner 2026-12-28. Reuters/AP/AFP: no public feed or Telegram (AFP Arabic RSS 403). ZeroHedge skipped (unreliable)."
   },
