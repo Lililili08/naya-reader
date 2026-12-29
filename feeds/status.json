@@ -1,33 +1,15 @@
 {
- "updated": "2026-12-29T01:00:05.297351+00:00",
+ "updated": "2026-12-29T01:01:06.549461+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 4,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
+   "title": "IDFArabic",
    "items": 0,
    "member": true
   },
@@ -37,22 +19,40 @@
    "items": 0,
    "member": true
   },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 4,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3,
-   "member": true
-  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 0,
+   "member": true
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 3,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,28 +79,16 @@
    "items": 6,
    "member": true
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
-  "elysee": {
+  "mod_russia": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "Минобороны России",
+   "items": 6,
    "member": true
   },
   "IsraelMFA": {
@@ -109,15 +97,33 @@
    "items": 0,
    "member": true
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": true
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2,
    "member": true
   },
-  "WhiteHouse": {
+  "elysee": {
    "ok": true,
-   "title": "The White House",
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
@@ -127,10 +133,10 @@
    "items": 0,
    "member": true
   },
-  "financialjuice": {
+  "almanarnews": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 5,
    "member": true
   },
   "iraqipmo": {
@@ -143,12 +149,6 @@
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 5,
    "member": true
   },
   "inainaiq": {
@@ -193,11 +193,11 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "ALYEMENnet": {
    "ok": true,
-   "title": "",
+   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
-   "member": false
+   "member": true
   },
   "almasirahnews": {
    "ok": true,
@@ -211,15 +211,15 @@
    "items": 4,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
-   "items": 6,
-   "member": true
-  },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
    "items": 6,
    "member": true
   }
