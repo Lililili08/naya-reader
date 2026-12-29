@@ -569,6 +569,11 @@ def _claude(system, user, max_tokens, model, context=None):
     if context:
         blocks.append({'type': 'text', 'text': context, 'cache_control': {'type': 'ephemeral'}})
     body = {'model': model, 'max_tokens': max_tokens, 'system': blocks, 'messages': [{'role': 'user', 'content': user}]}
+    if max_tokens <= 10:
+        # one-word questions (SAME/NEW, YES/NO). 2026-12-29: the model thinks before it answers, so a 5-token limit was used up by
+        # the thinking and the answer came back empty: every close pair of headlines counted as a repeat, and all other repeat checks did nothing
+        body['max_tokens'] = 1500
+        body['output_config'] = {'effort': 'low'}
     for attempt in range(3):
         r = requests.post('https://api.anthropic.com/v1/messages', json=body, timeout=90,
                           headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -651,7 +656,7 @@ def classify(items, recent_keys, recent_heads=()):
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     if budget_level() >= 2:
         raise RuntimeError('daily budget reached')
-    raw = claude(system, user, 600 + 130 * len(items), context=context, tag='sort')
+    raw = claude(system, user, 3000 + 130 * len(items), context=context, tag='sort')
     j = parse_json(raw)
     rows = (j or {}).get('items') or []
     if not rows:   # salvage complete objects from a cut-off reply
