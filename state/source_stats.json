@@ -180,16 +180,17 @@
  },
  "Fox News": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    616
+    616,
+    761
    ],
-   "median_delay_s": 616,
-   "average_delay_s": 616
+   "median_delay_s": 761,
+   "average_delay_s": 688
   }
  },
  "CiberCuba": {
@@ -546,6 +547,20 @@
    ],
    "median_delay_s": 153,
    "average_delay_s": 153
+  }
+ },
+ "Bloomberg Markets": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 1,
+   "delays_s": [
+    1447
+   ],
+   "median_delay_s": 1447,
+   "average_delay_s": 1447
   }
  }
 }
