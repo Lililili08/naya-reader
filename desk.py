@@ -1254,7 +1254,8 @@ def photo_fits(data, text):
         return True
 
 
-FOOTAGE = re.compile(r'(?<!\w)(?:مشاهد|فيديو|بالفيديو|بالصور|يُظهر|يظهر|تظهر|توثّق|توثق|شاهدوا|لحظة|لقطات|مقطع مصو|مقاطع مصو|(?<!في )(?<!من )(?<!إلى )جانب من(?!\w))')   # 2026-12-28 (owner «وين الجانب»): «جانب من…» promises footage too
+# «بيانات … تظهر» (flight data, polls, documents) announces figures, not footage (2026-12-28: a flight-data story was held)
+FOOTAGE = re.compile(r'^(?!.*(?<!\w)(?:ال)?(?:بيانات|استطلاع|وثائق|دراسة|إحصاءات)(?!\w).*(?:يُظهر|يظهر|تظهر)).*?(?<!\w)(?:مشاهد|فيديو|بالفيديو|بالصور|يُظهر|يظهر|تظهر|توثّق|توثق|شاهدوا|لحظة|لقطات|مقطع مصو|مقاطع مصو|(?<!في )(?<!من )(?<!إلى )جانب من(?!\w))')   # 2026-12-28 (owner «وين الجانب»): «جانب من…» promises footage too
 
 
 async def send_with_media(client, x, text):
