@@ -1,15 +1,16 @@
 {
  "day": "2026-12-29",
- "usd": 0.15845,
- "calls": 37,
+ "usd": 0.23204,
+ "calls": 69,
  "by_model": {
-  "claude-sonnet-5-5": 0.14638,
-  "claude-haiku-5-5": 0.01207
+  "claude-sonnet-5-5": 0.21026,
+  "claude-haiku-5-5": 0.02178
  },
  "by_job": {
-  "write": 0.14638,
-  "sort": 0.00371,
-  "repeat": 0.00523,
-  "check": 0.00313
+  "write": 0.21026,
+  "sort": 0.00619,
+  "repeat": 0.00988,
+  "check": 0.00568,
+  "other": 3e-05
  }
 }
