@@ -666,7 +666,7 @@ def classify(items, recent_keys, recent_heads=()):
         'NOT NEWS (owner 2026-12-20): opinion pieces, editorials, columns, analysis, «citizens express anger/discontent» mood pieces, vox-pops, propaganda features and reports about what people think are 1. News is an event, a decision, an official statement or verified figures.',
         'WEATHER (owner 2026-12-18): routine weather, forecasts, rain, snow, cold waves and air-pollution levels are 1. Only disasters count: earthquakes, hurricanes, tornadoes, deadly floods, wildfires, storms causing deaths or mass evacuations.',
         'NOT WANTED (owner 2026-12-18): sports (college and pro leagues, players, transfers, eligibility, results), celebrities, entertainment, TV/movies, lifestyle, local crime and court cases about ordinary people, product launches and company gossip: rate 1. Exception only for world-scale events (e.g. a World Cup final, an Olympics scandal involving states).',
-        'USA (owner 2026-12-18): US national news counts: White House and Trump decisions, Congress votes, Supreme Court and major court rulings, federal agencies, elections, major US shootings, disasters and economy are at least 3.',
+        'USA (owner 2026-12-18): US national news counts: White House and Trump decisions, Congress votes, Supreme Court and major court rulings, federal agencies, elections, major US shootings, disasters and economy are at least 3. Not this (owner 2026-12-29 «هل هذا مهم»): US health-system, hospital, organ-donation, school, state or city matters, committee reports and domestic bills on them are 1.',
         'ALSO WANTED (owner): viral or unusual moments of world leaders that people share widely, e.g. a leader filming a tour of his summit hotel room, an awkward or striking moment at a summit, a leader\'s notable self-made video, and (owner 2026-12-23) viral parodies, satirical or AI music videos about a head of state or his cabinet that major outlets report on, or that the leader himself posts. Rate these 3 (4 if exceptionally viral); the post says plainly that it is a parody or AI video. Owner: «هذه سياسة» — category politics, never entertainment or other. They are not ceremonial lines.',
         'For each item give importance 1-5: 5 = region-wide significance (wars, strikes, major attacks, leaders, governments, straits, ceasefires);',
         '4 = important political, military, security or diplomatic development; 3 = any genuinely newsworthy development from ANY region or field (politics, economy and markets, energy, disasters and weather extremes, health and epidemics, science and technology, major courts and crime, notable world events) that an Arab news-channel reader would want; owner 2026-12-17 wants a VARIED stream of important news, not only wars;',
@@ -2203,6 +2203,100 @@ def log_published(x, rec):
     save_json('state/published_log.json', logp[-300:])
 
 
+# ---------- one story, many sources (owner 2026-12-29): the original publisher first, @Zeteobot only as a supplement ----------
+RELAYS = ('Zeteobot',)      # gathers other outlets' posts: useful to discover stories, never preferred over the publisher itself
+DELIVERED = []              # items of the last 2 h: {t, src, stems, nums, link, imp, story}
+STATS_FILE = 'state/source_stats.json'
+SOURCE_STATS = {}           # source -> {day: counters}; the last 7 days
+CASUALTY = re.compile(r'شهيد|شهداء|استشه|قتيل|قتلي|مقتل|جريح|جرحي|اصاب|مصاب|حصيله')
+ORDINAL = re.compile(r'(?:الاولي|الثانيه|الثالثه|الرابعه|الخامسه|الاول|الثاني|الثالث|الرابع)')
+
+
+def story_marks(x):
+    t = re.sub(r'^[^\w]*(?:عاجل[^\w]*)+', '', x['title'])
+    st_ = _stems(t)
+    plain = re.sub('[\u064b-\u0652\u0640]', '', t).translate(str.maketrans('أإآىة', 'ااايه'))
+    return {w for w in st_ if not w.isdigit()}, set(re.findall(r'\d+', t)) | set(ORDINAL.findall(plain)) | {'casualties' for _ in CASUALTY.findall(plain)}
+
+
+def same_copy(a, b):
+    """The same news in the words of two outlets, decided without AI. Strict: other numbers or another «first/second operation» is other news."""
+    (wa, na), (wb, nb) = a, b
+    n = len(wa & wb)
+    return n >= 5 and na == nb and n / min(len(wa), len(wb)) >= 0.8 and n / max(len(wa), len(wb)) >= 0.6
+
+
+def source_day(src):
+    d = SOURCE_STATS.setdefault(src, {}).setdefault(dt.datetime.now(NY).strftime('%Y-%m-%d'), {})
+    for k in ('items', 'first', 'late_copies', 'late_min', 'posted'):
+        d.setdefault(k, 0)
+    d.setdefault('delays_s', [])
+    return d
+
+
+def drop_copies(fresh, st):
+    """Counts every source, and drops copies of a story another outlet already brought. A copy is only dropped when the first one was
+    posted or rated unimportant; when the first one failed, the copy gets its chance. Returns (items to sort, {original h: [copies]})."""
+    now = time.time()
+    DELIVERED[:] = [e for e in DELIVERED if e['t'] > now - 2 * 3600]
+    posted = {p.get('link') for p in st['published'][-200:]}
+    kept, copies = [], {}
+    for x in sorted(fresh, key=lambda x: x['src'] in RELAYS):   # publishers first, so a relay in the same batch is the copy
+        marks = story_marks(x)
+        src = x.get('outlet') or x['src']
+        same = [e for e in DELIVERED if e['src'] != src and same_copy(marks, e['marks'])]
+        if not x.get('counted'):
+            x['counted'] = True
+            d = source_day(src)
+            d['items'] += 1
+            d['delays_s'] = (d['delays_s'] + [max(0, round(x['detected'] - x['date'].timestamp()))])[-100:]
+            if same:
+                d['late_copies'] += 1
+                d['late_min'] = round(d['late_min'] + max(0, x['detected'] - min(e['t'] for e in same)) / 60, 1)
+            else:
+                d['first'] += 1
+        live = next((e for e in same if e['h'] in {y['h'] for y in kept}), None)
+        if live:
+            log('copy of', live['src'], 'skipped before AI:', x['src'], '|', x['title'][:70])
+            copies.setdefault(live['h'], []).append(x)
+            st['seen'][x['h']] = now; continue
+        if any(e['link'] in posted or e.get('imp', 9) < 3 for e in same):
+            log('copy of an earlier report skipped before AI:', x['src'], '|', x['title'][:70])
+            st['seen'][x['h']] = now; continue
+        if not any(e['h'] == x['h'] for e in DELIVERED):
+            DELIVERED.append({'t': x['detected'], 'src': src, 'marks': marks, 'link': x.get('link'), 'h': x['h']})
+        kept.append(x)
+    order = {x['h']: i for i, x in enumerate(fresh)}
+    return sorted(kept, key=lambda x: order[x['h']]), copies
+
+
+def save_source_stats():
+    """state/source_stats.json: per source and day, how many items, how many it brought first, late copies, delay after publication, posts."""
+    cut = (dt.datetime.now(NY) - dt.timedelta(days=7)).strftime('%Y-%m-%d')
+    for src in list(SOURCE_STATS):
+        SOURCE_STATS[src] = {d: v for d, v in SOURCE_STATS[src].items() if d >= cut}
+        for v in SOURCE_STATS[src].values():
+            if v['delays_s']:
+                v['median_delay_s'] = sorted(v['delays_s'])[len(v['delays_s']) // 2]
+                v['average_delay_s'] = round(sum(v['delays_s']) / len(v['delays_s']))
+        if not SOURCE_STATS[src]:
+            del SOURCE_STATS[src]
+    save_json(STATS_FILE, SOURCE_STATS)
+
+
+# owner 2026-12-29 «هل هذا مهم» (a report on an organ-donation group in New Jersey): US health, school, court and state matters are skipped
+US_LOCAL = re.compile(r'\b(?:organ (?:procurement|transplant|donation)|transplants?|nursing homes?|hospitals?|patients?|medicaid|medicare|health ?care|school (?:board|district)s?|'
+                      r'school|teachers?|college|university|campus|police chief|sheriff|county|mayor|city council|zoning|housing|landlords?|jury|lawsuit)\b', re.I)
+US_BIG = re.compile(r'\b(?:trump|white house|supreme court|president|senate|shutdown|killed|dead|shooting|attack|war|israel\w*|gaza|palestin\w*|iran\w*|leban\w*|'
+                    r'muslims?|immigra\w*|ICE|tariffs?|outbreak|pandemic|emergency|protest\w*)\b', re.I)
+US_OUTLETS = ('NPR', 'CBS News', 'NBC News', 'ABC News', 'NYT', 'The Hill', 'Politico', 'Washington Post', 'Axios', 'Politico Congress')
+
+
+def us_local(x, c=None):
+    t = x['title'] + ' ' + (c or {}).get('key', '')
+    return (x['src'] in US_OUTLETS or bool(c and c.get('region') == 'usa' and c['importance'] < 4)) and bool(US_LOCAL.search(t)) and not US_BIG.search(t)
+
+
 # ---------- one loop ----------
 async def process(raw_items, st, labels, md, client):
     now = dt.datetime.now(dt.timezone.utc)
@@ -2216,8 +2310,8 @@ async def process(raw_items, st, labels, md, client):
         if barred_outlet(x['title'], x.get('text'), x.get('link')):
             log('skipped: Al Arabiya / Al Hadath report', x['src'], '|', x['title'][:70])
             st['seen'][k] = time.time(); continue
-        if routine_raid(x) or local_roads(x):
-            log('skipped: routine raid or local roads', x['src'], '|', x['title'][:70])
+        if routine_raid(x) or local_roads(x) or us_local(x):
+            log('skipped: routine raid, local roads or US local matter', x['src'], '|', x['title'][:70])
             st['seen'][k] = time.time(); continue
         if SKIP_SECTIONS.search(x.get('link') or ''):   # owner 2026-12-26 «cheaper»: sport/lifestyle/etc. sections never reach the AI
             st['seen'][k] = time.time()
@@ -2235,7 +2329,7 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time()
             continue
         kept.append(x)
-    fresh = kept
+    fresh, copies = drop_copies(kept, st)   # copies in other words, from other outlets: no AI call for them
     fresh = fresh[:25]
     # owner 2026-12-27 «full flow, cut cost elsewhere»: a small handful of new items waits up to 15 s so they are sorted
     # together in one call instead of one call each; priority sources are never held back
@@ -2263,19 +2357,23 @@ async def process(raw_items, st, labels, md, client):
     for i, x in enumerate(fresh):   # items the classifier left out were rated 1: never sent to it again
         if i not in cls:
             st['seen'][x['h']] = time.time()
+    for i, c in cls.items():
+        for e in DELIVERED:
+            if e['h'] == fresh[i]['h']:
+                e['imp'] = c['importance']
     for i, c in cls.items():   # remember which outlets reported which event (for corroboration)
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
             st['events'].setdefault(c['key'], time.time())
-    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], tier(p[1].get('region')), p[1].get('region') not in HOT_REGIONS, p[0]['src'] not in PRIORITY_SOURCES))
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], tier(p[1].get('region')), p[1].get('region') not in HOT_REGIONS, p[0]['src'] in RELAYS, p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     lvl = budget_level()
     pace = over_pace()
     for x, c in ranked:
         tt = tokens(x['title'])
-        if routine_raid(x, c):
-            log('skipped: routine raid', x['src'], c['key'][:50])
+        if routine_raid(x, c) or us_local(x, c):
+            log('skipped: routine raid or US local matter', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
         if lvl >= 1 and c['importance'] < 4:          # near the daily budget: urgent news only
             continue
@@ -2369,6 +2467,8 @@ async def process(raw_items, st, labels, md, client):
         st['seen'][x['h']] = time.time()
         keys.append(c['key']); titles.append(tt)
         chosen.append((x, c, tt))
+        for y in copies.get(x['h'], [])[:2]:   # used only if the first report cannot be published
+            spare.setdefault(x['h'], []).append((y, dict(c), tokens(y['title'])))
 
     # owner 2026-12-27 «بدون تكرار هاد اهم شي»: @Zeteobot may put the same story on the channel at the same moment,
     # so the channel is re-read right before its items are written
@@ -2390,6 +2490,9 @@ async def process(raw_items, st, labels, md, client):
             ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
+            head = {'title': re.sub(r'<[^>]+>', '', ar).split('\n')[0]}
+            if c['importance'] < 4 and routine_raid(head):   # the source worded it in a way the first filter missed
+                return None, 'routine raid'
             verdict, old = story_verdict(ar, st, x['src'])   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
             if verdict == 'SAME':
                 return None, 'duplicate of a post in the last 3 h'
@@ -2497,6 +2600,7 @@ async def process(raw_items, st, labels, md, client):
         st.setdefault('mix', []).append([time.time(), c['bucket'], x['src']])
         st['mix'] = [r for r in st['mix'] if r[0] > time.time() - 7200]
         log_published(x, rec)
+        source_day(x.get('outlet') or x['src'])['posted'] += 1
         sent += 1
         log(('SENT' if md == 'ON' else 'DRAFT'), x['src'], '|', ar.split('\n')[0][:90])
     return sent
@@ -2578,6 +2682,10 @@ async def main():
         SPEND.update(json.load(open(SPEND_FILE, encoding='utf-8')))
     except Exception:
         pass
+    try:
+        SOURCE_STATS.update(json.load(open(STATS_FILE, encoding='utf-8')))
+    except Exception:
+        pass
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
     global WAKE
@@ -2629,6 +2737,7 @@ async def main():
             except Exception as e:
                 log('analysis post failed:', type(e).__name__, str(e)[:100])
         save_json(STATE, st)
+        save_source_stats()
         save_json(SPEND_FILE, _spend())            # today's API spend (owner 2026-12-26: daily budget)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
         try:
