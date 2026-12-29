@@ -1,0 +1,23 @@
+name: writer-cost-check
+on:
+  push:
+    paths: ['oneoff/bench.py']
+permissions:
+  contents: write
+jobs:
+  bench:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install telethon==1.46.0 feedparser requests pillow
+      - run: python oneoff/bench.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: |
+          git config user.name "naya-probe"; git config user.email "naya-probe@users.noreply.github.com"
+          git add -f oneoff/bench.json; git commit -qm "writer cost check" && git push -q -f origin HEAD:refs/heads/probe-out
