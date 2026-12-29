@@ -633,6 +633,7 @@ def classify(items, recent_keys, recent_heads=()):
         'AUDIENCE PRIORITY (owner 2026-12-26, from channel views): Palestine and Israel come first (Gaza, the West Bank, Israeli politics and protests), then Lebanon, Iraq, Iran, Yemen and Sudan — real developments there deserve one point more than the same news elsewhere. Latin America interests the audience little: only major events there score 4+. The USA is the second priority after the Middle East: important US politics, policy and decisions are rated normally; partisan noise and minor local stories are 1.',
         'PROTOCOL MESSAGES (owner 2026-12-26, «هاي الأخبار مش ضرورية» about Angola\'s president sending solidarity to DR Congo over floods): messages, cables or calls of solidarity, condolence, congratulation, greeting or thanks between leaders or governments are 1, unless the message itself carries a major political move (recognition, a break in relations, a mediation offer in an active war, a public warning).',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
+        'claim (owner 2026-12-28 «هيك اخبار تحريضية ما بدي», «صدرت من اكثر من مصدر»): true when the item is an accusation against a country, community, party or armed group, whichever side it is on (secret cells or networks, smuggling arms or money, plots, treason, a cover-up), that rests ONLY on unnamed sources: no named official or institution, no document, no evidence. NOT a claim: news of diplomacy, decisions, talks or military plans, field reports of raids, strikes and casualties, denials, and statements by named people or institutions.',
         'article: 0 unless the item is an opinion, analysis, column, in-depth or investigative report, or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
         'IRANIAN AGENCIES (owner 2026-12-24, a Cyprus alert relayed hours late by ISNA): items from IRNA, ISNA, Mehr or Fars that only relay what foreign media or other countries reported (Cypriot, Western, Israeli or Arab media, «according to…») are 1 — they arrive late. Use these sources only for Iran itself: Iranian officials, the Iranian army and IRGC, events inside Iran. Owner 2026-12-26: any non-Iranian story from them (US, Lebanon, Israel, world) is 1 even when they do not say «according to» — world news comes from the main outlets.',
         'SAFA (owner 2026-12-26, src SafaPs): only important field news from Gaza and the West Bank (killings, strikes, major raids and arrests, demolitions, settler attacks, crossings and aid). Statements, condemnations and calls by factions, officials, groups or activists are 1 unless the statement itself is a major development (ceasefire, deal, leadership decision). Items about other places are 1.',
@@ -642,7 +643,7 @@ def classify(items, recent_keys, recent_heads=()):
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, sudan, turkey, usa, europe, asia, africa, americas, global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
         'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
-        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"update":false,"article":0}]} with one entry per item — EXCEPT (owner 2026-12-27, to save cost): leave out every item rated 1 whose article score is below 3; those are simply skipped. If every item is like that, return {"items":[]}.'])
+        'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"claim":false,"update":false,"article":0}]} with one entry per item — EXCEPT (owner 2026-12-27, to save cost): leave out every item rated 1 whose article score is below 3; those are simply skipped. If every item is like that, return {"items":[]}.'])
     # owner 2026-12-27 (budget gone by 6 AM): the recent-keys/headlines list changes only when something is published,
     # so it goes in a second cached block instead of being paid in full on every call
     context = 'RECENT EVENT KEYS:\n' + ('\n'.join(recent_keys) or '(none)') + '\n\nALREADY PUBLISHED (key | Arabic headline):\n' + ('\n'.join(recent_heads) or '(none)')
@@ -673,6 +674,7 @@ def classify(items, recent_keys, recent_heads=()):
                       'category': str(r.get('category') or 'other').lower().strip()[:20],
                       'region': str(r.get('region') or 'global').lower().strip()[:20],
                       'hostile': r.get('hostile') is True,
+                      'claim': r.get('claim') is True,
                       'update': r.get('update') is True,
                       'article': float(r.get('article') or 0)}
     return out
@@ -689,7 +691,7 @@ WRITE_SYSTEM = '\n'.join([
     'Use ONLY the SOURCE (title and summary). Never add facts, numbers, names, places, background, causes or consequences that are not in it.',
     'Wire-agency style: do not name the media outlet that merely carried the news (no أفادت/ذكرت/بحسب/وفق + outlet). Write the news directly and tightly, no preamble, no repetition.',
     'EXCEPTION (owner 2026-12-23, her model post «وول ستريت جورنال عن مصادر: ترامب طلب خيارات جديدة بشأن كوبا…»): when the news IS the outlet\'s own reporting — an exclusive, a leak, «citing sources/officials», its own investigation — the headline starts with the outlet\'s Arabic name and «عن مصادر:» (or «:» if it is not sourced to anonymous people), e.g. «وول ستريت جورنال عن مصادر: …», «أكسيوس عن مسؤولين أمريكيين: …», «هآرتس: …». Official statements are still written in the actor\'s name, not the outlet\'s.',
-    'BARE «مصادر» (owner 2026-12-28 «مصدر هالخبر؟؟»): never open a headline with «مصادر:» alone when the SOURCE names the outlet or agency those sources spoke to: write «العربية عن مصادر: …». If the SOURCE names no outlet, keep its own wording for them («مصادر أمنية عراقية», «مصادر محلية») and never guess an outlet.',
+    'BARE «مصادر» (owner 2026-12-28 «مصدر هالخبر؟؟»): never open a headline with «مصادر:» alone when the SOURCE names the outlet or agency those sources spoke to: write «رويترز عن مصادر: …». If the SOURCE names no outlet, keep its own wording for them («مصادر أمنية عراقية», «مصادر محلية») and never guess an outlet.',
     "A claim by a government, army, armed group, official or party is written in the actor's name, wire style: start the headline with the actor and a colon, "
     'e.g. الجيش الإيراني: إسقاط مسيّرة أمريكية فوق هرمز — never as established fact without the actor. Unconfirmed reports keep their caution (e.g. أنباء عن ...). '
     'Verified events (votes, official decisions, appointments) are written directly.',
@@ -842,12 +844,30 @@ def write_group(items):
     return '🔴 عاجل | ' + c(j['headline']) + ('\n\n' + '\n'.join(lines) if lines else ''), x
 
 
+# Owner 2026-12-28 «هيك اخبار تحريضية ما بدي خصوصا العربية والحدث»: their own reporting and unnamed sources are dropped, also when
+# another channel relays it. A named person's statement given to them stays (she approved such posts).
+BARRED = r'(?:العربية|الحدث)'
+BARRED_LEAD = re.compile(r'^\W*(?:قناة\s+)?[«"“]?' + BARRED + r'(?:[ .]?نت)?[»"”]?\s*(?:[:/|–-]|عن\s|تكشف|نقلا)')
+BARRED_NAME = re.compile(r'قنا(?:ة|تي)\s+[«"“]?' + BARRED + r'(?!\w)|[«"“]' + BARRED + r'(?:[ .]?نت)?[»"”]|(?:مصادر|مصدر|مراسل)\s+(?:قناة\s+)?(?:لل|ال)(?:عربية|حدث)(?!\w)(?!\s+(?:ال|سعودي|سوري))|'
+                         r'العربية[ .]نت|al[- ]?arabiya|al[- ]?hadath', re.I)
+UNNAMED = re.compile(r'(?<!\w)(?:ال|لل?|و)?(?:مصادر|مصدر|مصدرين|مصادرها)(?!\w)|(?<!\w)(?:sources?|exclusive)(?!\w)', re.I)
+
+
+def barred_outlet(title, text='', link=''):
+    if re.search(r'//(?:[\w-]+\.)*(?:alarabiya|alhadath)\.', link or '', re.I):
+        return True
+    t = re.sub(r'<[^>]+>', ' ', (title or '') + '\n' + (text or ''))
+    return bool(BARRED_LEAD.search(title or '') or (BARRED_NAME.search(t) and UNNAMED.search(t)))
+
+
 def validate(x, ar, label):
     bad = []
     if not ar.startswith('🔴 عاجل | '):
         bad.append('wrong header')
     if label and label in ar and not re.search(r'عن (مصادر|مسؤول|مسؤولين|دبلوماسي|مصدر)|' + re.escape(label) + r'\s*:', ar.split('\n')[0]):
         bad.append('names the media outlet')   # owner 2026-12-23: naming the outlet is right only for its own reporting («X عن مصادر:»)
+    if barred_outlet(ar.replace('🔴 عاجل | ', '')):
+        bad.append('Al Arabiya / Al Hadath own reporting')
     if re.search(r'https?://|www\.|#', ar):
         bad.append('URL or hashtag')
     if len(ar) > 900:
@@ -1026,10 +1046,11 @@ def same_accident(ar, st):
 FIELD = re.compile(r'اقتحام|تقتحم|يقتحم|مواجهات|غارة|غارات|قصف|إطلاق نار|تطلق|يطلق|مداهم|تداهم')
 
 
-def same_fact(new, old):
-    """Do two headlines that share many words tell the same fact? On an error the shared words decide (True)."""
+def same_fact(new, old, days=False):
+    """Do two headlines that share many words tell the same fact? On an error the shared words decide, except across days."""
     plain = lambda t: re.sub(r'<[^>]+>', '', t).replace('🔴 عاجل | ', '')[:200]
-    sys_ = ('Two Arabic news headlines from the same day share many words. Answer SAME if they tell the same fact, also when one is reworded, '
+    sys_ = ('Two Arabic news headlines share many words. ' + ('The second came one to three days after the first: a new raid, strike, session, price move, '
+            'count or meeting on a new day is NEW, the same announcement or order told again is SAME. ' if days else '') + 'Answer SAME if they tell the same fact, also when one is reworded, '
             'shorter, vaguer or from another outlet. Answer NEW if the second one has a different speaker or country, another town, a new '
             'decision or vote, or a later step (a meeting requested, then a meeting scheduled; calls planned, then a briefing held; a threat of '
             'something not said before). Reply with one word: SAME or NEW.')
@@ -1037,7 +1058,7 @@ def same_fact(new, old):
         return 'NEW' not in (claude(sys_, 'FIRST: ' + plain(old) + '\nSECOND: ' + plain(new), 5, tag='repeat') or '').upper()
     except Exception as e:
         log('headline comparison failed', type(e).__name__)
-        return True
+        return not days
 
 
 def same_story(ar, st, src='', words_only=False):
@@ -1063,7 +1084,8 @@ def same_story(ar, st, src='', words_only=False):
     # repeat outright (catches the same story worded slightly differently, before asking the model). 2026-12-28: the looser
     # three-word rule for @Zeteobot items is gone: it took every new Cuba or raid story for a repeat; the model decides those
     for p in st.get('published', []) + st.get('channel_posts', []):
-        if p.get('text') and p['t'] > time.time() - 86400:
+        if p.get('text') and p['t'] > time.time() - 3 * 86400:
+            old = p['t'] < time.time() - 86400   # 2026-12-29: up to three days back, but then the model always compares the two
             w = _norm_words(p['text'].split('\n')[0])
             sh = len(mine & w)
             r = sh / max(1, min(len(mine), len(w)))
@@ -1071,7 +1093,7 @@ def same_story(ar, st, src='', words_only=False):
             if (sh >= 4 and r >= (0.75 if field else 0.5)) or (sh >= 6 and r >= 0.4 and not field):
                 # inside one big story (Cuba, 2026-12-28) every headline shares its words: unless nearly all of them match,
                 # the cheap model compares the two headlines
-                if r < 0.85 and not same_fact(ar.split('\n')[0], p['text'].split('\n')[0]):
+                if (old or r < 0.85) and not same_fact(ar.split('\n')[0], p['text'].split('\n')[0], old):
                     continue
                 log('repeat of:', re.sub(r'<[^>]+>', '', p['text'].split('\n')[0])[:80], '| new:', ar.split('\n')[0].replace('🔴 عاجل | ', '')[:80])
                 return True
@@ -1094,7 +1116,8 @@ def same_story(ar, st, src='', words_only=False):
 
 def said_before(ar, st, speaker):
     """Owner 2026-12-28 «تكرر كتير»: Eisenkot's same warning came three times in a day with other words. When the news is a
-    person's statement, the whole new post is compared with that person's posts of the last 24 hours, headlines and bodies."""
+    person's statement, the whole new post is compared with that person's posts of the last three days, headlines and bodies
+    (2026-12-29: his order for a ministerial team came back 25 hours later)."""
     sp = speaker_id(speaker)
     if not sp:
         return False
@@ -1103,11 +1126,11 @@ def said_before(ar, st, speaker):
     lead = re.match(r'([^:«]{3,60}?)\s*:', head)
     words = (lead.group(1).split()[-1:] if lead else re.findall(r'\w+', head)[:1])
     name = words[0] if words and len(words[0]) >= 4 else ''
-    earlier = [plain(p['text'])[:450] for p in st.get('published', []) if p.get('text') and p['t'] > time.time() - 86400
+    earlier = [plain(p['text'])[:450] for p in st.get('published', []) if p.get('text') and p['t'] > time.time() - 3 * 86400
                and (p.get('sp') == sp or (name and name in p['text']))][-15:]
     if not earlier:
         return False
-    sys_ = ('You compare a new Arabic news post, a statement by one person, with posts already published in the last day. Answer SAME if the '
+    sys_ = ('You compare a new Arabic news post, a statement by one person, with posts already published in the last three days. Answer SAME if the '
             'same person already said its main message in one of them, even in other words, in the body text, or as another quote of the same '
             'general warning or call. Answer NEW if it is about another subject, or brings a new decision, demand, position, named threat, '
             'figure or fact. Posts by other people do not count. If unsure, answer SAME only when the subject is the same. '
@@ -1874,6 +1897,9 @@ async def process(raw_items, st, labels, md, client):
         if k in st['seen'] or k in PENDING_IDS or age > MAX_AGE_MIN or age < -60:
             continue
         x['h'] = k
+        if barred_outlet(x['title'], x.get('text'), x.get('link')):
+            log('skipped: Al Arabiya / Al Hadath report', x['src'], '|', x['title'][:70])
+            st['seen'][k] = time.time(); continue
         if SKIP_SECTIONS.search(x.get('link') or ''):   # owner 2026-12-26 «cheaper»: sport/lifestyle/etc. sections never reach the AI
             st['seen'][k] = time.time()
             continue
@@ -2003,6 +2029,9 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time(); continue
         if (x.get('access') == 'headline' or x['src'] in CORROBORATE) and not corroborated(c['key'], x.get('outlet') or x['src']):
             log('uncorroborated headline-only', x['src'], c['key'][:40])
+            st['seen'][x['h']] = time.time(); continue
+        if c.get('claim') and not corroborated(c['key'], x.get('outlet') or x['src']):   # owner 2026-12-28: only once a second outlet reports it
+            log('unsourced accusation, waiting for a second outlet', x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker'):   # statement by an official: collect lines for one combined post
             g = PENDING.setdefault(c['speaker'], {'first': time.time(), 'items': [], 'imp': 0, 'key': c['key']})
