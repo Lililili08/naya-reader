@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:43:31.849946+00:00",
+ "updated": "2026-12-29T08:44:37.315720+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,6 +11,18 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
    "member": true
   },
   "farsna": {
@@ -25,15 +37,9 @@
    "items": 6,
    "member": true
   },
-  "i24news_AR": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
+   "title": "Zelenskiy / Official",
    "items": 0,
    "member": true
   },
@@ -41,12 +47,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -103,16 +103,16 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
-   "member": true
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
    "member": true
   },
   "wamnews_ar": {
@@ -127,15 +127,21 @@
    "items": 0,
    "member": true
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": true
+  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
-  "almanarnews": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -145,9 +151,9 @@
    "items": 0,
    "member": true
   },
-  "N12_news_Israel": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -157,21 +163,15 @@
    "items": 0,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "France24_en": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -193,12 +193,6 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
   "ALYEMENnet": {
    "ok": true,
    "title": "📹 وسائط قناة اليمن نت",
@@ -211,10 +205,16 @@
    "items": 6,
    "member": false
   },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
-   "items": 5,
+   "items": 6,
    "member": false
   },
   "liveuamap": {
