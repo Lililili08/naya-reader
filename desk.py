@@ -893,6 +893,36 @@ PLACES = ['لبنان', 'بيروت', 'غزة', 'الضفة_الغربية', 'ا
           'كوبا', 'روسيا', 'أوكرانيا', 'الصين', 'أمريكا', 'فرنسا', 'بريطانيا', 'ألمانيا', 'السودان', 'ليبيا', 'ترامب', 'آيزنكوت', 'نتنياهو', 'حزب_الله', 'حماس', 'الحوثيون', 'مجلس_الأمن', 'الأمم_المتحدة', 'النفط', 'الذهب']
 
 
+# owner 2026-12-29 «شغّليها، بالشروط: … وذكر المصدر»: a post in an outlet's own words names the outlet
+SOURCE_NAMES = {'almasirahnews': 'المسيرة', 'Al Jadeed': 'الجديد', 'Annahar': 'النهار', 'SANA': 'سانا', 'Investing AR': 'Investing.com', 'Elnashra': 'النشرة',
+                'Lebanon 24': 'لبنان 24', 'alakhbar_news': 'الأخبار اللبنانية', 'lebanondebate': 'ليبانون ديبايت', 'almanarnews': 'المنار', 'SafaPs': 'وكالة صفا'}
+
+
+def line_source(ar, x):
+    """A line added to an earlier draft carries its own outlet, since the draft may come from another one."""
+    if not x.get('direct'):
+        return ar
+    head, sep, rest = ar.partition('\n')
+    return head + ' (' + source_name(x) + ')' + sep + rest
+
+
+def source_name(x):
+    return SOURCE_NAMES.get(x.get('outlet') or x['src']) or SOURCE_NAMES.get(x['src']) or LABELS.get(x['src']) or x.get('outlet') or x['src']
+
+
+def with_source(text, x):
+    if not x.get('direct'):
+        return text
+    name = source_name(x)
+    return text.replace('\n\n' + SIGN, '\n\nالمصدر: ' + html.escape(name, quote=False) + '\n\n' + SIGN, 1)
+
+
+try:
+    LABELS = json.load(open('sources.json', encoding='utf-8')).get('telegram_labels', {})
+except Exception:
+    LABELS = {}
+
+
 def own_arabic(x):
     """True for an item that is Arabic at the source (Persian has its own letters; machine-made Arabic is translated again)."""
     t = x['title']
@@ -2300,7 +2330,7 @@ def log_published(x, rec):
         logp = json.load(open('state/published_log.json', encoding='utf-8'))
     except Exception:
         logp = []
-    logp.append({'posted': dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M:%S'), 'source': x.get('outlet') or x['src'],
+    logp.append({'by': 'rules' if x.get('direct') else WRITER_MODEL, 'posted': dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M:%S'), 'source': x.get('outlet') or x['src'],
                  'source_published_utc': x['date'].strftime('%Y-%m-%d %H:%M:%S'),
                  'detect_latency_s': round(x.get('detected', time.time()) - x['date'].timestamp()),
                  'publish_latency_s': round(time.time() - x['date'].timestamp()), 'access': x.get('access', 'telegram' if x.get('msg') is not None or str(x.get('link', '')).startswith('https://t.me/') else 'summary'),
@@ -2661,7 +2691,7 @@ async def process(raw_items, st, labels, md, client):
             log('hold', x['src'], 'repeat found in the final text')
             continue
         if joins:
-            if await asyncio.to_thread(append_line, st, live, ar):
+            if await asyncio.to_thread(append_line, st, live, line_source(ar, x)):
                 log('speech line added', sp, live['mid'], '|', ar.split('\n')[0][:70])
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
@@ -2670,12 +2700,12 @@ async def process(raw_items, st, labels, md, client):
         own_video = getattr(msg, 'video', None) is not None or FOOTAGE.search(ar.split('\n')[0])
         if md == 'ON' and not own_video:
             wave = await asyncio.to_thread(wave_draft, st, ar, c)
-            if wave and await asyncio.to_thread(append_line, st, wave, ar, True):
+            if wave and await asyncio.to_thread(append_line, st, wave, line_source(ar, x), True):
                 log('joined one post', wave['mid'], '|', ar.split('\n')[0][:80])
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
                 continue
-        text = to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags'))   # owner 2026-12-18: red only for truly urgent items, statements included
+        text = with_source(to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags')), x)   # owner 2026-12-18: red only for truly urgent items, statements included
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text, 'sp': sp}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
