@@ -27,6 +27,16 @@ from telethon.sessions import StringSession
 RUN_MIN = 50            # one job runs this long, then starts the next job itself (no gaps)
 LOOP_S = 5              # new website items are picked up this often (Telegram's own full round has its own pace: FULL_EVERY_S)
 MAX_AGE_MIN = 60        # fresh news only
+# owner 2026-12-29 «ولا تحليل اجا»: these outlets publish essays in the early morning, so the one-hour rule dropped nearly all of them.
+# Their items stay eligible for analysis posts for 14 hours; anything of theirs over an hour old can never become news.
+ANALYSIS_SOURCES = {'Foreign Policy', 'ProPublica', 'The Atlantic', 'National Review', 'The Nation'}
+ANALYSIS_AGE_MIN = 14 * 60
+
+
+def age_limit(x):
+    return ANALYSIS_AGE_MIN if x['src'] in ANALYSIS_SOURCES else MAX_AGE_MIN
+
+
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
 REGION_CAPS = {'russia_ukraine': 3, 'israel_palestine': 15, 'lebanon': 15, 'syria_iraq': 10, 'iran': 9, 'yemen': 9}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
@@ -673,6 +683,8 @@ def classify(items, recent_keys, recent_heads=()):
         'IRANIAN AGENCIES (owner 2026-12-24, a Cyprus alert relayed hours late by ISNA): items from IRNA, ISNA, Mehr or Fars that only relay what foreign media or other countries reported (Cypriot, Western, Israeli or Arab media, «according to…») are 1 — they arrive late. Use these sources only for Iran itself: Iranian officials, the Iranian army and IRGC, events inside Iran. Owner 2026-12-26: any non-Iranian story from them (US, Lebanon, Israel, world) is 1 even when they do not say «according to» — world news comes from the main outlets.',
         'SAFA (owner 2026-12-26, src SafaPs): only important field news from Gaza and the West Bank (killings, strikes, major raids and arrests, demolitions, settler attacks, crossings and aid). Statements, condemnations and calls by factions, officials, groups or activists are 1 unless the statement itself is a major development (ceasefire, deal, leadership decision). Items about other places are 1.',
         'MINOR ACCIDENTS (owner 2026-12-26): carbon-monoxide poisoning, household fires, gas leaks, drownings, ordinary road accidents and similar local incidents are 1, unless they are mass-casualty disasters.',
+        'WHAT MATTERS (owner 2026-12-29 «بدي الزبدة، المهم», «أخبار بتهم القراء»): 3 or more only when a reader in another Arab country would want to know it today: a decision, attack, death toll, deal, crisis step or a significant statement. Side details of a running story, one more ordinary shelling or patrol, personnel or enlistment figures, a teacher or local employee disciplined, and colour around an event are 2 or less.',
+        'LOCAL SERVICE ITEMS (owner 2026-12-29 «فتحوا شارع شو بدي فيه»): streets or roads reopening, traffic, precautionary positioning of ambulances or fire engines, and routine raids with no dead, wounded or major operation are 1. Important field news (strikes, clashes, deaths, troop advances, major operations) keeps its rating.',
         'FAMILY AND PUNDITS (owner 2026-12-26, «نجل ترامب: لست مؤيداً لشن حرب على إيران»): opinions of leaders\' relatives, former officials without a role, commentators and celebrities are 1.',
         'UPDATES (owner 2026-12-26): set update=true only when a report adds a major new fact to a story already published: first deaths, official confirmation, who carried it out, or the event actually happening after it was announced. Rising injury counts and extra biography are NOT updates — rate them 1. But WHO was targeted or killed (name and post), when the published post did not say who, IS a major update: rate it like the original.',
         'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, sudan, turkey, usa, europe, asia, africa, americas, global.',
@@ -878,7 +890,7 @@ ARTICLE_SYSTEM = '\n'.join([
     'Headline: a clear Arabic title that states the article\'s main argument or finding (max 14 words). Do not translate the original title literally.',
     'Body (owner 2026-12-27 «اطول مش لدرجة الملل لكن بكل ما هو مهم»): two short paragraphs, 5-7 sentences in all, 90-140 words, in professional Modern Standard Arabic, entirely in your own words: the main argument; the key facts, figures and evidence the writer gives; the important names; and the conclusion or what the writer expects next. Every sentence carries something important — no filler, no repetition, no generic background. Use only what the SOURCE says; if it is short, write less rather than invent. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact. The whole post must stay under 900 characters.',
     'No quotations longer than 10 words; at most one. No URLs. No Persian words. Never start with و.',
-    'If the summary is too thin to say what the article argues, return {"hold":true}.',
+    'When the source gives only a title and a one-line summary, the body is ONE sentence (max 30 words) saying what the article argues, and nothing beyond those two lines. If even that is unclear, return {"hold":true}.',
     'Return ONLY JSON: {"headline":"...","body":"...","writer":"name of the author if given, else empty"}'])
 
 
@@ -1320,6 +1332,16 @@ def said_before(ar, st, speaker):
         log('said before:', sp, '| new:', head[:90])
         return True
     return False
+
+
+SAME_EVENT_S = 3 * 3600
+
+
+def same_event(c, st):
+    """Owner 2026-12-29 «مكرر ثلاث مرات» (three posts in 17 minutes on two jets in Tucson, all with one event key): once an event is posted,
+    another report of it within three hours is a detail, not a post, unless it is urgent. Decided before any writing is paid for."""
+    k = c.get('key')
+    return bool(k) and any(p.get('key') == k and time.time() - p['t'] < SAME_EVENT_S for p in st['published'][-150:])
 
 
 def told_already(x, st):
@@ -2049,6 +2071,56 @@ PENDING = {}                # speaker -> {'first': ts, 'items': [...], 'imp': ma
 PENDING_IDS = set()
 
 
+async def post_essay(st, labels, md):
+    """One analysis post an hour at most, ARTICLES_PER_DAY a day: the best rated of those waiting, the chosen outlets first."""
+    wait = st['essays'] = [e for e in st.get('essays', []) if time.time() - e['t'] < (ANALYSIS_AGE_MIN if e['src'] in ANALYSIS_SOURCES else 4 * 60) * 60]
+    arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
+    if md != 'ON' or not wait or budget_level() or len(arts) >= ARTICLES_PER_DAY or (arts and time.time() - max(arts) <= ARTICLE_GAP_S):
+        return
+    x = max(wait, key=lambda e: (e['score'], e['src'] in ANALYSIS_SOURCES, e['t']))
+    wait.remove(x)
+    art = await asyncio.to_thread(write_article, x, labels.get(x['src'], x['src']))
+    mid = await asyncio.to_thread(send_card, art, x) if art else None
+    if mid:
+        st['articles'] = arts + [time.time()]
+        log('ARTICLE', x['src'], x['title'][:70])
+    else:
+        log('article held', x['src'], x['title'][:70])
+
+
+# owner 2026-12-29 «بلاها الإقتحامات إلا ازا مهمة جدا»: routine West Bank raids are skipped before any model call.
+# Dead, wounded, shooting or a large operation still goes to the classifier.
+RAID = re.compile(r'اقتحم|[تي]قتحم|اقتحام|[تي]?داهم|مداهم')
+RAID_BY = re.compile(r'الاحتلال|العدو الإسرائيلي|إسرائيلي|الجيش الإسرائيلي')
+RAID_SERIOUS = re.compile(r'شهيد|شهداء|شهيدين|استشه|قتيل|قتلى|مقتل|قتل|إصاب|اصاب|أصيب|مصاب|جريح|جرحى|جراح|رصاص|إطلاق نار|النار|قصف|غارة|مسي[\u0651]?رة|اغتيال|اشتباك|تفجير|هدم|نسف|'
+                          r'عملية (?:عسكرية|واسعة|أمنية)|حملة|واسع|الأقصى|البراق|مسجد|كنيسة|مستشفى|مستوطن|عشرات|\b\d{2,}\b|غزة|لبنان|سوريا|القنيطرة|درعا|حظر|وفاة|الأمم المتحدة|أونروا|نزوح|تهجير|إخلاء')
+WB_AREAS = ['جنين', 'نابلس', 'طولكرم', 'قلقيلية', 'طوباس', 'سلفيت', 'رام الله', 'البيرة', 'القدس', 'أريحا', 'بيت لحم', 'الخليل']
+RAID_KEY = re.compile(r'\b(?:raids?|storms?|stormed|storming|incursion)\b')
+RAID_KEY_AT = re.compile(r'west bank|jenin|nablus|tulkarm|qalqil|tubas|salfit|ramallah|jericho|bethlehem|hebron|jerusalem')
+RAID_KEY_SERIOUS = re.compile(r'kill|dead|death|wound|injur|shot|shoot|fire|clash|aqsa|settler|demoli|operation|hospital|mosque')
+
+
+def routine_raid(x, c=None):
+    if c:
+        k = (c.get('key') or '').lower()
+        if c['importance'] < 4 and RAID_KEY.search(k) and RAID_KEY_AT.search(k) and not RAID_KEY_SERIOUS.search(k):
+            return not RAID_SERIOUS.search(x['title'])
+    t = x['title']
+    return bool(RAID.search(t) and RAID_BY.search(t) and not RAID_SERIOUS.search(t.replace('الضفة الغربية', ''))
+                and ('الضفة' in t or any(a in t for a in WB_AREAS)))
+
+
+# owner 2026-12-29 «فتحوا شارع شو بدي فيه»: streets reopening, traffic and similar local service items are skipped too
+ROAD = re.compile(r'(?:إعادة فتح|اعادة فتح|[أا]?عاد\w* فتح|[تي]?عيدان? فتح|فتح|فتحوا|فتحها|تعود إلى حركة السير|حركة السير|زحمة سير|ازدحام مروري)')
+ROAD_WHAT = re.compile(r'\b(?:ال|لل|ب)?(?:شارع|شوارع|طريق|طرق|طرقات|أوتوستراد|اوتوستراد|جسر|السير)\b')
+ROAD_BIG = re.compile(r'معبر|مضيق|حدود|مطار|ميناء|ممر|إنساني|مساعدات|قتيل|قتلى|مقتل|شهيد|إصاب|جرحى|قصف|غارة|إطلاق نار|اشتباك|انفجار|دولي|هرمز|تحقيق|فتح النار')
+
+
+def local_roads(x):
+    t = x['title']
+    return bool(ROAD.search(t) and ROAD_WHAT.search(t) and not ROAD_BIG.search(t))
+
+
 async def flush_groups(st, labels, md, client, force=False):
     sent = 0
     for sp in list(PENDING):
@@ -2120,11 +2192,14 @@ async def process(raw_items, st, labels, md, client):
     for x in raw_items:
         k = h(x['link'] or (x['src'] + x['title']))
         age = (now - x['date']).total_seconds() / 60
-        if k in st['seen'] or k in PENDING_IDS or age > MAX_AGE_MIN or age < -60:
+        if k in st['seen'] or k in PENDING_IDS or age > age_limit(x) or age < -60:
             continue
         x['h'] = k
         if barred_outlet(x['title'], x.get('text'), x.get('link')):
             log('skipped: Al Arabiya / Al Hadath report', x['src'], '|', x['title'][:70])
+            st['seen'][k] = time.time(); continue
+        if routine_raid(x) or local_roads(x):
+            log('skipped: routine raid or local roads', x['src'], '|', x['title'][:70])
             st['seen'][k] = time.time(); continue
         if SKIP_SECTIONS.search(x.get('link') or ''):   # owner 2026-12-26 «cheaper»: sport/lifestyle/etc. sections never reach the AI
             st['seen'][k] = time.time()
@@ -2181,23 +2256,22 @@ async def process(raw_items, st, labels, md, client):
     pace = over_pace()
     for x, c in ranked:
         tt = tokens(x['title'])
+        if routine_raid(x, c):
+            log('skipped: routine raid', x['src'], c['key'][:50])
+            st['seen'][x['h']] = time.time(); continue
         if lvl >= 1 and c['importance'] < 4:          # near the daily budget: urgent news only
             continue
         if pace and c['importance'] < 3 and x['src'] not in PRIORITY_SOURCES and c.get('region') not in HOT_REGIONS:
             continue
         if re.search(r'writers|opinion|/views?/|columnists?|/analysis/', x.get('link') or '', re.I):
             x['is_opinion'] = True
-        arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
-        if (c.get('article', 0) >= 4 or (c.get('article', 0) >= 3 and c.get('region') in TOP_REGIONS)) and not c.get('hostile') and len(x.get('text') or '') >= 100 \
-                and len(arts) < ARTICLES_PER_DAY and (not arts or time.time() - max(arts) > ARTICLE_GAP_S):
+        if (c.get('article', 0) >= 4 or (c.get('article', 0) >= 3 and c.get('region') in TOP_REGIONS)) and not c.get('hostile') \
+                and len(x.get('text') or '') >= (30 if x['src'] in ANALYSIS_SOURCES else 100):
             st['seen'][x['h']] = time.time()
-            art = await asyncio.to_thread(write_article, x, labels.get(x['src'], x['src']))
-            if art:
-                mid = await asyncio.to_thread(send_card, art, x)
-                if mid:
-                    st['articles'] = arts + [time.time()]
-                    log('ARTICLE', x['src'], x['title'][:70])
+            st.setdefault('essays', []).append({**{k: x[k] for k in ('src', 'title', 'text', 'full', 'link', 'h') if x.get(k)}, 'score': c['article'], 't': x['date'].timestamp()})     # the best one is written once an hour, not the first to arrive
             continue
+        if x['src'] in ANALYSIS_SOURCES and (dt.datetime.now(dt.timezone.utc) - x['date']).total_seconds() > MAX_AGE_MIN * 60:
+            st['seen'][x['h']] = time.time(); continue
         if x.get('is_opinion') or c.get('article', 0) >= 3:   # owner 2026-12-27 «متى هالخبر»: opinion pieces are never mined for «news» (old facts inside them)
             continue
         if x['src'] == 'SafaPs' and c['importance'] < 3:      # owner 2026-12-26: from Safa only the important Gaza/West Bank news
@@ -2209,7 +2283,7 @@ async def process(raw_items, st, labels, md, client):
         if shift() == 'zeteo' and (c['importance'] < (2 if x['src'] in PRIORITY_SOURCES else 3)
                                    or (c.get('category') not in ('politics', 'military', 'humanitarian') and c['importance'] < 4)):
             continue   # owner 2026-12-27: @Zeteobot (midnight-11 AM) posts the efficient political news only, nothing extra
-        if c['importance'] < (2 if x['src'] in PRIORITY_SOURCES or c.get('region') in ARAB_REGIONS or c.get('category') in ('military', 'politics', 'humanitarian') else MIN_IMPORTANCE) or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
+        if c['importance'] < 3 or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
@@ -2286,6 +2360,8 @@ async def process(raw_items, st, labels, md, client):
         # owner 2026-12-27 trial: routine 🌐 posts are written by Haiku (about 1/20 of the price); 🔴 urgent posts keep Sonnet
         wm = WRITER_MODEL if c['importance'] >= 4 else ROUTINE_WRITER   # owner 2026-12-27 «بدون التضحية بنوعية الخبر»: urgent posts keep Sonnet
         try:
+            if c['importance'] < 4 and same_event(c, st):
+                return None, 'duplicate event, nothing urgent new'
             if told_already(x, st):
                 return None, 'duplicate, seen before writing'
             ar = write(x, model=wm)
@@ -2421,10 +2497,10 @@ def keep_web(web, st):
     """2026-12-28: a feed that has not changed answers «304» and does not send its items again, so an item set aside for the
     next round (small batch, full batch, failed call) was lost — Investing.com and MarketWatch most often. It is kept here
     until it has been sorted or is too old."""
-    limit = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=MAX_AGE_MIN)
+    now = dt.datetime.now(dt.timezone.utc)
     key = lambda i: h(i['link'] or (i['src'] + i['title']))
     WEB_HOLD.update({key(i): i for i in web if key(i) not in WEB_HOLD})
-    for k in [k for k, i in WEB_HOLD.items() if k in st['seen'] or i.get('sorted') or i['date'] < limit]:
+    for k in [k for k, i in WEB_HOLD.items() if k in st['seen'] or i.get('sorted') or (now - i['date']).total_seconds() / 60 > age_limit(i)]:
         del WEB_HOLD[k]
     return list(WEB_HOLD.values())
 
@@ -2525,6 +2601,10 @@ async def main():
                 log('loop error, carrying on:', type(e).__name__, str(e)[:120])
                 n = 0
             n += await flush_groups(st, labels, md, client)
+            try:
+                await post_essay(st, labels, md)
+            except Exception as e:
+                log('analysis post failed:', type(e).__name__, str(e)[:100])
         save_json(STATE, st)
         save_json(SPEND_FILE, _spend())            # today's API spend (owner 2026-12-26: daily budget)
         save_json('state/desk_log.json', LOGBUF)   # public run log (no secrets in it)
