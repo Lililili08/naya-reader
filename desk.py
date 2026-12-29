@@ -1268,6 +1268,9 @@ def borrow_media(x, text):
     return None
 
 
+NO_PHOTO_FROM = {'SafaPs'}   # owner 2026-12-29: no images with the Safa logo
+
+
 def photo_fits(data, text):
     """Owner 2026-12-28 («الصورة ما خصها بالخبر»: a Syrian minister's story went out with an Iranian official's photo):
     Haiku looks at a small copy of the photo and says whether it fits the story. Any doubt or error keeps the photo."""
@@ -1275,13 +1278,17 @@ def photo_fits(data, text):
         import io, base64
         from PIL import Image
         im = Image.open(io.BytesIO(data)).convert('RGB')
-        im.thumbnail((512, 512))
+        im.thumbnail((1024, 1024))   # large enough to read a corner logo
         buf = io.BytesIO(); im.save(buf, 'JPEG', quality=80)
         img = base64.b64encode(buf.getvalue()).decode()
         ans = claude('You check whether a news photo fits its story. Answer NO only when the photo clearly belongs to something else: '
                      'it shows a different identifiable person than the one the story is about (e.g. an official with another '
                      "country's flag or insignia), a different country, or an unrelated scene. A generic or file photo of the right "
-                     'person, place or subject is YES. When unsure, YES. Answer one word: YES or NO.',
+                     'person, place or subject is YES. When unsure, YES. '
+                     # owner 2026-12-29: «DONT POST IMAGE THAT HAS Safa logo on it»
+                     'Two cases are always NO: the logo, name or watermark of the Safa news agency («صفا», «وكالة صفا», «وكالة الصحافة الفلسطينية», SAFA, safa.ps) '
+                     'appears anywhere on the image, even small in a corner; or the image is mainly the logo or ready-made title card of a news outlet or channel '
+                     'rather than a photo. A small corner mark of another outlet on a real photo is fine. Answer one word: YES or NO.',
                      [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': img}},
                       {'type': 'text', 'text': 'STORY: ' + re.sub(r'<[^>]+>', '', text)[:500]}], 5, tag='check')
         return not (ans or '').strip().upper().startswith('NO')
@@ -1296,6 +1303,8 @@ FOOTAGE = re.compile(r'^(?!.*(?<!\w)(?:ال)?(?:بيانات|استطلاع|وث
 async def send_with_media(client, x, text):
     """Owner 2026-12-12: attach the original photo/video (as published, untouched) when the post has one."""
     m = x.get('msg')
+    if m is not None and x.get('src') in NO_PHOTO_FROM and getattr(m, 'video', None) is None:
+        m = None   # its photos carry its logo: another channel's photo of the story, or the header card
     if m is None or m.media is None or (getattr(m, 'video', None) is None and getattr(m, 'photo', None) is None):
         b = borrow_media(x, text)
         if b is not None:
