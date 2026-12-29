@@ -569,6 +569,11 @@ def _claude(system, user, max_tokens, model, context=None):
     if context:
         blocks.append({'type': 'text', 'text': context, 'cache_control': {'type': 'ephemeral'}})
     body = {'model': model, 'max_tokens': max_tokens, 'system': blocks, 'messages': [{'role': 'user', 'content': user}]}
+    if max_tokens <= 10:
+        # one-word questions (SAME/NEW, YES/NO). 2026-12-29: the model thinks before it answers, so a 5-token limit was used up by
+        # the thinking and the answer came back empty: every close pair of headlines counted as a repeat, and all other repeat checks did nothing
+        body['max_tokens'] = 1500
+        body['output_config'] = {'effort': 'low'}
     for attempt in range(3):
         r = requests.post('https://api.anthropic.com/v1/messages', json=body, timeout=90,
                           headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -651,7 +656,7 @@ def classify(items, recent_keys, recent_heads=()):
         f'B{i + 1} | {x["src"]} | {x["title"]} | {x["text"][:300]}' for i, x in enumerate(items))
     if budget_level() >= 2:
         raise RuntimeError('daily budget reached')
-    raw = claude(system, user, 600 + 130 * len(items), context=context, tag='sort')
+    raw = claude(system, user, 3000 + 130 * len(items), context=context, tag='sort')
     j = parse_json(raw)
     rows = (j or {}).get('items') or []
     if not rows:   # salvage complete objects from a cut-off reply
@@ -1071,11 +1076,16 @@ FIELD = re.compile(r'اقتحام|تقتحم|يقتحم|مواجهات|غارة|
 def same_fact(new, old, days=False):
     """Do two headlines that share many words tell the same fact? On an error the shared words decide, except across days."""
     plain = lambda t: re.sub(r'<[^>]+>', '', t).replace('🔴 عاجل | ', '')[:200]
+    # 2026-12-29: checked on 23 real pairs from the log (22 right)
     sys_ = ('Two Arabic news headlines share many words. ' + ('The second came one to three days after the first: a new raid, strike, session, price move, '
-            'count or meeting on a new day is NEW, the same announcement or order told again is SAME. ' if days else '') + 'Answer SAME if they tell the same fact, also when one is reworded, '
-            'shorter, vaguer or from another outlet. Answer NEW if the second one has a different speaker or country, another town, a new '
-            'decision or vote, or a later step (a meeting requested, then a meeting scheduled; calls planned, then a briefing held; a threat of '
-            'something not said before). Reply with one word: SAME or NEW.')
+            'count or meeting on a new day is NEW, the same announcement or order told again is SAME. ' if days else '') +
+            'Decide whether a reader of the FIRST already knows what the SECOND says. '
+            'SAME: the same incident, statement or decision, also when it is reworded, shorter, vaguer, or reported by another outlet or another body of the same side '
+            '(a ship hit a mine: the army says it, then the navy, then a news agency). '
+            'NEW: another person or country speaks (one envoy at the UN, then another envoy; one state condemns, then the UN chief condemns), another action '
+            '(a ship hit a mine, then a boat was destroyed), a poll, a decision such as cutting relations, another town or road, or a later step '
+            '(a meeting requested, then scheduled; calls planned, then a briefing held). Sharing a topic, a place or names is not enough for SAME. '
+            'Reply with one word: SAME or NEW.')
     try:
         return 'NEW' not in (claude(sys_, 'FIRST: ' + plain(old) + '\nSECOND: ' + plain(new), 5, tag='repeat') or '').upper()
     except Exception as e:
@@ -1130,7 +1140,10 @@ def same_story(ar, st, src='', words_only=False):
             'Stories last for days: a report that repeats what was already published in the last two days (a denial already reported, the same plan or deal again, another outlet citing the same report) is SAME. '
             'Also SAME (owner 2026-12-26 «مكرر», 2026-12-27 «هالخبر تنعاد كتير»): extra name, biography or record of a person whose identity or post was already published, and updated death or injury counts of an event already published (9 dead, then 21 dead is SAME). '
             'But (owner 2026-12-26 «بكير» — Hezbollah\'s chief of staff was named 9 hours late): when the published headline only said «a senior commander / a leader / a target» without saying who, the first report of WHO was targeted or killed (name and post) is NEW and urgent. '
-            'Answer NEW only if it is a different event or a major turn of the same one: first deaths (when the published post had none), official confirmation of something only reported, who is responsible, or escalation to a new place or level. When unsure, answer SAME. '
+            'Answer NEW only if it is a different event or a major turn of the same one: first deaths (when the published post had none), official confirmation of something only reported, who is responsible, or escalation to a new place or level; '
+            'the first denial, answer or confirmation by a side that has not spoken yet; what an official, a state or a party says when no published headline '
+            'carries that same message from them; or a different matter that only shares a name or a topic with a published headline. '
+            'Answer SAME only when you can point to the one published headline that already tells it. '
             'Reply with one word: SAME or NEW.')
     r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nNEW: ' + ar.split('\n')[0].replace('🔴 عاجل | ', ''), 5, tag='repeat')
     return 'SAME' in (r or '').upper()
