@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:18:42.634118+00:00",
+ "updated": "2026-12-29T17:19:44.562732+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -25,28 +25,28 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
-  "SafaPs": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 4,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "V_Zelenskiy_official": {
@@ -79,16 +79,16 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
+  "mod_russia": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
+   "title": "Минобороны России",
+   "items": 4,
+   "member": false
   },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
-   "items": 4,
+   "items": 5,
    "member": true
   },
   "IsraelMFA": {
@@ -97,15 +97,9 @@
    "items": 0,
    "member": true
   },
-  "mod_russia": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Минобороны России",
-   "items": 4,
-   "member": false
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -113,6 +107,12 @@
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
    "member": true
   },
   "wamnews_ar": {
@@ -145,6 +145,12 @@
    "items": 0,
    "member": true
   },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
+   "member": true
+  },
   "inainaiq": {
    "ok": true,
    "title": "وكالة الأنباء العراقية (واع)",
@@ -154,12 +160,6 @@
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
-   "items": 6,
-   "member": true
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -193,27 +193,9 @@
    "items": 6,
    "member": true
   },
-  "ALYEMENnet": {
-   "ok": true,
-   "title": "📹 وسائط قناة اليمن نت",
-   "items": 6,
-   "member": true
-  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 6,
-   "member": false
-  },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
    "items": 6,
    "member": true
   },
@@ -222,6 +204,24 @@
    "title": "",
    "items": 6,
    "member": false
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
+   "items": 6,
+   "member": false
+  },
+  "ALYEMENnet": {
+   "ok": true,
+   "title": "📹 وسائط قناة اليمن نت",
+   "items": 6,
+   "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
+   "member": true
   }
  }
 }
