@@ -230,8 +230,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 5,
-   "first": 5,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -240,10 +240,12 @@
     7,
     9,
     1,
-    1
+    1,
+    0,
+    0
    ],
-   "median_delay_s": 5,
-   "average_delay_s": 5
+   "median_delay_s": 1,
+   "average_delay_s": 3
   }
  },
  "OSINTtechnical": {
@@ -262,17 +264,18 @@
  },
  "Daily Mail": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     612,
-    633
+    633,
+    396
    ],
-   "median_delay_s": 633,
-   "average_delay_s": 622
+   "median_delay_s": 612,
+   "average_delay_s": 547
   }
  },
  "ProPublica": {
@@ -392,6 +395,48 @@
    ],
    "median_delay_s": 2,
    "average_delay_s": 2
+  }
+ },
+ "The Hill": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    674
+   ],
+   "median_delay_s": 674,
+   "average_delay_s": 674
+  }
+ },
+ "SANA": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    126
+   ],
+   "median_delay_s": 126,
+   "average_delay_s": 126
+  }
+ },
+ "ABC News": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    240
+   ],
+   "median_delay_s": 240,
+   "average_delay_s": 240
   }
  }
 }
