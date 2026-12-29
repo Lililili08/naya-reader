@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import feedparser, requests
 from telethon import TelegramClient, events
-from telethon.tl.functions.channels import JoinChannelRequest
+from telethon.tl.functions.channels import JoinChannelRequest, LeaveChannelRequest
 from telethon.tl.functions.account import UpdateNotifySettingsRequest
 from telethon.tl.types import InputNotifyPeer, InputPeerNotifySettings
 from telethon.sessions import StringSession
@@ -207,6 +207,23 @@ FULL_EVERY_S = 30    # owner 2026-12-28 «سرع بالأخبار»: new posts a
 BATCH_WAIT_S = 15    # how long a small handful of routine items waits for company, so they share one AI call
 PUSH = []            # owner 2026-12-27: news pushed by Telegram the moment a joined channel posts it
 WAKE = None          # asyncio.Event set by the push handler, so the loop reacts at once
+
+
+LEAVE = ('ALYEMENnet',)   # owner 2026-12-29 «امسح وسائط اليمن نت»: the reading account leaves it; the official ALYMENET stays
+
+
+async def leave_removed(client, names, st):
+    for name in LEAVE:
+        if name in names or name.lower() not in st.get('joined', []):
+            continue
+        try:
+            ent = await client.get_entity(name)
+            if not getattr(ent, 'left', True):
+                await client(LeaveChannelRequest(ent))
+            st['joined'] = [n for n in st['joined'] if n != name.lower()]
+            log('left', name)
+        except Exception as e:
+            log('leave failed', name, type(e).__name__)
 
 
 async def ensure_joined(client, names, st):
@@ -1148,7 +1165,7 @@ SAME_WORDS = [(re.compile(a), b) for a, b in (
     (r'قوات التحالف|تحالف دعم الشرعيه', 'التحالف'), (r'طهران', 'ايران'), (r'هافانا', 'كوبا'), (r'تل ابيب', 'اسرائيل'), (r'موسكو', 'روسيا'),
     (r'ترمب', 'ترامب'), (r'جيزان', 'جازان'), (r'منشاه', 'محطه'), (r'معامل|ورش|مصانع', 'معمل'),
     (r'هاجم|ضربات|ضربه|قصف|غارات|غاره|استهداف|استهدف|هجوم', 'ضرب'), (r'قتلي|وفاه|مصرع|ضحايا', 'مقتل'))]
-FILLER = set('بعد قبل خلال هذا هذه ذلك التي الذي منذ حتي وسط اثر بشان عبر امام تحت فوق لدي نحو عاجل قال قالت اعلن اعلنت اكد اكدت متحدث باسم رئيس وزير وزاره '
+COMMON = set('بعد قبل خلال هذا هذه ذلك التي الذي منذ حتي وسط اثر بشان عبر امام تحت فوق لدي نحو عاجل قال قالت اعلن اعلنت اكد اكدت متحدث باسم رئيس وزير وزاره '
              'وزراء بيان يوم اليوم مصادر جديد جديده اكثر غير خارجيه دفاع علي الي بين ضد حول'.split())
 
 
@@ -1161,7 +1178,7 @@ def _stems(t):
     for w in re.findall(r'[\u0621-\u064a]{3,}|\d+', t):
         if not w.isdigit():
             w = re.sub(r'^[وف]?(?:ال|بال|لل)(?=.{3})', '', w)
-            if w in FILLER:
+            if w in COMMON:
                 continue
             w = re.sub(r'^[وبل](?=.{4})', '', w)
             if len(w) > 4:
@@ -1191,6 +1208,12 @@ def nearest_posts(ar, st, n=10):
 
 
 def same_story(ar, st, src='', words_only=False):
+    return story_verdict(ar, st, src, words_only)[0] == 'SAME'
+
+
+def story_verdict(ar, st, src='', words_only=False):
+    """('SAME' | 'NEW' | 'DATED', the earlier post): DATED = a real development of something that happened on an earlier day,
+    while the new post reads as if it had just happened (owner 2026-12-29 «بدي أخبار اللحظة مش امبارح إلا إذا صار تطور»)."""
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
     # that shares names/words with the new headline (so an old story is never pushed out of the list)
@@ -1198,7 +1221,7 @@ def same_story(ar, st, src='', words_only=False):
     again = same_accident(ar, st)
     if again:
         log('repeat of accident:', again[:80])
-        return True
+        return 'SAME', None
     # owner 2026-12-27 «لشو كررت الأخبار»: a headline sharing most of its words with one from the last 24 hours is a
     # repeat outright (catches the same story worded slightly differently, before asking the model). 2026-12-28: the looser
     # three-word rule for @Zeteobot items is gone: it took every new Cuba or raid story for a repeat; the model decides those
@@ -1215,9 +1238,9 @@ def same_story(ar, st, src='', words_only=False):
                 if (old or r < 0.85) and not same_fact(ar.split('\n')[0], p['text'].split('\n')[0], old):
                     continue
                 log('repeat of:', re.sub(r'<[^>]+>', '', p['text'].split('\n')[0])[:80], '| new:', ar.split('\n')[0].replace('🔴 عاجل | ', '')[:80])
-                return True
+                return 'SAME', None
     if words_only:
-        return False
+        return 'NEW', None
     sys_ = ('You compare a new Arabic news post with posts already published (headline and body, with their age). Answer SAME if one of them, in its headline or in its body, already reports the same event '
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
@@ -1233,17 +1256,25 @@ def same_story(ar, st, src='', words_only=False):
             'the first denial, answer or confirmation by a side that has not spoken yet; what an official, a state or a party says when no published post '
             'carries that same message from them; or a different matter that only shares a name or a topic with a published post. '
             'Answer SAME only when you can point to the one published post that already tells it. '
-            'Reply with one word: SAME or NEW.')
+            'Each published post carries the day and hour it went out, and NOW is given. Answer DATED instead of NEW when the news is a real development '
+            '(a new toll with a new number, a new reaction, a new decision) of a strike, accident or incident that a published post reported on an EARLIER day, and the new '
+            'post reads as if the incident itself happened today. The same number, target or fact again on a later day is SAME, not DATED. '
+            'Reply with one word: SAME, NEW or DATED, and after SAME or DATED the number of the published post, e.g. «DATED 2».')
     plain = lambda t: re.sub(r'\s*\n\s*', ' — ', re.sub(r'<[^>]+>', '', t).replace('🔴 عاجل | ', '').split(FOOT_MARK)[0].strip())
     near = nearest_posts(ar, st)
     if not near:
-        return False
-    r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(f"({max(0, (time.time() - p['t']) / 3600):.0f} h ago) {plain(p['text'])[:300]}" for p in near)
-               + '\n\nNEW: ' + plain(ar)[:400], 5, tag='repeat')
-    if 'SAME' in (r or '').upper():
-        log('told before | new:', plain(ar)[:80], '| nearest:', plain(near[0]['text'])[:80])
-        return True
-    return False
+        return 'NEW', None
+    day = lambda t: dt.datetime.fromtimestamp(t, NY).strftime('%A %d %b %H:%M')
+    r = (claude(sys_, 'PUBLISHED:\n' + '\n'.join(f"{n}. ({day(p['t'])}) {plain(p['text'])[:300]}" for n, p in enumerate(near, 1))
+                + f'\n\nNOW: {day(time.time())}\nNEW: ' + plain(ar)[:400], 5, tag='repeat') or '').upper()
+    m = re.search(r'\b(SAME|DATED)\b\D{0,12}(\d+)?', r)
+    if not m:
+        return 'NEW', None
+    old = near[int(m[2]) - 1] if m[2] and 0 < int(m[2]) <= len(near) else near[0]
+    if m[1] == 'DATED' and dt.datetime.fromtimestamp(old['t'], NY).date() == dt.datetime.now(NY).date():
+        return 'NEW', None   # the earlier post is from today: nothing to date
+    log('told before' if m[1] == 'SAME' else 'development of an earlier day', '| new:', plain(ar)[:80], '| earlier:', plain(old['text'])[:80])
+    return m[1], old
 
 
 def said_before(ar, st, speaker):
@@ -1572,6 +1603,9 @@ def handle_reply(msg, st):
             bot_api('deleteMessage', chat_id=chat, message_id=x)
     if j.get('ok'):
         log('post edited', ed['mid'], 'and channel copy' if approved and ch else '')
+        # her wording stays: no line is added to a post she edited
+        st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(ed['mid'])]
+        st['live'] = {k: v for k, v in st.get('live', {}).items() if str(v['mid']) != str(ed['mid'])}
     else:
         log('edit failed', ed['mid'], str(j.get('description'))[:80])
         bot_api('sendMessage', chat_id=chat, text='Edit failed: ' + str(j.get('description'))[:150])
@@ -1906,6 +1940,7 @@ async def x_listener(st, stop_at):
             await asyncio.sleep(5)
 
 
+DAYS_AR = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 LIVE_WINDOW_S = 1800   # owner 2026-12-20: an official's later lines within 30 min are added to the same post (fast AND one post)
 
 
@@ -1930,10 +1965,43 @@ def same_talk(live, ar):
     return (ans or '').strip().upper().startswith('YES')
 
 
-def append_line(st, live, ar):
+WAVE_S = 1800        # owner 2026-12-29 «جمع نفس المحتوى ببوست واحد»: reports of one wave join the draft while it waits for approval
+
+
+def wave_draft(st, ar, c):
+    """The waiting draft that already tells the same operation, attack wave or announcement as this new report, or None."""
+    head = _stems(ar.split('\n')[0])
+    best, score = None, 0
+    for w in st.get('waves', []):
+        if (time.time() - w['t'] > WAVE_S or time.time() - w['first'] > 3600 or str(w['mid']) in st.get('approved', {})
+                or w['lines'] >= 5 or c['importance'] > w['imp'] or str((st.get('editing') or {}).get('mid')) == str(w['mid'])):
+            continue
+        n = len(head & _stems(w['html']))
+        if n > score:
+            best, score = w, n
+    if not best or score < 2:
+        return None
+    plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).split(FOOT_MARK)[0].replace('🔴 عاجل | ', '').strip()
+    sys_ = ('Two Arabic news items came within an hour. One post should carry both when they belong to the SAME wave: the same side attacking the same country or area '
+            'in one operation (other targets or towns of that operation included), several points of one statement or announcement, or several details of one incident. '
+            'Answer NO when the attacking side or the attacked country differs, when it is another matter by the same person or state, a reaction by a third party, '
+            'or only the same topic. If in doubt, NO. Reply with one word: YES or NO.')
+    try:
+        ans = claude(sys_, 'POST:\n' + plain(best['html'])[:900] + '\n\nNEW ITEM: ' + plain(ar)[:400], 5, tag='repeat')
+    except Exception as e:
+        log('wave check failed', type(e).__name__)
+        return None
+    return best if (ans or '').strip().upper().startswith('YES') else None
+
+
+def append_line(st, live, ar, wave=False):
     """Add one new statement as a ▪️ line to the speaker's existing draft (never to an approved post)."""
     head = ar.split('\n')[0].replace('🔴 عاجل | ', '').strip()
     line = head.split(':', 1)[1].strip() if ':' in head[:40] else head
+    if wave and ':' in head[:60]:   # the name in front goes only when the post already opens with the same side
+        first = re.sub(r'<[^>]+>', '', live['html']).split('\n')[0]
+        same = ':' in first and _stems(head.split(':', 1)[0]) & _stems(first.split(':', 1)[0])
+        line = head.split(':', 1)[1].strip() if same else head
     if not line or line in live['html'] or live['lines'] >= 8:
         return False
     esc = lambda t: html.escape(t, quote=False)
@@ -1955,7 +2023,10 @@ def append_line(st, live, ar):
         code, j = bot_api(method, chat_id=chat, message_id=live['mid'], caption=new, parse_mode='HTML', reply_markup=mk)
     if not j.get('ok'):
         log('speech line not added', str(j.get('description'))[:80]); return False
-    live['html'], live['lines'], live['t'] = new, live['lines'] + 1, time.time()
+    n = live['lines'] + 1
+    for rec in [live] + st.get('waves', []) + list(st.get('live', {}).values()):   # the same draft may be on both lists
+        if rec['mid'] == live['mid']:
+            rec['html'], rec['lines'], rec['t'] = new, n, time.time()
     return True
 
 
@@ -2207,8 +2278,18 @@ async def process(raw_items, st, labels, md, client):
             ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
-            if same_story(ar, st, x['src']):   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
+            verdict, old = story_verdict(ar, st, x['src'])   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
+            if verdict == 'SAME':
                 return None, 'duplicate of a post in the last 3 h'
+            if verdict == 'DATED' and old:
+                # the day goes into the source text, so the writer uses it and the checker accepts it
+                day = DAYS_AR[dt.datetime.fromtimestamp(old['t'], NY).weekday()]
+                told = re.sub(r'<[^>]+>', '', old['text']).split('\n')[0].replace('🔴 عاجل | ', '')[:160]
+                x['text'] = (x.get('text') or '') + f'\n[BACKGROUND WE ALREADY PUBLISHED ON {day}: {told}]'
+                ar = write(x, f'the incident was already published on {day}. Lead the headline with what is NEW and say in the headline or the body that '
+                              f'the incident goes back to {day} (e.g. «غارة {day}»). If nothing is new, answer hold.', model=wm)
+                if not ar:
+                    return None, 'old news without a development'
             if said_before(ar, st, c.get('speaker')):
                 return None, 'duplicate of an earlier statement by the same person'
             bad = validate(x, ar, label)
@@ -2261,6 +2342,15 @@ async def process(raw_items, st, labels, md, client):
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
                 continue
+        msg = x.get('msg')
+        own_video = getattr(msg, 'video', None) is not None or FOOTAGE.search(ar.split('\n')[0])
+        if md == 'ON' and not own_video:
+            wave = await asyncio.to_thread(wave_draft, st, ar, c)
+            if wave and await asyncio.to_thread(append_line, st, wave, ar, True):
+                log('joined one post', wave['mid'], '|', ar.split('\n')[0][:80])
+                st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
+                sent += 1
+                continue
         text = to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags'))   # owner 2026-12-18: red only for truly urgent items, statements included
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text, 'sp': sp}
         if md == 'ON':
@@ -2277,6 +2367,9 @@ async def process(raw_items, st, labels, md, client):
             if c['importance'] >= X_MIN_IMPORTANCE:
                 queue_x(x, text, st)
             x.pop('sent_media', None)
+            if isinstance(mid, int):
+                st['waves'] = [w for w in st.get('waves', []) if time.time() - w['first'] < 3600][-40:] + [
+                    {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0, 'imp': c['importance']}]
             if sp and isinstance(mid, int):
                 st['live'][sp] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'html': text, 'lines': 0}
         else:
@@ -2379,6 +2472,7 @@ async def main():
     WAKE = asyncio.Event()
     x_task = asyncio.create_task(x_listener(st, start + RUN_MIN * 60))
     client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
+    await leave_removed(client, names, st)
     joiner = asyncio.create_task(ensure_joined(client, names, st))
     # owner 2026-12-27: no listener on @Zeteobot — its own program reads its buttons
 
