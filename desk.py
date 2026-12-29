@@ -717,7 +717,7 @@ WRITE_SYSTEM = '\n'.join([
     'Length (owner 2026-12-19, replaces 12-14): length is NOT a goal. Write as tightly as a senior wire-agency editor: sober, precise, professional Arabic news prose, no padding, no filler phrases, no repetition, no commentary. Headline 8-14 words carrying the core news. Body only as long as the facts need: one well-built sentence is usually enough, two at most, about 12-25 words (owner 2026-12-28 «لا تخلي الأخبار طويلة كتير»); leave the body empty when the headline says it all. Never a sentence fragment.',
     'Tags: 1-3 short Arabic hashtag words for the main country and the main person or body, no # sign, single words or joined with _ (e.g. كوبا، ترامب، حزب_الله).',
     'Return ONLY JSON: {"headline":"Arabic news headline, 8-14 words","body":"0-2 tight, complete Arabic sentences from the source only (empty if the headline says it all)","tags":["كوبا","ترامب"],"country":"CU"}  — country: ISO 3166 alpha-2 code of the one country the news is mainly about (PS for Gaza/West Bank/Palestinians, IL for Israel, LB Lebanon, IQ Iraq...), or "" if global/several.',
-    'or {"hold":true} if the source is too thin to write a correct alert. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
+    'or {"hold":true,"why":"the reason in 3-8 English words"} if the source is too thin to write a correct alert or a rule above says hold. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
 
 CHECK_SYSTEM = '\n'.join([
     'You are the fact-checker of a neutral Arabic news service. Compare the ARABIC ALERT with the SOURCE, claim by claim.',
@@ -744,8 +744,18 @@ def drop_labels(t):
     return LABEL.sub(cut, t)
 
 
+# owner 2026-12-29 «you find out what is missing»: a US story about these places is not blocked by the US hourly limit
+HOT_WORDS = re.compile(r'israel|eisenkot|netanyahu|lebanon|hezbollah|gaza|hamas|palestin|west bank|إسرائيل|الإسرائيلي|آيزنكوت|نتنياهو|لبنان|حزب الله|غزة|حماس|فلسطين|الضفة|ישראל|איזנקוט|נתניהו|לבנון|חיזבאללה|עזה|חמאס', re.I)
+# home country of local outlets: their domestic news often leaves the country unsaid, and the writer then held it for «no place»
+HOME = {**dict.fromkeys(('Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews', 'alakhbar_news', 'Annahar', 'Elnashra'), 'Lebanon'),
+        **dict.fromkeys(('ynetalerts', 'Ynet', 'N12_news_Israel', 'Maariv', 'Maariv News', 'Walla', 'Haaretz', 'Israel Hayom', 'Arutz Sheva', 'Jerusalem Post', 'TheTimesOfIsrael2022'), 'Israel')}
+
+
 def write(x, fix=None, model=None):
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
+    if HOME.get(x['src']):
+        user += (f'\nOUTLET BASED IN: {HOME[x["src"]]}. Its domestic news (ministers, army, courts, parliament, parties, towns there) often leaves the country unsaid: '
+                 'for such an item that is the place, so do not hold it for a missing place. For news about other countries the usual rule stays.')
     if x.get('access') == 'headline':
         user += ('\n\nHEADLINE-ONLY SOURCE: only the headline above is available; the article was NOT read. '
                  'Write the headline only and an EMPTY body. Do not add any detail that is not in the headline.')
@@ -757,6 +767,7 @@ def write(x, fix=None, model=None):
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M %A', time.gmtime()) + '\n' + user
     j = parse_json(claude(WRITE_SYSTEM, user, 3000, model=model or WRITER_MODEL, tag='write'))
     if not j or j.get('hold') or not j.get('headline'):
+        log('writer held', x['src'], '|', str((j or {}).get('why') or 'no reason')[:90])
         return None
     c = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_#`]', '', str(s or ''))).strip()
     body = re.sub(r'\s+', ' ', re.sub(r'[_#`]', '', str(j.get('body') or ''))).strip()
@@ -2002,6 +2013,8 @@ async def process(raw_items, st, labels, md, client):
         full = in_mix(c['bucket']) >= REGION_CAPS.get(c['bucket'], REGION_CAP)
         if full and c.get('category') == 'economy' and in_mix('economy') < ECON_CAP:
             c['bucket'], full = 'economy', False   # economy news has places of its own when its region is full
+        if full and c['importance'] >= 3 and c['bucket'] == 'usa' and HOT_WORDS.search(x['title']) and in_mix('usa_hot') < 4:
+            c['bucket'], full = 'usa_hot', False   # owner 2026-12-29: a US story about Israel, Lebanon or Palestine never waits behind US news
         if not is_live and c['importance'] < 5 and full:
             log('variety: region full this hour', c.get('region'), x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
