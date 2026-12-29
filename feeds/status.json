@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:07:50.378293+00:00",
+ "updated": "2026-12-29T06:08:57.987590+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -13,15 +13,9 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
+  "ynetalerts": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -31,9 +25,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -43,22 +37,28 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "idfofficial": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "Israel Defense Forces",
+   "items": 1,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 1,
    "member": true
   },
   "tass_agency": {
@@ -73,9 +73,21 @@
    "items": 6,
    "member": true
   },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": true
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
+   "items": 6,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -85,28 +97,10 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
-   "member": true
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
-   "member": true
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
    "member": true
   },
   "wamnews_ar": {
@@ -121,6 +115,12 @@
    "items": 0,
    "member": true
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": true
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
@@ -133,10 +133,10 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "almanarnews": {
@@ -145,16 +145,16 @@
    "items": 5,
    "member": true
   },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
+   "member": true
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "inainaiq": {
@@ -163,16 +163,16 @@
    "items": 0,
    "member": true
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 0,
-   "member": true
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
    "items": 6,
+   "member": true
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 0,
    "member": true
   },
   "alakhbar_news": {
@@ -187,15 +187,15 @@
    "items": 5,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -205,16 +205,16 @@
    "items": 6,
    "member": true
   },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 5,
-   "member": false
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
    "member": false
   },
   "liveuamap": {
