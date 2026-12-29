@@ -751,6 +751,17 @@ HOME = {**dict.fromkeys(('Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnew
         **dict.fromkeys(('ynetalerts', 'Ynet', 'N12_news_Israel', 'Maariv', 'Maariv News', 'Walla', 'Haaretz', 'Israel Hayom', 'Arutz Sheva', 'Jerusalem Post', 'TheTimesOfIsrael2022'), 'Israel')}
 
 
+# owner 2026-12-29 («the flow of the news in quality wise is not impressive»)
+WEAK_SOURCES = {'Guardian World', 'IRNA', 'ISNA', 'CNA', 'Times of India'}   # she approved 22 of their last 82 routine drafts: urgent news only
+
+
+def too_minor(x, c):
+    """Routine stories that weaken the flow: rated 2/5 outside Lebanon, Israel and Palestine; technology below 4; weak sources below 4."""
+    if c['importance'] >= 4:
+        return False
+    return x['src'] in WEAK_SOURCES or c.get('category') == 'technology' or (c['importance'] < 3 and c.get('region') not in HOT_REGIONS)
+
+
 def write(x, fix=None, model=None):
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
     if HOME.get(x['src']):
@@ -1987,6 +1998,8 @@ async def process(raw_items, st, labels, md, client):
         if x.get('is_opinion') or c.get('article', 0) >= 3:   # owner 2026-12-27 «متى هالخبر»: opinion pieces are never mined for «news» (old facts inside them)
             continue
         if x['src'] == 'SafaPs' and c['importance'] < 3:      # owner 2026-12-26: from Safa only the important Gaza/West Bank news
+            continue
+        if too_minor(x, c):
             continue
         if c.get('region') in LOW_REGIONS and c['importance'] < LOW_REGIONS[c['region']] and x['src'] not in PRIORITY_SOURCES:
             continue
