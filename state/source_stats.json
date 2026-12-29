@@ -300,8 +300,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 59,
-   "first": 59,
+   "items": 61,
+   "first": 61,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -364,6 +364,8 @@
     0,
     1,
     0,
+    0,
+    1,
     0
    ],
    "median_delay_s": 1,
@@ -716,17 +718,18 @@
  },
  "Bloomberg Markets": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     1447,
-    1101
+    1101,
+    757
    ],
-   "median_delay_s": 1447,
-   "average_delay_s": 1274
+   "median_delay_s": 1101,
+   "average_delay_s": 1102
   }
  },
  "Maariv": {
@@ -841,17 +844,18 @@
  },
  "NYT": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     149,
-    602
+    602,
+    1961
    ],
    "median_delay_s": 602,
-   "average_delay_s": 376
+   "average_delay_s": 904
   }
  },
  "NY Post": {
