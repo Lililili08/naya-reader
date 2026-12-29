@@ -1,7 +1,7 @@
 {
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "12-28 20:20",
+  "checked": "12-28 20:22",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -307,11 +307,11 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "12-28 20:21",
+  "checked": "12-28 20:22",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 942,
+  "newest_age_min": 943,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -557,7 +557,7 @@
  },
  "Prensa Latina": {
   "url": "https://www.prensa-latina.cu/feed/",
-  "checked": "12-28 20:21",
+  "checked": "12-28 20:22",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -764,14 +764,12 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-28 20:22",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 485,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
   "checked": "12-28 20:22",
   "access": "summary",
   "http": 304,
