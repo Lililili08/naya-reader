@@ -268,8 +268,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -301,6 +301,7 @@
     1,
     0,
     0,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -390,8 +391,8 @@
  },
  "Mehr": {
   "2026-12-29": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -402,10 +403,11 @@
     193,
     205,
     219,
-    200
+    200,
+    297
    ],
-   "median_delay_s": 202,
-   "average_delay_s": 202
+   "median_delay_s": 205,
+   "average_delay_s": 214
   }
  },
  "The Atlantic": {
@@ -871,6 +873,34 @@
    ],
    "median_delay_s": 249,
    "average_delay_s": 249
+  }
+ },
+ "BBCPersian": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    7
+   ],
+   "median_delay_s": 7,
+   "average_delay_s": 7
+  }
+ },
+ "The National": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    554
+   ],
+   "median_delay_s": 554,
+   "average_delay_s": 554
   }
  }
 }
