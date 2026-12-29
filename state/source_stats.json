@@ -808,17 +808,18 @@
  },
  "Bloomberg Politics": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     855,
-    271
+    271,
+    1046
    ],
    "median_delay_s": 855,
-   "average_delay_s": 563
+   "average_delay_s": 724
   }
  },
  "CBS News": {
@@ -935,6 +936,20 @@
    ],
    "median_delay_s": 582,
    "average_delay_s": 582
+  }
+ },
+ "CNA": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    655
+   ],
+   "median_delay_s": 655,
+   "average_delay_s": 655
   }
  }
 }
