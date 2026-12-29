@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-29T04:04:38.567909+00:00",
+ "updated": "2026-12-29T04:05:38.613825+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -11,12 +17,6 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
    "member": true
   },
   "ynetalerts": {
@@ -43,16 +43,16 @@
    "items": 6,
    "member": true
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 0,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,15 +79,15 @@
    "items": 6,
    "member": true
   },
-  "mod_russia": {
-   "ok": true,
-   "title": "Минобороны России",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "mod_russia": {
+   "ok": true,
+   "title": "Минобороны России",
    "items": 6,
    "member": true
   },
@@ -103,21 +103,9 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
-   "member": true
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -125,6 +113,18 @@
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": true
   },
   "financialjuice": {
@@ -151,16 +151,16 @@
    "items": 0,
    "member": true
   },
-  "inainaiq": {
-   "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
-   "items": 0,
-   "member": true
-  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
+   "member": true
+  },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
    "member": true
   },
   "alakhbar_news": {
@@ -175,16 +175,16 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": true
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 3,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 6,
    "member": true
   },
   "osint613": {
@@ -205,17 +205,17 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "southernpress": {
    "ok": true,
    "title": "Southern Press",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "liveuamap": {
    "ok": true,
