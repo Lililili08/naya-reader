@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:11:38.650008+00:00",
+ "updated": "2026-12-29T03:12:40.840737+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -13,16 +13,10 @@
    "items": 6,
    "member": true
   },
-  "i24news_AR": {
+  "ynetalerts": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "farsna": {
@@ -31,10 +25,10 @@
    "items": 5,
    "member": true
   },
-  "ynetalerts": {
+  "i24news_AR": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "i24NEWS Arabic",
+   "items": 0,
    "member": true
   },
   "V_Zelenskiy_official": {
@@ -47,6 +41,12 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -79,9 +79,9 @@
    "items": 6,
    "member": true
   },
-  "mod_russia": {
+  "tass_world": {
    "ok": true,
-   "title": "Минобороны России",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
@@ -97,9 +97,9 @@
    "items": 0,
    "member": true
   },
-  "tass_world": {
+  "mod_russia": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Минобороны России",
    "items": 6,
    "member": true
   },
@@ -109,15 +109,21 @@
    "items": 0,
    "member": true
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": true
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 2,
    "member": true
   },
-  "WhiteHouse": {
+  "almanarnews": {
    "ok": true,
-   "title": "The White House",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -133,9 +139,9 @@
    "items": 6,
    "member": true
   },
-  "almanarnews": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -143,12 +149,6 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
-   "member": true
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -169,16 +169,16 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 3,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": true
   },
   "OSINTLive": {
