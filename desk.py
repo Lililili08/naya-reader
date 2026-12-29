@@ -40,6 +40,11 @@ def age_limit(x):
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
 REGION_CAPS = {'russia_ukraine': 3, 'israel_palestine': 15, 'lebanon': 15, 'syria_iraq': 10, 'iran': 9, 'yemen': 9}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
+# owner 2026-12-29 «الأخبار غير منوعة بالمرة»: seven in ten drafts were six conflicts. Routine posts (below 4/5) get fewer places per hour there, so
+# the others are seen; urgent news keeps the caps above.
+ROUTINE_CAPS = {'israel_palestine': 6, 'lebanon': 5, 'iran': 4, 'yemen': 3, 'syria_iraq': 4, 'usa': 4}
+CUBA = re.compile(r'\bcuba|havana|كوبا|هافانا|کوبا|هاوانا|קובה|הוואנה|куб[аеуы]|гаван|\bküba', re.I)
+CUBA_CAP = 3        # routine posts an hour on the story that filled a quarter of 2026-12-28
 ECON_CAP = 4      # owner 2026-12-28 «yes add economy»: when a region is full (US politics fills it daily), economy news still gets this many places an hour
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
@@ -684,6 +689,7 @@ def classify(items, recent_keys, recent_heads=()):
         'SAFA (owner 2026-12-26, src SafaPs): only important field news from Gaza and the West Bank (killings, strikes, major raids and arrests, demolitions, settler attacks, crossings and aid). Statements, condemnations and calls by factions, officials, groups or activists are 1 unless the statement itself is a major development (ceasefire, deal, leadership decision). Items about other places are 1.',
         'MINOR ACCIDENTS (owner 2026-12-26): carbon-monoxide poisoning, household fires, gas leaks, drownings, ordinary road accidents and similar local incidents are 1, unless they are mass-casualty disasters.',
         'WHAT MATTERS (owner 2026-12-29 «بدي الزبدة، المهم», «أخبار بتهم القراء»): 3 or more only when a reader in another Arab country would want to know it today: a decision, attack, death toll, deal, crisis step or a significant statement. Side details of a running story, one more ordinary shelling or patrol, personnel or enlistment figures, a teacher or local employee disciplined, and colour around an event are 2 or less.',
+        'VARIETY (owner 2026-12-29 «الأخبار غير منوعة بالمرة»): judge every region and field by the same standard. Major economy, markets and energy news, elections and government crises, Asia, Africa, Europe, Türkiye and the Gulf, disasters, epidemics, and technology that affects many people are 3 when a general Arab reader would care, also when no war is involved. Curiosities (a radio signal from a planet, a minor local fire) are 1.',
         'LOCAL SERVICE ITEMS (owner 2026-12-29 «فتحوا شارع شو بدي فيه»): streets or roads reopening, traffic, precautionary positioning of ambulances or fire engines, and routine raids with no dead, wounded or major operation are 1. Important field news (strikes, clashes, deaths, troop advances, major operations) keeps its rating.',
         'FAMILY AND PUNDITS (owner 2026-12-26, «نجل ترامب: لست مؤيداً لشن حرب على إيران»): opinions of leaders\' relatives, former officials without a role, commentators and celebrities are 1.',
         'UPDATES (owner 2026-12-26): set update=true only when a report adds a major new fact to a story already published: first deaths, official confirmation, who carried it out, or the event actually happening after it was announced. Rising injury counts and extra biography are NOT updates — rate them 1. But WHO was targeted or killed (name and post), when the published post did not say who, IS a major update: rate it like the original.',
@@ -812,7 +818,7 @@ def too_minor(x, c):
     """Routine stories that weaken the flow: rated 2/5 outside Lebanon, Israel and Palestine; technology below 4; weak sources below 4."""
     if c['importance'] >= 4:
         return False
-    return x['src'] in WEAK_SOURCES or c.get('category') == 'technology' or (c['importance'] < 3 and c.get('region') not in HOT_REGIONS)
+    return x['src'] in WEAK_SOURCES or (c['importance'] < 3 and c.get('region') not in HOT_REGIONS)
 
 
 # owner 2026-12-29: verified Arabic spellings (names.json: Wikidata, checked against the channel). The source text is searched for
@@ -2301,10 +2307,18 @@ async def process(raw_items, st, labels, md, client):
         in_mix = lambda b: sum(1 for r in recent if r[1] == b) + sum(1 for y, d, *_ in chosen if d['bucket'] == b)
         c['bucket'] = c.get('region', 'global')
         full = in_mix(c['bucket']) >= REGION_CAPS.get(c['bucket'], REGION_CAP)
+        if c['importance'] < 4 and not is_live:
+            full = full or in_mix(c['bucket']) >= ROUTINE_CAPS.get(c['bucket'], REGION_CAP)
+            if c.get('category') == 'technology':   # one technology story an hour, for variety
+                c['bucket'] = 'technology'
+                full = in_mix('technology') >= 1
         if full and c.get('category') == 'economy' and in_mix('economy') < ECON_CAP:
             c['bucket'], full = 'economy', False   # economy news has places of its own when its region is full
         if full and c['importance'] >= 3 and c['bucket'] == 'usa' and HOT_WORDS.search(x['title']) and in_mix('usa_hot') < 4:
             c['bucket'], full = 'usa_hot', False   # owner 2026-12-29: a US story about Israel, Lebanon or Palestine never waits behind US news
+        if c['importance'] < 4 and not is_live and CUBA.search(x['title']):
+            hour = [p for p in st['published'] if p['t'] > time.time() - 3600 and re.search('كوبا|هافانا', p.get('text') or '')]
+            full = full or len(hour) + sum(1 for y, *_ in chosen if CUBA.search(y['title'])) >= CUBA_CAP
         if not is_live and c['importance'] < 5 and full:
             log('variety: region full this hour', c.get('region'), x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
