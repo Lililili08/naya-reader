@@ -13,7 +13,7 @@ Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOK
 No secret is ever printed.
 """
 import threading
-import asyncio, datetime as dt, hashlib, html, json, multiprocessing, os, queue, re, subprocess, time
+import asyncio, datetime as dt, hashlib, html, json, math, multiprocessing, os, queue, re, subprocess, time
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
@@ -1066,8 +1066,10 @@ def same_accident(ar, st):
         seen[w] = seen.get(w, 0) + 1
     generic = PLAIN_WORDS | {w for k in kinds for w in _norm_words(k)}
     mine = {w for w in _norm_words(head) - generic if seen.get(w, 0) <= 12}
+    # 2026-12-29: a new toll says so itself, then the town alone is enough (Leverkusen came back this way)
+    need = 1 if re.search(r'حصيلة|ارتفاع عدد', head) else 2
     for t in old:
-        if kinds & set(ACCIDENT.findall(t)) and len(mine & _norm_words(t)) >= 2 and (DEATHS.search(t) or not DEATHS.search(head)):
+        if kinds & set(ACCIDENT.findall(t)) and len(mine & _norm_words(t)) >= need and (DEATHS.search(t) or not DEATHS.search(head)):
             return t
     return None
 
@@ -1096,6 +1098,54 @@ def same_fact(new, old, days=False):
         return not days
 
 
+# different words for the same thing, so that two reports of one event meet: names of the sides, strikes, deaths
+SAME_WORDS = [(re.compile(a), b) for a, b in (
+    (r'القوات المسلحه اليمنيه|انصار الله|قوات صنعاء|جماعه الحوثي', 'الحوثيون'), (r'الولايات المتحده|واشنطن|امريكا', 'امريكي'),
+    (r'قوات التحالف|تحالف دعم الشرعيه', 'التحالف'), (r'طهران', 'ايران'), (r'هافانا', 'كوبا'), (r'تل ابيب', 'اسرائيل'), (r'موسكو', 'روسيا'),
+    (r'ترمب', 'ترامب'), (r'جيزان', 'جازان'), (r'منشاه', 'محطه'), (r'معامل|ورش|مصانع', 'معمل'),
+    (r'هاجم|ضربات|ضربه|قصف|غارات|غاره|استهداف|استهدف|هجوم', 'ضرب'), (r'قتلي|وفاه|مصرع|ضحايا', 'مقتل'))]
+FILLER = set('بعد قبل خلال هذا هذه ذلك التي الذي منذ حتي وسط اثر بشان عبر امام تحت فوق لدي نحو عاجل قال قالت اعلن اعلنت اكد اكدت متحدث باسم رئيس وزير وزاره '
+             'وزراء بيان يوم اليوم مصادر جديد جديده اكثر غير خارجيه دفاع علي الي بين ضد حول'.split())
+
+
+def _stems(t):
+    t = re.sub(r'<[^>]+>', '', t).split(FOOT_MARK)[0]
+    t = re.sub('[\u064b-\u0652\u0640]', '', t).translate(str.maketrans('أإآىة', 'ااايه'))
+    for a, b in SAME_WORDS:
+        t = a.sub(b, t)
+    out = set()
+    for w in re.findall(r'[\u0621-\u064a]{3,}|\d+', t):
+        if not w.isdigit():
+            w = re.sub(r'^[وف]?(?:ال|بال|لل)(?=.{3})', '', w)
+            if w in FILLER:
+                continue
+            w = re.sub(r'^[وبل](?=.{4})', '', w)
+            if len(w) > 4:
+                w = re.sub(r'(?:يين|يون|تين|ات|ون|ين|ان|يه|ها|ه|ي|ا)$', '', w)
+            w = w[:5]
+        out.add(w)
+    return out
+
+
+def nearest_posts(ar, st, n=10):
+    """Owner 2026-12-29 («YOU STILL REPEATING»): the repeats told a fact that stood in the BODY of an earlier post, or came back
+    hours later in other words. The new headline is matched, by its rarer words, with whole posts of the last three days."""
+    now = time.time()
+    posts = [p for p in st.get('published', []) + st.get('channel_posts', []) if p.get('text') and p['t'] > now - 3 * 86400]
+    sets = [_stems(p['text']) for p in posts]
+    count = {}
+    for w in (w for s in sets for w in s):
+        count[w] = count.get(w, 0) + 1
+    head = _stems(ar.split('\n')[0])
+    weight = {w: math.log((len(posts) + 1) / (1 + count.get(w, 0))) for w in head}
+    total = sum(weight.values()) or 1
+    # a shared exact figure («1237 عملية») points to the same statement, whatever the headline says
+    figures = lambda t: {n for n in re.findall(r'\d{3,}', re.sub(r'(?<=\d)[,.٬](?=\d{3})', '', re.sub(r'<[^>]+>', '', t))) if not re.fullmatch(r'(19|20)\d\d', n)}
+    mine = figures(ar)
+    scored = sorted(((sum(weight[w] for w in head & s) / total + (1 if mine & figures(p['text']) else 0), p) for s, p in zip(sets, posts)), key=lambda x: -x[0])
+    return [p for score, p in scored[:n] if score >= 0.2]
+
+
 def same_story(ar, st, src='', words_only=False):
     """Owner 2026-12-23 («مكرر»): one last check before sending — is this the same event as a post from the last 3 hours?"""
     # owner 2026-12-26 «مكرر كتير»: stories run over days — the last 6 hours in full, plus anything from the last two days
@@ -1105,16 +1155,6 @@ def same_story(ar, st, src='', words_only=False):
     if again:
         log('repeat of accident:', again[:80])
         return True
-    heads = []
-    for p in st.get('published', []) + st.get('channel_posts', []):   # channel_posts: what @Zeteobot (or anyone) already put on the channel
-        if not p.get('text') or p['t'] < time.time() - 7 * 86400:   # owner 2026-12-27 «مكرر»: a story can come back a week later
-            continue
-        h = p['text'].split('\n')[0].replace('🔴 عاجل | ', '')[:160]
-        if p['t'] > time.time() - 6 * 3600 or len(mine & _norm_words(h)) >= (2 if p['t'] > time.time() - 48 * 3600 else 3):
-            heads.append(h)
-    heads = heads[-120:]
-    if not heads:
-        return False
     # owner 2026-12-27 «لشو كررت الأخبار»: a headline sharing most of its words with one from the last 24 hours is a
     # repeat outright (catches the same story worded slightly differently, before asking the model). 2026-12-28: the looser
     # three-word rule for @Zeteobot items is gone: it took every new Cuba or raid story for a repeat; the model decides those
@@ -1134,7 +1174,7 @@ def same_story(ar, st, src='', words_only=False):
                 return True
     if words_only:
         return False
-    sys_ = ('You compare a new Arabic news headline with headlines already published. Answer SAME if it reports the same event '
+    sys_ = ('You compare a new Arabic news post with posts already published (headline and body, with their age). Answer SAME if one of them, in its headline or in its body, already reports the same event '
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
             'Investigation status is SAME too (owner 2026-12-28 «هل هذا خبر منطقي»): «the investigation focuses on…», «authorities are examining…», «the probe continues» about an incident already published. '
@@ -1143,13 +1183,23 @@ def same_story(ar, st, src='', words_only=False):
             'Stories last for days: a report that repeats what was already published in the last two days (a denial already reported, the same plan or deal again, another outlet citing the same report) is SAME. '
             'Also SAME (owner 2026-12-26 «مكرر», 2026-12-27 «هالخبر تنعاد كتير»): extra name, biography or record of a person whose identity or post was already published, and updated death or injury counts of an event already published (9 dead, then 21 dead is SAME). '
             'But (owner 2026-12-26 «بكير» — Hezbollah\'s chief of staff was named 9 hours late): when the published headline only said «a senior commander / a leader / a target» without saying who, the first report of WHO was targeted or killed (name and post) is NEW and urgent. '
+            'Owner 2026-12-29 «YOU STILL REPEATING»: SAME also when the main fact of the new post stands in the BODY of a published one; when it retells an event of a day '
+            'or two ago as if it had just happened, or gives its reason again; when another side or outlet reports the same strike minutes later with one more place name; when it takes another figure from the same statement, tally or report. '
             'Answer NEW only if it is a different event or a major turn of the same one: first deaths (when the published post had none), official confirmation of something only reported, who is responsible, or escalation to a new place or level; '
-            'the first denial, answer or confirmation by a side that has not spoken yet; what an official, a state or a party says when no published headline '
-            'carries that same message from them; or a different matter that only shares a name or a topic with a published headline. '
-            'Answer SAME only when you can point to the one published headline that already tells it. '
+            'the first denial, answer or confirmation by a side that has not spoken yet; what an official, a state or a party says when no published post '
+            'carries that same message from them; or a different matter that only shares a name or a topic with a published post. '
+            'Answer SAME only when you can point to the one published post that already tells it. '
             'Reply with one word: SAME or NEW.')
-    r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(heads) + '\n\nNEW: ' + ar.split('\n')[0].replace('🔴 عاجل | ', ''), 5, tag='repeat')
-    return 'SAME' in (r or '').upper()
+    plain = lambda t: re.sub(r'\s*\n\s*', ' — ', re.sub(r'<[^>]+>', '', t).replace('🔴 عاجل | ', '').split(FOOT_MARK)[0].strip())
+    near = nearest_posts(ar, st)
+    if not near:
+        return False
+    r = claude(sys_, 'PUBLISHED:\n' + '\n'.join(f"({max(0, (time.time() - p['t']) / 3600):.0f} h ago) {plain(p['text'])[:300]}" for p in near)
+               + '\n\nNEW: ' + plain(ar)[:400], 5, tag='repeat')
+    if 'SAME' in (r or '').upper():
+        log('told before | new:', plain(ar)[:80], '| nearest:', plain(near[0]['text'])[:80])
+        return True
+    return False
 
 
 def said_before(ar, st, speaker):
