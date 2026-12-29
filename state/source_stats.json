@@ -635,31 +635,33 @@
  },
  "Arutz Sheva": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
-   "late_copies": 0,
-   "late_min": 0,
-   "posted": 0,
-   "delays_s": [
-    424
-   ],
-   "median_delay_s": 424,
-   "average_delay_s": 424
-  }
- },
- "IRNA": {
-  "2026-12-29": {
    "items": 2,
    "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
+    424,
+    612
+   ],
+   "median_delay_s": 612,
+   "average_delay_s": 518
+  }
+ },
+ "IRNA": {
+  "2026-12-29": {
+   "items": 3,
+   "first": 3,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
     200,
-    241
+    241,
+    372
    ],
    "median_delay_s": 241,
-   "average_delay_s": 220
+   "average_delay_s": 271
   }
  },
  "White House Briefings": {
@@ -815,15 +817,17 @@
  },
  "NY Post": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     166,
     179,
-    254
+    254,
+    119,
+    282
    ],
    "median_delay_s": 179,
    "average_delay_s": 200
