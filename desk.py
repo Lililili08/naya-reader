@@ -869,7 +869,130 @@ def verified_names(text, cap=8):
     return {n['ar']: n['name'] for n in first}
 
 
+# ---------- Arabic items go out in their own words ----------
+# owner 2026-12-29 «مين قلك بدي حضرتك تكتب العربي مرة تانية، بس ترجم اللغات غير العربية» and «العربي بدون حشو»:
+# fixed rules cut links, tags and padding and replace the outlet's loaded words, with no model call. Claude is the editor for the
+# cases the rules cannot settle («Claude لازم يكون محرّر للحالات اللي بتحتاج تدخّل، مش محطة إجبارية لكل بوست»).
+ARABIC_DIRECT = True
+MACHINE_ARABIC = {'OSINTdefender', 'OSINTtechnical', 'OSINTLive', 'CNN Breaking', 'Investing X'}   # Arabic made by a feed service: translated properly instead
+_ISR = {'مدفعية': 'المدفعية الإسرائيلية', 'طيران': 'الطيران الإسرائيلي', 'قوات': 'القوات الإسرائيلية', 'جيش': 'الجيش الإسرائيلي', 'طائرات': 'طائرات إسرائيلية',
+        'مسيرة': 'مسيّرة إسرائيلية', 'مسيّرة': 'مسيّرة إسرائيلية', 'آليات': 'آليات إسرائيلية', 'دبابات': 'دبابات إسرائيلية', 'زوارق': 'زوارق إسرائيلية', 'سلطات': 'السلطات الإسرائيلية', 'شرطة': 'الشرطة الإسرائيلية'}
+_FOE = r'(?:العدو|الاحتلال)(?: (?:الإسرائيلي|الاسرائيلي|الصهيوني))?'
+SWAPS = [(re.compile(a), b) for a, b in [
+    (r'\b(' + '|'.join(_ISR) + r') ' + _FOE + r'(?! السعودي)\b', lambda m: _ISR[m[1]]),
+    (r'\bلطيران (?:العدوان|العدو) السعودي\b', 'للطيران السعودي'), (r'\bطيران (?:العدوان|العدو) السعودي\b', 'الطيران السعودي'), (r'(استهداف|قصف|غارات|غارة|نيران) العدو السعودي\b', r'\1 الجيش السعودي'), (r'^العدو السعودي (?=يستهدف|استهدف|يقصف|قصف|يشن|شن)', 'الجيش السعودي '),
+    (r'\bالعدوان (السعودي|الأمريكي|الأميركي|الاميركي|الامريكي|الإسرائيلي|الاسرائيلي)\b', r'الهجوم \1'), (r'\bعدوان (سعودي|أمريكي|أميركي|إسرائيلي|اسرائيلي)\b', r'هجوم \1'),
+    (r'(الضفة(?: الغربية)?|القدس) المحتلة\b', r'\1'), (r'\bشهداء\b', 'قتلى'), (r'\bالشهداء\b', 'القتلى'), (r'\bإعلام العدو السعودي\b', 'إعلام سعودي'), (r'\bشهيد(?:اً|ًا|ا)', 'قتيلاً'), (r'\bشهيدين\b', 'قتيلين'), (r'\bشهيد\b', 'قتيل'), (r'\bاستشهاد\b', 'مقتل'),
+    (r'\b(?:ال)?(?:مليشيا|ميليشيا|مليشيات|ميليشيات)(?:ت)? (?:الحوثي|الحوثية)(?: الإرهابية)?\b', 'الحوثيين'),
+    (r'\s*\bبفضل الله(?: تعالى)?\b', ''), (r'\bالغاشم(?:ة)?\b\s*', '')]]
+LOADED = re.compile(r'\b(?:و|ب|ل|لل|ال|وال|بال)?(?:عدو|عدوان|إرهابي|إرهابية|إرهابيين|مليشيا|ميليشيا|مرتزقة|مجرم|جريمة|جرائم|مجزرة|معتدي|صهيوني|صهيونية|كيان|احتلال|مجاهدين)\b')
+SLUR = re.compile(r'إرهابي|ارهابي|مليشيا|ميليشيا|مرتزقة|صهيوني|شهيد|شهداء|مجرم|\bالعدو\b|\bالعدوان (?:السعودي|الأمريكي|الأميركي)')
+PADDING = re.compile(r'\s*[،,.]?\s*(?:وذلك|في ظل|في وقت|في خطوة|يأتي ذلك|يأتي هذا|ويأتي|جاء ذلك|حيث|علماً|علما|يذكر أن|يُذكر أن|وسط أجواء|في انتهاك (?:صارخ|فاضح|واضح))\s.*$')
+CREDIT = re.compile(r'^\W*(?:متابعة صفا|مراسل(?:نا|تنا)?(?: صفا| المسيرة| الميادين| المنار| الجديد)?|مصادر للمسيرة|خاص|بالفيديو|بالصور|شاهد|فيديو|صور|متابعات?|عاجل|هام|خبر عاجل)\s*(?=[:|/–-]|في \w+\s*:)\s*[:|/–-]?\s*')
+PLACES = ['لبنان', 'بيروت', 'غزة', 'الضفة_الغربية', 'القدس', 'إسرائيل', 'فلسطين', 'سوريا', 'دمشق', 'العراق', 'اليمن', 'صنعاء', 'تعز', 'الحديدة', 'السعودية', 'إيران', 'مضيق_هرمز', 'مصر', 'الأردن', 'تركيا', 'قطر', 'الإمارات', 'الكويت',
+          'كوبا', 'روسيا', 'أوكرانيا', 'الصين', 'أمريكا', 'فرنسا', 'بريطانيا', 'ألمانيا', 'السودان', 'ليبيا', 'ترامب', 'آيزنكوت', 'نتنياهو', 'حزب_الله', 'حماس', 'الحوثيون', 'مجلس_الأمن', 'الأمم_المتحدة', 'النفط', 'الذهب']
+
+
+# owner 2026-12-29 «شغّليها، بالشروط: … وذكر المصدر»: a post in an outlet's own words names the outlet
+SOURCE_NAMES = {'almasirahnews': 'المسيرة', 'Al Jadeed': 'الجديد', 'Annahar': 'النهار', 'SANA': 'سانا', 'Investing AR': 'Investing.com', 'Elnashra': 'النشرة',
+                'Lebanon 24': 'لبنان 24', 'alakhbar_news': 'الأخبار اللبنانية', 'lebanondebate': 'ليبانون ديبايت', 'almanarnews': 'المنار', 'SafaPs': 'وكالة صفا'}
+
+
+def line_source(ar, x):
+    """A line added to an earlier draft carries its own outlet, since the draft may come from another one."""
+    if not x.get('direct'):
+        return ar
+    head, sep, rest = ar.partition('\n')
+    return head + ' (' + source_name(x) + ')' + sep + rest
+
+
+def source_name(x):
+    return SOURCE_NAMES.get(x.get('outlet') or x['src']) or SOURCE_NAMES.get(x['src']) or LABELS.get(x['src']) or x.get('outlet') or x['src']
+
+
+def with_source(text, x):
+    if not x.get('direct'):
+        return text
+    name = source_name(x)
+    return text.replace('\n\n' + SIGN, '\n\nالمصدر: ' + html.escape(name, quote=False) + '\n\n' + SIGN, 1)
+
+
+try:
+    LABELS = json.load(open('sources.json', encoding='utf-8')).get('telegram_labels', {})
+except Exception:
+    LABELS = {}
+
+
+def own_arabic(x):
+    """True for an item that is Arabic at the source (Persian has its own letters; machine-made Arabic is translated again)."""
+    t = x['title']
+    letters = re.findall(r'[^\W\d_]', t)
+    return bool(ARABIC_DIRECT and x['src'] not in MACHINE_ARABIC and letters and not re.search('[پچژگیک]', t)
+                and len(re.findall('[ء-ي]', t)) >= .75 * len(letters))
+
+
+def direct_arabic(x):
+    """The source's own headline, trimmed by fixed rules, or None when it needs an editor. No model call."""
+    raw = x['title'].strip()
+    if raw.endswith(':'):   # «name, title:» on one line and the statement on the next
+        rest = [l.strip() for l in (x.get('text') or '').split('\n') if l.strip() and l.strip() != raw]
+        raw += ' ' + (rest[0] if rest else '')
+    t = re.sub(r'https?://\S+|\S*\b[tT]\.me/\S+|@\w+', '', raw)
+    reporter = bool(re.search(r'مراسل(?:نا|تنا)? في', t))
+    t = re.sub(r'[^\w\s\u064B-\u0652«»"“”()،؛:؟!.,…|%$€/–+-]', '', t.replace('#', '').replace('_', ' '))
+    t = re.sub(r'\s+', ' ', t).strip(' -–|/.،:')
+    t = re.sub(r'\.{2,}', '…', t)
+    while CREDIT.search(t) and len(CREDIT.sub('', t).split()) >= 4:
+        t = CREDIT.sub('', t)
+    t = re.sub(r'^في (\w+(?: \w+)?)\s*:', r'\1:', t).replace('ترمب', 'ترامب')
+    t = re.sub(r'^(?:اقتصاد|سياسة|دولي|عربي|محلي|رياضة)\s*/\s*', '', t)
+    t = re.sub(r'^مراسل ["“”«][^"“”»]+["“”»]\s*:\s*', '', t)
+    t = re.sub(r'^([\w ]{3,22}?)\s*\|\s*(?=\w)', r'\1: ', t).replace('امريكا', 'أمريكا')
+    t = re.sub(r'\s+([:،.])', r'\1', t)
+    t = re.sub(r'["“”]([^"“”]+)["“”]', r'«\1»', t)
+    t = LEAD_WAW.sub('', t)
+    first = re.split(r'(?<=[؛!؟])\s|\.\s', t)[0].strip()
+    if len(first.split()) >= 5:
+        t = first
+    short = PADDING.sub('', t)
+    if len(short.split()) >= 6:
+        t = short
+    lead = t.split(':', 1)[0].strip() if ':' in t[:70] else ''
+    # what a named person or body says keeps its words; our own voice and unnamed sources get neutral ones
+    quoted = bool(lead) and not reporter and not re.search(r'مصادر|مصدر|مراسل|وسائل إعلام|إعلام', lead) and lead not in [p.replace('_', ' ') for p in PLACES[:32]] and lead not in ('ايران', 'الضفة', 'جنوب لبنان')
+    if not quoted:
+        if x['src'] in ('alakhbar_news', 'almanarnews', 'Al Jadeed', 'lebanondebate'):
+            t = re.sub(r'(مسي[\u0651]?رة|طائرة|قذيفة|غارة) معادية', r'\1 إسرائيلية', t)
+        for rx, new in SWAPS:
+            t = rx.sub(new, t)
+    if x['src'] == 'almasirahnews':
+        t = re.sub(r'^((?:متحدث |المتحدث باسم )?القوات المسلحة)(?! اليمنية)', r'\1 اليمنية', t)
+    t = re.sub(r'\s+', ' ', t).strip(' -–|/.،:!؛')
+    why = ('fragment or too long' if not 4 <= len(t.split()) <= 24 else
+           'question, teaser or slogan' if re.search(r'[؟|!]|…|\\w[ـ.]\\w*[ـ.]\\w|:.*:.*:|^(?:تابع|اشترك|انضم|احذروا|للاشتراك)|عبر الرابط|جودة منخفضة|حصاد|ترجمة صفا', t) else
+           'loaded words in our voice' if LOADED.search(t) and not quoted else
+           'loaded words in a statement' if quoted and SLUR.search(t) else '')
+    if why:
+        x['editor'] = why
+        return None
+    if x.get('region') in ('lebanon', 'yemen') and ':' not in t[:60]:
+        place = {'lebanon': 'لبنان', 'yemen': 'اليمن'}[x['region']]
+        if not any(p.replace('_', ' ') in t for p in PLACES[:24]) and place[:4] not in t:
+            t = place + ': ' + t
+    x['tags'] = [p for p in PLACES if re.search(r'\b(?:و|ب|ل|ف)?' + p.replace('_', ' ') + r'\b', t)][:3]
+    x['country'] = ''
+    x['direct'] = True
+    return drop_labels('🔴 عاجل | ' + t)
+
+
 def write(x, fix=None, model=None):
+    if own_arabic(x) and (not fix or x.get('day')):
+        ar = direct_arabic(x)
+        if ar:
+            log('arabic as it is, no AI', x['src'], '|', ar[9:90])
+            return ar + (f'\n\nيعود الحدث إلى يوم {x["day"]}.' if x.get('day') else '')
+        log('arabic needs an editor:', x['editor'], '|', x['src'], '|', x['title'][:70])
+    x['direct'] = False
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
     names = verified_names(x['title'] + '\n' + (x['text'] or ''))
     if names:
@@ -2207,7 +2330,7 @@ def log_published(x, rec):
         logp = json.load(open('state/published_log.json', encoding='utf-8'))
     except Exception:
         logp = []
-    logp.append({'posted': dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M:%S'), 'source': x.get('outlet') or x['src'],
+    logp.append({'by': 'rules' if x.get('direct') else WRITER_MODEL, 'posted': dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M:%S'), 'source': x.get('outlet') or x['src'],
                  'source_published_utc': x['date'].strftime('%Y-%m-%d %H:%M:%S'),
                  'detect_latency_s': round(x.get('detected', time.time()) - x['date'].timestamp()),
                  'publish_latency_s': round(time.time() - x['date'].timestamp()), 'access': x.get('access', 'telegram' if x.get('msg') is not None or str(x.get('link', '')).startswith('https://t.me/') else 'summary'),
@@ -2499,6 +2622,7 @@ async def process(raw_items, st, labels, md, client):
                 return None, 'duplicate event, nothing urgent new'
             if told_already(x, st):
                 return None, 'duplicate, seen before writing'
+            x['region'] = c.get('region')
             ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
@@ -2512,6 +2636,7 @@ async def process(raw_items, st, labels, md, client):
                 # the day goes into the source text, so the writer uses it and the checker accepts it
                 day = DAYS_AR[dt.datetime.fromtimestamp(old['t'], NY).weekday()]
                 told = re.sub(r'<[^>]+>', '', old['text']).split('\n')[0].replace('🔴 عاجل | ', '')[:160]
+                x['day'] = day
                 x['text'] = (x.get('text') or '') + f'\n[BACKGROUND WE ALREADY PUBLISHED ON {day}: {told}]'
                 ar = write(x, f'the incident was already published on {day}. Lead the headline with what is NEW and say in the headline or the body that '
                               f'the incident goes back to {day} (e.g. «غارة {day}»). If nothing is new, answer hold.', model=wm)
@@ -2522,6 +2647,8 @@ async def process(raw_items, st, labels, md, client):
             bad = validate(x, ar, label)
             if bad:
                 return None, 'validate: ' + str(bad)[:120]
+            if x.get('direct'):   # the source's own words: there is no translation to check
+                return ar, 'PASS (source text)'
             ok, note = check(x, ar)
             if not ok and note.startswith('FAIL'):
                 ar2 = write(x, note[7:], model=wm)
@@ -2564,7 +2691,7 @@ async def process(raw_items, st, labels, md, client):
             log('hold', x['src'], 'repeat found in the final text')
             continue
         if joins:
-            if await asyncio.to_thread(append_line, st, live, ar):
+            if await asyncio.to_thread(append_line, st, live, line_source(ar, x)):
                 log('speech line added', sp, live['mid'], '|', ar.split('\n')[0][:70])
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
@@ -2573,12 +2700,12 @@ async def process(raw_items, st, labels, md, client):
         own_video = getattr(msg, 'video', None) is not None or FOOTAGE.search(ar.split('\n')[0])
         if md == 'ON' and not own_video:
             wave = await asyncio.to_thread(wave_draft, st, ar, c)
-            if wave and await asyncio.to_thread(append_line, st, wave, ar, True):
+            if wave and await asyncio.to_thread(append_line, st, wave, line_source(ar, x), True):
                 log('joined one post', wave['mid'], '|', ar.split('\n')[0][:80])
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
                 continue
-        text = to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags'))   # owner 2026-12-18: red only for truly urgent items, statements included
+        text = with_source(to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags')), x)   # owner 2026-12-18: red only for truly urgent items, statements included
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text, 'sp': sp}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
