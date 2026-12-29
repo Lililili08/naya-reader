@@ -230,8 +230,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 7,
-   "first": 7,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -242,7 +242,9 @@
     1,
     1,
     0,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -451,6 +453,20 @@
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
+  }
+ },
+ "NYT World": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    418
+   ],
+   "median_delay_s": 418,
+   "average_delay_s": 418
   }
  }
 }
