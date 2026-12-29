@@ -31,8 +31,8 @@
  },
  "OSINTLive": {
   "2026-12-29": {
-   "items": 12,
-   "first": 12,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -48,10 +48,14 @@
     2,
     1,
     1,
+    1,
+    1,
+    1,
+    4,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 23
+   "average_delay_s": 18
   }
  },
  "Guardian World": {
@@ -799,6 +803,20 @@
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
+  }
+ },
+ "Folha Mundo": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    340
+   ],
+   "median_delay_s": 340,
+   "average_delay_s": 340
   }
  }
 }
