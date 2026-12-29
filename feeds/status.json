@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-29T09:19:12.880723+00:00",
+ "updated": "2026-12-29T09:20:13.934960+00:00",
  "channels": {
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -25,16 +19,22 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -85,12 +85,6 @@
    "items": 6,
    "member": false
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
@@ -103,9 +97,9 @@
    "items": 6,
    "member": true
   },
-  "WhiteHouse": {
+  "UkraineNow": {
    "ok": true,
-   "title": "The White House",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -115,11 +109,23 @@
    "items": 0,
    "member": true
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 6,
+   "member": true
+  },
   "wamnews_ar": {
    "ok": true,
    "title": "وكالة أنباء الإمارات \"وام\"",
    "items": 0,
    "member": false
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
+   "member": true
   },
   "petranews": {
    "ok": true,
@@ -130,12 +136,6 @@
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
@@ -181,16 +181,16 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 4,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
    "member": true
   },
   "ALYEMENnet": {
@@ -205,15 +205,15 @@
    "items": 6,
    "member": true
   },
-  "southernpress": {
-   "ok": true,
-   "title": "Southern Press",
-   "items": 6,
-   "member": false
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
+   "items": 6,
+   "member": false
+  },
+  "southernpress": {
+   "ok": true,
+   "title": "Southern Press",
    "items": 6,
    "member": false
   },
