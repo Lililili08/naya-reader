@@ -2118,7 +2118,19 @@ RAID_KEY_AT = re.compile(r'west bank|jenin|nablus|tulkarm|qalqil|tubas|salfit|ra
 RAID_KEY_SERIOUS = re.compile(r'kill|dead|death|wound|injur|shot|shoot|fire|clash|aqsa|settler|demoli|operation|hospital|mosque')
 
 
+# owner 2026-12-29 (screenshot, 5:33 PM): settler attacks without dead, wounded or serious damage are treated like routine raids
+SETTLERS = re.compile(r'مستوطن(?:ون|ين|و)|[Ss]ettlers?')
+SETTLER_ACT = re.compile(r'[تي]?هاجم|هجوم|عتد|عتداء|اقتحم|[تي]قتحم|اقتحام|[تي]?رشق|attack|storm|raid|assault')
+SETTLER_SERIOUS = re.compile(RAID_SERIOUS.pattern.replace('مستوطن|', '') + r'|حرق|إحراق|يحرق|أضرم|إضرام|حريق|دهس|طعن|kill|dead|death|wound|injur|shot|shoot|fire|burn|torch|mosque|aqsa')
+
+
+def routine_settlers(t):
+    return bool(SETTLERS.search(t) and SETTLER_ACT.search(t)) and not SETTLER_SERIOUS.search(t.replace('الضفة الغربية', ''))
+
+
 def routine_raid(x, c=None):
+    if routine_settlers(x['title']) and (not c or c['importance'] < 4):
+        return True
     if c:
         k = (c.get('key') or '').lower()
         if c['importance'] < 4 and RAID_KEY.search(k) and RAID_KEY_AT.search(k) and not RAID_KEY_SERIOUS.search(k):
