@@ -39,12 +39,24 @@ def age_limit(x):
 
 MAX_PER_LOOP = 8
 CORROBORATE = set(json.load(open('sources.json', encoding='utf-8')).get('telegram_corroborate', []))   # owner 2026-12-17: low-reliability channels need a second source
-REGION_CAPS = {'russia_ukraine': 3, 'israel_palestine': 15, 'lebanon': 15, 'syria_iraq': 10, 'iran': 9, 'yemen': 9}   # owner 2026-12-21: «Ukraine is dominant» — at most 3 an hour, and only 4/5 or above
+REGION_CAPS = {'russia_ukraine': 5, 'israel_palestine': 15, 'lebanon': 15, 'syria_iraq': 10, 'iran': 9, 'yemen': 9}   # owner 2026-12-21: «Ukraine is dominant» — 2026-12-29: now in her second tier, so 5 an hour of which 3 routine
 # owner 2026-12-29 «الأخبار غير منوعة بالمرة»: seven in ten drafts were six conflicts. Routine posts (below 4/5) get fewer places per hour there, so
 # the others are seen; urgent news keeps the caps above.
-ROUTINE_CAPS = {'israel_palestine': 6, 'lebanon': 5, 'iran': 4, 'yemen': 3, 'syria_iraq': 4, 'usa': 4}
+# Her order of coverage (2026-12-29, 5:22 PM): 1 Lebanon, Palestine, Israel, Iran, Syria, Iraq, Yemen; 2 USA, Russia, Ukraine, China;
+# 3 the Gulf, Türkiye, Egypt, Europe, Taiwan, the Koreas; 4 everything else.
+TIERS = [{'lebanon', 'israel_palestine', 'iran', 'syria_iraq', 'yemen'}, {'usa', 'russia_ukraine', 'china'},
+         {'gulf', 'turkey', 'egypt_northafrica', 'europe', 'taiwan_korea'}]
+ROUTINE_CAPS = {'israel_palestine': 6, 'lebanon': 5, 'iran': 4, 'syria_iraq': 4, 'yemen': 3, 'usa': 4, 'russia_ukraine': 3, 'china': 3,
+                'europe': 3, 'gulf': 2, 'turkey': 2, 'egypt_northafrica': 2, 'taiwan_korea': 2, 'asia': 2, 'africa': 2, 'sudan': 2, 'americas': 1, 'global': 4}
+
+
+def tier(region):
+    return next((n for n, t in enumerate(TIERS, 1) if region in t), 4)
+
+
+
 CUBA = re.compile(r'\bcuba|havana|كوبا|هافانا|کوبا|هاوانا|קובה|הוואנה|куб[аеуы]|гаван|\bküba', re.I)
-CUBA_CAP = 3        # routine posts an hour on the story that filled a quarter of 2026-12-28
+CUBA_CAP = 3        # routine posts an hour on the story that filled a quarter of 2026-12-28; it has its own places, not Latin America's
 ECON_CAP = 4      # owner 2026-12-28 «yes add economy»: when a region is full (US politics fills it daily), economy news still gets this many places an hour
 REGION_CAP = 7    # per region per hour, unless 5/5 (owner 2026-12-17: variety, not only Russia/Ukraine/Iran)
 PRIORITY_SOURCES = {'Al Jadeed', 'lebanondebate', 'Lebanon 24', 'almanarnews'}   # owner 2026-12-22: source priority — first in line, no hourly cap, from 2/5
@@ -52,7 +64,7 @@ SOURCE_CAP = 6    # per source per hour, unless 5/5
 SOURCE_CAPS = {'Zeteobot': 10}   # 2026-12-28 (owner «أخبار كاملة»): it gathers many channels, and 6 an hour left out major stories
 HOT_REGIONS = {'lebanon', 'israel_palestine'}   # owner 2026-12-27 «لبنان واسرائيل هنه الخبر الساخن»: first in line, never slowed by pacing
 TOP_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'iran', 'yemen', 'sudan'}   # owner 2026-12-26 (channel views): Palestine/Israel first, then Lebanon, Iraq, Iran, Sudan
-LOW_REGIONS = {'americas': 4}   # owner 2026-12-26 22:10: USA is a priority again (Middle East, USA, then major world news)   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
+LOW_REGIONS = {}   # 2026-12-29: Latin America is in her fourth tier, one routine post an hour. Before:   # owner 2026-12-26 22:10: USA is a priority again (Middle East, USA, then major world news)   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
 ARAB_REGIONS = {'sudan', 'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
@@ -693,7 +705,7 @@ def classify(items, recent_keys, recent_heads=()):
         'LOCAL SERVICE ITEMS (owner 2026-12-29 «فتحوا شارع شو بدي فيه»): streets or roads reopening, traffic, precautionary positioning of ambulances or fire engines, and routine raids with no dead, wounded or major operation are 1. Important field news (strikes, clashes, deaths, troop advances, major operations) keeps its rating.',
         'FAMILY AND PUNDITS (owner 2026-12-26, «نجل ترامب: لست مؤيداً لشن حرب على إيران»): opinions of leaders\' relatives, former officials without a role, commentators and celebrities are 1.',
         'UPDATES (owner 2026-12-26): set update=true only when a report adds a major new fact to a story already published: first deaths, official confirmation, who carried it out, or the event actually happening after it was announced. Rising injury counts and extra biography are NOT updates — rate them 1. But WHO was targeted or killed (name and post), when the published post did not say who, IS a major update: rate it like the original.',
-        'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, sudan, turkey, usa, europe, asia, africa, americas, global.',
+        'region: one of russia_ukraine, iran, israel_palestine, lebanon, syria_iraq, yemen, gulf, egypt_northafrica, sudan, turkey, usa, china, taiwan_korea (Taiwan and both Koreas), europe, asia (India, Pakistan, Japan, Afghanistan and the rest), africa, americas (Latin America), global.',
         'category: one of military (fighting, strikes, armies, attacks), politics (governments, diplomacy, elections, statements), economy (markets, energy, trade, sanctions\' economic effects), humanitarian (casualties among civilians, aid, refugees, disasters, health), technology (cyber attacks, hacking, AI, tech companies, science), other.',
         'update: true ONLY if the item is about an ALREADY PUBLISHED event but adds an important NEW fact that changes or deepens the story: a new death toll, who is blamed or claims it, official confirmation, how it was done, a new major step. A repeat, rewording or the same facts from another outlet is false. Keep the same event_key. Hot developing stories (assassinations, attacks, wars) deserve updates (owner 2026-12-20).',
         'Return ONLY JSON: {"items":[{"id":"B1","importance":4,"event_key":"...","speaker":"","category":"politics","region":"iran","hostile":false,"claim":false,"update":false,"article":0}]} with one entry per item — EXCEPT (owner 2026-12-27, to save cost): leave out every item rated 1 whose article score is below 3; those are simply skipped. If every item is like that, return {"items":[]}.'])
@@ -2255,7 +2267,7 @@ async def process(raw_items, st, labels, md, client):
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
             st['events'].setdefault(c['key'], time.time())
-    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], p[1].get('region') not in HOT_REGIONS, p[1].get('region') not in TOP_REGIONS, p[1].get('region') != 'usa', p[0]['src'] not in PRIORITY_SOURCES))
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], tier(p[1].get('region')), p[1].get('region') not in HOT_REGIONS, p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     lvl = budget_level()
@@ -2299,13 +2311,10 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time(); continue
         lv = st.get('live', {}).get(speaker_id(c.get('speaker')))
         is_live = bool(c.get('speaker') and lv and time.time() - lv['t'] < LIVE_WINDOW_S)   # more lines from an official already posted
-        if c.get('region') == 'russia_ukraine' and c['importance'] < 4 and not is_live:
-            log('russia/ukraine below 4', x['src'])
-            st['seen'][x['h']] = time.time(); continue
         # owner 2026-12-17: variety. Below 5/5, at most REGION_CAP posts per region and SOURCE_CAP per source in the last hour.
         recent = [r for r in st.setdefault('mix', []) if r[0] > time.time() - 3600]
         in_mix = lambda b: sum(1 for r in recent if r[1] == b) + sum(1 for y, d, *_ in chosen if d['bucket'] == b)
-        c['bucket'] = c.get('region', 'global')
+        c['bucket'] = 'cuba' if CUBA.search(x['title']) and c.get('region') in ('americas', 'usa', 'global') else c.get('region', 'global')
         full = in_mix(c['bucket']) >= REGION_CAPS.get(c['bucket'], REGION_CAP)
         if c['importance'] < 4 and not is_live:
             full = full or in_mix(c['bucket']) >= ROUTINE_CAPS.get(c['bucket'], REGION_CAP)
