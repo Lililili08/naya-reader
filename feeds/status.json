@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-29T21:40:15.958902+00:00",
+ "updated": "2026-12-29T21:41:16.177702+00:00",
  "channels": {
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 0,
-   "member": true
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
+   "items": 1,
    "member": true
   },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -31,9 +31,9 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
+  "idfarabic": {
    "ok": true,
-   "title": "المملكة",
+   "title": "IDFArabic",
    "items": 0,
    "member": true
   },
@@ -73,21 +73,27 @@
    "items": 6,
    "member": true
   },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
+   "items": 6,
+   "member": true
+  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
+   "items": 6,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
    "items": 6,
    "member": true
   },
@@ -103,28 +109,16 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
-  "iraqipmo": {
+  "almanarnews": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "financialjuice": {
@@ -139,9 +133,9 @@
    "items": 6,
    "member": true
   },
-  "inainaiq": {
+  "iraqipmo": {
    "ok": true,
-   "title": "وكالة الأنباء العراقية (واع)",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": true
   },
@@ -149,6 +143,12 @@
    "ok": true,
    "title": "The Times of Israel",
    "items": 6,
+   "member": true
+  },
+  "inainaiq": {
+   "ok": true,
+   "title": "وكالة الأنباء العراقية (واع)",
+   "items": 0,
    "member": true
   },
   "alakhbar_news": {
@@ -187,11 +187,11 @@
    "items": 6,
    "member": true
   },
-  "liveuamap": {
+  "Zeteobot": {
    "ok": true,
-   "title": "Liveuamap",
+   "title": "",
    "items": 6,
-   "member": true
+   "member": false
   },
   "ALYMENET": {
    "ok": true,
@@ -199,11 +199,11 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "liveuamap": {
    "ok": true,
-   "title": "",
+   "title": "Liveuamap",
    "items": 6,
-   "member": false
+   "member": true
   }
  }
 }
