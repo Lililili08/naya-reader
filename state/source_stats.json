@@ -17,16 +17,17 @@
  },
  "SafaPs": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    30
+    30,
+    1
    ],
    "median_delay_s": 30,
-   "average_delay_s": 30
+   "average_delay_s": 16
   }
  },
  "OSINTLive": {
@@ -263,8 +264,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 23,
-   "first": 23,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -291,10 +292,13 @@
     1,
     1,
     1,
+    0,
+    0,
+    1,
     0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 2
+   "average_delay_s": 1
   }
  },
  "OSINTtechnical": {
@@ -774,16 +778,17 @@
  },
  "Bloomberg Politics": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    855
+    855,
+    271
    ],
    "median_delay_s": 855,
-   "average_delay_s": 855
+   "average_delay_s": 563
   }
  },
  "CBS News": {
@@ -840,6 +845,20 @@
    ],
    "median_delay_s": 232,
    "average_delay_s": 232
+  }
+ },
+ "Euronews": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    249
+   ],
+   "median_delay_s": 249,
+   "average_delay_s": 249
   }
  }
 }
