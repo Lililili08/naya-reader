@@ -231,8 +231,8 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -250,7 +250,8 @@
     1,
     1,
     0,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -304,16 +305,17 @@
  },
  "ISNA": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    503
+    503,
+    232
    ],
    "median_delay_s": 503,
-   "average_delay_s": 503
+   "average_delay_s": 368
   }
  },
  "Daily Mail US": {
@@ -453,12 +455,13 @@
  },
  "tass_world": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
+    1,
     1
    ],
    "median_delay_s": 1,
