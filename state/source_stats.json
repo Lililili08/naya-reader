@@ -1094,13 +1094,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 152,
-   "first": 150,
+   "items": 153,
+   "first": 151,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 11,
    "delays_s": [
-    0,
     1,
     4,
     1,
@@ -1199,7 +1198,8 @@
     1,
     0,
     0,
-    3
+    3,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -1415,8 +1415,8 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 58,
-   "first": 57,
+   "items": 59,
+   "first": 58,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
@@ -1478,10 +1478,11 @@
     237,
     249,
     332,
-    152
+    152,
+    166
    ],
-   "median_delay_s": 537,
-   "average_delay_s": 996
+   "median_delay_s": 534,
+   "average_delay_s": 982
   }
  },
  "Daily Mail US": {
@@ -1600,8 +1601,8 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 83,
-   "first": 81,
+   "items": 84,
+   "first": 82,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
@@ -1688,10 +1689,11 @@
     175,
     247,
     152,
-    163
+    163,
+    58
    ],
    "median_delay_s": 492,
-   "average_delay_s": 888
+   "average_delay_s": 878
   }
  },
  "The Atlantic": {
@@ -2717,8 +2719,8 @@
    "average_delay_s": 510
   },
   "2026-12-30": {
-   "items": 24,
-   "first": 24,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2746,10 +2748,12 @@
     3,
     1,
     2,
-    5
+    5,
+    2,
+    1
    ],
-   "median_delay_s": 766,
-   "average_delay_s": 691
+   "median_delay_s": 168,
+   "average_delay_s": 638
   }
  },
  "Haaretz": {
@@ -5286,18 +5290,19 @@
  },
  "Defense Arabia": {
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1064,
     1130,
-    1006
+    1006,
+    1192
    ],
-   "median_delay_s": 1064,
-   "average_delay_s": 1067
+   "median_delay_s": 1130,
+   "average_delay_s": 1098
   }
  },
  "NPR": {
@@ -5400,8 +5405,8 @@
  },
  "alakhbar_news": {
   "2026-12-30": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5421,10 +5426,11 @@
     2,
     1,
     13,
-    1
+    1,
+    4
    ],
-   "median_delay_s": 507,
-   "average_delay_s": 353
+   "median_delay_s": 13,
+   "average_delay_s": 333
   }
  },
  "TheTimesOfIsrael2022": {
