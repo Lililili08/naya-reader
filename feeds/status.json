@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-30T22:14:42.526195+00:00",
+ "updated": "2026-12-30T22:15:15.188884+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
+  "ynetalerts": {
    "ok": true,
-   "title": "المملكة",
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
    "items": 0,
    "member": true
   },
@@ -31,10 +31,16 @@
    "items": 6,
    "member": true
   },
-  "ynetalerts": {
+  "SafaPs": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "وكالة صفا",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -43,10 +49,10 @@
    "items": 5,
    "member": true
   },
-  "SafaPs": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "Zelenskiy / Official",
+   "items": 4,
    "member": true
   },
   "KyivIndependent_official": {
@@ -55,16 +61,10 @@
    "items": 6,
    "member": true
   },
-  "V_Zelenskiy_official": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4,
-   "member": true
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 4,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -73,15 +73,15 @@
    "items": 6,
    "member": true
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 4,
+   "member": true
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -127,27 +127,27 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
    "member": true
   },
-  "France24_en": {
+  "iraqipmo": {
    "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -181,6 +181,12 @@
    "items": 6,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
@@ -192,12 +198,6 @@
    "title": "MenchOsint 📡",
    "items": 4,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   }
  }
 }
