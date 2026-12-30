@@ -484,17 +484,13 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 323,
-   "first": 322,
+   "items": 327,
+   "first": 326,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 9,
    "delays_s": [
     0,
-    1,
-    1,
-    0,
-    0,
     0,
     0,
     0,
@@ -589,10 +585,14 @@
     0,
     1,
     1,
-    1
+    1,
+    18,
+    14,
+    12,
+    11
    ],
    "median_delay_s": 1,
-   "average_delay_s": 95
+   "average_delay_s": 96
   }
  },
  "OSINTtechnical": {
@@ -951,8 +951,8 @@
  },
  "ABC News": {
   "2026-12-29": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -962,10 +962,11 @@
     845,
     1334,
     1347,
-    1378
+    1378,
+    0
    ],
-   "median_delay_s": 1334,
-   "average_delay_s": 926
+   "median_delay_s": 845,
+   "average_delay_s": 794
   }
  },
  "tass_world": {
@@ -1171,8 +1172,8 @@
  },
  "N12_news_Israel": {
   "2026-12-29": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1196,7 +1197,8 @@
     2,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
    "average_delay_s": 2
@@ -1236,8 +1238,8 @@
  },
  "financialjuice": {
   "2026-12-29": {
-   "items": 164,
-   "first": 164,
+   "items": 170,
+   "first": 170,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1515,8 +1517,8 @@
  },
  "almasirahnews": {
   "2026-12-29": {
-   "items": 11,
-   "first": 10,
+   "items": 12,
+   "first": 11,
    "late_copies": 1,
    "late_min": 8.8,
    "posted": 0,
@@ -1530,6 +1532,7 @@
     53,
     53,
     0,
+    1,
     1,
     1
    ],
@@ -1843,8 +1846,8 @@
  },
  "WhiteHouse": {
   "2026-12-29": {
-   "items": 75,
-   "first": 75,
+   "items": 78,
+   "first": 78,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1861,6 +1864,9 @@
     23,
     22,
     23,
+    29,
+    29,
+    29,
     29,
     29,
     29,
@@ -2058,8 +2064,8 @@
  },
  "France24_en": {
   "2026-12-29": {
-   "items": 72,
-   "first": 72,
+   "items": 75,
+   "first": 75,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2067,6 +2073,9 @@
     5,
     7,
     1,
+    196,
+    196,
+    196,
     196,
     196,
     196,
@@ -2223,14 +2232,17 @@
  },
  "liveuamap": {
   "2026-12-29": {
-   "items": 71,
-   "first": 71,
+   "items": 74,
+   "first": 74,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1,
     1,
+    202,
+    202,
+    202,
     202,
     202,
     202,
@@ -2302,7 +2314,7 @@
     202
    ],
    "median_delay_s": 202,
-   "average_delay_s": 196
+   "average_delay_s": 197
   }
  },
  "Ynet Opinions": {
@@ -2336,16 +2348,17 @@
  },
  "Politis": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1020
+    1020,
+    1110
    ],
-   "median_delay_s": 1020,
-   "average_delay_s": 1020
+   "median_delay_s": 1110,
+   "average_delay_s": 1065
   }
  },
  "In-Cyprus": {
