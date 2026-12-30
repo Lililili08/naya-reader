@@ -1144,8 +1144,8 @@
    "average_delay_s": 1554
   },
   "2026-12-30": {
-   "items": 39,
-   "first": 39,
+   "items": 41,
+   "first": 41,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1188,10 +1188,12 @@
     1630,
     1793,
     351,
-    912
+    912,
+    729,
+    817
    ],
-   "median_delay_s": 1240,
-   "average_delay_s": 1270
+   "median_delay_s": 1158,
+   "average_delay_s": 1246
   }
  },
  "Zeteobot": {
@@ -1307,15 +1309,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 403,
-   "first": 398,
+   "items": 406,
+   "first": 401,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 28,
    "delays_s": [
-    0,
-    2,
-    1,
     1,
     1,
     5,
@@ -1412,7 +1411,10 @@
     1,
     1,
     1,
-    1
+    1,
+    0,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -3007,8 +3009,8 @@
    "average_delay_s": 1276
   },
   "2026-12-30": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3025,10 +3027,11 @@
     1120,
     995,
     862,
-    177
+    177,
+    155
    ],
    "median_delay_s": 789,
-   "average_delay_s": 842
+   "average_delay_s": 793
   }
  },
  "Maariv": {
@@ -4284,8 +4287,8 @@
    "average_delay_s": 493
   },
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4296,10 +4299,11 @@
     142,
     117,
     142,
-    41
+    41,
+    45
    ],
    "median_delay_s": 142,
-   "average_delay_s": 481
+   "average_delay_s": 427
   }
  },
  "Euronews": {
@@ -4589,8 +4593,8 @@
    "average_delay_s": 441
   },
   "2026-12-30": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4603,10 +4607,11 @@
     274,
     149,
     213,
-    246
+    246,
+    102
    ],
    "median_delay_s": 274,
-   "average_delay_s": 662
+   "average_delay_s": 606
   }
  },
  "Flightradar24 Bluesky": {
@@ -6466,17 +6471,18 @@
  },
  "CNN Breaking": {
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     134,
-    36
+    36,
+    45
    ],
-   "median_delay_s": 134,
-   "average_delay_s": 85
+   "median_delay_s": 45,
+   "average_delay_s": 72
   }
  },
  "idfofficial": {
