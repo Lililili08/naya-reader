@@ -74,8 +74,8 @@
    "average_delay_s": 190
   },
   "2026-12-30": {
-   "items": 57,
-   "first": 55,
+   "items": 58,
+   "first": 56,
    "late_copies": 2,
    "late_min": 22.5,
    "posted": 0,
@@ -136,10 +136,11 @@
     3,
     3,
     3,
-    6
+    6,
+    1
    ],
    "median_delay_s": 8,
-   "average_delay_s": 781
+   "average_delay_s": 768
   }
  },
  "SafaPs": {
@@ -727,8 +728,8 @@
    "average_delay_s": 25218
   },
   "2026-12-30": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -741,10 +742,12 @@
     1720,
     3490,
     6593,
-    2020
+    2020,
+    426,
+    483
    ],
-   "median_delay_s": 3490,
-   "average_delay_s": 7108
+   "median_delay_s": 2020,
+   "average_delay_s": 5898
   }
  },
  "Sky News": {
@@ -1427,14 +1430,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 622,
-   "first": 612,
+   "items": 624,
+   "first": 614,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 47,
    "delays_s": [
-    0,
-    1,
     0,
     6,
     33,
@@ -1532,7 +1533,9 @@
     16,
     17,
     0,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
