@@ -982,8 +982,8 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 24,
-   "first": 23,
+   "items": 26,
+   "first": 25,
    "late_copies": 1,
    "late_min": 9.0,
    "posted": 1,
@@ -1011,10 +1011,12 @@
     0,
     0,
     1,
-    2
+    2,
+    0,
+    0
    ],
-   "median_delay_s": 11,
-   "average_delay_s": 30
+   "median_delay_s": 9,
+   "average_delay_s": 28
   }
  },
  "OSINTtechnical": {
@@ -2033,8 +2035,8 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 33,
-   "first": 33,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2071,10 +2073,12 @@
     2909,
     451,
     527,
-    550
+    550,
+    547,
+    563
    ],
-   "median_delay_s": 1360,
-   "average_delay_s": 1513
+   "median_delay_s": 1268,
+   "average_delay_s": 1459
   }
  },
  "White House Briefings": {
@@ -2750,18 +2754,19 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     616,
     2491,
-    2972
+    2972,
+    577
    ],
    "median_delay_s": 2491,
-   "average_delay_s": 2026
+   "average_delay_s": 1664
   }
  },
  "Haberturk": {
@@ -3200,18 +3205,19 @@
    "average_delay_s": 542
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     2392,
     2392,
-    2392
+    2392,
+    3
    ],
    "median_delay_s": 2392,
-   "average_delay_s": 2392
+   "average_delay_s": 1795
   }
  },
  "The National": {
@@ -3346,17 +3352,18 @@
    "average_delay_s": 441
   },
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1846,
-    2026
+    2026,
+    676
    ],
-   "median_delay_s": 2026,
-   "average_delay_s": 1936
+   "median_delay_s": 1846,
+   "average_delay_s": 1516
   }
  },
  "Flightradar24 Bluesky": {
@@ -3394,8 +3401,8 @@
    "average_delay_s": 24
   },
   "2026-12-30": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3403,10 +3410,11 @@
     1837,
     1837,
     1837,
-    48
+    48,
+    2
    ],
    "median_delay_s": 1837,
-   "average_delay_s": 1390
+   "average_delay_s": 1112
   }
  },
  "CNBC World": {
