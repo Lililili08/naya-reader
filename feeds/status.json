@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:02:08.656284+00:00",
+ "updated": "2026-12-30T15:03:12.748541+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,6 +11,12 @@
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 5,
+   "member": true
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": true
   },
   "i24news_AR": {
@@ -25,21 +31,15 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 5,
    "member": true
   },
-  "lebanondebate": {
+  "SafaPs": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -49,9 +49,9 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "ynetalerts": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -61,16 +61,16 @@
    "items": 6,
    "member": true
   },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": true
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 1,
+   "member": true
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
+   "items": 6,
    "member": true
   },
   "rian_ru": {
@@ -85,16 +85,22 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 2,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 5,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 2,
    "member": true
   },
   "elysee": {
@@ -112,12 +118,6 @@
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -139,6 +139,12 @@
    "items": 6,
    "member": true
   },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
@@ -157,9 +163,9 @@
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "almasirahnews": {
    "ok": true,
-   "title": "The Times of Israel",
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -167,12 +173,6 @@
    "ok": true,
    "title": "OSINT",
    "items": 3,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
    "member": true
   },
   "osint613": {
