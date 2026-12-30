@@ -342,14 +342,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 102,
-   "first": 102,
+   "items": 104,
+   "first": 104,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    9,
-    1,
     1,
     0,
     0,
@@ -447,7 +445,9 @@
     1,
     0,
     0,
-    1
+    1,
+    5,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -1360,16 +1360,18 @@
  },
  "CBS World": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    120
+    120,
+    394,
+    600
    ],
-   "median_delay_s": 120,
-   "average_delay_s": 120
+   "median_delay_s": 394,
+   "average_delay_s": 371
   }
  }
 }
