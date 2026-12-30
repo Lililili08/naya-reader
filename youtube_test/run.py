@@ -26,10 +26,10 @@ def cf(method, path, ok404=False, **kw):
         return None
     if r.status_code >= 300:
         try:
-            codes = [e.get('code') for e in r.json().get('errors', [])]
+            codes = [(e.get('code'), str(e.get('message'))[:160]) for e in r.json().get('errors', [])]
         except ValueError:
             codes = []
-        sys.exit(f'Cloudflare {method} {path.split("/")[0]}: HTTP {r.status_code} {codes}')
+        sys.exit(f'Cloudflare {method} {"/".join(path.split("?")[0].split("/")[:2])}: HTTP {r.status_code} {codes}')
     return r
 
 
