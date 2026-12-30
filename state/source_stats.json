@@ -906,22 +906,12 @@
    "average_delay_s": 1123
   },
   "2026-12-30": {
-   "items": 138,
-   "first": 138,
+   "items": 148,
+   "first": 148,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    745,
-    778,
-    1052,
-    269,
-    394,
-    398,
-    427,
-    659,
-    927,
-    1155,
     272,
     606,
     612,
@@ -1011,7 +1001,17 @@
     1026,
     1084,
     1089,
-    1104
+    1104,
+    171,
+    371,
+    526,
+    547,
+    582,
+    607,
+    642,
+    877,
+    1100,
+    1384
    ],
    "median_delay_s": 565,
    "average_delay_s": 599
@@ -1455,13 +1455,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 660,
-   "first": 649,
+   "items": 661,
+   "first": 650,
    "late_copies": 11,
    "late_min": 29.6,
    "posted": 50,
    "delays_s": [
-    0,
     1,
     41,
     43,
@@ -1560,7 +1559,8 @@
     1,
     0,
     2,
-    4
+    4,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -2067,13 +2067,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 237,
-   "first": 235,
+   "items": 238,
+   "first": 236,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    67,
     51,
     47,
     99,
@@ -2172,10 +2171,11 @@
     123,
     64,
     55,
-    69
+    69,
+    93
    ],
    "median_delay_s": 75,
-   "average_delay_s": 105
+   "average_delay_s": 106
   }
  },
  "The Atlantic": {
@@ -2798,8 +2798,8 @@
    "average_delay_s": 1096
   },
   "2026-12-30": {
-   "items": 42,
-   "first": 42,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -2845,10 +2845,11 @@
     2,
     1,
     2,
+    1,
     1
    ],
-   "median_delay_s": 5,
-   "average_delay_s": 699
+   "median_delay_s": 4,
+   "average_delay_s": 683
   }
  },
  "NYT World": {
@@ -3268,16 +3269,17 @@
    "average_delay_s": 153
   },
   "2026-12-30": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    19
+    19,
+    35
    ],
-   "median_delay_s": 19,
-   "average_delay_s": 19
+   "median_delay_s": 35,
+   "average_delay_s": 27
   }
  },
  "Bloomberg Markets": {
@@ -3597,8 +3599,8 @@
    "average_delay_s": 1448
   },
   "2026-12-30": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3622,10 +3624,11 @@
     383,
     288,
     261,
-    310
+    310,
+    100
    ],
-   "median_delay_s": 526,
-   "average_delay_s": 944
+   "median_delay_s": 397,
+   "average_delay_s": 904
   }
  },
  "Axios": {
@@ -3944,8 +3947,8 @@
    "average_delay_s": 850
   },
   "2026-12-30": {
-   "items": 89,
-   "first": 89,
+   "items": 91,
+   "first": 91,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -4038,10 +4041,12 @@
     4,
     4,
     13,
-    9
+    9,
+    5,
+    5
    ],
-   "median_delay_s": 19,
-   "average_delay_s": 327
+   "median_delay_s": 18,
+   "average_delay_s": 320
   }
  },
  "Jerusalem Post": {
@@ -4577,10 +4582,10 @@
    "average_delay_s": 264
   },
   "2026-12-30": {
-   "items": 79,
+   "items": 80,
    "first": 77,
-   "late_copies": 2,
-   "late_min": 15.2,
+   "late_copies": 3,
+   "late_min": 19.1,
    "posted": 12,
    "delays_s": [
     202,
@@ -4661,10 +4666,11 @@
     14,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 86
+   "average_delay_s": 85
   }
  },
  "Folha Mundo": {
@@ -5008,8 +5014,8 @@
    "average_delay_s": 1086
   },
   "2026-12-30": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5035,10 +5041,11 @@
     267,
     226,
     1446,
-    3135
+    3135,
+    233
    ],
-   "median_delay_s": 352,
-   "average_delay_s": 746
+   "median_delay_s": 345,
+   "average_delay_s": 724
   }
  },
  "MarketWatch": {
@@ -7112,16 +7119,17 @@
  },
  "Politico": {
   "2026-12-30": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    564
+    564,
+    78
    ],
    "median_delay_s": 564,
-   "average_delay_s": 564
+   "average_delay_s": 321
   }
  },
  "MenchOsint": {
