@@ -1421,15 +1421,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 611,
-   "first": 601,
+   "items": 614,
+   "first": 604,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 46,
    "delays_s": [
-    9,
-    3,
-    17,
     1,
     1,
     1,
@@ -1526,7 +1523,10 @@
     0,
     1,
     0,
-    1
+    1,
+    1,
+    0,
+    2
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -1610,8 +1610,8 @@
    "average_delay_s": 468
   },
   "2026-12-30": {
-   "items": 59,
-   "first": 59,
+   "items": 62,
+   "first": 62,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -1674,10 +1674,13 @@
     166,
     284,
     76,
-    278
+    278,
+    226,
+    434,
+    438
    ],
-   "median_delay_s": 238,
-   "average_delay_s": 477
+   "median_delay_s": 255,
+   "average_delay_s": 472
   }
  },
  "ProPublica": {
@@ -1781,14 +1784,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 141,
-   "first": 140,
+   "items": 143,
+   "first": 142,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    198,
-    177,
     141,
     215,
     148,
@@ -1886,10 +1887,12 @@
     49,
     0,
     52,
-    0
+    0,
+    0,
+    84
    ],
-   "median_delay_s": 81,
-   "average_delay_s": 111
+   "median_delay_s": 80,
+   "average_delay_s": 108
   }
  },
  "Daily Mail US": {
@@ -2020,13 +2023,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 228,
-   "first": 226,
+   "items": 229,
+   "first": 227,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    101,
     101,
     68,
     75,
@@ -2125,7 +2127,8 @@
     130,
     67,
     105,
-    110
+    110,
+    80
    ],
    "median_delay_s": 75,
    "average_delay_s": 106
@@ -2608,8 +2611,8 @@
    "average_delay_s": 1001
   },
   "2026-12-30": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2621,10 +2624,11 @@
     44,
     141,
     191,
-    1570
+    1570,
+    1660
    ],
    "median_delay_s": 1570,
-   "average_delay_s": 1407
+   "average_delay_s": 1435
   }
  },
  "tass_world": {
@@ -3429,8 +3433,8 @@
    "average_delay_s": 510
   },
   "2026-12-30": {
-   "items": 59,
-   "first": 59,
+   "items": 60,
+   "first": 60,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3493,10 +3497,11 @@
     2,
     2,
     2,
+    2,
     2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 283
+   "average_delay_s": 278
   }
  },
  "Haaretz": {
