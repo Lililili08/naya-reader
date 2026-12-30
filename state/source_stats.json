@@ -1147,13 +1147,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 198,
-   "first": 196,
+   "items": 199,
+   "first": 197,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 11,
    "delays_s": [
-    2,
     4,
     1,
     0,
@@ -1252,7 +1251,8 @@
     9,
     2,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -1472,8 +1472,8 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 65,
-   "first": 64,
+   "items": 66,
+   "first": 65,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
@@ -1542,10 +1542,11 @@
     0,
     0,
     69,
-    97
+    97,
+    80
    ],
    "median_delay_s": 495,
-   "average_delay_s": 897
+   "average_delay_s": 885
   }
  },
  "Daily Mail US": {
@@ -2077,8 +2078,8 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 28,
-   "first": 27,
+   "items": 29,
+   "first": 28,
    "late_copies": 1,
    "late_min": 13.6,
    "posted": 0,
@@ -2110,10 +2111,11 @@
     78,
     66,
     53,
-    55
+    55,
+    32
    ],
-   "median_delay_s": 436,
-   "average_delay_s": 802
+   "median_delay_s": 161,
+   "average_delay_s": 776
   }
  },
  "ABC News": {
@@ -3204,8 +3206,8 @@
    "average_delay_s": 850
   },
   "2026-12-30": {
-   "items": 47,
-   "first": 47,
+   "items": 48,
+   "first": 48,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3256,10 +3258,11 @@
     12,
     12,
     19,
-    13
+    13,
+    4
    ],
    "median_delay_s": 31,
-   "average_delay_s": 607
+   "average_delay_s": 595
   }
  },
  "Jerusalem Post": {
@@ -3377,8 +3380,8 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3397,10 +3400,11 @@
     110,
     118,
     33,
-    38
+    38,
+    105
    ],
    "median_delay_s": 172,
-   "average_delay_s": 573
+   "average_delay_s": 544
   }
  },
  "Haberturk": {
@@ -3441,8 +3445,8 @@
    "average_delay_s": 1066
   },
   "2026-12-30": {
-   "items": 33,
-   "first": 33,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3479,10 +3483,12 @@
     433,
     314,
     423,
-    299
+    299,
+    239,
+    508
    ],
    "median_delay_s": 508,
-   "average_delay_s": 884
+   "average_delay_s": 855
   }
  },
  "Bloomberg Politics": {
