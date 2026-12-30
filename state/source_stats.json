@@ -1453,16 +1453,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 635,
-   "first": 625,
+   "items": 639,
+   "first": 629,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 48,
    "delays_s": [
-    1,
-    2,
-    1,
-    0,
     11,
     10,
     13,
@@ -1558,7 +1554,11 @@
     0,
     1,
     0,
-    4
+    4,
+    0,
+    1,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -4151,11 +4151,11 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 53,
-   "first": 53,
+   "items": 54,
+   "first": 54,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     616,
     2491,
@@ -4209,10 +4209,11 @@
     31,
     68,
     29,
-    99
+    99,
+    80
    ],
-   "median_delay_s": 73,
-   "average_delay_s": 226
+   "median_delay_s": 74,
+   "average_delay_s": 223
   }
  },
  "Haberturk": {
