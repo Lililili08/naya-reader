@@ -982,10 +982,10 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 18,
-   "first": 18,
-   "late_copies": 0,
-   "late_min": 0,
+   "items": 20,
+   "first": 19,
+   "late_copies": 1,
+   "late_min": 9.0,
    "posted": 1,
    "delays_s": [
     14,
@@ -1005,10 +1005,12 @@
     0,
     0,
     1,
-    13
+    13,
+    1,
+    1
    ],
    "median_delay_s": 13,
-   "average_delay_s": 40
+   "average_delay_s": 36
   }
  },
  "OSINTtechnical": {
@@ -2014,8 +2016,8 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 31,
-   "first": 31,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2050,10 +2052,11 @@
     2822,
     2881,
     2909,
-    451
+    451,
+    527
    ],
    "median_delay_s": 1370,
-   "average_delay_s": 1576
+   "average_delay_s": 1544
   }
  },
  "White House Briefings": {
@@ -2598,8 +2601,8 @@
    "average_delay_s": 850
   },
   "2026-12-30": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2617,10 +2620,11 @@
     2881,
     2563,
     2697,
-    2881
+    2881,
+    31
    ],
    "median_delay_s": 2563,
-   "average_delay_s": 1990
+   "average_delay_s": 1860
   }
  },
  "Jerusalem Post": {
@@ -2766,8 +2770,8 @@
    "average_delay_s": 1066
   },
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2781,10 +2785,11 @@
     2156,
     2173,
     2628,
-    3341
+    3341,
+    869
    ],
-   "median_delay_s": 1863,
-   "average_delay_s": 1831
+   "median_delay_s": 1813,
+   "average_delay_s": 1743
   }
  },
  "Bloomberg Politics": {
@@ -4567,8 +4572,8 @@
  },
  "lebanondebate": {
   "2026-12-30": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4586,10 +4591,11 @@
     2217,
     12,
     1962,
-    1
+    1,
+    2
    ],
-   "median_delay_s": 1371,
-   "average_delay_s": 1241
+   "median_delay_s": 1277,
+   "average_delay_s": 1158
   }
  },
  "V_Zelenskiy_official": {
