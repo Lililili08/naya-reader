@@ -1260,13 +1260,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 336,
-   "first": 331,
+   "items": 337,
+   "first": 332,
    "late_copies": 5,
    "late_min": 10.1,
-   "posted": 22,
+   "posted": 23,
    "delays_s": [
-    0,
     12,
     0,
     1,
@@ -1364,6 +1363,7 @@
     1,
     0,
     1,
+    0,
     0,
     0
    ],
@@ -1595,13 +1595,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 110,
-   "first": 109,
+   "items": 111,
+   "first": 110,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    1213,
     1255,
     1386,
     1520,
@@ -1700,10 +1699,11 @@
     62,
     44,
     46,
-    72
+    72,
+    96
    ],
-   "median_delay_s": 152,
-   "average_delay_s": 558
+   "median_delay_s": 148,
+   "average_delay_s": 546
   }
  },
  "Daily Mail US": {
@@ -1830,14 +1830,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 133,
-   "first": 131,
+   "items": 135,
+   "first": 133,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    501,
-    529,
     575,
     521,
     528,
@@ -1935,10 +1933,12 @@
     101,
     68,
     75,
-    79
+    79,
+    58,
+    61
    ],
-   "median_delay_s": 150,
-   "average_delay_s": 189
+   "median_delay_s": 147,
+   "average_delay_s": 180
   }
  },
  "The Atlantic": {
@@ -3180,8 +3180,8 @@
    "average_delay_s": 1448
   },
   "2026-12-30": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3197,10 +3197,11 @@
     2412,
     528,
     340,
-    160
+    160,
+    212
    ],
-   "median_delay_s": 780,
-   "average_delay_s": 1371
+   "median_delay_s": 688,
+   "average_delay_s": 1282
   }
  },
  "Axios": {
@@ -4539,18 +4540,19 @@
    "average_delay_s": 762
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     500,
     239,
-    31
+    31,
+    146
    ],
    "median_delay_s": 239,
-   "average_delay_s": 257
+   "average_delay_s": 229
   }
  },
  "Financial Times": {
