@@ -74,10 +74,10 @@
    "average_delay_s": 190
   },
   "2026-12-30": {
-   "items": 32,
+   "items": 33,
    "first": 32,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 13.1,
    "posted": 0,
    "delays_s": [
     1245,
@@ -111,10 +111,11 @@
     1,
     5,
     3,
-    2
+    2,
+    11
    ],
-   "median_delay_s": 1245,
-   "average_delay_s": 1386
+   "median_delay_s": 13,
+   "average_delay_s": 1344
   }
  },
  "SafaPs": {
@@ -230,8 +231,8 @@
    "average_delay_s": 1026
   },
   "2026-12-30": {
-   "items": 32,
-   "first": 32,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -267,10 +268,11 @@
     1,
     1,
     3,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 687
+   "average_delay_s": 667
   }
  },
  "OSINTLive": {
@@ -1200,14 +1202,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 277,
-   "first": 272,
+   "items": 279,
+   "first": 274,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 18,
    "delays_s": [
-    7,
-    2,
     0,
     1,
     1,
@@ -1305,6 +1305,8 @@
     12,
     14,
     1,
+    1,
+    7,
     1
    ],
    "median_delay_s": 1,
@@ -1926,11 +1928,11 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 3,
+   "posted": 4,
    "delays_s": [
     644,
     2084,
@@ -1955,10 +1957,11 @@
     152,
     392,
     99,
-    114
+    114,
+    81
    ],
-   "median_delay_s": 392,
-   "average_delay_s": 589
+   "median_delay_s": 353,
+   "average_delay_s": 569
   }
  },
  "Clarin": {
@@ -4011,8 +4014,8 @@
    "average_delay_s": 249
   },
   "2026-12-30": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4028,10 +4031,11 @@
     189,
     1332,
     121,
-    1563
+    1563,
+    123
    ],
-   "median_delay_s": 1109,
-   "average_delay_s": 1063
+   "median_delay_s": 568,
+   "average_delay_s": 991
   }
  },
  "BBCPersian": {
@@ -5490,8 +5494,8 @@
    "average_delay_s": 1294
   },
   "2026-12-30": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5507,10 +5511,11 @@
     130,
     86,
     146,
-    237
+    237,
+    108
    ],
-   "median_delay_s": 296,
-   "average_delay_s": 907
+   "median_delay_s": 237,
+   "average_delay_s": 846
   }
  },
  "In-Cyprus": {
@@ -5561,8 +5566,8 @@
    "average_delay_s": 1262
   },
   "2026-12-30": {
-   "items": 5,
-   "first": 5,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5571,10 +5576,14 @@
     79,
     81,
     86,
-    91
+    91,
+    44,
+    51,
+    54,
+    55
    ],
-   "median_delay_s": 81,
-   "average_delay_s": 83
+   "median_delay_s": 78,
+   "average_delay_s": 69
   }
  },
  "AeroTime": {
