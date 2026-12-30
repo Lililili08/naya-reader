@@ -1471,13 +1471,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 712,
-   "first": 700,
+   "items": 713,
+   "first": 701,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 57,
    "delays_s": [
-    0,
     2,
     1,
     1,
@@ -1576,7 +1575,8 @@
     27,
     29,
     31,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -7042,8 +7042,8 @@
  },
  "Investing X": {
   "2026-12-30": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7074,10 +7074,11 @@
     433,
     1079,
     550,
+    350,
     350
    ],
    "median_delay_s": 580,
-   "average_delay_s": 631
+   "average_delay_s": 621
   }
  },
  "Italian Government": {
@@ -7395,8 +7396,8 @@
  },
  "180Post": {
   "2026-12-30": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7404,10 +7405,11 @@
     44294,
     44394,
     380,
-    302
+    302,
+    590
    ],
-   "median_delay_s": 44294,
-   "average_delay_s": 22342
+   "median_delay_s": 590,
+   "average_delay_s": 17992
   }
  },
  "Guardian Middle East": {

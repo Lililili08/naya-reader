@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-30T23:46:08.494470+00:00",
+ "updated": "2026-12-30T23:47:10.209203+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
    "member": true
   },
   "lebanondebate": {
@@ -31,9 +25,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -43,10 +37,10 @@
    "items": 6,
    "member": true
   },
-  "idfofficial": {
+  "ynetalerts": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 5,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "V_Zelenskiy_official": {
@@ -61,10 +55,16 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "idfofficial": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 4,
+   "title": "Israel Defense Forces",
+   "items": 5,
+   "member": true
+  },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -73,15 +73,15 @@
    "items": 6,
    "member": true
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 4,
+   "member": true
+  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
    "items": 6,
    "member": true
   },
@@ -97,16 +97,16 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 5,
-   "member": true
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "petranews": {
@@ -145,15 +145,15 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -163,23 +163,17 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 5,
    "member": true
   },
-  "Zeteobot": {
+  "osint613": {
    "ok": true,
-   "title": "",
+   "title": "Open Source Intel",
    "items": 6,
-   "member": false
+   "member": true
   },
   "almasirahnews": {
    "ok": true,
@@ -198,6 +192,12 @@
    "title": "MenchOsint 📡",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
