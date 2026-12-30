@@ -1157,13 +1157,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 218,
-   "first": 216,
+   "items": 219,
+   "first": 217,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 12,
    "delays_s": [
-    1,
     1,
     0,
     1,
@@ -1262,7 +1261,8 @@
     1,
     17,
     19,
-    0
+    0,
+    9
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -1483,8 +1483,8 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 69,
-   "first": 68,
+   "items": 73,
+   "first": 72,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
@@ -1557,10 +1557,14 @@
     80,
     120,
     100,
-    88
+    88,
+    160,
+    192,
+    185,
+    202
    ],
-   "median_delay_s": 356,
-   "average_delay_s": 851
+   "median_delay_s": 321,
+   "average_delay_s": 814
   }
  },
  "Daily Mail US": {
@@ -2558,8 +2562,8 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 85,
-   "first": 85,
+   "items": 86,
+   "first": 86,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2648,10 +2652,11 @@
     94,
     99,
     85,
-    141
+    141,
+    153
    ],
    "median_delay_s": 533,
-   "average_delay_s": 763
+   "average_delay_s": 756
   }
  },
  "White House Briefings": {
@@ -3101,8 +3106,8 @@
    "average_delay_s": 548
   },
   "2026-12-30": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3124,10 +3129,11 @@
     1826,
     3094,
     2,
-    10
+    10,
+    16
    ],
-   "median_delay_s": 1779,
-   "average_delay_s": 1767
+   "median_delay_s": 1751,
+   "average_delay_s": 1675
   }
  },
  "farsna": {
@@ -3830,8 +3836,8 @@
    "average_delay_s": 493
   },
   "2026-12-30": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3840,10 +3846,11 @@
     2158,
     171,
     142,
-    117
+    117,
+    142
    ],
    "median_delay_s": 171,
-   "average_delay_s": 637
+   "average_delay_s": 555
   }
  },
  "Euronews": {
@@ -4089,8 +4096,8 @@
    "average_delay_s": 1086
   },
   "2026-12-30": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4099,10 +4106,11 @@
     1551,
     2326,
     2979,
-    352
+    352,
+    402
    ],
    "median_delay_s": 1551,
-   "average_delay_s": 1517
+   "average_delay_s": 1331
   }
  },
  "MarketWatch": {
