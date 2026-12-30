@@ -252,8 +252,8 @@
    "average_delay_s": 1026
   },
   "2026-12-30": {
-   "items": 50,
-   "first": 47,
+   "items": 51,
+   "first": 48,
    "late_copies": 3,
    "late_min": 6.0,
    "posted": 1,
@@ -307,10 +307,11 @@
     2,
     7,
     2,
-    1
+    1,
+    7
    ],
    "median_delay_s": 2,
-   "average_delay_s": 442
+   "average_delay_s": 434
   }
  },
  "OSINTLive": {
@@ -871,21 +872,12 @@
    "average_delay_s": 1123
   },
   "2026-12-30": {
-   "items": 99,
-   "first": 99,
+   "items": 109,
+   "first": 109,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    674,
-    692,
-    754,
-    865,
-    879,
-    891,
-    1082,
-    1103,
-    1150,
     1187,
     859,
     1245,
@@ -975,10 +967,20 @@
     760,
     769,
     772,
-    965
+    965,
+    157,
+    174,
+    177,
+    183,
+    194,
+    202,
+    216,
+    247,
+    275,
+    303
    ],
-   "median_delay_s": 690,
-   "average_delay_s": 738
+   "median_delay_s": 612,
+   "average_delay_s": 671
   }
  },
  "National Review": {
@@ -1064,8 +1066,8 @@
    "average_delay_s": 1056
   },
   "2026-12-30": {
-   "items": 45,
-   "first": 45,
+   "items": 46,
+   "first": 46,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1114,10 +1116,11 @@
     717,
     780,
     791,
-    816
+    816,
+    1768
    ],
-   "median_delay_s": 541,
-   "average_delay_s": 663
+   "median_delay_s": 547,
+   "average_delay_s": 687
   }
  },
  "CiberCuba": {
@@ -1402,14 +1405,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 562,
-   "first": 552,
+   "items": 564,
+   "first": 554,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 41,
    "delays_s": [
-    0,
-    0,
     1,
     1,
     0,
@@ -1507,10 +1508,12 @@
     0,
     0,
     0,
-    1
+    1,
+    41,
+    43
    ],
    "median_delay_s": 1,
-   "average_delay_s": 5
+   "average_delay_s": 6
   }
  },
  "OSINTtechnical": {
@@ -2703,8 +2706,8 @@
    "average_delay_s": 1096
   },
   "2026-12-30": {
-   "items": 35,
-   "first": 35,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -2743,10 +2746,11 @@
     1,
     1,
     8,
-    1
+    1,
+    38
    ],
-   "median_delay_s": 6,
-   "average_delay_s": 838
+   "median_delay_s": 8,
+   "average_delay_s": 816
   }
  },
  "NYT World": {
@@ -2813,8 +2817,8 @@
    "average_delay_s": 893
   },
   "2026-12-30": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2832,10 +2836,11 @@
     252,
     429,
     558,
-    714
+    714,
+    1995
    ],
    "median_delay_s": 429,
-   "average_delay_s": 400
+   "average_delay_s": 507
   }
  },
  "Times of India": {
@@ -2929,8 +2934,8 @@
    "average_delay_s": 1389
   },
   "2026-12-30": {
-   "items": 36,
-   "first": 36,
+   "items": 38,
+   "first": 38,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
@@ -2970,10 +2975,12 @@
     62,
     616,
     337,
-    610
+    610,
+    481,
+    688
    ],
    "median_delay_s": 616,
-   "average_delay_s": 848
+   "average_delay_s": 834
   }
  },
  "IRNA": {
@@ -4123,8 +4130,8 @@
    "average_delay_s": 1066
   },
   "2026-12-30": {
-   "items": 62,
-   "first": 62,
+   "items": 63,
+   "first": 63,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4190,10 +4197,11 @@
     530,
     534,
     564,
-    669
+    669,
+    1671
    ],
    "median_delay_s": 492,
-   "average_delay_s": 666
+   "average_delay_s": 682
   }
  },
  "Bloomberg Politics": {
@@ -6374,11 +6382,11 @@
    "average_delay_s": 2266
   },
   "2026-12-30": {
-   "items": 36,
-   "first": 35,
+   "items": 37,
+   "first": 36,
    "late_copies": 1,
    "late_min": 10.2,
-   "posted": 2,
+   "posted": 3,
    "delays_s": [
     458,
     469,
@@ -6415,10 +6423,11 @@
     241,
     1593,
     90,
-    82
+    82,
+    153
    ],
-   "median_delay_s": 406,
-   "average_delay_s": 594
+   "median_delay_s": 394,
+   "average_delay_s": 582
   }
  },
  "Defense Arabia": {
@@ -6890,6 +6899,20 @@
    ],
    "median_delay_s": 5,
    "average_delay_s": 687
+  }
+ },
+ "UN Press": {
+  "2026-12-30": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    120
+   ],
+   "median_delay_s": 120,
+   "average_delay_s": 120
   }
  }
 }
