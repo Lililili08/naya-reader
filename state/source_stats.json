@@ -1066,8 +1066,8 @@
    "average_delay_s": 1056
   },
   "2026-12-30": {
-   "items": 46,
-   "first": 46,
+   "items": 48,
+   "first": 48,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1117,10 +1117,12 @@
     780,
     791,
     816,
-    1768
+    1768,
+    291,
+    556
    ],
    "median_delay_s": 547,
-   "average_delay_s": 687
+   "average_delay_s": 676
   }
  },
  "CiberCuba": {
@@ -1405,17 +1407,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 573,
-   "first": 563,
+   "items": 578,
+   "first": 568,
    "late_copies": 10,
    "late_min": 28.4,
-   "posted": 42,
+   "posted": 43,
    "delays_s": [
-    1,
-    1,
-    0,
-    0,
-    0,
     9,
     11,
     1,
@@ -1510,7 +1507,12 @@
     1,
     1,
     1,
-    0
+    0,
+    10,
+    12,
+    14,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -1996,14 +1998,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 209,
-   "first": 207,
+   "items": 211,
+   "first": 209,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    53,
-    74,
     92,
     83,
     92,
@@ -2101,9 +2101,11 @@
     75,
     88,
     48,
-    91
+    91,
+    84,
+    124
    ],
-   "median_delay_s": 79,
+   "median_delay_s": 81,
    "average_delay_s": 109
   }
  },
@@ -3390,8 +3392,8 @@
    "average_delay_s": 510
   },
   "2026-12-30": {
-   "items": 58,
-   "first": 58,
+   "items": 59,
+   "first": 59,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3453,10 +3455,11 @@
     5,
     2,
     2,
+    2,
     2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 287
+   "average_delay_s": 283
   }
  },
  "Haaretz": {
@@ -5565,8 +5568,8 @@
    "average_delay_s": 944
   },
   "2026-12-30": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -5584,10 +5587,11 @@
     102,
     733,
     1450,
-    297
+    297,
+    209
    ],
-   "median_delay_s": 897,
-   "average_delay_s": 1233
+   "median_delay_s": 733,
+   "average_delay_s": 1165
   }
  },
  "France24_en": {
