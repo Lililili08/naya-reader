@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-30T08:04:18.785114+00:00",
+ "updated": "2026-12-30T08:04:52.553263+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -19,9 +13,15 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "farsna": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -31,16 +31,16 @@
    "items": 0,
    "member": true
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "idfofficial": {
@@ -91,12 +91,6 @@
    "items": 6,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 3,
-   "member": true
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
@@ -109,16 +103,22 @@
    "items": 0,
    "member": true
   },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
+   "member": true
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
-  "petranews": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
+   "title": "The White House",
+   "items": 3,
    "member": true
   },
   "financialjuice": {
@@ -127,16 +127,22 @@
    "items": 6,
    "member": true
   },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
+   "member": true
+  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
+  "France24_en": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -151,16 +157,10 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
+  "BBCPersian": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
+   "title": "BBCPersian",
+   "items": 3,
    "member": true
   },
   "OSINTLive": {
@@ -175,10 +175,10 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
+  "almasirahnews": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 3,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
    "member": true
   },
   "Zeteobot": {
