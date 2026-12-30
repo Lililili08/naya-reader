@@ -674,8 +674,8 @@
    "average_delay_s": 1312
   },
   "2026-12-30": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -702,10 +702,11 @@
     200,
     200,
     200,
-    260
+    260,
+    1789
    ],
-   "median_delay_s": 302,
-   "average_delay_s": 507
+   "median_delay_s": 305,
+   "average_delay_s": 560
   }
  },
  "Foreign Policy": {
@@ -729,8 +730,8 @@
    "average_delay_s": 25218
   },
   "2026-12-30": {
-   "items": 11,
-   "first": 11,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -745,10 +746,12 @@
     6593,
     2020,
     426,
-    483
+    483,
+    718,
+    775
    ],
-   "median_delay_s": 2020,
-   "average_delay_s": 5898
+   "median_delay_s": 1962,
+   "average_delay_s": 5106
   }
  },
  "Sky News": {
@@ -1432,13 +1435,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 625,
-   "first": 615,
+   "items": 626,
+   "first": 616,
    "late_copies": 10,
    "late_min": 28.4,
-   "posted": 47,
+   "posted": 48,
    "delays_s": [
-    6,
     33,
     35,
     37,
@@ -1537,10 +1539,11 @@
     1,
     1,
     0,
-    1
+    1,
+    29
    ],
    "median_delay_s": 1,
-   "average_delay_s": 5
+   "average_delay_s": 6
   }
  },
  "OSINTtechnical": {
@@ -3099,13 +3102,12 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 172,
-   "first": 171,
+   "items": 173,
+   "first": 172,
    "late_copies": 1,
    "late_min": 14.6,
    "posted": 0,
    "delays_s": [
-    30,
     85,
     111,
     100,
@@ -3204,10 +3206,11 @@
     89,
     35,
     80,
-    73
+    73,
+    109
    ],
-   "median_delay_s": 74,
-   "average_delay_s": 130
+   "median_delay_s": 77,
+   "average_delay_s": 131
   }
  },
  "White House Briefings": {
@@ -4318,8 +4321,8 @@
    "average_delay_s": 1120
   },
   "2026-12-30": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -4341,10 +4344,11 @@
     103,
     2165,
     430,
-    193
+    193,
+    888
    ],
    "median_delay_s": 566,
-   "average_delay_s": 669
+   "average_delay_s": 681
   }
  },
  "CBS News": {
@@ -4680,8 +4684,8 @@
    "average_delay_s": 249
   },
   "2026-12-30": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4703,10 +4707,11 @@
     91,
     42,
     76,
-    104
+    104,
+    1558
    ],
    "median_delay_s": 189,
-   "average_delay_s": 736
+   "average_delay_s": 779
   }
  },
  "BBCPersian": {
@@ -4930,8 +4935,8 @@
    "average_delay_s": 1086
   },
   "2026-12-30": {
-   "items": 20,
-   "first": 20,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4955,10 +4960,12 @@
     267,
     267,
     267,
-    226
+    226,
+    1446,
+    3135
    ],
-   "median_delay_s": 345,
-   "average_delay_s": 592
+   "median_delay_s": 352,
+   "average_delay_s": 746
   }
  },
  "MarketWatch": {
@@ -5487,8 +5494,8 @@
    "average_delay_s": 817
   },
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5502,10 +5509,11 @@
     2696,
     1210,
     276,
-    146
+    146,
+    1520
    ],
    "median_delay_s": 545,
-   "average_delay_s": 757
+   "average_delay_s": 826
   }
  },
  "UK Gov news": {
@@ -7086,6 +7094,80 @@
    ],
    "median_delay_s": 358,
    "average_delay_s": 316
+  }
+ },
+ "Almodon": {
+  "2026-12-30": {
+   "items": 26,
+   "first": 26,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1181,
+    1181,
+    1181,
+    1367,
+    1405,
+    1491,
+    1507,
+    1520,
+    1556,
+    8572,
+    8730,
+    12689,
+    13316,
+    13556,
+    18604,
+    21206,
+    26340,
+    34283,
+    37465,
+    39382,
+    41555,
+    42034,
+    42517,
+    45118,
+    48339,
+    49979
+   ],
+   "median_delay_s": 13556,
+   "average_delay_s": 19849
+  }
+ },
+ "Majalla": {
+  "2026-12-30": {
+   "items": 7,
+   "first": 7,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    19505,
+    26743,
+    28478,
+    31901,
+    36188,
+    37389,
+    38200
+   ],
+   "median_delay_s": 31901,
+   "average_delay_s": 31201
+  }
+ },
+ "180Post": {
+  "2026-12-30": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    44294,
+    44394
+   ],
+   "median_delay_s": 44394,
+   "average_delay_s": 44344
   }
  }
 }
