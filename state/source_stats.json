@@ -74,8 +74,8 @@
    "average_delay_s": 190
   },
   "2026-12-30": {
-   "items": 46,
-   "first": 45,
+   "items": 47,
+   "first": 46,
    "late_copies": 1,
    "late_min": 13.1,
    "posted": 0,
@@ -125,10 +125,11 @@
     13,
     1,
     67,
-    1
+    1,
+    2
    ],
    "median_delay_s": 9,
-   "average_delay_s": 967
+   "average_delay_s": 946
   }
  },
  "SafaPs": {
@@ -851,8 +852,8 @@
    "average_delay_s": 1123
   },
   "2026-12-30": {
-   "items": 75,
-   "first": 75,
+   "items": 84,
+   "first": 84,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -931,10 +932,19 @@
     488,
     570,
     602,
-    690
+    690,
+    365,
+    379,
+    465,
+    524,
+    556,
+    634,
+    727,
+    816,
+    822
    ],
-   "median_delay_s": 724,
-   "average_delay_s": 790
+   "median_delay_s": 693,
+   "average_delay_s": 768
   }
  },
  "National Review": {
@@ -1326,13 +1336,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 427,
-   "first": 422,
+   "items": 428,
+   "first": 423,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 31,
    "delays_s": [
-    1,
     3,
     0,
     0,
@@ -1430,6 +1439,7 @@
     0,
     0,
     0,
+    1,
     1,
     1
    ],
@@ -4590,8 +4600,8 @@
    "average_delay_s": 1086
   },
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4605,10 +4615,12 @@
     441,
     232,
     191,
-    393
+    393,
+    84,
+    315
    ],
-   "median_delay_s": 402,
-   "average_delay_s": 924
+   "median_delay_s": 393,
+   "average_delay_s": 804
   }
  },
  "MarketWatch": {
@@ -6191,8 +6203,8 @@
  },
  "lebanondebate": {
   "2026-12-30": {
-   "items": 77,
-   "first": 77,
+   "items": 78,
+   "first": 78,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6273,10 +6285,11 @@
     1,
     2,
     2,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 228
+   "average_delay_s": 226
   }
  },
  "V_Zelenskiy_official": {
