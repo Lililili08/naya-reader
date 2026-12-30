@@ -900,7 +900,7 @@ SOURCE_NAMES = {'almasirahnews': 'المسيرة', 'Al Jadeed': 'الجديد', 
 
 def line_source(ar, x):
     """A line added to an earlier draft carries its own outlet, since the draft may come from another one."""
-    if not x.get('direct'):
+    if not x.get('direct') or x['src'] in RELAYS:   # owner 2026-12-29: @Zeteobot's name never appears on a post
         return ar
     head, sep, rest = ar.partition('\n')
     return head + ' (' + source_name(x) + ')' + sep + rest
@@ -911,7 +911,7 @@ def source_name(x):
 
 
 def with_source(text, x):
-    if not x.get('direct'):
+    if not x.get('direct') or x['src'] in RELAYS:   # owner 2026-12-29: @Zeteobot's name never appears on a post
         return text
     name = source_name(x)
     return text.replace('\n\n' + SIGN, '\n\nالمصدر: ' + html.escape(name, quote=False) + '\n\n' + SIGN, 1)
