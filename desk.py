@@ -1001,6 +1001,17 @@ def own_arabic(x):
                 and len(re.findall('[ء-ي]', t)) >= .75 * len(letters))
 
 
+# owner 2026-12-30 «المصدر؟؟؟؟؟» on «إيران «تنتج مئات الطائرات…»»: a quoted sentence that names nobody. The quote was a US official's, in the Washington Post
+SAYS = re.compile(r'قال|يقول|تقول|أعلن|[يت]علن|أكد|[يت]ؤكد|صر[\u0651]?ح|[يت]صر[\u0651]?ح|بحسب|وفق|نقل|كشف|[يت]كشف|أفاد|[يت]فيد|ذكر|وصف|[يت]صف|اتهم|[يت]تهم|حذ[\u0651]?ر|[يت]حذر|هدد|[يت]هدد|نفى|[يت]نفي|دعا|[يت]دعو|طالب|[يت]طالب|'
+                  r'رد[\u0651]?|[يت]رد|شكك|[يت]شكك|تعهد|[يت]تعهد|زعم|[يت]زعم|اعتبر|[يت]عتبر|تقرير|تقييم|صحيفة|وكالة|وثائق|(?<!\w)عن(?!\w)|قانون|عملية|مشروع|عنوان|شعار|(?:شركة|شبكة|طراز|قناة|منصة|صاروخ|سفينة|ناقلة|حزب|حركة|برنامج|كتاب|فيلم|اتفاق|خطة)\s*$')
+NO_SPEAKER = 'a quote that names nobody'
+
+
+def quote_without_speaker(t):
+    q = re.search(r'«([^»]+)»', t)
+    return bool(q) and len(q[1].split()) >= 4 and ':' not in t[:q.start()] and not SAYS.search(t[:q.start()].rstrip()) and not SAYS.search(t[q.end():])
+
+
 def direct_arabic(x):
     """The source's own headline, trimmed by fixed rules, or None when it needs an editor. No model call."""
     raw = x['title'].strip()
@@ -1043,6 +1054,7 @@ def direct_arabic(x):
     why = ('fragment or too long' if not 4 <= len(t.split()) <= 24 else
            'lead-in, the news is further on' if NO_NEWS.search(t) else
            'question, teaser or slogan' if re.search(r'[؟|!]|…|\\w[ـ.]\\w*[ـ.]\\w|:.*:.*:|^(?:تابع|اشترك|انضم|احذروا|للاشتراك)|عبر الرابط|جودة منخفضة|حصاد|ترجمة صفا', t) else
+           NO_SPEAKER if quote_without_speaker(t) else
            'loaded words in our voice' if LOADED.search(t) and not quoted else
            'loaded words in a statement' if quoted and SLUR.search(t) else '')
     if why:
@@ -1065,6 +1077,10 @@ def write(x, fix=None, model=None):
             log('arabic as it is, no AI', x['src'], '|', ar[9:90])
             return ar + (f'\n\nيعود الحدث إلى يوم {x["day"]}.' if x.get('day') else '')
         log('arabic needs an editor:', x['editor'], '|', x['src'], '|', x['title'][:70])
+        rest = (x.get('text') or '').replace(x['title'].strip(), '').strip()
+        if x['editor'] == NO_SPEAKER and not (len(rest) >= 30 and SAYS.search(rest)):
+            log('held: a quote that names nobody, and the source does not say who', x['src'], '|', x['title'][:70])
+            return None
     x['direct'] = False
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
     names = verified_names(x['title'] + '\n' + (x['text'] or ''))
