@@ -1089,8 +1089,8 @@
    "average_delay_s": 1554
   },
   "2026-12-30": {
-   "items": 30,
-   "first": 30,
+   "items": 37,
+   "first": 37,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1124,10 +1124,17 @@
     1807,
     985,
     258,
-    952
+    952,
+    379,
+    728,
+    1449,
+    1452,
+    1620,
+    1630,
+    1793
    ],
-   "median_delay_s": 1240,
-   "average_delay_s": 1307
+   "median_delay_s": 1448,
+   "average_delay_s": 1304
   }
  },
  "Zeteobot": {
@@ -1243,14 +1250,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 315,
-   "first": 310,
+   "items": 317,
+   "first": 312,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 22,
    "delays_s": [
-    17,
-    19,
     0,
     9,
     0,
@@ -1348,7 +1353,9 @@
     1,
     2,
     0,
-    1
+    1,
+    4,
+    2
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -1812,13 +1819,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 127,
-   "first": 125,
+   "items": 128,
+   "first": 126,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    3139,
     3175,
     3479,
     464,
@@ -1917,10 +1923,11 @@
     48,
     71,
     94,
-    58
+    58,
+    83
    ],
-   "median_delay_s": 163,
-   "average_delay_s": 297
+   "median_delay_s": 159,
+   "average_delay_s": 266
   }
  },
  "The Atlantic": {
@@ -3314,11 +3321,11 @@
    "average_delay_s": 548
   },
   "2026-12-30": {
-   "items": 21,
-   "first": 21,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     1558,
     1664,
@@ -3340,10 +3347,12 @@
     10,
     16,
     4,
-    16
+    16,
+    7,
+    3
    ],
    "median_delay_s": 1751,
-   "average_delay_s": 1516
+   "average_delay_s": 1385
   }
  },
  "farsna": {
@@ -4097,8 +4106,8 @@
    "average_delay_s": 493
   },
   "2026-12-30": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4108,10 +4117,11 @@
     171,
     142,
     117,
-    142
+    142,
+    41
    ],
-   "median_delay_s": 171,
-   "average_delay_s": 555
+   "median_delay_s": 142,
+   "average_delay_s": 481
   }
  },
  "Euronews": {
@@ -5892,8 +5902,8 @@
  },
  "lebanondebate": {
   "2026-12-30": {
-   "items": 53,
-   "first": 53,
+   "items": 54,
+   "first": 54,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -5950,10 +5960,11 @@
     1,
     1,
     1,
-    1
+    1,
+    3
    ],
    "median_delay_s": 2,
-   "average_delay_s": 331
+   "average_delay_s": 325
   }
  },
  "V_Zelenskiy_official": {
