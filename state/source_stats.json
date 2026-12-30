@@ -1295,16 +1295,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 386,
-   "first": 381,
+   "items": 390,
+   "first": 385,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 25,
    "delays_s": [
-    1,
-    0,
-    1,
-    0,
     6,
     10,
     7,
@@ -1400,7 +1396,11 @@
     0,
     1,
     0,
-    1
+    1,
+    2,
+    0,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2632,8 +2632,8 @@
    "average_delay_s": 893
   },
   "2026-12-30": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2645,10 +2645,11 @@
     589,
     331,
     525,
-    100
+    100,
+    133
    ],
-   "median_delay_s": 466,
-   "average_delay_s": 401
+   "median_delay_s": 331,
+   "average_delay_s": 372
   }
  },
  "Times of India": {
@@ -2739,8 +2740,8 @@
    "average_delay_s": 1389
   },
   "2026-12-30": {
-   "items": 27,
-   "first": 27,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -2771,10 +2772,13 @@
     626,
     45,
     84,
-    319
+    319,
+    171,
+    256,
+    606
    ],
-   "median_delay_s": 715,
-   "average_delay_s": 1018
+   "median_delay_s": 694,
+   "average_delay_s": 950
   }
  },
  "IRNA": {
@@ -4757,8 +4761,8 @@
    "average_delay_s": 1130
   },
   "2026-12-30": {
-   "items": 52,
-   "first": 52,
+   "items": 53,
+   "first": 53,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4814,10 +4818,11 @@
     277,
     368,
     165,
-    287
+    287,
+    374
    ],
-   "median_delay_s": 478,
-   "average_delay_s": 640
+   "median_delay_s": 448,
+   "average_delay_s": 635
   }
  },
  "Washington Post": {
@@ -6099,8 +6104,8 @@
  },
  "lebanondebate": {
   "2026-12-30": {
-   "items": 73,
-   "first": 73,
+   "items": 74,
+   "first": 74,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6177,10 +6182,11 @@
     2,
     2,
     1,
-    3
+    3,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 241
+   "average_delay_s": 238
   }
  },
  "V_Zelenskiy_official": {
