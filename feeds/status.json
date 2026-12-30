@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:06:22.786258+00:00",
+ "updated": "2026-12-30T12:07:25.087676+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -13,22 +13,16 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 3,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 4,
    "member": true
   },
   "AlMamlakaTV": {
@@ -37,16 +31,16 @@
    "items": 0,
    "member": true
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 1,
    "member": true
   },
   "idfofficial": {
@@ -55,21 +49,27 @@
    "items": 5,
    "member": true
   },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 1,
+   "member": true
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": true
-  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
+   "items": 6,
+   "member": true
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -97,12 +97,6 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 3,
-   "member": true
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
@@ -113,6 +107,12 @@
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 3,
    "member": true
   },
   "financialjuice": {
@@ -127,16 +127,16 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
+   "member": true
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -163,12 +163,6 @@
    "items": 3,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": true
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -181,17 +175,23 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "OSINTLive": {
    "ok": true,
-   "title": "",
+   "title": "OSINT",
    "items": 6,
-   "member": false
+   "member": true
   },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
