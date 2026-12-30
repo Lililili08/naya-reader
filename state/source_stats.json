@@ -349,14 +349,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 144,
-   "first": 144,
+   "items": 146,
+   "first": 146,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
    "delays_s": [
-    0,
-    1,
     0,
     0,
     1,
@@ -454,7 +452,9 @@
     0,
     0,
     0,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 0,
    "average_delay_s": 1
@@ -610,18 +610,19 @@
  },
  "Annahar": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     380,
     160,
-    267
+    267,
+    428
    ],
-   "median_delay_s": 267,
-   "average_delay_s": 269
+   "median_delay_s": 380,
+   "average_delay_s": 309
   }
  },
  "Clarin": {
@@ -1074,8 +1075,8 @@
  },
  "CBS News": {
   "2026-12-29": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1086,10 +1087,11 @@
     868,
     682,
     480,
-    819
+    819,
+    793
    ],
    "median_delay_s": 819,
-   "average_delay_s": 709
+   "average_delay_s": 720
   }
  },
  "almasirahnews": {
