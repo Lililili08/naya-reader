@@ -898,9 +898,14 @@ SOURCE_NAMES = {'almasirahnews': 'المسيرة', 'Al Jadeed': 'الجديد', 
                 'Lebanon 24': 'لبنان 24', 'alakhbar_news': 'الأخبار اللبنانية', 'lebanondebate': 'ليبانون ديبايت', 'almanarnews': 'المنار', 'SafaPs': 'وكالة صفا'}
 
 
+SHOW_SOURCE = False   # owner 2026-12-30 «بدون مصدر»: no source line; who says or claims something stays inside the sentence
+# an outlet's name after the headline: «… غرب طهران - المدن»
+TAIL_OUTLET = re.compile(r'\s+[-–—|]\s*(?:نقلا عن |نقلاً عن |المصدر: ?)?(?:(?:صحيفة|وكالة|قناة|موقع|شبكة) )?[^\s\d:،-]+(?: [^\s\d:،-]+){0,2}\s*$')
+
+
 def line_source(ar, x):
     """A line added to an earlier draft carries its own outlet, since the draft may come from another one."""
-    if not x.get('direct') or x['src'] in RELAYS:   # owner 2026-12-29: @Zeteobot's name never appears on a post
+    if not SHOW_SOURCE or not x.get('direct') or x['src'] in RELAYS:   # owner 2026-12-29: @Zeteobot's name never appears on a post
         return ar
     head, sep, rest = ar.partition('\n')
     return head + ' (' + source_name(x) + ')' + sep + rest
@@ -912,6 +917,8 @@ def source_name(x):
 
 def with_source(text, x):
     if not x.get('direct') or x['src'] in RELAYS:   # owner 2026-12-29: @Zeteobot's name never appears on a post
+        return text
+    if not SHOW_SOURCE:
         return text
     name = source_name(x)
     return text.replace('\n\n' + SIGN, '\n\nالمصدر: ' + html.escape(name, quote=False) + '\n\n' + SIGN, 1)
@@ -944,6 +951,8 @@ def direct_arabic(x):
     t = re.sub(r'\.{2,}', '…', t)
     while CREDIT.search(t) and len(CREDIT.sub('', t).split()) >= 4:
         t = CREDIT.sub('', t)
+    if len(TAIL_OUTLET.sub('', t).split()) >= 5:
+        t = TAIL_OUTLET.sub('', t)
     t = re.sub(r'^في (\w+(?: \w+)?)\s*:', r'\1:', t).replace('ترمب', 'ترامب')
     t = re.sub(r'^(?:اقتصاد|سياسة|دولي|عربي|محلي|رياضة)\s*/\s*', '', t)
     t = re.sub(r'^مراسل ["“”«][^"“”»]+["“”»]\s*:\s*', '', t)
