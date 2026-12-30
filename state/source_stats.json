@@ -251,8 +251,8 @@
    "average_delay_s": 1026
   },
   "2026-12-30": {
-   "items": 49,
-   "first": 46,
+   "items": 50,
+   "first": 47,
    "late_copies": 3,
    "late_min": 6.0,
    "posted": 1,
@@ -305,10 +305,11 @@
     2,
     2,
     7,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 451
+   "average_delay_s": 442
   }
  },
  "OSINTLive": {
@@ -1394,13 +1395,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 557,
-   "first": 547,
+   "items": 558,
+   "first": 548,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 40,
    "delays_s": [
-    1,
     1,
     1,
     1,
@@ -1499,6 +1499,7 @@
     1,
     0,
     0,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -1747,13 +1748,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 135,
-   "first": 134,
+   "items": 136,
+   "first": 135,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    356,
     553,
     144,
     175,
@@ -1852,10 +1852,11 @@
     69,
     55,
     61,
-    74
+    74,
+    68
    ],
-   "median_delay_s": 88,
-   "average_delay_s": 153
+   "median_delay_s": 87,
+   "average_delay_s": 150
   }
  },
  "Daily Mail US": {
@@ -2765,8 +2766,8 @@
    "average_delay_s": 1247
   },
   "2026-12-30": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2779,10 +2780,11 @@
     150,
     746,
     293,
-    204
+    204,
+    249
    ],
    "median_delay_s": 259,
-   "average_delay_s": 374
+   "average_delay_s": 362
   }
  },
  "France 24 ES": {
@@ -4113,8 +4115,8 @@
    "average_delay_s": 1066
   },
   "2026-12-30": {
-   "items": 56,
-   "first": 56,
+   "items": 62,
+   "first": 62,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4174,10 +4176,16 @@
     423,
     315,
     234,
-    382
+    382,
+    474,
+    500,
+    530,
+    534,
+    564,
+    669
    ],
-   "median_delay_s": 461,
-   "average_delay_s": 679
+   "median_delay_s": 492,
+   "average_delay_s": 666
   }
  },
  "Bloomberg Politics": {
