@@ -416,13 +416,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 202,
-   "first": 202,
+   "items": 203,
+   "first": 203,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
    "delays_s": [
-    5,
     0,
     0,
     1,
@@ -521,9 +520,10 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "median_delay_s": 1,
+   "median_delay_s": 0,
    "average_delay_s": 1
   }
  },
@@ -694,8 +694,8 @@
  },
  "Annahar": {
   "2026-12-29": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -706,10 +706,11 @@
     428,
     550,
     89,
-    145
+    145,
+    0
    ],
    "median_delay_s": 267,
-   "average_delay_s": 288
+   "average_delay_s": 252
   }
  },
  "Clarin": {
@@ -868,18 +869,21 @@
  },
  "France 24 ES": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     132,
     553,
-    507
+    507,
+    596,
+    1730,
+    1840
    ],
-   "median_delay_s": 507,
-   "average_delay_s": 397
+   "median_delay_s": 596,
+   "average_delay_s": 893
   }
  },
  "Times of India": {
@@ -1590,8 +1594,8 @@
  },
  "Japan Times": {
   "2026-12-29": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1603,10 +1607,11 @@
     1199,
     387,
     451,
-    540
+    540,
+    606
    ],
    "median_delay_s": 479,
-   "average_delay_s": 575
+   "average_delay_s": 579
   }
  },
  "OSINTdefender": {
@@ -1681,18 +1686,19 @@
  },
  "BBC World": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     879,
     1886,
-    746
+    746,
+    1069
    ],
-   "median_delay_s": 879,
-   "average_delay_s": 1170
+   "median_delay_s": 1069,
+   "average_delay_s": 1145
   }
  },
  "osint613": {
