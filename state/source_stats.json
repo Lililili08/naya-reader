@@ -1944,14 +1944,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 183,
-   "first": 181,
+   "items": 185,
+   "first": 183,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    58,
-    150,
     175,
     126,
     46,
@@ -2049,10 +2047,12 @@
     81,
     102,
     74,
-    100
+    100,
+    73,
+    73
    ],
-   "median_delay_s": 81,
-   "average_delay_s": 117
+   "median_delay_s": 80,
+   "average_delay_s": 116
   }
  },
  "The Atlantic": {
@@ -3396,8 +3396,8 @@
    "average_delay_s": 1448
   },
   "2026-12-30": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3417,10 +3417,11 @@
     212,
     397,
     328,
-    250
+    250,
+    383
    ],
-   "median_delay_s": 568,
-   "average_delay_s": 1103
+   "median_delay_s": 528,
+   "average_delay_s": 1060
   }
  },
  "Axios": {
