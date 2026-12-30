@@ -666,11 +666,11 @@
    "average_delay_s": 1123
   },
   "2026-12-30": {
-   "items": 17,
-   "first": 17,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     674,
     692,
@@ -688,10 +688,20 @@
     1549,
     1617,
     1716,
-    1742
+    1742,
+    190,
+    411,
+    541,
+    623,
+    625,
+    756,
+    781,
+    948,
+    1229,
+    1315
    ],
-   "median_delay_s": 1103,
-   "average_delay_s": 1136
+   "median_delay_s": 891,
+   "average_delay_s": 990
   }
  },
  "National Review": {
@@ -3818,6 +3828,18 @@
    ],
    "median_delay_s": 470,
    "average_delay_s": 470
+  },
+  "2026-12-30": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    415
+   ],
+   "median_delay_s": 415,
+   "average_delay_s": 415
   }
  },
  "CNA Asia": {
