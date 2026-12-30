@@ -218,11 +218,11 @@
    "average_delay_s": 1026
   },
   "2026-12-30": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     206,
     833,
@@ -245,10 +245,11 @@
     2,
     1,
     1,
-    2
+    2,
+    1
    ],
-   "median_delay_s": 206,
-   "average_delay_s": 999
+   "median_delay_s": 2,
+   "average_delay_s": 956
   }
  },
  "OSINTLive": {
@@ -809,8 +810,8 @@
    "average_delay_s": 1056
   },
   "2026-12-30": {
-   "items": 13,
-   "first": 13,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -827,10 +828,12 @@
     996,
     391,
     475,
-    579
+    579,
+    410,
+    471
    ],
-   "median_delay_s": 912,
-   "average_delay_s": 1058
+   "median_delay_s": 888,
+   "average_delay_s": 975
   }
  },
  "CiberCuba": {
