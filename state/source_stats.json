@@ -74,8 +74,8 @@
    "average_delay_s": 190
   },
   "2026-12-30": {
-   "items": 21,
-   "first": 21,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -100,10 +100,12 @@
     12,
     2,
     8,
-    8
+    8,
+    13,
+    6
    ],
    "median_delay_s": 2579,
-   "average_delay_s": 2109
+   "average_delay_s": 1927
   }
  },
  "SafaPs": {
@@ -963,8 +965,8 @@
    "average_delay_s": 1554
   },
   "2026-12-30": {
-   "items": 18,
-   "first": 18,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -986,10 +988,13 @@
     1479,
     1677,
     1834,
-    533
+    533,
+    306,
+    671,
+    801
    ],
-   "median_delay_s": 1479,
-   "average_delay_s": 1557
+   "median_delay_s": 1456,
+   "average_delay_s": 1420
   }
  },
  "Zeteobot": {
@@ -1105,16 +1110,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 158,
-   "first": 156,
+   "items": 162,
+   "first": 160,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 11,
    "delays_s": [
-    1,
-    1,
-    0,
-    6,
     3,
     0,
     0,
@@ -1210,7 +1211,11 @@
     1,
     0,
     1,
-    1
+    1,
+    1,
+    2,
+    5,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -1779,8 +1784,8 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -1801,10 +1806,11 @@
     169,
     228,
     261,
-    92
+    92,
+    443
    ],
    "median_delay_s": 455,
-   "average_delay_s": 744
+   "average_delay_s": 728
   }
  },
  "Clarin": {
@@ -2319,8 +2325,8 @@
    "average_delay_s": 907
   },
   "2026-12-30": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2330,10 +2336,11 @@
     2015,
     273,
     1008,
-    1128
+    1128,
+    575
    ],
-   "median_delay_s": 1627,
-   "average_delay_s": 1296
+   "median_delay_s": 1128,
+   "average_delay_s": 1193
   }
  },
  "Arutz Sheva": {
