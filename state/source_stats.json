@@ -1,8 +1,8 @@
 {
  "almanarnews": {
   "2026-12-29": {
-   "items": 50,
-   "first": 50,
+   "items": 52,
+   "first": 52,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -56,16 +56,18 @@
     213,
     213,
     213,
+    213,
+    213,
     213
    ],
    "median_delay_s": 213,
-   "average_delay_s": 184
+   "average_delay_s": 185
   }
  },
  "SafaPs": {
   "2026-12-29": {
-   "items": 180,
-   "first": 178,
+   "items": 188,
+   "first": 186,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 0,
@@ -1206,14 +1208,12 @@
  },
  "tass_world": {
   "2026-12-29": {
-   "items": 145,
-   "first": 145,
+   "items": 150,
+   "first": 150,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    1113,
-    2480,
     362,
     1113,
     2480,
@@ -1297,7 +1297,6 @@
     2480,
     362,
     1113,
-    2480,
     362,
     1113,
     362,
@@ -1311,10 +1310,13 @@
     362,
     1113,
     362,
-    1113
+    1113,
+    362,
+    1113,
+    1
    ],
    "median_delay_s": 1113,
-   "average_delay_s": 1247
+   "average_delay_s": 1201
   }
  },
  "NYT World": {
@@ -1524,18 +1526,14 @@
  },
  "N12_news_Israel": {
   "2026-12-29": {
-   "items": 108,
-   "first": 108,
+   "items": 112,
+   "first": 112,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     2,
     2,
-    2,
-    2,
-    2,
-    2,
     1,
     1,
     2,
@@ -1544,6 +1542,10 @@
     1,
     2,
     1,
+    209,
+    810,
+    209,
+    810,
     209,
     810,
     209,
@@ -1632,7 +1634,7 @@
     810
    ],
    "median_delay_s": 209,
-   "average_delay_s": 438
+   "average_delay_s": 459
   }
  },
  "Haaretz": {
@@ -1794,16 +1796,12 @@
  },
  "farsna": {
   "2026-12-29": {
-   "items": 99,
-   "first": 99,
+   "items": 104,
+   "first": 104,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1,
-    12,
-    6,
-    40,
     22,
     7,
     7,
@@ -1898,10 +1896,15 @@
     539,
     1206,
     539,
+    1206,
+    539,
+    1206,
+    17,
+    539,
     1206
    ],
    "median_delay_s": 539,
-   "average_delay_s": 759
+   "average_delay_s": 786
   }
  },
  "Jerusalem Post": {
@@ -2067,20 +2070,12 @@
  },
  "almasirahnews": {
   "2026-12-29": {
-   "items": 232,
-   "first": 230,
+   "items": 240,
+   "first": 238,
    "late_copies": 2,
    "late_min": 12.2,
    "posted": 0,
    "delays_s": [
-    264,
-    266,
-    268,
-    270,
-    272,
-    264,
-    266,
-    268,
     270,
     272,
     264,
@@ -2129,6 +2124,14 @@
     270,
     272,
     1,
+    264,
+    266,
+    268,
+    270,
+    264,
+    266,
+    268,
+    270,
     264,
     266,
     268,
@@ -2228,8 +2231,8 @@
  },
  "BBCPersian": {
   "2026-12-29": {
-   "items": 58,
-   "first": 58,
+   "items": 60,
+   "first": 60,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2291,10 +2294,12 @@
     687,
     687,
     687,
+    687,
+    687,
     687
    ],
    "median_delay_s": 687,
-   "average_delay_s": 512
+   "average_delay_s": 518
   }
  },
  "The National": {
@@ -2977,13 +2982,12 @@
  },
  "osint613": {
   "2026-12-29": {
-   "items": 124,
-   "first": 124,
+   "items": 128,
+   "first": 128,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1358,
     1765,
     2622,
     1358,
@@ -3060,7 +3064,8 @@
     2622,
     1358,
     1765,
-    2622,
+    1358,
+    1765,
     1358,
     1765,
     1358,
@@ -3085,7 +3090,7 @@
     1765
    ],
    "median_delay_s": 1765,
-   "average_delay_s": 1837
+   "average_delay_s": 1829
   }
  },
  "liveuamap": {
