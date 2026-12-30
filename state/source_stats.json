@@ -1146,14 +1146,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 190,
-   "first": 188,
+   "items": 192,
+   "first": 190,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 11,
    "delays_s": [
-    1,
-    1,
     2,
     1,
     0,
@@ -1251,7 +1249,9 @@
     0,
     1,
     1,
-    1
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2819,8 +2819,8 @@
    "average_delay_s": 510
   },
   "2026-12-30": {
-   "items": 29,
-   "first": 29,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2853,10 +2853,12 @@
     1,
     2,
     2,
-    2
+    2,
+    2,
+    5
    ],
    "median_delay_s": 3,
-   "average_delay_s": 572
+   "average_delay_s": 536
   }
  },
  "Haaretz": {
@@ -3190,8 +3192,8 @@
    "average_delay_s": 850
   },
   "2026-12-30": {
-   "items": 46,
-   "first": 46,
+   "items": 47,
+   "first": 47,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3241,10 +3243,11 @@
     10,
     12,
     12,
-    19
+    19,
+    13
    ],
    "median_delay_s": 31,
-   "average_delay_s": 620
+   "average_delay_s": 607
   }
  },
  "Jerusalem Post": {
@@ -4670,8 +4673,8 @@
    "average_delay_s": 944
   },
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -4682,10 +4685,13 @@
     2531,
     229,
     717,
-    897
+    897,
+    544,
+    664,
+    3004
    ],
    "median_delay_s": 1691,
-   "average_delay_s": 1495
+   "average_delay_s": 1468
   }
  },
  "France24_en": {
@@ -5544,8 +5550,8 @@
  },
  "V_Zelenskiy_official": {
   "2026-12-30": {
-   "items": 4,
-   "first": 4,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5553,10 +5559,12 @@
     255,
     21,
     15,
-    15
+    15,
+    22,
+    22
    ],
-   "median_delay_s": 21,
-   "average_delay_s": 76
+   "median_delay_s": 22,
+   "average_delay_s": 58
   }
  },
  "alakhbar_news": {
