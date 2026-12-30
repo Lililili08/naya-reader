@@ -358,8 +358,8 @@
    "average_delay_s": 582
   },
   "2026-12-30": {
-   "items": 12,
-   "first": 12,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -375,10 +375,13 @@
     1,
     1,
     4,
-    3
+    3,
+    1,
+    2,
+    1
    ],
-   "median_delay_s": 1302,
-   "average_delay_s": 869
+   "median_delay_s": 1301,
+   "average_delay_s": 696
   }
  },
  "Guardian World": {
@@ -1465,8 +1468,8 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 54,
-   "first": 53,
+   "items": 56,
+   "first": 55,
    "late_copies": 1,
    "late_min": 18.1,
    "posted": 0,
@@ -1524,10 +1527,12 @@
     224,
     149,
     187,
-    153
+    153,
+    211,
+    226
    ],
-   "median_delay_s": 600,
-   "average_delay_s": 1268
+   "median_delay_s": 596,
+   "average_delay_s": 1230
   }
  },
  "The Atlantic": {
@@ -1715,18 +1720,19 @@
    "average_delay_s": 2126
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     1,
     8,
-    3
+    3,
+    1
    ],
    "median_delay_s": 3,
-   "average_delay_s": 4
+   "average_delay_s": 3
   }
  },
  "The Hill": {
@@ -2216,8 +2222,8 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 53,
-   "first": 53,
+   "items": 54,
+   "first": 54,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2274,10 +2280,11 @@
     545,
     551,
     553,
-    620
+    620,
+    157
    ],
    "median_delay_s": 713,
-   "average_delay_s": 1139
+   "average_delay_s": 1120
   }
  },
  "White House Briefings": {
@@ -2534,8 +2541,8 @@
    "average_delay_s": 1448
   },
   "2026-12-30": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2547,10 +2554,11 @@
     780,
     568,
     688,
-    526
+    526,
+    2412
    ],
    "median_delay_s": 1796,
-   "average_delay_s": 1627
+   "average_delay_s": 1714
   }
  },
  "Axios": {
@@ -3117,8 +3125,8 @@
    "average_delay_s": 715
   },
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3129,10 +3137,12 @@
     695,
     573,
     1022,
-    626
+    626,
+    172,
+    446
    ],
-   "median_delay_s": 695,
-   "average_delay_s": 1030
+   "median_delay_s": 626,
+   "average_delay_s": 870
   }
  },
  "almasirahnews": {
@@ -3598,18 +3608,19 @@
    "average_delay_s": 441
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1846,
     2026,
-    676
+    676,
+    306
    ],
    "median_delay_s": 1846,
-   "average_delay_s": 1516
+   "average_delay_s": 1214
   }
  },
  "Flightradar24 Bluesky": {
@@ -5041,17 +5052,18 @@
  },
  "TheTimesOfIsrael2022": {
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     859,
-    859
+    859,
+    4
    ],
    "median_delay_s": 859,
-   "average_delay_s": 859
+   "average_delay_s": 574
   }
  },
  "Maariv Opinions": {
