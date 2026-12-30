@@ -20,8 +20,8 @@
  },
  "SafaPs": {
   "2026-12-29": {
-   "items": 5,
-   "first": 4,
+   "items": 6,
+   "first": 5,
    "late_copies": 1,
    "late_min": 3.8,
    "posted": 0,
@@ -30,16 +30,17 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 7
+   "average_delay_s": 6
   }
  },
  "OSINTLive": {
   "2026-12-29": {
-   "items": 228,
-   "first": 228,
+   "items": 236,
+   "first": 236,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -480,14 +481,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 308,
-   "first": 307,
+   "items": 310,
+   "first": 309,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 9,
    "delays_s": [
-    0,
-    0,
     1,
     1,
     0,
@@ -585,7 +584,9 @@
     1,
     1,
     0,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 95
@@ -1086,8 +1087,8 @@
  },
  "IRNA": {
   "2026-12-29": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1101,10 +1102,11 @@
     289,
     2128,
     3568,
-    1853
+    1853,
+    609
    ],
-   "median_delay_s": 1307,
-   "average_delay_s": 1206
+   "median_delay_s": 609,
+   "average_delay_s": 1152
   }
  },
  "White House Briefings": {
@@ -1224,8 +1226,8 @@
  },
  "financialjuice": {
   "2026-12-29": {
-   "items": 94,
-   "first": 94,
+   "items": 98,
+   "first": 98,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1323,10 +1325,14 @@
     508,
     538,
     508,
+    538,
+    508,
+    538,
+    508,
     538
    ],
    "median_delay_s": 508,
-   "average_delay_s": 383
+   "average_delay_s": 388
   }
  },
  "farsna": {
@@ -1817,8 +1823,8 @@
  },
  "WhiteHouse": {
   "2026-12-29": {
-   "items": 40,
-   "first": 40,
+   "items": 42,
+   "first": 42,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1862,10 +1868,12 @@
     29,
     29,
     29,
+    29,
+    29,
     29
    ],
    "median_delay_s": 29,
-   "average_delay_s": 30
+   "average_delay_s": 29
   }
  },
  "NBC News": {
@@ -1996,8 +2004,8 @@
  },
  "France24_en": {
   "2026-12-29": {
-   "items": 37,
-   "first": 37,
+   "items": 39,
+   "first": 39,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2038,10 +2046,12 @@
     196,
     196,
     196,
+    196,
+    196,
     196
    ],
    "median_delay_s": 196,
-   "average_delay_s": 180
+   "average_delay_s": 181
   }
  },
  "Walla": {
@@ -2123,14 +2133,16 @@
  },
  "liveuamap": {
   "2026-12-29": {
-   "items": 36,
-   "first": 36,
+   "items": 38,
+   "first": 38,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1,
     1,
+    202,
+    202,
     202,
     202,
     202,
