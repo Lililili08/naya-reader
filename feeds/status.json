@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-30T05:20:04.182922+00:00",
+ "updated": "2026-12-30T05:21:11.196994+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -13,28 +19,22 @@
    "items": 6,
    "member": true
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -97,16 +97,16 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 3,
+   "member": true
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "petranews": {
@@ -127,16 +127,16 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": true
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -160,7 +160,7 @@
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
-   "items": 2,
+   "items": 0,
    "member": true
   },
   "OSINTLive": {
@@ -175,12 +175,6 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
@@ -192,6 +186,12 @@
    "title": "Liveuamap",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
