@@ -1493,6 +1493,28 @@ def nearest_posts(ar, st, n=10):
     return [p for score, p in scored[:n] if score >= 0.2]
 
 
+# owner 2026-12-30 «مكرر»: Kyiv's army, then Moscow's ministry, announced the same New Year truce with the same dates
+TRUCE = re.compile(r'هدنة|الهدنة|وقف (?:ال)?[إا]طلاق(?: ال)? ?النار|وقف النار')
+TRUCE_START = re.compile(r'بدء|يبدأ|تبدأ|بدأ|سريان|يسري|تسري|دخول|يدخل|حيز التنفيذ|\bمن \d|\bحتى \d|اعتبار[اًا]* من')
+TRUCE_TURN = re.compile(r'تمديد|تمدد|يمدد|انتهاء|انتهت|خرق|انتهاك|انهيار|[إا]لغاء|تعليق|رفض|ترفض|يرفض|اتهم|تتهم|يتهم|قتل|قتيل|[إا]صاب|قصف|هجوم|هجمات|ضربات|غارة|غارات|تبادل|أسير|أسرى|استئناف')
+TRUCE_SIDES = {'ukraine': 'أوكراني|اوكراني', 'lebanon': 'لبنان|حزب الله', 'gaza': 'غزة|حماس', 'yemen': 'اليمن|صنعاء|الحوثي', 'sudan': 'السودان', 'iran': '[إا]يران', 'syria': 'سوريا|السويداء', 'cuba': 'كوبا'}
+
+
+def same_truce(ar, st):
+    """The start of a truce is one story for two days, whichever side announces it; a breach, an extension or its end is news."""
+    head = lambda t: re.sub(r'<[^>]+>', '', t).split('\n')[0]
+    sides = lambda t: {k for k, rx in TRUCE_SIDES.items() if re.search(rx, t)}
+    new = head(ar)
+    if not (TRUCE.search(new) and TRUCE_START.search(new)) or TRUCE_TURN.search(new):
+        return None
+    for p in st.get('published', []) + st.get('channel_posts', []):
+        if p.get('text') and p['t'] > time.time() - 2 * 86400:
+            old = head(p['text'])
+            if TRUCE.search(old) and TRUCE_START.search(old) and not TRUCE_TURN.search(old) and sides(old) and sides(old) == sides(new):
+                return old
+    return None
+
+
 def same_story(ar, st, src='', words_only=False):
     return story_verdict(ar, st, src, words_only)[0] == 'SAME'
 
@@ -1507,6 +1529,10 @@ def story_verdict(ar, st, src='', words_only=False):
     again = same_accident(ar, st)
     if again:
         log('repeat of accident:', again[:80])
+        return 'SAME', None
+    again = same_truce(ar, st)
+    if again:
+        log('repeat of a truce start:', again[:80])
         return 'SAME', None
     # owner 2026-12-27 «لشو كررت الأخبار»: a headline sharing most of its words with one from the last 24 hours is a
     # repeat outright (catches the same story worded slightly differently, before asking the model). 2026-12-28: the looser
@@ -1531,6 +1557,7 @@ def story_verdict(ar, st, src='', words_only=False):
             '(same incident, protest, strike, statement or decision), even with different wording, a different source or a vaguer «أنباء عن» phrasing. '
             'An ongoing event counts as ONE story: small follow-ups of it are SAME (more arrests, scuffles, protesters climbing a building, injuries count rising slightly, flights rerouted, another outlet or official repeating it, reactions and welcomes). '
             'Investigation status is SAME too (owner 2026-12-28 «هل هذا خبر منطقي»): «the investigation focuses on…», «authorities are examining…», «the probe continues» about an incident already published. '
+            'A planned event with a known time (a truce, a meeting, a visit, a vote) is ONE story (owner 2026-12-30 «مكرر»): when its date or start was already published, the other side or another official announcing the same date is SAME. '
             'Market prices (owner 2026-12-28): a move on another day, or in the other direction, is NEW; the same day\'s same move is SAME. '
             'Follow-ups days later are SAME too (owner 2026-12-27): an apology, regret, condolence, inquiry or reaction about an incident already published (e.g. the army apologising for UN peacekeepers it killed days ago). '
             'Stories last for days: a report that repeats what was already published in the last two days (a denial already reported, the same plan or deal again, another outlet citing the same report) is SAME. '
