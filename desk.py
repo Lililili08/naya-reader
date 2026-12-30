@@ -742,7 +742,7 @@ def classify(items, recent_keys, recent_heads=()):
         'ORDER OF FOCUS (owner 2026-12-26): 1) the Middle East first; 2) then international and world news; 3) the most important US domestic and foreign affairs; 4) the global economy — markets, oil and gas, central banks and interest rates, trade wars and tariffs, major company or currency moves — rate significant ones 3, market-moving ones 4.',
         'FAR-AWAY DOMESTIC NEWS (owner 2026-12-27 «بتزيد علي المصاريف»): domestic politics, courts, executions, scandals, festivals, studies and local measures in East Asia, South Asia, Oceania, Africa and Latin America (e.g. a Japanese minister resigning, an execution in Japan, an Australian festival cancelled, a Malaysian coalition vote, a chip-smuggling charge in Singapore, a chatbot study) are 1. Only big international events from those regions count: wars, coups, major disasters, or anything involving the Middle East, the USA, Russia or China at a world level.',
         'FLIGHT TRACKING (owner 2026-12-28 «mafy flight radar news»): airspace closed, restricted or reopened by a country or regulator, many flights diverted or cancelled because of war, strikes or tension, and unusual military, tanker, surveillance or government aircraft movements shown by Flightradar24 or other trackers are 3-4, category military or politics. Airline business (routes, deliveries, new aircraft, bankruptcies, seats), passenger incidents, single technical emergencies, history and podcasts are 1.',
-        'OSINT ACCOUNTS (owner 2026-12-28): OSINTdefender and OSINTtechnical are fast monitoring accounts (flight tracking, military movements), not news agencies. A concrete military movement or strike they report can be 3-4; their speculation, commentary and retweets of opinions are 1.',
+        'OSINT ACCOUNTS (owner 2026-12-28): OSINTdefender, OSINTtechnical, OSINTLive and MenchOsint are fast monitoring accounts (flight tracking, military movements), not news agencies. A concrete movement of aircraft, warships or troops, or a strike, they report can be 3-4; their speculation, commentary and retweets of opinions are 1.',
         'NOT NEWS (owner 2026-12-28): reports that an investigation is ongoing or «focuses on» something, without a finding, are 1.',
         'GLOBAL ECONOMY (owner 2026-12-28 «مافي أخبار اقتصاد ابدًا», «yes add economy»): major economic news is wanted every day, as much as politics. Rate 3: a clear daily move in oil, gold, the dollar or the main stock indexes (S&P 500, Nasdaq, Dow, big Asian, European or Gulf markets), above all when it is tied to a war, a strike, sanctions or a decision (e.g. «Oil futures fall after US strikes on Cuba», «US stocks sink on Cuba strikes», «Gold slips ahead of Fed minutes»); inflation, jobs and growth figures of the USA, China, the eurozone or a Middle East state; tariffs and export controls; OPEC+ news; major news of the biggest companies (Nvidia, Apple, Aramco, Tesla...). Rate 4: interest-rate decisions of the Fed or the ECB, a market crash or a jump of about 5% or more, a new tariff or sanctions package, a halt in oil or gas supply, a default or a bank collapse. Rate 1: analyst opinions and forecasts, stock tips, technical levels, bond-auction and other minor data lines, moves of a small company or a minor commodity (soybeans, cattle), local consumer prices.',
         'MARKET KEYS: for a market move, event_key carries the asset, the direction and the date (e.g. "oil falls dec 28", "us stocks fall dec 28"), so tomorrow\'s move is not mistaken for a repeat.',
@@ -804,7 +804,7 @@ def classify(items, recent_keys, recent_heads=()):
 WRITE_SYSTEM = '\n'.join([
     'You write urgent news alerts in Modern Standard Arabic for an independent, neutral political news service.',
     'TERMS (owner 2026-12-27): Arab citizens of Israel are «فلسطينيو الداخل» or «المجتمع العربي في الداخل» — never «عرب إسرائيل» or «عربياً في إسرائيل»; their towns are «في الداخل الفلسطيني». A headline starts with the event (killed, wounded, arrested), the organisation that reported it comes after.',
-    'OSINT SOURCES (owner 2026-12-28): when the source is OSINTdefender or OSINTtechnical, attribute once, e.g. «أفادت حسابات رصد عسكري بأن…» or «رصدت مواقع تتبع الطيران…»; never state their claim as confirmed fact. The feed text is a machine translation: rewrite it in professional wire Arabic.',
+    'OSINT SOURCES (owner 2026-12-28): when the source is OSINTdefender, OSINTtechnical, OSINTLive or MenchOsint, attribute once, e.g. «أفادت حسابات رصد عسكري بأن…» or «رصدت مواقع تتبع الطيران…»; never state their claim as confirmed fact. The feed text is a machine translation: rewrite it in professional wire Arabic.',
     'FLIGHT TRACKING (owner 2026-12-28): when the news is what a flight-tracking service shows (Flightradar24 data, maps, tracked aircraft), attribute it once in the text: «أظهرت بيانات موقع «فلايت رادار 24» لتتبع الرحلات أن…». An airspace closure is written in the name of the authority that ordered it (إدارة الطيران الفيدرالية الأمريكية، الوكالة الأوروبية لسلامة الطيران). Say only what the source says about an aircraft; never guess its mission.',
     'NO SOURCE LABELS (owner 2026-12-28 «وين المهنية»): never copy the political label a foreign outlet attaches to an institution. Write «وزارة الصحة في غزة» only — never «التابعة لحماس», «التي تديرها حماس» or «الخاضعة لحماس» (Hamas-run, Hamas-controlled); the same for its government media office, its civil defence, and ministries in Beirut, Sanaa or elsewhere (Hezbollah-run, Houthi-run). The figure stays attributed to the institution. Keep an affiliation only when it is itself the news or identifies an armed unit or a commander.',
     'WIRE STYLE (owner 2026-12-27 «الخبر صياغته ليست إعلامية محترفة»): write like a news agency. One clear attribution only, at the start of the sentence, naming who said or reported it (the army, the ministry, «مصادر محلية», «وسائل إعلام يمنية»). Never pile up attributions («وفق ما ورد في الخبر»، «بحسب ما أوردته»، «حسب الخبر»), never mention «the news» or «the source» itself, never open with «أنباء عن» or «تقارير عن». Example — bad: «أنباء عن مقتل مواطن في استهداف محطة كهرباء… ويُنسب الاستهداف إلى السعودية، وفق ما ورد في الخبر، بحسب ما أوردته وسائل إعلام محلية». Good: «مقتل مدني في غارة على محطة كهرباء بمديرية حوث في عمران» then «وأفادت وسائل إعلام يمنية محلية بأن الغارة سعودية.»',
@@ -986,6 +986,9 @@ except Exception:
     LABELS = {}
 
 
+NO_NEWS = re.compile(r'(?:^|:\s*)(?:و?[تي]أتي|و?جاء(?:ت)?)\s+(?:هذه|هذا|ذلك|تلك)\b')      # «these reports come…»: points at news told elsewhere
+
+
 def own_arabic(x):
     """True for an item that is Arabic at the source (Persian has its own letters; machine-made Arabic is translated again)."""
     t = x['title']
@@ -1020,7 +1023,7 @@ def direct_arabic(x):
     if len(first.split()) >= 5:
         t = first
     short = PADDING.sub('', t)
-    if len(short.split()) >= 6:
+    if len(short.split()) >= 6 and not NO_NEWS.search(short):   # 2026-12-30 «شو هاد؟»: the cut left «تأتي هذه الأنباء» and removed the news
         t = short
     lead = t.split(':', 1)[0].strip() if ':' in t[:70] else ''
     # what a named person or body says keeps its words; our own voice and unnamed sources get neutral ones
@@ -1034,6 +1037,7 @@ def direct_arabic(x):
         t = re.sub(r'^((?:متحدث |المتحدث باسم )?القوات المسلحة)(?! اليمنية)', r'\1 اليمنية', t)
     t = re.sub(r'\s+', ' ', t).strip(' -–|/.،:!؛')
     why = ('fragment or too long' if not 4 <= len(t.split()) <= 24 else
+           'lead-in, the news is further on' if NO_NEWS.search(t) else
            'question, teaser or slogan' if re.search(r'[؟|!]|…|\\w[ـ.]\\w*[ـ.]\\w|:.*:.*:|^(?:تابع|اشترك|انضم|احذروا|للاشتراك)|عبر الرابط|جودة منخفضة|حصاد|ترجمة صفا', t) else
            'loaded words in our voice' if LOADED.search(t) and not quoted else
            'loaded words in a statement' if quoted and SLUR.search(t) else '')
@@ -2669,6 +2673,18 @@ US_HOME = re.compile(r'\b(?:congress\w*|senate|senators?|house (?:speaker|republ
                      r'|الكونغرس|مجلس الشيوخ الأمريكي|مجلس النواب الأمريكي|المحكمة العليا الأمريكية|قاض\w* (?:أمريكي|فيدرالي|اتحادي)|وزارة العدل الأمريكية|مكتب التحقيقات الفيدرالي|الحرس الوطني|الجمهوريين|الديمقراطيين|'
                      r'الهجرة والجمارك|ترحيل المهاجرين|الإغلاق الحكومي|انتخابات التجديد', re.I)
 US_HOME_CAP = 3
+# owner 2026-12-30 «مافي تعقبات وتحركات»: aircraft, ship and troop movements get places of their own when their region or source is full
+MOVEMENT_CAP = 4
+MOVER = re.compile(r'aircraft|\bjets?\b|\bplanes?\b|bombers?\b|\bb-(?:1|2|52)\w?\b|\b(?:kc|rc|mq|rq|ep|ea|p|f|c)-\d+\w*|\ba400m|airlift|refuel|tankers?\b|awacs|drones?\b|warships?|carrier|destroyer|frigate|submarine|vessels?\b|fleet|convoy|troops|battalion|brigade|airspace|'
+                   r'طائر|مقاتل(?:ة|ات)\b|قاذف|مسي[\u0651]?ر|تزو[\u0651]?د بالوقود|ناقل(?:ة|ات)\b|حامل(?:ة|ات) (?:ال)?طائرات|سفين|سفن|مدم[\u0651]?ر|فرقاط|غواص|أسطول|بارج|قوات|جنود|لواء|المجال الجوي|أصول عسكرية', re.I)
+MOVES = re.compile(r'deploy|redeploy|head(?:s|ed|ing) (?:to|toward|for)|en route|patrol|circling|orbit|tracked|tracking|spotted|flying|flew|sortie|arriv|depart|return(?:s|ed|ing) (?:to|from)|transit|reposition|buildup|build-up|surveillance|reconnaissance|flight ?radar|closed? (?:its |the )?airspace|airspace clos|'
+                   r'انتشار|نشر (?:قوات|طائرات|سفن|جنود)|تنشر|إعادة تموضع|تتجه|يتجه|متجه|في طريق|دوريات|دورية|تحل[\u0651]?ق|تحليق|رصد|تتب[\u0651]?ع|تعق[\u0651]?ب|وصول|وصلت|غادر|عودة|عبرت|عبور|استطلاع|تعزيزات|تحركات|إغلاق المجال|فلايت ?رادار', re.I)
+MOVES_ONLY = {'MenchOsint'}   # a one-sided account that also tracks flights: only its tracking news is used
+
+
+def movement(x):
+    t = x['title'] + ' ' + (x.get('text') or '')[:300]
+    return bool(MOVER.search(t) and MOVES.search(t))
 
 
 def us_home(x, c):
@@ -2927,9 +2943,16 @@ async def process(raw_items, st, labels, md, client):
             c['bucket'], full = 'economy', False   # economy news has places of its own when its region is full
         if full and c['importance'] >= 3 and c['bucket'] == 'usa' and HOT_WORDS.search(x['title']) and in_mix('usa_hot') < 4:
             c['bucket'], full = 'usa_hot', False   # owner 2026-12-29: a US story about Israel, Lebanon or Palestine never waits behind US news
+        moves = c['importance'] >= 3 and movement(x)
+        if x['src'] in MOVES_ONLY and not moves:
+            log('skipped: only tracking news from this account', x['src'], '|', x['title'][:70])
+            st['seen'][x['h']] = time.time(); continue
         if c['importance'] < 4 and not is_live and CUBA.search(x['title']):
             hour = [p for p in st['published'] if p['t'] > time.time() - 3600 and re.search('كوبا|هافانا', p.get('text') or '')]
             full = full or len(hour) + sum(1 for y, *_ in chosen if CUBA.search(y['title'])) >= CUBA_CAP
+        src_full = x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAPS.get(x['src'], SOURCE_CAP)
+        if (full or src_full) and moves and in_mix('movement') < MOVEMENT_CAP:
+            c['bucket'], full, src_full = 'movement', False, False
         slow = c['importance'] >= 3 and not c.get('hostile') and trickle(st, len(chosen))
         if full and slow and not is_live:
             log('limits open, few drafts in ten minutes', x['src'], '|', x['title'][:70])
@@ -2937,7 +2960,7 @@ async def process(raw_items, st, labels, md, client):
         if not is_live and c['importance'] < 5 and full:
             log('variety: region full this hour', c.get('region'), x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
-        if not slow and not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAPS.get(x['src'], SOURCE_CAP):
+        if not slow and not is_live and c['importance'] < 5 and src_full:
             log('variety: source full this hour', x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
