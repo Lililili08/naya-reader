@@ -982,8 +982,8 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 22,
-   "first": 21,
+   "items": 24,
+   "first": 23,
    "late_copies": 1,
    "late_min": 9.0,
    "posted": 1,
@@ -1009,10 +1009,12 @@
     1,
     1,
     0,
-    0
+    0,
+    1,
+    2
    ],
    "median_delay_s": 11,
-   "average_delay_s": 33
+   "average_delay_s": 30
   }
  },
  "OSINTtechnical": {
@@ -1251,8 +1253,8 @@
    "average_delay_s": 858
   },
   "2026-12-30": {
-   "items": 9,
-   "first": 9,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1265,10 +1267,13 @@
     2671,
     3025,
     3119,
-    460
+    460,
+    574,
+    934,
+    2093
    ],
    "median_delay_s": 2009,
-   "average_delay_s": 1866
+   "average_delay_s": 1700
   }
  },
  "Mehr": {
@@ -1459,8 +1464,8 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1470,10 +1475,11 @@
     2204,
     3104,
     470,
-    530
+    530,
+    816
    ],
-   "median_delay_s": 2084,
-   "average_delay_s": 1506
+   "median_delay_s": 816,
+   "average_delay_s": 1407
   }
  },
  "Clarin": {
@@ -2027,8 +2033,8 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 32,
-   "first": 32,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2064,10 +2070,11 @@
     2881,
     2909,
     451,
-    527
+    527,
+    550
    ],
-   "median_delay_s": 1370,
-   "average_delay_s": 1544
+   "median_delay_s": 1360,
+   "average_delay_s": 1513
   }
  },
  "White House Briefings": {
@@ -3420,6 +3427,18 @@
    ],
    "median_delay_s": 641,
    "average_delay_s": 762
+  },
+  "2026-12-30": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    500
+   ],
+   "median_delay_s": 500,
+   "average_delay_s": 500
   }
  },
  "Financial Times": {
@@ -4709,16 +4728,17 @@
  },
  "Investing X": {
   "2026-12-30": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1593
+    1593,
+    733
    ],
    "median_delay_s": 1593,
-   "average_delay_s": 1593
+   "average_delay_s": 1163
   }
  },
  "Italian Government": {
