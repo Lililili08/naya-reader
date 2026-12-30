@@ -49,7 +49,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "12-30 14:01",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 265,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -307,7 +309,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 178,
+  "newest_age_min": 179,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -371,7 +373,7 @@
  },
  "National Review": {
   "url": "https://www.nationalreview.com/feed/",
-  "checked": "12-30 13:58",
+  "checked": "12-30 14:01",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -481,11 +483,11 @@
  },
  "Ynet Opinions": {
   "url": "https://www.ynet.co.il/Integration/StoryRss194.xml",
-  "checked": "12-30 13:58",
+  "checked": "12-30 14:01",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 985,
+  "newest_age_min": 988,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -547,11 +549,11 @@
  },
  "Maariv Opinions": {
   "url": "https://www.maariv.co.il/Rss/RssFeedsDeot",
-  "checked": "12-30 13:58",
+  "checked": "12-30 14:01",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 39,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -726,9 +728,7 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-30 14:01",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 31,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -864,7 +864,7 @@
  },
  "The Nation": {
   "url": "https://www.thenation.com/feed/?post_type=article",
-  "checked": "12-30 13:58",
+  "checked": "12-30 14:01",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -962,7 +962,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 151,
+  "newest_age_min": 152,
   "status": "ok",
   "fails_in_row": 0
  },
