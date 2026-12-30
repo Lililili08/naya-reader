@@ -93,18 +93,19 @@
  },
  "Guardian World": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1494,
     1183,
-    942
+    942,
+    1201
    ],
-   "median_delay_s": 1183,
-   "average_delay_s": 1206
+   "median_delay_s": 1201,
+   "average_delay_s": 1205
   }
  },
  "Al-Masaa Press": {
@@ -342,13 +343,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 104,
-   "first": 104,
+   "items": 105,
+   "first": 105,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    1,
     0,
     0,
     1,
@@ -447,6 +447,7 @@
     0,
     1,
     5,
+    0,
     0
    ],
    "median_delay_s": 1,
@@ -470,8 +471,8 @@
  },
  "Daily Mail": {
   "2026-12-29": {
-   "items": 17,
-   "first": 17,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -492,10 +493,13 @@
     627,
     655,
     224,
-    321
+    321,
+    191,
+    310,
+    375
    ],
-   "median_delay_s": 572,
-   "average_delay_s": 495
+   "median_delay_s": 468,
+   "average_delay_s": 464
   }
  },
  "ProPublica": {
@@ -829,18 +833,19 @@
  },
  "Bloomberg Markets": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     1447,
     1101,
-    757
+    757,
+    1687
    ],
-   "median_delay_s": 1101,
-   "average_delay_s": 1102
+   "median_delay_s": 1447,
+   "average_delay_s": 1248
   }
  },
  "Maariv": {
@@ -1067,17 +1072,18 @@
  },
  "Folha Mundo": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     340,
-    378
+    378,
+    462
    ],
    "median_delay_s": 378,
-   "average_delay_s": 359
+   "average_delay_s": 393
   }
  },
  "OilPrice": {
