@@ -434,14 +434,12 @@
    "average_delay_s": 582
   },
   "2026-12-30": {
-   "items": 137,
-   "first": 137,
+   "items": 139,
+   "first": 139,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
    "delays_s": [
-    2,
-    6,
     5,
     4,
     10,
@@ -539,10 +537,12 @@
     4,
     2,
     3,
-    2
+    2,
+    23,
+    24
    ],
    "median_delay_s": 2,
-   "average_delay_s": 3
+   "average_delay_s": 4
   }
  },
  "Guardian World": {
@@ -1459,13 +1459,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 673,
-   "first": 662,
+   "items": 674,
+   "first": 663,
    "late_copies": 11,
    "late_min": 29.6,
    "posted": 52,
    "delays_s": [
-    10,
     12,
     14,
     0,
@@ -1564,7 +1563,8 @@
     1,
     0,
     0,
-    1
+    1,
+    10
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2566,8 +2566,8 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 75,
-   "first": 74,
+   "items": 76,
+   "first": 75,
    "late_copies": 1,
    "late_min": 13.6,
    "posted": 1,
@@ -2646,10 +2646,11 @@
     10,
     8,
     15,
-    42
+    42,
+    5
    ],
    "median_delay_s": 55,
-   "average_delay_s": 377
+   "average_delay_s": 372
   }
  },
  "ABC News": {
@@ -3317,8 +3318,8 @@
    "average_delay_s": 1276
   },
   "2026-12-30": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3341,9 +3342,10 @@
     316,
     368,
     634,
-    1557
+    1557,
+    822
    ],
-   "median_delay_s": 689,
+   "median_delay_s": 789,
    "average_delay_s": 827
   }
  },
@@ -4189,8 +4191,8 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 57,
-   "first": 57,
+   "items": 58,
+   "first": 58,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4251,10 +4253,11 @@
     80,
     159,
     71,
-    81
+    81,
+    114
    ],
-   "median_delay_s": 74,
-   "average_delay_s": 217
+   "median_delay_s": 80,
+   "average_delay_s": 215
   }
  },
  "Haberturk": {
@@ -5190,8 +5193,8 @@
    "average_delay_s": 762
   },
   "2026-12-30": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5200,10 +5203,11 @@
     239,
     31,
     146,
-    120
+    120,
+    109
    ],
    "median_delay_s": 146,
-   "average_delay_s": 207
+   "average_delay_s": 191
   }
  },
  "Financial Times": {
@@ -7164,8 +7168,8 @@
  },
  "MenchOsint": {
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7179,10 +7183,12 @@
     1,
     1,
     1,
-    1
+    1,
+    19,
+    5
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 344
+   "median_delay_s": 3,
+   "average_delay_s": 289
   }
  },
  "UN Press": {
