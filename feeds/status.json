@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:16:59.745036+00:00",
+ "updated": "2026-12-30T06:18:00.511360+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -10,6 +10,12 @@
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -31,9 +37,9 @@
    "items": 0,
    "member": true
   },
-  "farsna": {
+  "SafaPs": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -41,12 +47,6 @@
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 5,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,12 +79,6 @@
    "items": 6,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -97,16 +91,22 @@
    "items": 0,
    "member": true
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 3,
    "member": true
   },
-  "UkraineNow": {
+  "elysee": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "petranews": {
@@ -151,16 +151,16 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 5,
-   "member": true
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 5,
    "member": true
   },
   "BBCPersian": {
@@ -181,17 +181,17 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
