@@ -343,13 +343,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 106,
-   "first": 106,
+   "items": 107,
+   "first": 107,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 2,
+   "posted": 3,
    "delays_s": [
-    0,
     1,
     1,
     1,
@@ -448,7 +447,8 @@
     5,
     0,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -613,8 +613,8 @@
  },
  "Clarin": {
   "2026-12-29": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -627,10 +627,12 @@
     1455,
     1853,
     1914,
-    3114
+    3114,
+    2705,
+    3280
    ],
    "median_delay_s": 2711,
-   "average_delay_s": 2566
+   "average_delay_s": 2643
   }
  },
  "ynetalerts": {
@@ -1164,16 +1166,17 @@
  },
  "CNA": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    655
+    655,
+    725
    ],
-   "median_delay_s": 655,
-   "average_delay_s": 655
+   "median_delay_s": 725,
+   "average_delay_s": 690
   }
  },
  "MarketWatch": {
