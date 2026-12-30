@@ -9507,7 +9507,10 @@
   "20f1a3f88673ce0b63b412c1f94d443a": 1798661017.025803,
   "4a890d0c8cc599db9eab0cfd52304d25": 1798661024.5068665,
   "46c5fa779002c071f2a912bf92a092ec": 1798661024.506869,
-  "78fcb0e84a2a2f2f882acc635f28be8b": 1798661026.743493
+  "78fcb0e84a2a2f2f882acc635f28be8b": 1798661026.743493,
+  "0471a85fe536dfa0b5a6a878b2fe7602": 1798661053.1381614,
+  "d2d58c7a594d1906e3b41f8904913a50": 1798661053.138558,
+  "cf2428d625c08df6c3515b4e354c025b": 1798661053.1387112
  },
  "published": [
   {
@@ -63053,6 +63056,46 @@
    "text": "<b>🌐 سوريا تستلم جثث ستة رجال قُتلوا على يد القوات الإسرائيلية في جنوب البلاد</b>\n\n@GlobeWireNews\n#سوريا",
    "sp": "",
    "message_id": 7158
+  },
+  {
+   "t": 1798661063.4255714,
+   "key": "pentagon chinese firms iran missiles houthis",
+   "tok": [
+    "aided",
+    "chinese",
+    "firms",
+    "helped",
+    "houthis",
+    "iran",
+    "missiles",
+    "pentagon",
+    "rebuild"
+   ],
+   "src": "Arutz Sheva",
+   "link": "https://www.israelnationalnews.com/flashes/702054",
+   "text": "<b>🔴 البنتاغون: شركات صينية ساعدت إيران في إعادة بناء قدراتها الصاروخية ودعمت الحوثيين</b>\n\nأفادت تقارير بأن الشركات الصينية قدمت هذه المساعدة، بينما تدهورت علاقات بكين مع إسرائيل.\n\n@GlobeWireNews\n#البنتاغون #الصين #إيران",
+   "sp": "",
+   "message_id": 7159
+  },
+  {
+   "t": 1798661063.9363406,
+   "key": "turkey f35 russian missiles removed",
+   "tok": [
+    "itself",
+    "jets",
+    "missiles",
+    "rid",
+    "russian",
+    "says",
+    "seeking",
+    "stealth",
+    "turkey"
+   ],
+   "src": "NYT World",
+   "link": "https://www.nytimes.com/2026/12/30/world/europe/turkey-russia-missiles-f-35.html",
+   "text": "<b>🌐 الحكومة التركية: التخلص من الصواريخ الروسية، وأنقرة تسعى لشراء مقاتلات «إف-35»</b>\n\n@GlobeWireNews\n#تركيا #إف_35 #روسيا",
+   "sp": "",
+   "message_id": 7160
   }
  ],
  "events": {
@@ -64875,7 +64918,9 @@
   "china diesel exports jump january": 1798660856.9272707,
   "police 132 incitement investigations right wing": 1798660906.4156787,
   "turkey 40-40-40 plan after s400": 1798660906.4156795,
-  "eisenkot 140 day security plan israel": 1798661017.0255306
+  "eisenkot 140 day security plan israel": 1798661017.0255306,
+  "pentagon chinese firms iran missiles houthis": 1798661053.138226,
+  "turkey f35 russian missiles removed": 1798661053.138228
  },
  "approved": {
   "4710": 1798055633.658755,
@@ -65887,16 +65932,6 @@
  "tg_offset": 999936628,
  "mix": [
   [
-   1798653662.1939003,
-   "syria_iraq",
-   "Annahar"
-  ],
-  [
-   1798653676.0824022,
-   "israel_palestine",
-   "lebanondebate"
-  ],
-  [
    1798654111.1913493,
    "cuba",
    "Bloomberg Politics"
@@ -66130,6 +66165,16 @@
    1798660841.5855038,
    "syria_iraq",
    "Zeteobot"
+  ],
+  [
+   1798661063.9132452,
+   "china",
+   "Arutz Sheva"
+  ],
+  [
+   1798661064.9708192,
+   "turkey",
+   "NYT World"
   ]
  ],
  "chan_ids": {
@@ -72181,15 +72226,6 @@
  "tg_offset_x": 95104047,
  "waves": [
   {
-   "mid": 7131,
-   "chat": "7120232222",
-   "t": 1798657356.9042466,
-   "first": 1798657356.9042468,
-   "html": "<b>🔴 الرقابة العسكرية الإسرائيلية تجيز نشر: إسرائيل تستعد لاحتمال هجوم إيراني بالتنسيق مع حزب الله</b>\n\nهناك مخاوف من أن تحاول إيران <b>كسر الحصار</b> بعمل عسكري.\n\n@GlobeWireNews\n#إسرائيل #إيران #حزب_الله",
-   "lines": 0,
-   "imp": 4.0
-  },
-  {
    "mid": 7132,
    "chat": "7120232222",
    "t": 1798658112.0992675,
@@ -72375,6 +72411,24 @@
    "t": 1798660841.5854998,
    "first": 1798660841.5855,
    "html": "<b>🌐 سوريا تستلم جثث ستة رجال قُتلوا على يد القوات الإسرائيلية في جنوب البلاد</b>\n\n@GlobeWireNews\n#سوريا",
+   "lines": 0,
+   "imp": 3.0
+  },
+  {
+   "mid": 7159,
+   "chat": "7120232222",
+   "t": 1798661063.9132416,
+   "first": 1798661063.9132416,
+   "html": "<b>🔴 البنتاغون: شركات صينية ساعدت إيران في إعادة بناء قدراتها الصاروخية ودعمت الحوثيين</b>\n\nأفادت تقارير بأن الشركات الصينية قدمت هذه المساعدة، بينما تدهورت علاقات بكين مع إسرائيل.\n\n@GlobeWireNews\n#البنتاغون #الصين #إيران",
+   "lines": 0,
+   "imp": 4.0
+  },
+  {
+   "mid": 7160,
+   "chat": "7120232222",
+   "t": 1798661064.970816,
+   "first": 1798661064.970816,
+   "html": "<b>🌐 الحكومة التركية: التخلص من الصواريخ الروسية، وأنقرة تسعى لشراء مقاتلات «إف-35»</b>\n\n@GlobeWireNews\n#تركيا #إف_35 #روسيا",
    "lines": 0,
    "imp": 3.0
   }

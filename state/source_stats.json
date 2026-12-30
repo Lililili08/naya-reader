@@ -1886,13 +1886,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 154,
-   "first": 152,
+   "items": 155,
+   "first": 153,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    211,
     226,
     204,
     209,
@@ -1991,10 +1990,11 @@
     78,
     107,
     75,
-    85
+    85,
+    118
    ],
    "median_delay_s": 105,
-   "average_delay_s": 149
+   "average_delay_s": 148
   }
  },
  "The Atlantic": {
@@ -2622,18 +2622,19 @@
    "average_delay_s": 1247
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     517,
     780,
-    198
+    198,
+    259
    ],
    "median_delay_s": 517,
-   "average_delay_s": 498
+   "average_delay_s": 438
   }
  },
  "France 24 ES": {
@@ -2768,7 +2769,7 @@
    "first": 32,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 4,
+   "posted": 5,
    "delays_s": [
     510,
     747,
