@@ -7,8 +7,20 @@ YT = 'https://www.googleapis.com/youtube/v3/'
 env = lambda k: os.environ.get(k, '').strip()
 
 
+def account():
+    """The Account ID secret, or the one account the key can open."""
+    if not env('CLOUDFLARE_ACCOUNT_ID'):
+        r = requests.get('https://api.cloudflare.com/client/v4/accounts', timeout=20, headers={'Authorization': 'Bearer ' + env('CLOUDFLARE_API_TOKEN')})
+        found = (r.json().get('result') or []) if r.status_code == 200 else []
+        if len(found) != 1:
+            sys.exit(f'Cloudflare account not found from the key: HTTP {r.status_code}, {len(found)} accounts')
+        os.environ['CLOUDFLARE_ACCOUNT_ID'] = found[0]['id']
+        print('::add-mask::' + found[0]['id'])
+    return env('CLOUDFLARE_ACCOUNT_ID')
+
+
 def cf(method, path, ok404=False, **kw):
-    r = requests.request(method, f'https://api.cloudflare.com/client/v4/accounts/{env("CLOUDFLARE_ACCOUNT_ID")}/{path}', timeout=30,
+    r = requests.request(method, f'https://api.cloudflare.com/client/v4/accounts/{account()}/{path}', timeout=30,
                          headers={'Authorization': 'Bearer ' + env('CLOUDFLARE_API_TOKEN')}, **kw)
     if r.status_code == 404 and ok404:
         return None
@@ -43,7 +55,7 @@ def check():
             for h in c['handles']:
                 i = channel({'forHandle': h})
                 print(c['name'], '|', h, '|', i and (i['id'], i['snippet']['title'], i['snippet'].get('customUrl'), 'subs', i['statistics'].get('subscriberCount'), 'videos', i['statistics'].get('videoCount')))
-    if env('CLOUDFLARE_API_TOKEN') and env('CLOUDFLARE_ACCOUNT_ID'):
+    if env('CLOUDFLARE_API_TOKEN'):
         namespace(create=True)
         print('Cloudflare storage ready')
 
@@ -59,7 +71,7 @@ def deploy():
     r = cf('GET', 'workers/subdomain', ok404=True)
     sub = r and (r.json().get('result') or {}).get('subdomain')
     if not sub:
-        sub = 'naya-' + hashlib.sha256(env('CLOUDFLARE_ACCOUNT_ID').encode()).hexdigest()[:10]
+        sub = 'naya-' + hashlib.sha256(account().encode()).hexdigest()[:10]
         cf('PUT', 'workers/subdomain', json={'subdomain': sub})
     start = dt.datetime.fromisoformat(CONF['start']).timestamp()
     var = {'CHANNELS': json.dumps(chans), 'START': str(int(start * 1000)), 'END': str(int((start + CONF['days'] * 86400) * 1000)), 'CALLBACK': f'https://{NAME}.{sub}.workers.dev/'}
