@@ -1576,8 +1576,8 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 78,
-   "first": 76,
+   "items": 79,
+   "first": 77,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
@@ -1659,10 +1659,11 @@
     132,
     223,
     172,
-    179
+    179,
+    235
    ],
-   "median_delay_s": 511,
-   "average_delay_s": 932
+   "median_delay_s": 508,
+   "average_delay_s": 923
   }
  },
  "The Atlantic": {
@@ -1736,11 +1737,11 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     644,
     2084,
@@ -1754,10 +1755,11 @@
     432,
     138,
     353,
-    512
+    512,
+    169
    ],
    "median_delay_s": 512,
-   "average_delay_s": 916
+   "average_delay_s": 862
   }
  },
  "Clarin": {
@@ -1904,8 +1906,8 @@
    "average_delay_s": 1369
   },
   "2026-12-30": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1924,10 +1926,11 @@
     1169,
     310,
     789,
-    744
+    744,
+    312
    ],
    "median_delay_s": 986,
-   "average_delay_s": 1214
+   "average_delay_s": 1158
   }
  },
  "SANA": {
@@ -2303,8 +2306,8 @@
    "average_delay_s": 1389
   },
   "2026-12-30": {
-   "items": 13,
-   "first": 13,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -2321,10 +2324,12 @@
     1777,
     1957,
     2978,
-    3372
+    3372,
+    430,
+    789
    ],
-   "median_delay_s": 1345,
-   "average_delay_s": 1548
+   "median_delay_s": 1170,
+   "average_delay_s": 1423
   }
  },
  "IRNA": {
@@ -5171,8 +5176,8 @@
    "average_delay_s": 2266
   },
   "2026-12-30": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5189,10 +5194,11 @@
     755,
     658,
     220,
-    648
+    648,
+    165
    ],
    "median_delay_s": 648,
-   "average_delay_s": 1083
+   "average_delay_s": 1017
   }
  },
  "Defense Arabia": {
@@ -5248,8 +5254,8 @@
  },
  "lebanondebate": {
   "2026-12-30": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5280,10 +5286,11 @@
     1,
     6,
     2,
+    1,
     1
    ],
    "median_delay_s": 12,
-   "average_delay_s": 645
+   "average_delay_s": 622
   }
  },
  "V_Zelenskiy_official": {
@@ -5442,6 +5449,20 @@
    ],
    "median_delay_s": 148,
    "average_delay_s": 148
+  }
+ },
+ "Pentagon News": {
+  "2026-12-30": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1712
+   ],
+   "median_delay_s": 1712,
+   "average_delay_s": 1712
   }
  }
 }
