@@ -198,7 +198,7 @@ async def read_telegram(client, names):
                         continue
                     if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
                         pool_media(m, text)
-                    got.append({'title': headline_of(text), 'text': text[:3000],
+                    got.append({'title': headline_of(text, name), 'text': text[:3000],
                                 'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
                 with open(f'feeds/{name}.xml', 'w', encoding='utf-8') as f:
                     f.write(rss_feed_xml(name, getattr(ent, 'title', name), got))
@@ -286,10 +286,15 @@ async def ensure_joined(client, names, st):
     st['joined'] = sorted(joined)
 
 
-def headline_of(text):
+NAMED_FIRST = ('OSINTLive',)      # gathers X accounts: line 1 is only the account's name («Open Source Intel»), line 2 is the news
+
+
+def headline_of(text, src=''):
     """The first line that says something. Al-Masirah opens nearly every post with a line «🔴عاجل🔴», so all its posts had the
     same title and counted as repeats of each other for hours (found 2026-12-29)."""
     lines = [l.strip() for l in text.split('\n') if l.strip()]
+    if src in NAMED_FIRST and len(lines) > 1 and len(lines[0]) < 40:
+        lines = lines[1:]
     for l in lines:
         if re.sub(r'[\W_]|عاجل|هام|خبر|breaking|urgent|מבזק|דחוף|срочно|молния', '', l, flags=re.I):
             return l[:200]
@@ -312,7 +317,7 @@ def push_handler(names):
             if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
                 pool_media(m, text)
             name = next(n for n in names if n.lower() == name.lower())
-            PUSH.append({'src': name, 'kind': 'telegram', 'title': headline_of(text), 'text': text[:3000],
+            PUSH.append({'src': name, 'kind': 'telegram', 'title': headline_of(text, name), 'text': text[:3000],
                          'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
             if WAKE:
                 WAKE.set()
