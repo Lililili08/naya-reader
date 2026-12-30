@@ -343,13 +343,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 105,
-   "first": 105,
+   "items": 106,
+   "first": 106,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
-    0,
     0,
     1,
     1,
@@ -448,7 +447,8 @@
     1,
     5,
     0,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -1378,6 +1378,20 @@
    ],
    "median_delay_s": 394,
    "average_delay_s": 371
+  }
+ },
+ "DW Espanol": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    875
+   ],
+   "median_delay_s": 875,
+   "average_delay_s": 875
   }
  }
 }
