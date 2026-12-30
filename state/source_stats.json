@@ -410,14 +410,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 198,
-   "first": 198,
+   "items": 200,
+   "first": 200,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
    "delays_s": [
-    1,
-    0,
     0,
     1,
     5,
@@ -515,7 +513,9 @@
     1,
     1,
     1,
-    1
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
@@ -1134,8 +1134,8 @@
  },
  "NY Post": {
   "2026-12-29": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1147,10 +1147,11 @@
     282,
     363,
     477,
-    159
+    159,
+    520
    ],
    "median_delay_s": 254,
-   "average_delay_s": 250
+   "average_delay_s": 280
   }
  },
  "Haberturk": {
@@ -1581,8 +1582,8 @@
  },
  "Japan Times": {
   "2026-12-29": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1593,10 +1594,11 @@
     479,
     1199,
     387,
-    451
+    451,
+    540
    ],
-   "median_delay_s": 451,
-   "average_delay_s": 580
+   "median_delay_s": 479,
+   "average_delay_s": 575
   }
  },
  "OSINTdefender": {
