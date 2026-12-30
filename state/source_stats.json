@@ -1295,13 +1295,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 382,
-   "first": 377,
+   "items": 383,
+   "first": 378,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 25,
    "delays_s": [
-    0,
     1,
     2,
     0,
@@ -1400,7 +1399,8 @@
     1,
     2,
     3,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -5577,11 +5577,11 @@
    "average_delay_s": 1752
   },
   "2026-12-30": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 2,
+   "posted": 4,
    "delays_s": [
     298,
     718,
@@ -5599,10 +5599,11 @@
     2,
     2,
     6,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 451
+   "average_delay_s": 426
   }
  },
  "liveuamap": {
