@@ -1359,15 +1359,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 475,
-   "first": 468,
+   "items": 478,
+   "first": 471,
    "late_copies": 7,
    "late_min": 13.5,
-   "posted": 34,
+   "posted": 35,
    "delays_s": [
-    3,
-    5,
-    1,
     1,
     2,
     3,
@@ -1464,7 +1461,10 @@
     26,
     37,
     1,
-    1
+    1,
+    0,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -3120,8 +3120,8 @@
    "average_delay_s": 1276
   },
   "2026-12-30": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3140,10 +3140,11 @@
     862,
     177,
     155,
-    1732
+    1732,
+    316
    ],
    "median_delay_s": 789,
-   "average_delay_s": 856
+   "average_delay_s": 822
   }
  },
  "Maariv": {
@@ -5203,8 +5204,8 @@
    "average_delay_s": 691
   },
   "2026-12-30": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5220,9 +5221,10 @@
     28,
     28,
     23,
-    23
+    23,
+    9
    ],
-   "median_delay_s": 23,
+   "median_delay_s": 9,
    "average_delay_s": 17
   }
  },
