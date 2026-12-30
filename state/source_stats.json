@@ -892,22 +892,12 @@
    "average_delay_s": 1123
   },
   "2026-12-30": {
-   "items": 128,
-   "first": 128,
+   "items": 138,
+   "first": 138,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    648,
-    1113,
-    1393,
-    530,
-    558,
-    583,
-    612,
-    641,
-    693,
-    739,
     745,
     778,
     1052,
@@ -997,10 +987,20 @@
     578,
     592,
     710,
-    712
+    712,
+    368,
+    611,
+    801,
+    815,
+    829,
+    867,
+    1026,
+    1084,
+    1089,
+    1104
    ],
-   "median_delay_s": 562,
-   "average_delay_s": 589
+   "median_delay_s": 565,
+   "average_delay_s": 599
   }
  },
  "National Review": {
@@ -1440,13 +1440,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 630,
-   "first": 620,
+   "items": 631,
+   "first": 621,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 48,
    "delays_s": [
-    42,
     0,
     1,
     1,
@@ -1545,6 +1544,7 @@
     1,
     0,
     1,
+    0,
     0
    ],
    "median_delay_s": 1,
@@ -6110,8 +6110,8 @@
    "average_delay_s": 1752
   },
   "2026-12-30": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -6142,10 +6142,11 @@
     2,
     3,
     1,
-    2
+    2,
+    3
    ],
    "median_delay_s": 3,
-   "average_delay_s": 286
+   "average_delay_s": 276
   }
  },
  "liveuamap": {
@@ -7020,8 +7021,8 @@
  },
  "CNN Breaking": {
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7032,10 +7033,11 @@
     30,
     77,
     18,
-    36
+    36,
+    23
    ],
    "median_delay_s": 36,
-   "average_delay_s": 54
+   "average_delay_s": 50
   }
  },
  "idfofficial": {
