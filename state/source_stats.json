@@ -2070,14 +2070,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 239,
-   "first": 237,
+   "items": 241,
+   "first": 239,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    47,
-    99,
     32,
     43,
     83,
@@ -2175,7 +2173,9 @@
     55,
     69,
     93,
-    80
+    80,
+    79,
+    96
    ],
    "median_delay_s": 75,
    "average_delay_s": 106
@@ -2803,8 +2803,8 @@
    "average_delay_s": 1096
   },
   "2026-12-30": {
-   "items": 43,
-   "first": 43,
+   "items": 44,
+   "first": 44,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -2851,10 +2851,11 @@
     1,
     2,
     1,
+    1,
     1
    ],
    "median_delay_s": 4,
-   "average_delay_s": 683
+   "average_delay_s": 668
   }
  },
  "NYT World": {
@@ -3149,13 +3150,12 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 175,
-   "first": 174,
+   "items": 176,
+   "first": 175,
    "late_copies": 1,
    "late_min": 14.6,
    "posted": 0,
    "delays_s": [
-    100,
     77,
     111,
     77,
@@ -3254,7 +3254,8 @@
     73,
     109,
     63,
-    77
+    77,
+    67
    ],
    "median_delay_s": 74,
    "average_delay_s": 130
@@ -4769,8 +4770,8 @@
    "average_delay_s": 249
   },
   "2026-12-30": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4794,10 +4795,11 @@
     76,
     104,
     1558,
-    101
+    101,
+    65
    ],
-   "median_delay_s": 189,
-   "average_delay_s": 746
+   "median_delay_s": 160,
+   "average_delay_s": 713
   }
  },
  "BBCPersian": {
@@ -4883,8 +4885,8 @@
    "average_delay_s": 542
   },
   "2026-12-30": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4908,10 +4910,11 @@
     7,
     4,
     4,
-    7
+    7,
+    17
    ],
    "median_delay_s": 8,
-   "average_delay_s": 368
+   "average_delay_s": 351
   }
  },
  "The National": {
@@ -7146,8 +7149,8 @@
  },
  "MenchOsint": {
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7158,10 +7161,11 @@
     1,
     2,
     3,
+    1,
     1
    ],
    "median_delay_s": 3,
-   "average_delay_s": 491
+   "average_delay_s": 430
   }
  },
  "UN Press": {
