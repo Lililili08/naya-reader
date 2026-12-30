@@ -1254,13 +1254,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 332,
-   "first": 327,
+   "items": 333,
+   "first": 328,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 22,
    "delays_s": [
-    6,
     9,
     11,
     13,
@@ -1359,7 +1358,8 @@
     3,
     0,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -1589,14 +1589,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 105,
-   "first": 104,
+   "items": 107,
+   "first": 106,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    621,
-    710,
     744,
     826,
     1074,
@@ -1694,10 +1692,12 @@
     109,
     26,
     46,
-    75
+    75,
+    59,
+    62
    ],
-   "median_delay_s": 175,
-   "average_delay_s": 595
+   "median_delay_s": 171,
+   "average_delay_s": 582
   }
  },
  "Daily Mail US": {
@@ -1824,13 +1824,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 130,
-   "first": 128,
+   "items": 131,
+   "first": 129,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    464,
     517,
     508,
     501,
@@ -1929,10 +1928,11 @@
     58,
     83,
     101,
-    101
+    101,
+    68
    ],
-   "median_delay_s": 152,
-   "average_delay_s": 202
+   "median_delay_s": 151,
+   "average_delay_s": 198
   }
  },
  "The Atlantic": {
@@ -2006,8 +2006,8 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -2039,10 +2039,11 @@
     81,
     327,
     2,
-    402
+    402,
+    43
    ],
-   "median_delay_s": 353,
-   "average_delay_s": 534
+   "median_delay_s": 327,
+   "average_delay_s": 517
   }
  },
  "Clarin": {
@@ -2208,8 +2209,8 @@
    "average_delay_s": 1369
   },
   "2026-12-30": {
-   "items": 26,
-   "first": 26,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2239,10 +2240,11 @@
     2934,
     330,
     1134,
-    1386
+    1386,
+    421
    ],
-   "median_delay_s": 986,
-   "average_delay_s": 1102
+   "median_delay_s": 904,
+   "average_delay_s": 1077
   }
  },
  "SANA": {
