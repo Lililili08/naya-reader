@@ -1576,16 +1576,17 @@
    "average_delay_s": 2126
   },
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1,
-    8
+    8,
+    3
    ],
-   "median_delay_s": 8,
+   "median_delay_s": 3,
    "average_delay_s": 4
   }
  },
@@ -1663,10 +1664,10 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 11,
+   "items": 12,
    "first": 11,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 13.6,
    "posted": 0,
    "delays_s": [
     1254,
@@ -1679,10 +1680,11 @@
     3158,
     436,
     452,
-    503
+    503,
+    514
    ],
    "median_delay_s": 2023,
-   "average_delay_s": 1760
+   "average_delay_s": 1656
   }
  },
  "ABC News": {
