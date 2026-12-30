@@ -1315,16 +1315,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 417,
-   "first": 412,
+   "items": 421,
+   "first": 416,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 29,
    "delays_s": [
-    1,
-    62,
-    3,
-    5,
     1,
     1,
     2,
@@ -1420,10 +1416,14 @@
     1,
     0,
     1,
-    1
+    1,
+    1,
+    0,
+    0,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 4
+   "average_delay_s": 3
   }
  },
  "OSINTtechnical": {
@@ -1891,13 +1891,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 162,
-   "first": 160,
+   "items": 163,
+   "first": 161,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    147,
     159,
     179,
     188,
@@ -1996,10 +1995,11 @@
     63,
     72,
     111,
-    69
+    69,
+    72
    ],
-   "median_delay_s": 96,
-   "average_delay_s": 139
+   "median_delay_s": 94,
+   "average_delay_s": 138
   }
  },
  "The Atlantic": {
@@ -2351,8 +2351,8 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 53,
-   "first": 52,
+   "items": 54,
+   "first": 53,
    "late_copies": 1,
    "late_min": 13.6,
    "posted": 1,
@@ -2409,10 +2409,11 @@
     9,
     30,
     29,
-    31
+    31,
+    33
    ],
    "median_delay_s": 91,
-   "average_delay_s": 450
+   "average_delay_s": 442
   }
  },
  "ABC News": {
@@ -3831,8 +3832,8 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 29,
-   "first": 29,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3865,10 +3866,11 @@
     18,
     14,
     33,
-    61
+    61,
+    40
    ],
    "median_delay_s": 85,
-   "average_delay_s": 319
+   "average_delay_s": 309
   }
  },
  "Haberturk": {
@@ -6356,8 +6358,8 @@
  },
  "Investing X": {
   "2026-12-30": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -6380,10 +6382,11 @@
     642,
     822,
     882,
-    942
+    942,
+    670
    ],
-   "median_delay_s": 636,
-   "average_delay_s": 702
+   "median_delay_s": 642,
+   "average_delay_s": 701
   }
  },
  "Italian Government": {
