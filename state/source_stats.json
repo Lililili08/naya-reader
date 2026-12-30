@@ -562,8 +562,8 @@
    "average_delay_s": 1234
   },
   "2026-12-30": {
-   "items": 26,
-   "first": 26,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -593,10 +593,11 @@
     1844,
     91,
     608,
-    745
+    745,
+    318
    ],
-   "median_delay_s": 951,
-   "average_delay_s": 1114
+   "median_delay_s": 917,
+   "average_delay_s": 1085
   }
  },
  "Al-Masaa Press": {
@@ -1440,14 +1441,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 631,
-   "first": 621,
+   "items": 633,
+   "first": 623,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 48,
    "delays_s": [
-    0,
-    1,
     1,
     1,
     1,
@@ -1545,7 +1544,9 @@
     0,
     1,
     0,
-    0
+    0,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2049,13 +2050,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 233,
-   "first": 231,
+   "items": 234,
+   "first": 232,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    58,
     61,
     109,
     85,
@@ -2154,10 +2154,11 @@
     55,
     54,
     47,
-    92
+    92,
+    123
    ],
    "median_delay_s": 75,
-   "average_delay_s": 105
+   "average_delay_s": 106
   }
  },
  "The Atlantic": {
@@ -3568,8 +3569,8 @@
    "average_delay_s": 1448
   },
   "2026-12-30": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3591,10 +3592,11 @@
     328,
     250,
     383,
-    288
+    288,
+    261
    ],
-   "median_delay_s": 528,
-   "average_delay_s": 1017
+   "median_delay_s": 526,
+   "average_delay_s": 978
   }
  },
  "Axios": {
@@ -5562,8 +5564,8 @@
    "average_delay_s": 957
   },
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5574,10 +5576,11 @@
     155,
     155,
     155,
-    155
+    155,
+    349
    ],
    "median_delay_s": 155,
-   "average_delay_s": 357
+   "average_delay_s": 356
   }
  },
  "NBC World": {
@@ -7207,17 +7210,18 @@
  },
  "180Post": {
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     44294,
-    44394
+    44394,
+    380
    ],
-   "median_delay_s": 44394,
-   "average_delay_s": 44344
+   "median_delay_s": 44294,
+   "average_delay_s": 29689
   }
  },
  "Guardian Middle East": {
