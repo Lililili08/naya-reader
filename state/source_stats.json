@@ -427,13 +427,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 208,
-   "first": 208,
+   "items": 209,
+   "first": 209,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
    "delays_s": [
-    1,
     0,
     0,
     0,
@@ -532,9 +531,10 @@
     1,
     0,
     0,
-    1
+    1,
+    0
    ],
-   "median_delay_s": 1,
+   "median_delay_s": 0,
    "average_delay_s": 1
   }
  },
@@ -1351,17 +1351,19 @@
  },
  "The National": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     554,
-    936
+    936,
+    592,
+    592
    ],
-   "median_delay_s": 936,
-   "average_delay_s": 745
+   "median_delay_s": 592,
+   "average_delay_s": 668
   }
  },
  "WaPo Politics": {
@@ -1427,8 +1429,8 @@
  },
  "KyivIndependent_official": {
   "2026-12-29": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1437,10 +1439,11 @@
     3,
     12,
     63,
-    63
+    63,
+    11
    ],
    "median_delay_s": 12,
-   "average_delay_s": 29
+   "average_delay_s": 26
   }
  },
  "CNBC World": {
