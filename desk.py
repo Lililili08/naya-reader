@@ -122,6 +122,10 @@ def h(s):
     return hashlib.md5(s.encode('utf-8')).hexdigest()
 
 
+NOT_A_WRITER = re.compile(r'layout|newsmanager|admin|editor|@|^\W*$|^[\w.-]{1,14}$(?<![ء-ي])', re.I)
+PAGE_STAMP = re.compile(r'^.{0,250}?\b(?:layout|newsmanager)\s+\w{3}, \d\d/\d\d/\d{4} - \d\d:\d\d\s*(?:(?:سياسة|رأي|اقتصاد|ثقافة ومجتمع)\s)?')
+
+
 def clean(s):
     s = re.sub(r'<[^>]+>', ' ', html.unescape(str(s or '')))
     return re.sub(r'\s+', ' ', s).strip()
@@ -430,8 +434,13 @@ def read_rss(sources, emit=None):
                             'text': '' if headline_only else clean(e.get('summary') or e.get('description'))[:900],
                             # owner 2026-12-27: the fuller text a feed itself publishes (content:encoded), used only for article posts
                             'full': '' if headline_only else clean(((e.get('content') or [{}])[0] or {}).get('value', ''))[:5000],
+                            'author': '' if NOT_A_WRITER.search(clean(e.get('author'))) else clean(e.get('author'))[:60],
                             'link': e.get('link') or '', 'date': d, 'access': 'headline' if headline_only else 'summary',
                             'outlet': (re.sub(r'^www\\.', '', (e.get('link') or '').split('/')[2]) if src.get('outlet') == 'domain' and (e.get('link') or '').count('/') >= 2 else (src.get('outlet') or src['short']))})
+                if src['short'] in ARTICLE_ONLY:   # some put the whole article in the summary field, after the title and a page stamp
+                    whole = PAGE_STAMP.sub('', clean(e.get('summary') or e.get('description')))[:5000]
+                    out[-1]['text'] = whole[:900]
+                    out[-1]['full'] = max(out[-1]['full'], whole, key=len)
             rec['items'] = len(out)
             if newest is None:
                 rec['status'] = 'broken'
@@ -1170,12 +1179,13 @@ def with_full_text(x):
         t = page_article(x.get('link') or '')
         if len(t) > len(x.get('full') or ''):
             x['full'] = t
-    return max(len(x.get('full') or ''), len(x.get('text') or '')) >= ARTICLE_MIN
+    have = [x.get('full') or ''] + ([] if x['src'] in ARTICLE_ONLY else [x.get('text') or ''])   # a feed summary is cut at 900 characters
+    return max(map(len, have)) >= ARTICLE_MIN
 
 
 def write_article(x, outlet):
     full = x.get('full') or ''
-    user = f'OUTLET: {outlet}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}' + (f'\nARTICLE TEXT (as published in the feed): {full}' if len(full) > len(x.get('text') or '') + 200 else '')
+    user = f'OUTLET: {outlet}\nWRITER: {x.get("author") or "(see the text)"}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}' + (f'\nARTICLE TEXT (as published in the feed): {full}' if len(full) > len(x.get('text') or '') + 200 else '')
     j = parse_json(claude(ARTICLE_SYSTEM, user, 1500, model=WRITER_MODEL, tag='article'))
     if not j or j.get('hold') or not j.get('headline') or not j.get('body'):
         return None
@@ -2478,7 +2488,7 @@ async def post_essay(st, labels, md):
         st['articles'] = arts + [time.time()]
         st['article_srcs'] = [r for r in st.get('article_srcs', []) if r[0] > time.time() - 86400] + [[time.time(), x['src']]]
         st['article_ar'] = arabic(x)
-        log('ARTICLE', x['src'], x['title'][:70])
+        log('ARTICLE', x['src'], len(re.sub(r'<[^>]+>', '', art).split()), 'words |', re.sub(r'<[^>]+>', '', art).split('\n')[-1][:50], '|', x['title'][:70])
     else:
         log('article held', x['src'], x['title'][:70])
 
@@ -2874,7 +2884,7 @@ async def process(raw_items, st, labels, md, client):
         age = (now - x['date']).total_seconds() / 60
         if k in st['seen'] or k in PENDING_IDS or age > age_limit(x) or age < -60:
             continue
-        if x['src'] in ARTICLE_PATHS and not re.search(ARTICLE_PATHS[x['src']], x['link'] or ''):
+        if x['src'] in ARTICLE_PATHS and (not re.search(ARTICLE_PATHS[x['src']], x['link'] or '') or not re.search(r'[^\W\d]{2}', x['title'])):   # «30/12» is a cover page
             st['seen'][k] = time.time(); continue
         x['h'] = k
         if barred_outlet(x['title'], x.get('text'), x.get('link')):
@@ -2973,7 +2983,7 @@ async def process(raw_items, st, labels, md, client):
         if (c.get('article', 0) >= 4 or (c.get('article', 0) >= 3 and c.get('region') in TOP_REGIONS)) and not c.get('hostile') \
                 and len(x.get('text') or '') >= (30 if x['src'] in ANALYSIS_SOURCES else 100):
             st['seen'][x['h']] = time.time()
-            st.setdefault('essays', []).append({**{k: x[k] for k in ('src', 'title', 'text', 'full', 'link', 'h') if x.get(k)}, 'score': c['article'], 't': x['date'].timestamp()})     # the best one is written once an hour, not the first to arrive
+            st.setdefault('essays', []).append({**{k: x[k] for k in ('src', 'title', 'text', 'full', 'author', 'link', 'h') if x.get(k)}, 'score': c['article'], 't': x['date'].timestamp()})     # the best one is written once an hour, not the first to arrive
             continue
         if x['src'] in ARTICLE_ONLY or x['src'] in ANALYSIS_SOURCES and (dt.datetime.now(dt.timezone.utc) - x['date']).total_seconds() > MAX_AGE_MIN * 60:
             st['seen'][x['h']] = time.time(); continue
