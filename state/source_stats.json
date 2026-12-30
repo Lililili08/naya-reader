@@ -729,12 +729,13 @@
  },
  "tass_world": {
   "2026-12-29": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
+    1,
     1,
     1,
     1,
@@ -1080,8 +1081,8 @@
  },
  "CBS News": {
   "2026-12-29": {
-   "items": 8,
-   "first": 8,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1093,10 +1094,12 @@
     682,
     480,
     819,
-    793
+    793,
+    554,
+    841
    ],
    "median_delay_s": 819,
-   "average_delay_s": 720
+   "average_delay_s": 715
   }
  },
  "almasirahnews": {
