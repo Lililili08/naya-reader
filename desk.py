@@ -332,7 +332,7 @@ def read_rss(sources, emit=None):
     Never retries around a refusal (403/401/429 = access refused or rate limit -> long back-off)."""
     from concurrent.futures import ThreadPoolExecutor, as_completed
     now = time.time()
-    due = [s for s in sources if FEED_NEXT.get(s['short'], 0) <= now]
+    due = [s for s in sources if FEED_NEXT.get(s['url'], 0) <= now]
 
     def one(src):
         out, rec = [], {'url': src['url'], 'checked': dt.datetime.now(NY).strftime('%m-%d %H:%M'),
@@ -343,7 +343,7 @@ def read_rss(sources, emit=None):
             return read_sitemap(src, rec)
         try:
             hd = {'User-Agent': 'NAYA-news-monitor/1.0 (RSS reader; github.com/Lililili08/naya-reader)'}
-            v = FEED_VALIDATORS.get(src['short'], {})
+            v = FEED_VALIDATORS.get(src['url'], {})
             if v.get('etag'):
                 hd['If-None-Match'] = v['etag']
             if v.get('lm'):
@@ -354,7 +354,7 @@ def read_rss(sources, emit=None):
                 rec['status'] = 'ok'
                 return out, rec
             if r.status_code == 200:
-                FEED_VALIDATORS[src['short']] = {'etag': r.headers.get('ETag', ''), 'lm': r.headers.get('Last-Modified', '')}
+                FEED_VALIDATORS[src['url']] = {'etag': r.headers.get('ETag', ''), 'lm': r.headers.get('Last-Modified', '')}
             if r.status_code != 200:
                 rec['status'] = 'blocked' if r.status_code in (401, 403, 451) else ('rate-limited' if r.status_code == 429 else 'broken')
                 return out, rec
@@ -394,14 +394,14 @@ def read_rss(sources, emit=None):
             FEED_HEALTH[src['short']] = rec
             base = src.get('every_s', 0)
             if rec['status'] == 'ok':
-                FEED_NEXT[src['short']] = now + base
+                FEED_NEXT[src['url']] = now + base
             elif rec['status'] == 'stale':
-                FEED_NEXT[src['short']] = now + max(base, 600)           # stale: re-check every 10 min (was 30)
+                FEED_NEXT[src['url']] = now + max(base, 600)           # stale: re-check every 10 min (was 30)
             elif rec['status'] == 'blocked' and rec['fails_in_row'] >= 3 or rec['fails_in_row'] >= 10:
                 rec['status'] += ' (paused)'                             # owner 2026-12-22: blocked or persistently broken = off; one polite re-check every 6 h
-                FEED_NEXT[src['short']] = now + 6 * 3600
+                FEED_NEXT[src['url']] = now + 6 * 3600
             else:                                                        # rate-limited / temporarily down: retry with growing back-off, never work around
-                FEED_NEXT[src['short']] = now + min(3600, max(base, 300) * (2 ** min(rec['fails_in_row'], 4)))
+                FEED_NEXT[src['url']] = now + min(3600, max(base, 300) * (2 ** min(rec['fails_in_row'], 4)))
             if rec['status'] in ('ok', 'stale'):
                 items += out
                 if emit and out:
@@ -666,7 +666,7 @@ def classify(items, recent_keys, recent_heads=()):
         'NOT NEWS (owner 2026-12-20): opinion pieces, editorials, columns, analysis, «citizens express anger/discontent» mood pieces, vox-pops, propaganda features and reports about what people think are 1. News is an event, a decision, an official statement or verified figures.',
         'WEATHER (owner 2026-12-18): routine weather, forecasts, rain, snow, cold waves and air-pollution levels are 1. Only disasters count: earthquakes, hurricanes, tornadoes, deadly floods, wildfires, storms causing deaths or mass evacuations.',
         'NOT WANTED (owner 2026-12-18): sports (college and pro leagues, players, transfers, eligibility, results), celebrities, entertainment, TV/movies, lifestyle, local crime and court cases about ordinary people, product launches and company gossip: rate 1. Exception only for world-scale events (e.g. a World Cup final, an Olympics scandal involving states).',
-        'USA (owner 2026-12-18): US national news counts: White House and Trump decisions, Congress votes, Supreme Court and major court rulings, federal agencies, elections, major US shootings, disasters and economy are at least 3. Not this (owner 2026-12-29 «هل هذا مهم»): US health-system, hospital, organ-donation, school, state or city matters, committee reports and domestic bills on them are 1.',
+        'USA (owner 2026-12-18): US national news counts: White House and Trump decisions, Congress votes, Supreme Court and major court rulings, federal agencies, elections, major US shootings, disasters and economy are at least 3 (owner 2026-12-30 «الأخبار الداخلية الأمريكية المهم كمان»: the important domestic news of the country as a whole is wanted, not only what concerns wars abroad; the biggest are 4). Not this (owner 2026-12-29 «هل هذا مهم»): US health-system, hospital, organ-donation, school, state or city matters, committee reports and domestic bills on them are 1.',
         'ALSO WANTED (owner): viral or unusual moments of world leaders that people share widely, e.g. a leader filming a tour of his summit hotel room, an awkward or striking moment at a summit, a leader\'s notable self-made video, and (owner 2026-12-23) viral parodies, satirical or AI music videos about a head of state or his cabinet that major outlets report on, or that the leader himself posts. Rate these 3 (4 if exceptionally viral); the post says plainly that it is a parody or AI video. Owner: «هذه سياسة» — category politics, never entertainment or other. They are not ceremonial lines.',
         'For each item give importance 1-5: 5 = region-wide significance (wars, strikes, major attacks, leaders, governments, straits, ceasefires);',
         '4 = important political, military, security or diplomatic development; 3 = any genuinely newsworthy development from ANY region or field (politics, economy and markets, energy, disasters and weather extremes, health and epidemics, science and technology, major courts and crime, notable world events) that an Arab news-channel reader would want; owner 2026-12-17 wants a VARIED stream of important news, not only wars;',
@@ -1038,10 +1038,59 @@ def write(x, fix=None, model=None):
 ARTICLE_SYSTEM = '\n'.join([
     'You write Arabic summaries of analysis and opinion articles for a news channel (owner 2026-12-23: separate article posts).',
     'Headline: a clear Arabic title that states the article\'s main argument or finding (max 14 words). Do not translate the original title literally.',
-    'Body (owner 2026-12-27 «اطول مش لدرجة الملل لكن بكل ما هو مهم»): two short paragraphs, 5-7 sentences in all, 90-140 words, in professional Modern Standard Arabic, entirely in your own words: the main argument; the key facts, figures and evidence the writer gives; the important names; and the conclusion or what the writer expects next. Every sentence carries something important — no filler, no repetition, no generic background. Use only what the SOURCE says; if it is short, write less rather than invent. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact. The whole post must stay under 900 characters.',
+    'Body (owner 2026-12-27 «اطول مش لدرجة الملل لكن بكل ما هو مهم»): two short paragraphs, 5-7 sentences in all, 90-140 words, in professional Modern Standard Arabic, entirely in your own words: the main argument; the key facts, figures and evidence the writer gives; the important names; and the conclusion or what the writer expects next. Every sentence carries something important — no filler, no repetition, no generic background. Use only what the SOURCE says; never invent. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact. The whole post must stay under 900 characters.',
     'No quotations longer than 10 words; at most one. No URLs. No Persian words. Never start with و.',
-    'When the source gives only a title and a one-line summary, the body is ONE sentence (max 30 words) saying what the article argues, and nothing beyond those two lines. If even that is unclear, return {"hold":true}.',
+    'Owner 2026-12-30 «خليه مقال بجد لا قصير ولا كتير طويل»: never a one-sentence post. When the source is too thin for at least 70 words of facts and argument, return {"hold":true}.',
     'Return ONLY JSON: {"headline":"...","body":"...","writer":"name of the author if given, else empty"}'])
+
+
+ARTICLE_MIN = 900       # characters of real text an article post needs; feeds often carry only two or three lines
+ARABIYA_ONLY = re.compile(r'قناة «?العربية|«العربية»|al.?arabiya|אל.?ערביה|al.?hadath|قناة «?الحدث', re.I)
+ROBOTS = {}
+
+
+def page_article(link):
+    """The article's own page, read once for the one article picked in the hour. Only where robots.txt allows it and the page is free to read."""
+    from urllib.parse import urlsplit
+    from urllib.robotparser import RobotFileParser
+    ua = 'NAYA-news-monitor/1.0'
+    try:
+        u = urlsplit(link)
+        if u.scheme != 'https' or u.netloc in ('t.me', ''):
+            return ''
+        if u.netloc not in ROBOTS:
+            r = requests.get(f'https://{u.netloc}/robots.txt', timeout=10, headers={'User-Agent': ua})
+            rp = RobotFileParser()
+            if r.status_code in (401, 403) or r.status_code >= 500:
+                rp.disallow_all = True
+            elif r.status_code >= 400:
+                rp.allow_all = True
+            else:
+                rp.parse(r.text.splitlines())
+            ROBOTS[u.netloc] = rp
+        if not ROBOTS[u.netloc].can_fetch(ua, link):
+            return ''
+        r = requests.get(link, timeout=15, headers={'User-Agent': ua})
+        if r.status_code != 200 or re.search(r'"isAccessibleForFree"\s*:\s*"?false', r.text, re.I):
+            return ''
+        if not re.search(r'charset', r.headers.get('content-type', ''), re.I):
+            r.encoding = 'utf-8'
+        page = re.sub(r'(?is)<(script|style|nav|footer|aside|form|figure|header)\b.*?</\1>', ' ', r.text)
+        body = max(re.findall(r'(?is)<article\b.*?</article>', page) or [page], key=len)
+        paras = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip() for t in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', body)]
+        return '\n'.join(t for t in paras if len(t) >= 60)[:5000]
+    except Exception as e:
+        log('article page not read', type(e).__name__)
+        return ''
+
+
+def with_full_text(x):
+    """True when there is enough of the article to write a real post from."""
+    if len(x.get('full') or '') < ARTICLE_MIN:
+        t = page_article(x.get('link') or '')
+        if len(t) > len(x.get('full') or ''):
+            x['full'] = t
+    return max(len(x.get('full') or ''), len(x.get('text') or '')) >= ARTICLE_MIN
 
 
 def write_article(x, outlet):
@@ -1054,6 +1103,8 @@ def write_article(x, outlet):
     if re.search(r'[پچژگ]|https?://', j['headline'] + j['body']):
         return None
     by = c(j.get('writer'))
+    if x.get('src') in RELAYS:   # a relay's own name never appears; articles from real outlets keep theirs (owner 2026-12-30 «مصدر للمقالات ماشي»)
+        return f'<b>🟠 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}' + (f'\n\n<i>{by}</i>' if by else '')
     return f'<b>🟠 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
 
 
@@ -1484,21 +1535,53 @@ def said_before(ar, st, speaker):
     return False
 
 
-SAME_EVENT_S = 3 * 3600
+SAME_EVENT_S = 3 * 3600   # 24 hours tried on three days of posts: it dropped 5, 4 of them developments she approved
 
 
 def same_event(c, st):
     """Owner 2026-12-29 «مكرر ثلاث مرات» (three posts in 17 minutes on two jets in Tucson, all with one event key): once an event is posted,
     another report of it within three hours is a detail, not a post, unless it is urgent. Decided before any writing is paid for."""
     k = c.get('key')
-    return bool(k) and any(p.get('key') == k and time.time() - p['t'] < SAME_EVENT_S for p in st['published'][-150:])
+    old = [p for p in st['published'][-600:] if k and p.get('key') == k and time.time() - p['t'] < SAME_EVENT_S]
+    if old and c.get('update') and time.time() - old[-1]['t'] > 1800 and len(old) < 3 \
+            and sum(1 for t in KEY_SOURCES.get(k, {}).values() if t > old[-1]['t']) >= 2:
+        # 2026-12-30: the Lebanese army finding no weapons in the Tripoli bus came from ten outlets and was held as "same event" for two hours.
+        # A new fact that two outlets carry goes on to the text checks, which still stop plain repeats.
+        log('development of an event, two outlets', k[:50])
+        return False
+    return bool(old)
 
 
-def told_already(x, st):
+QUIET_S = 600   # owner 2026-12-30 «ليه الأخبار بالقطارة»: with fewer than two drafts in ten minutes, hourly region and source limits do not hold important news back
+
+
+def trickle(st, waiting=0):
+    return sum(1 for p in st['published'][-60:] if p.get('message_id') and p['t'] > time.time() - QUIET_S) + waiting < 2
+
+
+REGION_WORDS = {'russia_ukraine': 'روسي|أوكراني|موسكو|كييف|بوتين|زيلينسكي|الكرملين', 'iran': 'إيران|طهران|هرمز|الحرس الثوري', 'lebanon': 'لبنان|بيروت|حزب الله',
+                'israel_palestine': 'إسرائيل|نتنياهو|آيزنكوت|غزة|الضفة|القدس|حماس|فلسطين', 'yemen': 'اليمن|الحوثي|صنعاء|تعز|عدن', 'syria_iraq': 'سوريا|دمشق|العراق|بغداد',
+                'gulf': 'السعودي|الإمارات|الفجيرة|قطر|الكويت|البحرين|عمان|هرمز', 'usa': 'أمريكي|واشنطن|ترامب|الولايات المتحدة', 'china': 'الصين|بكين|تايوان',
+                'americas': 'كوبا|هافانا|فنزويلا|المكسيك|البرازيل'}
+
+
+def quiet_fill(x, c, st, waiting):
+    """In a quiet stretch a story rated 2 of 5 may go out, only politics, war, relief or economy from the first two coverage tiers."""
+    return (c['importance'] == 2 and not c.get('hostile') and not c.get('claim') and x['src'] not in WEAK_SOURCES and x['src'] != 'SafaPs' and tier(c.get('region')) <= 2
+            and c.get('category') in ('politics', 'military', 'humanitarian', 'economy') and budget_level() == 0 and trickle(st, waiting))
+
+
+def told_already(x, st, c=None):
     """2026-12-28 (owner: keep the $5 cap): a third of the posts were written by the costly writer and then thrown away as
     repeats. The cheap model compares the source item with today's headlines first; anything it is not sure of is written."""
     heads = [re.sub(r'<[^>]+>', '', p['text'].split('\n')[0]).replace('🔴 عاجل | ', '')[:160]
              for p in st.get('published', []) + st.get('channel_posts', []) if p.get('text') and p['t'] > time.time() - 6 * 3600][-120:]
+    # 2026-12-30 (owner: no repeats of the same news): what went out 6 to 24 hours ago, at night too, about the same region
+    rx = REGION_WORDS.get((c or {}).get('region'))
+    if rx:
+        older = [re.sub(r'<[^>]+>', '', p['text'].split('\n')[0]).replace('🔴 عاجل | ', '')[:160] for p in st.get('published', []) + st.get('channel_posts', [])
+                 if p.get('text') and time.time() - 86400 < p['t'] <= time.time() - 6 * 3600 and re.search(rx, p['text'].split('\n')[0])]
+        heads = older[-60:] + heads
     if not heads or x.get('update_of'):
         return False
     sys_ = ('You compare a news item (any language) with Arabic headlines already published in the last hours. Answer SAME only if one of the '
@@ -1705,6 +1788,18 @@ def bot_api(method, _tok=None, **data):
         return r.status_code, {}
 
 
+def sure_api(method, **data):
+    """Button labels and pop-ups only (never a post, which could go out twice): tried again when the connection drops.
+    2026-12-30: a dropped connection left «Approve» on three posts that were already in the channel."""
+    for n in range(3):
+        try:
+            return bot_api(method, **data)
+        except requests.RequestException as e:
+            log('button label, try', n + 1, type(e).__name__)
+            time.sleep(1 + n)
+    return 0, {}
+
+
 def handle_click(q, st):
     """One tap on Approve or Reject. Only the owner's own taps, in the owner's own chat, count."""
     owner = os.environ['TELEGRAM_CHAT_ID'].strip()
@@ -1712,27 +1807,29 @@ def handle_click(q, st):
     chat = str((m.get('chat') or {}).get('id'))
     if str((q.get('from') or {}).get('id')) != owner or chat not in (owner, str(TARGET['id'])):
         log('button tap ignored: not from the owner chat', str(q.get('data'))[:10])
-        bot_api('answerCallbackQuery', callback_query_id=q['id']); return
+        sure_api('answerCallbackQuery', callback_query_id=q['id']); return
     log('button tap', str(q.get('data'))[:10], m.get('message_id'))
     mid, what = m.get('message_id'), q.get('data')
     mk = ('z:' if getattr(TL, 'tok', None) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip() else '') + str(mid)   # the two bots number their messages separately
     done = st.setdefault('approved', {})
     if what == 'ok':
         if mk in done:
-            bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Already published'); return
+            sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
+                     reply_markup=json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}))
+            sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Already published'); return
         code, j = bot_api('copyMessage', chat_id=CHANNEL, from_chat_id=chat, message_id=mid,
                           reply_markup=json.dumps({'inline_keyboard': []}))
         if j.get('ok'):
             done[mk] = time.time()
             st.setdefault('chan_ids', {})[mk] = (j.get('result') or {}).get('message_id')
-            bot_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
+            sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                     reply_markup=json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}))
-            bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
+            sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
             log('approved -> channel', mid)
         else:
             why = (j.get('description') or str(code))[:120]
             log('approve failed', code, why)
-            bot_api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true',
+            sure_api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true',
                     text='Not published: ' + why + ' (is the bot an admin of the channel with "Post messages"?)')
     elif what == 'ed':   # owner 2026-12-17: edit a post before (or after) publishing
         old = m.get('text') or m.get('caption') or ''
@@ -1743,13 +1840,17 @@ def handle_click(q, st):
             bot_api('deleteMessage', chat_id=chat, message_id=st['editing']['prompt'])
         st['editing'] = {'chat': chat, 'mid': mid, 'kind': 'caption' if 'caption' in m or 'text' not in m else 'text',
                          'prompt': (j.get('result') or {}).get('message_id')}
-        bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Send the corrected text')
+        sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Send the corrected text')
     elif what == 'no':
-        bot_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
+        # a line added later would bring a rejected draft back with its buttons
+        st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(mid)]
+        for box in ('live', 'groups'):
+            st[box] = {k: v for k, v in st.get(box, {}).items() if str(v['mid']) != str(mid)}
+        sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                 reply_markup=json.dumps({'inline_keyboard': [[{'text': '❌ Rejected', 'callback_data': 'done'}]]}))
-        bot_api('answerCallbackQuery', callback_query_id=q['id'], text='Rejected')
+        sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Rejected')
     else:
-        bot_api('answerCallbackQuery', callback_query_id=q['id'])
+        sure_api('answerCallbackQuery', callback_query_id=q['id'])
 
 
 def handle_reply(msg, st):
@@ -1789,6 +1890,9 @@ def handle_reply(msg, st):
     if j.get('ok'):
         log('post edited', ed['mid'], 'and channel copy' if approved and ch else '')
         # her wording stays: no line is added to a post she edited
+        for w in st.get('groups', {}).values():
+            if str(w['mid']) == str(ed['mid']):
+                w['closed'] = True
         st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(ed['mid'])]
         st['live'] = {k: v for k, v in st.get('live', {}).items() if str(v['mid']) != str(ed['mid'])}
     else:
@@ -2164,6 +2268,39 @@ def wave_draft(st, ar, c):
     return best if (ans or '').strip().upper().startswith('YES') else None
 
 
+# owner 2026-12-30 «قطع الطرق ببيروت حطها بخبر واحد، المداهمات كمان جمعها بخبر واحد»: one post each, further places join it as lines.
+# Decided by fixed words, no model call. Deadly or otherwise urgent ones (4 of 5 and up) keep a post of their own.
+GROUP_S, GROUP_QUIET_S = 6 * 3600, 3 * 3600
+ROADS = re.compile(r'(?:قطع|يقطع|تقطع|قطعوا|إغلاق|يغلق|إقفال|يقفل)\w*\s(?:\S+\s){0,3}?(?:ال|لل|ل)?(?:طريق|طرق|طرقات|طرقا|أوتوستراد|اوتوستراد|جسر)')
+ROADS_AT = re.compile(r'لبنان|بيروت|الضاحية|الرينغ|السراي|خلدة|المطار|طرابلس|صيدا|صور|البقاع|زحلة|شتورا|جونية|حزب الله')
+FOOTAGE_LEAD = re.compile(r'^\s*(?:(?:بال)?فيديو\s*[:|]\s*|(?:جانب|مشاهد|لقطات|صور) من\s+)')
+
+
+def group_topic(ar, c):
+    if c['importance'] >= 4:
+        return None
+    h = re.sub('[\u064B-\u0652]', '', re.sub(r'<[^>]+>', '', ar).split('\n')[0].replace('🔴 عاجل | ', ''))
+    if ROADS.search(h) and (c.get('region') == 'lebanon' or ROADS_AT.search(h)) and not RAID.search(h) \
+            and not re.search(r'وزير|رئيس|نائب|[تي]دين|مرفوض|تعليق|رحلات', h):   # statements and airport news are stories of their own
+        return 'roads'
+    if RAID.search(h) and c.get('region') in (None, '', 'israel_palestine') and re.search(r'إسرائيلي|الاحتلال', h):
+        return 'raids'
+    return None
+
+
+def group_join(st, topic, ar):
+    """'joined' (a line on the waiting draft), 'quiet' (its post went out lately: nothing new is sent), or None (start a new post)."""
+    w = st.setdefault('groups', {}).get(topic)
+    if not w or time.time() - w['first'] > GROUP_S:
+        return None
+    head = FOOTAGE_LEAD.sub('', ar.split('\n')[0].replace('🔴 عاجل | ', ''))
+    if str(w['mid']) not in st.get('approved', {}) and not w.get('closed') and str((st.get('editing') or {}).get('mid')) != str(w['mid']):
+        if append_line(st, w, head, True):
+            return 'joined'
+    # people hurt is always news, even when the grouped post is already out
+    return 'quiet' if time.time() - w['first'] < GROUP_QUIET_S and not RAID_SERIOUS.search(head) else None
+
+
 def append_line(st, live, ar, wave=False):
     """Add one new statement as a ▪️ line to the speaker's existing draft (never to an approved post)."""
     head = ar.split('\n')[0].replace('🔴 عاجل | ', '').strip()
@@ -2194,7 +2331,7 @@ def append_line(st, live, ar, wave=False):
     if not j.get('ok'):
         log('speech line not added', str(j.get('description'))[:80]); return False
     n = live['lines'] + 1
-    for rec in [live] + st.get('waves', []) + list(st.get('live', {}).values()):   # the same draft may be on both lists
+    for rec in [live] + st.get('waves', []) + list(st.get('live', {}).values()) + list(st.get('groups', {}).values()):   # the same draft may be on both lists
         if rec['mid'] == live['mid']:
             rec['html'], rec['lines'], rec['t'] = new, n, time.time()
     return True
@@ -2212,8 +2349,17 @@ async def post_essay(st, labels, md):
     arts = [t for t in st.setdefault('articles', []) if t > time.time() - 86400]
     if md != 'ON' or not wait or budget_level() or len(arts) >= ARTICLES_PER_DAY or (arts and time.time() - max(arts) <= ARTICLE_GAP_S):
         return
-    x = max(wait, key=lambda e: (e['score'], e['src'] in ANALYSIS_SOURCES, e['t']))
-    wait.remove(x)
+    x = None
+    for e in sorted(wait, key=lambda e: (e['score'], e['src'] in ANALYSIS_SOURCES, e['t']), reverse=True)[:3]:
+        wait.remove(e)
+        if ARABIYA_ONLY.search(e['title'] + ' ' + (e.get('text') or '')):   # owner 2026-12-28: no Al Arabiya or Al Hadath exclusives, relayed ones included
+            log('article skipped: rests on Al Arabiya or Al Hadath', e['src'], e['title'][:60]); continue
+        if await asyncio.to_thread(with_full_text, e):
+            x = e
+            break
+        log('article skipped: only a summary is readable', e['src'], e['title'][:60])
+    if not x:
+        return
     art = await asyncio.to_thread(write_article, x, labels.get(x['src'], x['src']))
     mid = await asyncio.to_thread(send_card, art, x) if art else None
     if mid:
@@ -2417,13 +2563,127 @@ def save_source_stats():
 US_LOCAL = re.compile(r'\b(?:organ (?:procurement|transplant|donation)|transplants?|nursing homes?|hospitals?|patients?|medicaid|medicare|health ?care|school (?:board|district)s?|'
                       r'school|teachers?|college|university|campus|police chief|sheriff|county|mayor|city council|zoning|housing|landlords?|jury|lawsuit)\b', re.I)
 US_BIG = re.compile(r'\b(?:trump|white house|supreme court|president|senate|shutdown|killed|dead|shooting|attack|war|israel\w*|gaza|palestin\w*|iran\w*|leban\w*|'
-                    r'muslims?|immigra\w*|ICE|tariffs?|outbreak|pandemic|emergency|protest\w*)\b', re.I)
+                    r'muslims?|immigra\w*|ICE|tariffs?|outbreak|pandemic|emergency|protest\w*|federal|congress\w*|nationwide|cdc|fda|measles|listeria)\b', re.I)   # last six: 2026-12-30, she approved such posts
 US_OUTLETS = ('NPR', 'CBS News', 'NBC News', 'ABC News', 'NYT', 'The Hill', 'Politico', 'Washington Post', 'Axios', 'Politico Congress')
+
+
+# owner 2026-12-30 «الأخبار الداخلية الأمريكية المهم كمان»: national US news has places of its own, so stories on US wars and diplomacy do not use them up
+US_HOME = re.compile(r'\b(?:congress\w*|senate|senators?|house (?:speaker|republicans|democrats|votes?|passes|panel)|speaker johnson|supreme court|federal (?:judge|court|appeals|agents?|workers|employees|government)|'
+                     r'appeals court|judge (?:rules|blocks|orders)|unconstitutional|constitution\w*|indict\w*|impeach\w*|shutdown|fbi|justice department|doj|attorney general|homeland security|'
+                     r'immigra\w*|deport\w*|ice (?:agents?|raids?|arrests?|detention)|national guard|executive order|midterms?|primary|governor|presidential race|2028|republicans|democrats|gop|'
+                     r'mass shooting|shooting|faa|fda|cdc|wildfires?|hurricane|nor.?easter|tornado\w*|power grid|coal plants?|obamacare|social security|abortion|cabinet)\b'
+                     r'|الكونغرس|مجلس الشيوخ الأمريكي|مجلس النواب الأمريكي|المحكمة العليا الأمريكية|قاض\w* (?:أمريكي|فيدرالي|اتحادي)|وزارة العدل الأمريكية|مكتب التحقيقات الفيدرالي|الحرس الوطني|الجمهوريين|الديمقراطيين|'
+                     r'الهجرة والجمارك|ترحيل المهاجرين|الإغلاق الحكومي|انتخابات التجديد', re.I)
+US_HOME_CAP = 3
+
+
+def us_home(x, c):
+    t = x['title']
+    return c.get('region') == 'usa' and bool(US_HOME.search(t)) and not (HOT_WORDS.search(t) or CUBA.search(t))
 
 
 def us_local(x, c=None):
     t = x['title'] + ' ' + (c or {}).get('key', '')
     return (x['src'] in US_OUTLETS or bool(c and c.get('region') == 'usa' and c['importance'] < 4)) and bool(US_LOCAL.search(t)) and not US_BIG.search(t)
+
+
+# ---------- fresh news first (owner 2026-12-29) ----------
+# «Prioritize news under 20 minutes old, retain important stories up to 30 minutes, and allow exceptional major developments and
+# exclusive reports up to 60 minutes if NAYA has not already covered them. Reject old news before making any paid AI calls.»
+FRESH_MIN, IMPORTANT_MIN = 20, 30
+MAJOR = re.compile(
+    r'\b(?:killed|kills?|dead|deaths?|assassinat\w*|air ?strikes?|strikes?|struck|attack\w*|invasion|invades?|missiles?|drones?|bomb\w*|explosion|blast|ceasefire|truce|'
+    r'war|coup|resign\w*|sworn in|elected|earthquake|crash\w*|hijack\w*|hostages?|evacuat\w*|sanctions?|nuclear|emergency|tanker|shot down|'
+    r'muert[oe]s?|ataques?|bombarde\w*|misil\w*|tregua|alto el fuego|dimite|terremoto|guerra)\b'
+    r'|مقتل|قتيل|قتلى|شهيد|شهداء|استشهاد|اغتيال|غارة|غارات|قصف|هجوم|صاروخ|صواريخ|مسيّرة|مسيرة|مسيّرات|انفجار|تفجير|هدنة|وقف إطلاق النار|انقلاب|استقال|زلزال|تحطم|إسقاط|'
+    r'أسرى|رهائن|إخلاء|عقوبات|طوارئ|ناقلة|نووي|حرب'
+    r'|נהרג|הרוגים|תקיפה|תקף|מתקפ|טיל|טילים|כטב|פיצוץ|חיסול|חוסל|הפסקת אש|מלחמה|התפטר|חטופים|פיגוע'
+    r'|убит|погиб|удар|атак|ракет|беспилотник|дрон|взрыв|перемири|войн|отставк|землетрясен|теракт|санкци'
+    r'|کشته|حمله|موشک|پهپاد|انفجار|آتش.?بس|ترور|استعفا|زلزله|جنگ|تحریم', re.I)
+EXCLUSIVE = re.compile(r'\b(?:exclusive|scoop|exclusiv[ao]|EXCL)\b|حصري|خاص[ :]|בלעדי|эксклюзив|اختصاصی', re.I)
+
+
+def age_min(x):
+    return (dt.datetime.now(dt.timezone.utc) - x['date']).total_seconds() / 60
+
+
+def stale_unsorted(x):
+    """Before any AI call: past 30 minutes only what reads like a major development or an exclusive is still sorted."""
+    return x['src'] not in ANALYSIS_SOURCES and age_min(x) > IMPORTANT_MIN and not (MAJOR.search(x['title']) or EXCLUSIVE.search(x['title']))
+
+
+def stale_sorted(x, c):
+    """Once rated: 20 to 30 minutes needs 4 of 5, 30 to 60 needs 5 of 5, or 4 for an exclusive."""
+    a = age_min(x)
+    if x['src'] in ANALYSIS_SOURCES or a <= FRESH_MIN:
+        return False
+    need = 4 if a <= IMPORTANT_MIN or EXCLUSIVE.search(x['title']) else 5
+    return c['importance'] < need
+
+
+# owner 2026-12-30 «تصريحات المسؤولين للميادين لا تنقلها كلها انقل اهم تصريح فقط»: an interview comes as many one-line posts
+TALK = re.compile(r'^(.{4,110}?)(?:،|,)?\s+(?:في (?:مقابلة|حديث|حوار|تصريح)\S* )?(?:مع |إلى |لـ?\s?)(?:قناة |شبكة )?[«"“]?\s?(?:ال|ل)?ميادين[»"”]?\s*[:،]')
+TALK_WAIT_S = 180         # its lines wait this long, then only the most important one goes on
+TALK_QUIET_S = 3 * 3600   # and later lines of the same person pass only if they are urgent and outrank it
+TALKS = {}
+
+
+def talk_key(x):
+    m = TALK.match(re.sub('[\u064B-\u0652]', '', x['title']).strip())
+    if not m or re.search(r'مصادر|مصدر|مراسل|موفد', m.group(1)):
+        return ''
+    return ' '.join(re.findall(r'\w+', m.group(1))[-6:])
+
+
+def best_line(items):
+    if len(items) == 1:
+        return items[0]
+    try:
+        ans = claude('These are lines from one interview. Reply with only the number of the line with the most newsworthy statement: a decision, a new fact, '
+                     'a denial, a threat or a clear new position comes before general opinions.', '\n'.join(f"{i}. {x['title'][:300]}" for i, x in enumerate(items, 1)), 5, tag='repeat')
+        n = int(re.search(r'\d+', ans or '').group())
+        return items[n - 1] if 1 <= n <= len(items) else items[0]
+    except Exception as e:
+        log('interview pick failed', type(e).__name__)
+        return items[0]
+
+
+def one_per_talk(fresh, st):
+    """Hold the lines of an Al Mayadeen interview for three minutes, then let only the most important one through."""
+    now, out = time.time(), []
+    done = st['talks'] = {k: v for k, v in st.get('talks', {}).items() if now - v['t'] < TALK_QUIET_S}
+    for x in fresh:
+        k = talk_key(x)
+        if not k or k in done or MAJOR.search(x['title']):
+            x['talk'] = k if k in done else ''
+            out.append(x); continue
+        TALKS.setdefault(k, {'first': now, 'items': []})['items'].append(x)
+        PENDING_IDS.add(x['h'])
+    for k in [k for k, g in TALKS.items() if now - g['first'] >= TALK_WAIT_S]:
+        items = TALKS.pop(k)['items']
+        best = best_line(items)
+        for x in items:
+            PENDING_IDS.discard(x['h'])
+            if x is not best:
+                st['seen'][x['h']] = now
+                log('interview: a more important line was chosen |', x['title'][:80])
+        done[k] = {'t': now, 'h': best['h'], 'imp': 0}
+        best['talk'] = k
+        out.append(best)
+    return out
+
+
+def told_copy(x, posts):
+    """Before any AI call: an Arabic item in nearly the same words as something posted in the last 24 hours, night posts included."""
+    if not own_arabic(x):
+        return False
+    m = story_marks(x)
+    return len(m[0]) >= 5 and any(same_copy(m, o) for o in posts)
+
+
+def posted_marks(st):
+    return [story_marks({'title': re.sub(r'<[^>]+>', '', p['text']).split('\n')[0].replace('🔴 عاجل | ', '')})
+            for p in st.get('published', []) + st.get('channel_posts', []) if p.get('text') and p['t'] > time.time() - 86400]
 
 
 # ---------- one loop ----------
@@ -2446,7 +2706,15 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][k] = time.time()
             continue
         x.setdefault('detected', FIRST_SEEN.setdefault(k, time.time()))
+        if stale_unsorted(x):
+            log('too old, before AI:', x['src'], f'{age_min(x):.0f} min |', x['title'][:70])
+            st['seen'][k] = time.time(); continue
         fresh.append(x)
+    told = posted_marks(st) if fresh else []
+    for x in [x for x in fresh if told_copy(x, told)]:
+        log('already posted, before AI:', x['src'], '|', x['title'][:70])
+        st['seen'][x['h']] = time.time(); fresh.remove(x)
+    fresh = one_per_talk(fresh, st)
     fresh.sort(key=lambda x: x['date'], reverse=True)
     # owner 2026-12-26 «same quality, cheaper»: the same story from another outlet minutes later is not sent to the AI again
     cut = time.time() - 2 * 3600
@@ -2504,6 +2772,12 @@ async def process(raw_items, st, labels, md, client):
         if routine_raid(x, c) or us_local(x, c):
             log('skipped: routine raid or US local matter', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
+        tk = st.get('talks', {}).get(x.get('talk') or '')
+        if tk and tk['h'] == x['h']:
+            tk['imp'] = c['importance']
+        elif tk and c['importance'] < max(4, tk['imp'] + 1):
+            log('interview: one statement is enough', x['src'], '|', x['title'][:80])
+            st['seen'][x['h']] = time.time(); continue
         if lvl >= 1 and c['importance'] < 4:          # near the daily budget: urgent news only
             continue
         if pace and c['importance'] < 3 and x['src'] not in PRIORITY_SOURCES and c.get('region') not in HOT_REGIONS:
@@ -2521,14 +2795,18 @@ async def process(raw_items, st, labels, md, client):
             continue
         if x['src'] == 'SafaPs' and c['importance'] < 3:      # owner 2026-12-26: from Safa only the important Gaza/West Bank news
             continue
-        if too_minor(x, c):
+        fill = quiet_fill(x, c, st, len(chosen))
+        if not fill and too_minor(x, c):
             continue
         if c.get('region') in LOW_REGIONS and c['importance'] < LOW_REGIONS[c['region']] and x['src'] not in PRIORITY_SOURCES:
             continue
         if shift() == 'zeteo' and (c['importance'] < (2 if x['src'] in PRIORITY_SOURCES else 3)
                                    or (c.get('category') not in ('politics', 'military', 'humanitarian') and c['importance'] < 4)):
             continue   # owner 2026-12-27: @Zeteobot (midnight-11 AM) posts the efficient political news only, nothing extra
-        if c['importance'] < 3 or (c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
+        if not fill and c['importance'] < 3 or (not fill and c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
+            st['seen'][x['h']] = time.time(); continue
+        if stale_sorted(x, c):
+            log('too old for its importance', int(c['importance']), x['src'], f'{age_min(x):.0f} min |', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
@@ -2542,7 +2820,9 @@ async def process(raw_items, st, labels, md, client):
         recent = [r for r in st.setdefault('mix', []) if r[0] > time.time() - 3600]
         in_mix = lambda b: sum(1 for r in recent if r[1] == b) + sum(1 for y, d, *_ in chosen if d['bucket'] == b)
         c['bucket'] = 'cuba' if CUBA.search(x['title']) and c.get('region') in ('americas', 'usa', 'global') else c.get('region', 'global')
-        full = in_mix(c['bucket']) >= REGION_CAPS.get(c['bucket'], REGION_CAP)
+        if c['importance'] >= 3 and us_home(x, c):
+            c['bucket'] = 'usa_home'
+        full = in_mix(c['bucket']) >= (US_HOME_CAP if c['bucket'] == 'usa_home' else REGION_CAPS.get(c['bucket'], REGION_CAP))
         if c['importance'] < 4 and not is_live:
             full = full or in_mix(c['bucket']) >= ROUTINE_CAPS.get(c['bucket'], REGION_CAP)
             if c.get('category') == 'technology':   # one technology story an hour, for variety
@@ -2555,10 +2835,14 @@ async def process(raw_items, st, labels, md, client):
         if c['importance'] < 4 and not is_live and CUBA.search(x['title']):
             hour = [p for p in st['published'] if p['t'] > time.time() - 3600 and re.search('كوبا|هافانا', p.get('text') or '')]
             full = full or len(hour) + sum(1 for y, *_ in chosen if CUBA.search(y['title'])) >= CUBA_CAP
+        slow = c['importance'] >= 3 and not c.get('hostile') and trickle(st, len(chosen))
+        if full and slow and not is_live:
+            log('limits open, few drafts in ten minutes', x['src'], '|', x['title'][:70])
+            full = False
         if not is_live and c['importance'] < 5 and full:
             log('variety: region full this hour', c.get('region'), x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
-        if not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAPS.get(x['src'], SOURCE_CAP):
+        if not slow and not is_live and c['importance'] < 5 and x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAPS.get(x['src'], SOURCE_CAP):
             log('variety: source full this hour', x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
@@ -2566,9 +2850,9 @@ async def process(raw_items, st, labels, md, client):
         elif is_live and not any(jaccard(tt, t) >= 0.7 for t in titles):
             pass   # same official, new line: added to the existing post (repeats are dropped in append_line)
         elif c.get('update') and c['importance'] >= 3 and x['src'] != 'Zeteobot' and c['key'] not in [k for k, *_ in [(y.get('upd_key'),) for y, d, *_ in chosen]] \
-                and sum(1 for p in st['published'] if p.get('key') == c['key'] and p['t'] > time.time() - 6 * 3600) < 4 \
+                and sum(1 for p in st['published'] if p.get('key') == c['key'] and p['t'] > time.time() - 6 * 3600) < 3 \
                 and not any(jaccard(tt, t) >= 0.6 for t in titles):
-            # owner 2026-12-20: hot developing story, important new facts get their own post (max 3 updates in 6 h)
+            # owner 2026-12-20: hot developing story, important new facts get their own post (max 2 updates in 6 h since 2026-12-30)
             prev = [p for p in st['published'] if p.get('key') == c['key']]
             x['upd_key'] = c['key']
             x['update_of'] = re.sub(r'<[^>]+>', '', prev[-1]['text']).split('\n')[0][:160] if prev else ''
@@ -2614,7 +2898,7 @@ async def process(raw_items, st, labels, md, client):
         try:
             if c['importance'] < 4 and same_event(c, st):
                 return None, 'duplicate event, nothing urgent new'
-            if told_already(x, st):
+            if told_already(x, st, c):
                 return None, 'duplicate, seen before writing'
             x['region'] = c.get('region')
             ar = write(x, model=wm)
@@ -2690,6 +2974,14 @@ async def process(raw_items, st, labels, md, client):
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
                 continue
+        topic = group_topic(ar, c) if md == 'ON' else None
+        how = await asyncio.to_thread(group_join, st, topic, ar) if topic else None
+        if how:
+            log('one post for', topic, how, '|', ar.split('\n')[0][:80])
+            if how == 'joined':
+                st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
+                sent += 1
+            continue
         msg = x.get('msg')
         own_video = getattr(msg, 'video', None) is not None or FOOTAGE.search(ar.split('\n')[0])
         if md == 'ON' and not own_video:
@@ -2718,6 +3010,8 @@ async def process(raw_items, st, labels, md, client):
             if isinstance(mid, int):
                 st['waves'] = [w for w in st.get('waves', []) if time.time() - w['first'] < 3600][-40:] + [
                     {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0, 'imp': c['importance']}]
+            if topic and isinstance(mid, int):
+                st.setdefault('groups', {})[topic] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0}
             if sp and isinstance(mid, int):
                 st['live'][sp] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'html': text, 'lines': 0}
         else:
@@ -2739,12 +3033,42 @@ async def process(raw_items, st, labels, md, client):
     return sent
 
 
+def only_new(items, sent, put):
+    """2026-12-29 (owner: website news came a median of 19 minutes late): every check handed over all 50 stories of every feed again.
+    The queue filled up, the desk took about one list per round, and new stories waited 9 minutes in the middle, up to 30.
+    Now only stories not handed over before, and young enough to be used, go into the queue."""
+    now = time.time()
+    for k in [k for k, t in sent.items() if t < now - 26 * 3600]:
+        del sent[k]
+    new = []
+    for i in items:
+        k = i['link'] or i['src'] + i['title']
+        if k in sent or (now - i['date'].timestamp()) / 60 > age_limit(i):
+            continue
+        sent[k] = now
+        new.append(i)
+    if new:
+        put(new)
+
+
+def drain(q, wait=0.05, most=400):
+    """Everything waiting in the queue. A short wait, because the next list needs a moment to come through the pipe."""
+    out = []
+    for _ in range(most):
+        try:
+            out += q.get(timeout=wait)
+        except queue.Empty:
+            break
+    return out
+
+
 def web_process(rss, q):
     """Runs in its own process: reads the websites every few seconds and hands new items to the desk."""
+    sent = {}   # story -> when it was handed over
     while True:
         try:
             if mode() != 'OFF' and in_window():
-                read_rss(rss, emit=q.put)
+                read_rss(rss, emit=lambda items: only_new(items, sent, q.put))
         except Exception as e:
             print('website read failed', type(e).__name__, flush=True)
         time.sleep(3)
@@ -2848,12 +3172,7 @@ async def main():
         t1 = time.time(); t2 = t1
         n = 0
         if md != 'OFF' and in_window():
-            web = []                                    # owner 2026-12-21: websites are read in a separate process, so a slow site never holds up Telegram
-            while True:
-                try:
-                    web += webq.get_nowait()
-                except queue.Empty:
-                    break
+            web = await asyncio.to_thread(drain, webq)   # owner 2026-12-21: websites are read in a separate process, so a slow site never holds up Telegram
             skip = src.get('telegram_skip', [])
             held = keep_web(web + [i for i in pushed if i['src'] not in skip], st)
             links = {i['link'] for i in held if i['link']}
