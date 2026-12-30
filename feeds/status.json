@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-30T08:08:03.871150+00:00",
+ "updated": "2026-12-30T08:09:07.729640+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "lebanondebate": {
@@ -23,12 +29,6 @@
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
    "member": true
   },
   "AlMamlakaTV": {
@@ -73,6 +73,12 @@
    "items": 6,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
@@ -91,27 +97,15 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 3,
    "member": true
   },
-  "financialjuice": {
+  "almanarnews": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -121,16 +115,16 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
+  "elysee": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
-  "iraqipmo": {
+  "financialjuice": {
    "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
+   "title": "FinancialJuice",
+   "items": 6,
    "member": true
   },
   "N12_news_Israel": {
@@ -139,10 +133,10 @@
    "items": 6,
    "member": true
   },
-  "TheTimesOfIsrael2022": {
+  "iraqipmo": {
    "ok": true,
-   "title": "The Times of Israel",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "France24_en": {
@@ -157,9 +151,9 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "OSINT",
+   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -169,15 +163,15 @@
    "items": 3,
    "member": true
   },
-  "osint613": {
+  "OSINTLive": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "OSINT",
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
+  "osint613": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -186,6 +180,12 @@
    "title": "",
    "items": 6,
    "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
   },
   "liveuamap": {
    "ok": true,
