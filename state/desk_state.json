@@ -9599,7 +9599,11 @@
   "b5342607a53cc58f8a524d83080a768e": 1798655462.4396803,
   "30cd34280161b58de10185f53b701e19": 1798655465.874247,
   "0257bf58e846190f19639c187afa34f2": 1798655465.8744738,
-  "43dc7bfece88b6bf10d2d349ff7e15c1": 1798655465.874729
+  "43dc7bfece88b6bf10d2d349ff7e15c1": 1798655465.874729,
+  "948bd8b56d8efdb2688bbfed2bfab65e": 1798655490.603353,
+  "95d866659acfc63dc6d621d461095c45": 1798655490.6033552,
+  "4e1d9f82b5ff8376aacf150cbb65d8ab": 1798655490.6037228,
+  "823655e8476c986df558868d04d8c8eb": 1798655490.6037626
  },
  "published": [
   {
@@ -63821,6 +63825,28 @@
    "text": "<b>🔴 إسرائيل تستدعي سفيرها في أبوظبي لإجراء مشاورات</b>\n\nالسفير متهم بارتكاب تجاوزات.\n\n@GlobeWireNews\n#إسرائيل #الإمارات",
    "sp": "",
    "message_id": 7116
+  },
+  {
+   "t": 1798655497.6142514,
+   "key": "trump signs death bets act",
+   "tok": [
+    "and",
+    "banning",
+    "bets",
+    "death",
+    "law",
+    "market",
+    "prediction",
+    "signs",
+    "terrorism",
+    "trump",
+    "war"
+   ],
+   "src": "Arutz Sheva",
+   "link": "https://www.israelnationalnews.com/flashes/702046",
+   "text": "<b>🌐 ترامب يوقّع قانوناً يحظر عقود المراهنة على الحرب والإرهاب والوفاة في الولايات المتحدة</b>\n\nأعلن السيناتور آدم شيف توقيع القانون، وقال إنه أول تشريع ينظّم أسواق التنبؤ يُقرّ في الكونغرس الحالي.\n\n@GlobeWireNews\n#الولايات_المتحدة #ترامب #أسواق_التنبؤ",
+   "sp": "",
+   "message_id": 7120
   }
  ],
  "events": {
@@ -65458,7 +65484,9 @@
   "switzerland offers mediate us cuba": 1798655418.099863,
   "diaz-canel limited coup dec 28 remarks": 1798655418.0998647,
   "trump notifies congress cuba attack guantanamo": 1798655418.0998683,
-  "yemen saudi 244 raids sanaa dec 30": 1798655462.4394643
+  "yemen saudi 244 raids sanaa dec 30": 1798655462.4394643,
+  "former negotiator iran cuba trump deal analysis": 1798655490.603453,
+  "trump signs death bets act": 1798655490.603454
  },
  "approved": {
   "4665": 1798050010.5673869,
@@ -66457,11 +66485,6 @@
  "tg_offset": 999936597,
  "mix": [
   [
-   1798648284.3130703,
-   "europe",
-   "Sigmalive"
-  ],
-  [
    1798648339.9896352,
    "russia_ukraine",
    "Elnashra"
@@ -66665,6 +66688,11 @@
    1798655345.2454846,
    "gulf",
    "Zeteobot"
+  ],
+  [
+   1798655498.2384958,
+   "usa",
+   "Arutz Sheva"
   ]
  ],
  "chan_ids": {
@@ -72764,6 +72792,15 @@
    "html": "<b>🔴 إسرائيل تستدعي سفيرها في أبوظبي لإجراء مشاورات</b>\n\nالسفير متهم بارتكاب تجاوزات.\n\n@GlobeWireNews\n#إسرائيل #الإمارات",
    "lines": 0,
    "imp": 4.0
+  },
+  {
+   "mid": 7120,
+   "chat": "7120232222",
+   "t": 1798655498.2384925,
+   "first": 1798655498.2384925,
+   "html": "<b>🌐 ترامب يوقّع قانوناً يحظر عقود المراهنة على الحرب والإرهاب والوفاة في الولايات المتحدة</b>\n\nأعلن السيناتور آدم شيف توقيع القانون، وقال إنه أول تشريع ينظّم أسواق التنبؤ يُقرّ في الكونغرس الحالي.\n\n@GlobeWireNews\n#الولايات_المتحدة #ترامب #أسواق_التنبؤ",
+   "lines": 0,
+   "imp": 3.0
   }
  ],
  "essays": [
@@ -72829,6 +72866,15 @@
    "h": "07b5e58c44a2aa82d93d9b39b5f135b2",
    "score": 3.0,
    "t": 1798653653.0
+  },
+  {
+   "src": "NYT",
+   "title": "I Negotiated the Deal Trump Just Blew Up. This Is Why He Did It.",
+   "text": "The president has taken custody of a very American impulse to treat Iran and Cuba as permanent enemies, launching wars to settle some of Washington’s oldest scores.",
+   "link": "https://www.nytimes.com/2026/12/30/opinion/trump-cuba-consequences.html",
+   "h": "823655e8476c986df558868d04d8c8eb",
+   "score": 4.0,
+   "t": 1798655378.0
   }
  ]
 }
