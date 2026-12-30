@@ -385,15 +385,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 162,
-   "first": 162,
+   "items": 165,
+   "first": 165,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
    "delays_s": [
-    1,
-    0,
-    0,
     0,
     0,
     0,
@@ -488,6 +485,9 @@
     1,
     1,
     1,
+    0,
+    0,
+    0,
     0,
     0,
     0
@@ -714,8 +714,8 @@
  },
  "The Hill": {
   "2026-12-29": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -730,10 +730,11 @@
     1733,
     776,
     1062,
-    1894
+    1894,
+    673
    ],
    "median_delay_s": 1062,
-   "average_delay_s": 1082
+   "average_delay_s": 1048
   }
  },
  "SANA": {
@@ -1590,6 +1591,20 @@
    ],
    "median_delay_s": 248,
    "average_delay_s": 248
+  }
+ },
+ "Guardian Ukraine": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    175
+   ],
+   "median_delay_s": 175,
+   "average_delay_s": 175
   }
  }
 }
