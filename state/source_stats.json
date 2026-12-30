@@ -608,8 +608,8 @@
    "average_delay_s": 583
   },
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -623,10 +623,11 @@
     19,
     15,
     16,
-    6
+    6,
+    21
    ],
-   "median_delay_s": 81,
-   "average_delay_s": 117
+   "median_delay_s": 60,
+   "average_delay_s": 108
   }
  },
  "Ynet": {
@@ -6776,19 +6777,20 @@
  },
  "MenchOsint": {
   "2026-12-30": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1556,
     1870,
     5,
-    1
+    1,
+    2
    ],
-   "median_delay_s": 1556,
-   "average_delay_s": 858
+   "median_delay_s": 5,
+   "average_delay_s": 687
   }
  }
 }
