@@ -1603,11 +1603,12 @@ def same_event(c, st):
     return bool(old)
 
 
-QUIET_S = 600   # owner 2026-12-30 «ليه الأخبار بالقطارة»: with fewer than two drafts in ten minutes, hourly region and source limits do not hold important news back
+QUIET_S = 600   # owner 2026-12-30 «ليه الأخبار بالقطارة»: with fewer than QUIET_MIN drafts in ten minutes, hourly region and source limits do not hold important news back
+QUIET_MIN = 5   # owner 2026-12-30: two was still a trickle (7 drafts in 26 minutes while 8 rated stories were held by the limits)
 
 
 def trickle(st, waiting=0):
-    return sum(1 for p in st['published'][-60:] if p.get('message_id') and p['t'] > time.time() - QUIET_S) + waiting < 2
+    return sum(1 for p in st['published'][-60:] if p.get('message_id') and p['t'] > time.time() - QUIET_S) + waiting < QUIET_MIN
 
 
 REGION_WORDS = {'russia_ukraine': 'روسي|أوكراني|موسكو|كييف|بوتين|زيلينسكي|الكرملين', 'iran': 'إيران|طهران|هرمز|الحرس الثوري', 'lebanon': 'لبنان|بيروت|حزب الله',
