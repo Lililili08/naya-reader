@@ -134,8 +134,8 @@
  },
  "Al-Masaa Press": {
   "2026-12-29": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -145,26 +145,28 @@
     227,
     335,
     673,
-    649
+    649,
+    787
    ],
    "median_delay_s": 649,
-   "average_delay_s": 549
+   "average_delay_s": 583
   }
  },
  "Ynet": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     429,
     550,
-    87
+    87,
+    690
    ],
-   "median_delay_s": 429,
-   "average_delay_s": 355
+   "median_delay_s": 550,
+   "average_delay_s": 439
   }
  },
  "Foreign Policy": {
@@ -1213,8 +1215,8 @@
  },
  "BBCPersian": {
   "2026-12-29": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1227,10 +1229,12 @@
     6,
     6,
     7,
-    7
+    7,
+    5,
+    5
    ],
    "median_delay_s": 7,
-   "average_delay_s": 10
+   "average_delay_s": 9
   }
  },
  "The National": {
@@ -1264,17 +1268,18 @@
  },
  "CNA": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     655,
-    725
+    725,
+    490
    ],
-   "median_delay_s": 725,
-   "average_delay_s": 690
+   "median_delay_s": 655,
+   "average_delay_s": 623
   }
  },
  "MarketWatch": {
@@ -1547,6 +1552,20 @@
    ],
    "median_delay_s": 5,
    "average_delay_s": 5
+  }
+ },
+ "Walla": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    370
+   ],
+   "median_delay_s": 370,
+   "average_delay_s": 370
   }
  }
 }
