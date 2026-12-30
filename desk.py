@@ -29,7 +29,10 @@ LOOP_S = 5              # new website items are picked up this often (Telegram's
 MAX_AGE_MIN = 60        # fresh news only
 # owner 2026-12-29 «ولا تحليل اجا»: these outlets publish essays in the early morning, so the one-hour rule dropped nearly all of them.
 # Their items stay eligible for analysis posts for 14 hours; anything of theirs over an hour old can never become news.
-ANALYSIS_SOURCES = {'Foreign Policy', 'ProPublica', 'The Atlantic', 'National Review', 'The Nation'}
+# owner 2026-12-30 «مافي مقالات عربية إلا من النهار»: Arabic outlets whose articles are free to read; used for articles only, never for news
+ARTICLE_ONLY = {'Almodon', '180Post', 'Majalla'}
+ANALYSIS_SOURCES = {'Foreign Policy', 'ProPublica', 'The Atlantic', 'National Review', 'The Nation'} | ARTICLE_ONLY
+ARTICLE_PATHS = {'Almodon': '/politics/|/opinion/|/arabworld/', 'Majalla': '/node/'}   # sport, culture, videos and the like never reach the paid sorter
 ANALYSIS_AGE_MIN = 14 * 60
 
 
@@ -2439,7 +2442,11 @@ async def post_essay(st, labels, md):
     if md != 'ON' or not wait or budget_level() or len(arts) >= ARTICLES_PER_DAY or (arts and time.time() - max(arts) <= ARTICLE_GAP_S):
         return
     x = None
-    for e in sorted(wait, key=lambda e: (e['score'], e['src'] in ANALYSIS_SOURCES, e['t']), reverse=True)[:3]:
+    # 2026-12-30: an outlet that already had an article today goes behind the others, and every second article is an Arabic one when there is one
+    used = [o for t, o in st.get('article_srcs', []) if t > time.time() - 86400]
+    arabic = lambda e: bool(re.search('[ء-ي]', e['title'])) and e['src'] not in RELAYS
+    turn = not st.get('article_ar')
+    for e in sorted(wait, key=lambda e: (turn and arabic(e), e['score'] - used.count(e['src']), e['src'] in ANALYSIS_SOURCES, e['t']), reverse=True)[:3]:
         wait.remove(e)
         if ARABIYA_ONLY.search(e['title'] + ' ' + (e.get('text') or '')):   # owner 2026-12-28: no Al Arabiya or Al Hadath exclusives, relayed ones included
             log('article skipped: rests on Al Arabiya or Al Hadath', e['src'], e['title'][:60]); continue
@@ -2453,6 +2460,8 @@ async def post_essay(st, labels, md):
     mid = await asyncio.to_thread(send_card, art, x) if art else None
     if mid:
         st['articles'] = arts + [time.time()]
+        st['article_srcs'] = [r for r in st.get('article_srcs', []) if r[0] > time.time() - 86400] + [[time.time(), x['src']]]
+        st['article_ar'] = arabic(x)
         log('ARTICLE', x['src'], x['title'][:70])
     else:
         log('article held', x['src'], x['title'][:70])
@@ -2833,6 +2842,8 @@ async def process(raw_items, st, labels, md, client):
         age = (now - x['date']).total_seconds() / 60
         if k in st['seen'] or k in PENDING_IDS or age > age_limit(x) or age < -60:
             continue
+        if x['src'] in ARTICLE_PATHS and not re.search(ARTICLE_PATHS[x['src']], x['link'] or ''):
+            st['seen'][k] = time.time(); continue
         x['h'] = k
         if barred_outlet(x['title'], x.get('text'), x.get('link')):
             log('skipped: Al Arabiya / Al Hadath report', x['src'], '|', x['title'][:70])
@@ -2866,6 +2877,7 @@ async def process(raw_items, st, labels, md, client):
             continue
         kept.append(x)
     fresh, copies = drop_copies(kept, st)   # copies in other words, from other outlets: no AI call for them
+    fresh.sort(key=lambda x: x['src'] in ARTICLE_ONLY)   # news is sorted first, articles can wait a round
     fresh = fresh[:25]
     # owner 2026-12-27 «full flow, cut cost elsewhere»: a small handful of new items waits up to 15 s so they are sorted
     # together in one call instead of one call each; priority sources are never held back
@@ -2928,7 +2940,7 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][x['h']] = time.time()
             st.setdefault('essays', []).append({**{k: x[k] for k in ('src', 'title', 'text', 'full', 'link', 'h') if x.get(k)}, 'score': c['article'], 't': x['date'].timestamp()})     # the best one is written once an hour, not the first to arrive
             continue
-        if x['src'] in ANALYSIS_SOURCES and (dt.datetime.now(dt.timezone.utc) - x['date']).total_seconds() > MAX_AGE_MIN * 60:
+        if x['src'] in ARTICLE_ONLY or x['src'] in ANALYSIS_SOURCES and (dt.datetime.now(dt.timezone.utc) - x['date']).total_seconds() > MAX_AGE_MIN * 60:
             st['seen'][x['h']] = time.time(); continue
         if x.get('is_opinion') or c.get('article', 0) >= 3:   # owner 2026-12-27 «متى هالخبر»: opinion pieces are never mined for «news» (old facts inside them)
             continue
