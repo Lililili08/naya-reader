@@ -1340,15 +1340,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 431,
-   "first": 425,
-   "late_copies": 6,
-   "late_min": 10.9,
+   "items": 434,
+   "first": 427,
+   "late_copies": 7,
+   "late_min": 13.5,
    "posted": 31,
    "delays_s": [
-    1,
-    0,
-    1,
     0,
     0,
     0,
@@ -1445,7 +1442,10 @@
     1,
     1,
     1,
-    0
+    0,
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -2905,13 +2905,12 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 162,
-   "first": 162,
+   "items": 163,
+   "first": 163,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    170,
     91,
     175,
     124,
@@ -3010,10 +3009,11 @@
     16,
     96,
     39,
-    49
+    49,
+    39
    ],
-   "median_delay_s": 81,
-   "average_delay_s": 141
+   "median_delay_s": 80,
+   "average_delay_s": 140
   }
  },
  "White House Briefings": {
@@ -4863,8 +4863,8 @@
    "average_delay_s": 1130
   },
   "2026-12-30": {
-   "items": 57,
-   "first": 57,
+   "items": 59,
+   "first": 59,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4925,10 +4925,12 @@
     149,
     514,
     260,
-    189
+    189,
+    156,
+    276
    ],
-   "median_delay_s": 429,
-   "average_delay_s": 610
+   "median_delay_s": 421,
+   "average_delay_s": 596
   }
  },
  "Washington Post": {
@@ -6336,8 +6338,8 @@
  },
  "alakhbar_news": {
   "2026-12-30": {
-   "items": 30,
-   "first": 29,
+   "items": 31,
+   "first": 30,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
@@ -6371,10 +6373,11 @@
     3,
     1,
     7,
-    2
+    2,
+    1
    ],
    "median_delay_s": 3,
-   "average_delay_s": 190
+   "average_delay_s": 184
   }
  },
  "TheTimesOfIsrael2022": {
