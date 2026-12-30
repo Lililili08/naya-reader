@@ -875,21 +875,12 @@
    "average_delay_s": 1123
   },
   "2026-12-30": {
-   "items": 109,
-   "first": 109,
+   "items": 118,
+   "first": 118,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    1187,
-    859,
-    1245,
-    1310,
-    1549,
-    1617,
-    1716,
-    1742,
-    190,
     411,
     541,
     623,
@@ -980,10 +971,19 @@
     216,
     247,
     275,
-    303
+    303,
+    215,
+    290,
+    455,
+    464,
+    466,
+    474,
+    749,
+    754,
+    1160
    ],
-   "median_delay_s": 612,
-   "average_delay_s": 671
+   "median_delay_s": 562,
+   "average_delay_s": 607
   }
  },
  "National Review": {
@@ -1410,14 +1410,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 593,
-   "first": 583,
+   "items": 595,
+   "first": 585,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 45,
    "delays_s": [
-    1,
-    0,
     0,
     21,
     1,
@@ -1515,7 +1513,9 @@
     0,
     0,
     0,
-    1
+    1,
+    4,
+    7
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -3260,8 +3260,8 @@
    "average_delay_s": 198
   },
   "2026-12-30": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3287,10 +3287,11 @@
     1793,
     71,
     132,
-    66
+    66,
+    92
    ],
-   "median_delay_s": 173,
-   "average_delay_s": 685
+   "median_delay_s": 158,
+   "average_delay_s": 659
   }
  },
  "N12_news_Israel": {
@@ -4063,8 +4064,8 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 44,
-   "first": 44,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4112,10 +4113,11 @@
     100,
     87,
     46,
-    74
+    74,
+    24
    ],
-   "median_delay_s": 85,
-   "average_delay_s": 261
+   "median_delay_s": 74,
+   "average_delay_s": 256
   }
  },
  "Haberturk": {
@@ -6897,16 +6899,17 @@
  },
  "idfofficial": {
   "2026-12-30": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    15
+    15,
+    17
    ],
-   "median_delay_s": 15,
-   "average_delay_s": 15
+   "median_delay_s": 17,
+   "average_delay_s": 16
   }
  },
  "Politico": {
