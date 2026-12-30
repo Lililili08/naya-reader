@@ -1891,16 +1891,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 158,
-   "first": 156,
+   "items": 162,
+   "first": 160,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    249,
-    205,
-    210,
-    183,
     147,
     159,
     179,
@@ -1996,10 +1992,14 @@
     118,
     68,
     53,
-    101
+    101,
+    63,
+    72,
+    111,
+    69
    ],
-   "median_delay_s": 101,
-   "average_delay_s": 144
+   "median_delay_s": 96,
+   "average_delay_s": 139
   }
  },
  "The Atlantic": {
@@ -2351,8 +2351,8 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 52,
-   "first": 51,
+   "items": 53,
+   "first": 52,
    "late_copies": 1,
    "late_min": 13.6,
    "posted": 1,
@@ -2408,10 +2408,11 @@
     5,
     9,
     30,
-    29
+    29,
+    31
    ],
-   "median_delay_s": 108,
-   "average_delay_s": 458
+   "median_delay_s": 91,
+   "average_delay_s": 450
   }
  },
  "ABC News": {
@@ -2870,13 +2871,12 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 157,
-   "first": 157,
+   "items": 158,
+   "first": 158,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    201,
     198,
     239,
     169,
@@ -2975,10 +2975,11 @@
     65,
     51,
     38,
-    37
+    37,
+    38
    ],
-   "median_delay_s": 86,
-   "average_delay_s": 149
+   "median_delay_s": 85,
+   "average_delay_s": 147
   }
  },
  "White House Briefings": {
@@ -3990,8 +3991,8 @@
    "average_delay_s": 1120
   },
   "2026-12-30": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4009,10 +4010,11 @@
     300,
     67,
     675,
-    1765
+    1765,
+    103
    ],
-   "median_delay_s": 675,
-   "average_delay_s": 654
+   "median_delay_s": 566,
+   "average_delay_s": 617
   }
  },
  "CBS News": {
@@ -4811,8 +4813,8 @@
    "average_delay_s": 1130
   },
   "2026-12-30": {
-   "items": 55,
-   "first": 55,
+   "items": 56,
+   "first": 56,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4871,10 +4873,11 @@
     287,
     374,
     149,
-    514
+    514,
+    260
    ],
    "median_delay_s": 448,
-   "average_delay_s": 624
+   "average_delay_s": 617
   }
  },
  "Washington Post": {
