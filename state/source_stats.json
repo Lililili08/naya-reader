@@ -1040,8 +1040,8 @@
    "average_delay_s": 1056
   },
   "2026-12-30": {
-   "items": 32,
-   "first": 32,
+   "items": 34,
+   "first": 34,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1077,10 +1077,12 @@
     484,
     508,
     500,
-    541
+    541,
+    547,
+    833
    ],
-   "median_delay_s": 500,
-   "average_delay_s": 673
+   "median_delay_s": 508,
+   "average_delay_s": 674
   }
  },
  "CiberCuba": {
@@ -1359,16 +1361,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 480,
-   "first": 473,
+   "items": 484,
+   "first": 477,
    "late_copies": 7,
    "late_min": 13.5,
    "posted": 35,
    "delays_s": [
-    3,
-    1,
-    0,
-    1,
     0,
     1,
     2,
@@ -1464,10 +1462,14 @@
     0,
     0,
     9,
-    11
+    11,
+    1,
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 5
+   "average_delay_s": 4
   }
  },
  "OSINTtechnical": {
@@ -1944,13 +1946,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 186,
-   "first": 184,
+   "items": 187,
+   "first": 185,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    126,
     46,
     105,
     60,
@@ -2049,10 +2050,11 @@
     100,
     73,
     73,
-    49
+    49,
+    59
    ],
    "median_delay_s": 79,
-   "average_delay_s": 115
+   "average_delay_s": 114
   }
  },
  "The Atlantic": {
@@ -3304,8 +3306,8 @@
    "average_delay_s": 510
   },
   "2026-12-30": {
-   "items": 54,
-   "first": 54,
+   "items": 55,
+   "first": 55,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3363,10 +3365,11 @@
     2,
     2,
     2,
-    3
+    3,
+    5
    ],
    "median_delay_s": 2,
-   "average_delay_s": 309
+   "average_delay_s": 303
   }
  },
  "Haaretz": {
