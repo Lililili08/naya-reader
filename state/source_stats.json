@@ -342,13 +342,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 101,
-   "first": 101,
+   "items": 102,
+   "first": 102,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    7,
     9,
     1,
     1,
@@ -447,7 +446,8 @@
     0,
     1,
     0,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -704,12 +704,13 @@
  },
  "tass_world": {
   "2026-12-29": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
+    1,
     1,
     1,
     1,
@@ -1355,6 +1356,20 @@
    ],
    "median_delay_s": 2131,
    "average_delay_s": 1470
+  }
+ },
+ "CBS World": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    120
+   ],
+   "median_delay_s": 120,
+   "average_delay_s": 120
   }
  }
 }
