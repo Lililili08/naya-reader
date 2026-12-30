@@ -2570,9 +2570,12 @@ HEARD_NS = [None]
 def save_heard(rows):
     try:
         acc, tok = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip(), os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
-        if not (acc and tok):
+        if not tok:
             return
-        url, h = f'https://api.cloudflare.com/client/v4/accounts/{acc}/storage/kv/namespaces', {'Authorization': 'Bearer ' + tok}
+        h = {'Authorization': 'Bearer ' + tok}
+        if not acc:      # the one account the key can open
+            acc = os.environ['CLOUDFLARE_ACCOUNT_ID'] = requests.get('https://api.cloudflare.com/client/v4/accounts', headers=h, timeout=15).json()['result'][0]['id']
+        url = f'https://api.cloudflare.com/client/v4/accounts/{acc}/storage/kv/namespaces'
         if HEARD_NS[0] is None:
             r = requests.get(url, params={'per_page': 100}, headers=h, timeout=15)
             HEARD_NS[0] = next((n['id'] for n in r.json().get('result') or [] if n['title'] == 'naya-youtube'), '')
