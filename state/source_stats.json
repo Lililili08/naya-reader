@@ -306,8 +306,8 @@
  },
  "Fox News": {
   "2026-12-29": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -324,10 +324,11 @@
     810,
     1006,
     1153,
-    802
+    802,
+    480
    ],
    "median_delay_s": 810,
-   "average_delay_s": 864
+   "average_delay_s": 837
   }
  },
  "CiberCuba": {
@@ -1575,6 +1576,20 @@
    ],
    "median_delay_s": 370,
    "average_delay_s": 370
+  }
+ },
+ "ABC International": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    248
+   ],
+   "median_delay_s": 248,
+   "average_delay_s": 248
   }
  }
 }
