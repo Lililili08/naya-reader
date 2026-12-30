@@ -343,13 +343,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 112,
-   "first": 112,
+   "items": 113,
+   "first": 113,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
    "delays_s": [
-    0,
     0,
     1,
     1,
@@ -448,7 +447,8 @@
     1,
     0,
     0,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -471,8 +471,8 @@
  },
  "Daily Mail": {
   "2026-12-29": {
-   "items": 20,
-   "first": 20,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -496,10 +496,13 @@
     321,
     191,
     310,
-    375
+    375,
+    276,
+    313,
+    341
    ],
-   "median_delay_s": 468,
-   "average_delay_s": 464
+   "median_delay_s": 375,
+   "average_delay_s": 444
   }
  },
  "ProPublica": {
@@ -520,8 +523,8 @@
  },
  "ISNA": {
   "2026-12-29": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -533,10 +536,11 @@
     370,
     388,
     648,
-    691
+    691,
+    256
    ],
-   "median_delay_s": 388,
-   "average_delay_s": 402
+   "median_delay_s": 370,
+   "average_delay_s": 386
   }
  },
  "Daily Mail US": {
