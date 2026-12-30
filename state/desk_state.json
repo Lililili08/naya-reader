@@ -9623,7 +9623,12 @@
   "b5f29a49a121ccf2e44e169ac436c2e8": 1798668050.0316267,
   "ff6e1448ea0cff99426896e00c7af73c": 1798668065.0677385,
   "2db1d30b19b549995de29883e40e4a8f": 1798668065.067769,
-  "df119bcad0ae6fc92c4db67b94edafe2": 1798668069.3540308
+  "df119bcad0ae6fc92c4db67b94edafe2": 1798668069.3540308,
+  "bfd1193bf88e0a75e6a8cbcfdda31543": 1798668082.4077985,
+  "e5c333b4e7de6ecb1fec74e6223a9cea": 1798668082.4078004,
+  "28300361e50195f7d515384ceb1141b7": 1798668082.4090564,
+  "45f08ae4ae74dac65e88969e3fb99405": 1798668082.4093812,
+  "0a8ea1bd52fc3800c60f9a0700f2acb7": 1798668082.4094443
  },
  "published": [
   {
@@ -63098,6 +63103,51 @@
    "text": "<b>🌐 الجيش الإسرائيلي: قصف وتدمير منشأة تحت الأرض قرب مسجد في جنوب لبنان</b>\n\n@GlobeWireNews\n#لبنان #الجيش_الإسرائيلي",
    "sp": "",
    "message_id": 7206
+  },
+  {
+   "t": 1798668090.2737062,
+   "key": "missile batteries florida cuba deployment dec 30",
+   "tok": [
+    "after",
+    "coastline",
+    "cuba",
+    "deployment",
+    "extends",
+    "florida",
+    "launchers",
+    "military",
+    "missile",
+    "stationed",
+    "strikes"
+   ],
+   "src": "Daily Mail",
+   "link": "https://www.dailymail.com/news/article-16402705/missile-launchers-florida-cuba-strike.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+   "text": "<b>🌐 نشر بطاريات صواريخ على ساحل فلوريدا بعد الضربات على كوبا</b>\n\n@GlobeWireNews\n#فلوريدا #كوبا #الجيش_الأمريكي",
+   "sp": "",
+   "message_id": 7207
+  },
+  {
+   "t": 1798668098.866296,
+   "key": "germany tower block explosion eight dead dec 30",
+   "tok": [
+    "after",
+    "building",
+    "charged",
+    "eight",
+    "explosion",
+    "germany",
+    "killed",
+    "man",
+    "murder",
+    "people",
+    "residential",
+    "with"
+   ],
+   "src": "Daily Mail",
+   "link": "https://www.dailymail.com/news/article-16402549/Man-charged-murder-eight-people-killed-building-explosion-Germany.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+   "text": "<b>🌐 مقتل ثمانية في انفجار دمّر مبنى سكنياً في ألمانيا وتوقيف رجل (56 عاماً) للاشتباه بالقتل</b>\n\n@GlobeWireNews\n#ألمانيا #انفجار",
+   "sp": "",
+   "message_id": 7208
   }
  ],
  "events": {
@@ -65073,7 +65123,10 @@
   "israel south lebanon ground expansion assessment": 1798667949.6825564,
   "israel security readiness coordinated iran hezbollah attack": 1798667949.682558,
   "usaf movements middle east dec 30": 1798668065.0672657,
-  "bbc persian pellet protester smuggled report": 1798668065.0672677
+  "bbc persian pellet protester smuggled report": 1798668065.0672677,
+  "eu 185 billion researchers attraction": 1798668082.4079092,
+  "missile batteries florida cuba deployment dec 30": 1798668082.4079108,
+  "germany tower block explosion eight dead dec 30": 1798668082.4079144
  },
  "approved": {
   "4812": 1798067226.3225758,
@@ -66099,11 +66152,6 @@
  "tg_offset": 999936674,
  "mix": [
   [
-   1798660841.5855038,
-   "syria_iraq",
-   "Zeteobot"
-  ],
-  [
    1798661063.9132452,
    "china",
    "Arutz Sheva"
@@ -66337,6 +66385,16 @@
    1798667942.6953058,
    "lebanon",
    "Maariv"
+  ],
+  [
+   1798668091.4057615,
+   "cuba",
+   "Daily Mail"
+  ],
+  [
+   1798668100.2960498,
+   "europe",
+   "Daily Mail"
   ]
  ],
  "chan_ids": {
@@ -72783,6 +72841,24 @@
    "t": 1798667942.6953022,
    "first": 1798667942.6953022,
    "html": "<b>🌐 الجيش الإسرائيلي: قصف وتدمير منشأة تحت الأرض قرب مسجد في جنوب لبنان</b>\n\n@GlobeWireNews\n#لبنان #الجيش_الإسرائيلي",
+   "lines": 0,
+   "imp": 3.0
+  },
+  {
+   "mid": 7207,
+   "chat": "7120232222",
+   "t": 1798668091.405758,
+   "first": 1798668091.4057581,
+   "html": "<b>🌐 نشر بطاريات صواريخ على ساحل فلوريدا بعد الضربات على كوبا</b>\n\n@GlobeWireNews\n#فلوريدا #كوبا #الجيش_الأمريكي",
+   "lines": 0,
+   "imp": 3.0
+  },
+  {
+   "mid": 7208,
+   "chat": "7120232222",
+   "t": 1798668100.2960463,
+   "first": 1798668100.2960463,
+   "html": "<b>🌐 مقتل ثمانية في انفجار دمّر مبنى سكنياً في ألمانيا وتوقيف رجل (56 عاماً) للاشتباه بالقتل</b>\n\n@GlobeWireNews\n#ألمانيا #انفجار",
    "lines": 0,
    "imp": 3.0
   }
