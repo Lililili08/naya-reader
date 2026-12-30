@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:28:58.431479+00:00",
+ "updated": "2026-12-30T07:30:30.020610+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -25,6 +25,12 @@
    "items": 0,
    "member": true
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
@@ -35,12 +41,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -61,15 +61,15 @@
    "items": 6,
    "member": true
   },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": true
-  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": true
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -97,6 +97,12 @@
    "items": 0,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
@@ -106,12 +112,6 @@
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
@@ -169,11 +169,11 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "almasirahnews": {
    "ok": true,
-   "title": "",
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
-   "member": false
+   "member": true
   },
   "osint613": {
    "ok": true,
@@ -181,11 +181,11 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
+  "Zeteobot": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "",
    "items": 6,
-   "member": true
+   "member": false
   },
   "liveuamap": {
    "ok": true,
