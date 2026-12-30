@@ -1,8 +1,8 @@
 {
  "almanarnews": {
   "2026-12-29": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -15,16 +15,18 @@
     9,
     4,
     213,
+    213,
+    213,
     213
    ],
-   "median_delay_s": 8,
-   "average_delay_s": 54
+   "median_delay_s": 9,
+   "average_delay_s": 83
   }
  },
  "SafaPs": {
   "2026-12-29": {
-   "items": 16,
-   "first": 14,
+   "items": 24,
+   "first": 22,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 0,
@@ -44,30 +46,28 @@
     86,
     241,
     1953,
+    2049,
+    86,
+    241,
+    1953,
+    2049,
+    86,
+    241,
+    1953,
     2049
    ],
-   "median_delay_s": 86,
-   "average_delay_s": 544
+   "median_delay_s": 241,
+   "average_delay_s": 723
   }
  },
  "OSINTLive": {
   "2026-12-29": {
-   "items": 272,
-   "first": 272,
+   "items": 282,
+   "first": 282,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    477,
-    478,
-    479,
-    479,
-    477,
-    478,
-    479,
-    479,
-    477,
-    478,
     479,
     479,
     477,
@@ -157,10 +157,20 @@
     1740,
     1741,
     1743,
-    1744
+    1744,
+    1740,
+    1741,
+    1743,
+    1744,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 479,
-   "average_delay_s": 560
+   "average_delay_s": 582
   }
  },
  "Guardian World": {
@@ -507,20 +517,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 347,
-   "first": 346,
+   "items": 355,
+   "first": 354,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 9,
    "delays_s": [
-    1,
-    1,
-    1,
-    0,
-    1,
-    116,
-    174,
-    295,
     355,
     116,
     174,
@@ -612,10 +614,18 @@
     425,
     722,
     1,
-    1
+    1,
+    63,
+    304,
+    361,
+    364,
+    63,
+    304,
+    361,
+    364
    ],
    "median_delay_s": 116,
-   "average_delay_s": 141
+   "average_delay_s": 157
   }
  },
  "OSINTtechnical": {
@@ -951,8 +961,8 @@
  },
  "ynetalerts": {
   "2026-12-29": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -965,10 +975,12 @@
     23,
     5,
     3018,
+    3018,
+    3018,
     3018
    ],
-   "median_delay_s": 10,
-   "average_delay_s": 678
+   "median_delay_s": 20,
+   "average_delay_s": 1104
   }
  },
  "The Hill": {
@@ -1045,8 +1057,8 @@
  },
  "tass_world": {
   "2026-12-29": {
-   "items": 29,
-   "first": 29,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1079,10 +1091,16 @@
     2480,
     362,
     1113,
+    2480,
+    362,
+    1113,
+    2480,
+    362,
+    1113,
     2480
    ],
    "median_delay_s": 1,
-   "average_delay_s": 274
+   "average_delay_s": 453
   }
  },
  "NYT World": {
@@ -1284,8 +1302,8 @@
  },
  "N12_news_Israel": {
   "2026-12-29": {
-   "items": 26,
-   "first": 26,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1315,10 +1333,14 @@
     209,
     810,
     209,
+    810,
+    209,
+    810,
+    209,
     810
    ],
    "median_delay_s": 2,
-   "average_delay_s": 80
+   "average_delay_s": 137
   }
  },
  "Haaretz": {
@@ -1480,8 +1502,8 @@
  },
  "farsna": {
   "2026-12-29": {
-   "items": 16,
-   "first": 16,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1501,10 +1523,14 @@
     539,
     1206,
     539,
+    1206,
+    539,
+    1206,
+    539,
     1206
    ],
-   "median_delay_s": 12,
-   "average_delay_s": 227
+   "median_delay_s": 22,
+   "average_delay_s": 356
   }
  },
  "Jerusalem Post": {
@@ -1669,8 +1695,8 @@
  },
  "almasirahnews": {
   "2026-12-29": {
-   "items": 29,
-   "first": 28,
+   "items": 41,
+   "first": 40,
    "late_copies": 1,
    "late_min": 8.8,
    "posted": 0,
@@ -1703,10 +1729,22 @@
     268,
     270,
     272,
+    789,
+    264,
+    266,
+    268,
+    270,
+    272,
+    789,
+    264,
+    266,
+    268,
+    270,
+    272,
     789
    ],
-   "median_delay_s": 3,
-   "average_delay_s": 151
+   "median_delay_s": 264,
+   "average_delay_s": 211
   }
  },
  "Folha Mundo": {
@@ -1759,8 +1797,8 @@
  },
  "BBCPersian": {
   "2026-12-29": {
-   "items": 17,
-   "first": 17,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1781,10 +1819,12 @@
     16,
     8,
     687,
+    687,
+    687,
     687
    ],
-   "median_delay_s": 8,
-   "average_delay_s": 91
+   "median_delay_s": 9,
+   "average_delay_s": 154
   }
  },
  "The National": {
@@ -2036,14 +2076,12 @@
  },
  "WhiteHouse": {
   "2026-12-29": {
-   "items": 102,
-   "first": 102,
+   "items": 104,
+   "first": 104,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    20,
-    32,
     32,
     109,
     31,
@@ -2141,10 +2179,12 @@
     29,
     29,
     2907,
+    2907,
+    2907,
     2907
    ],
    "median_delay_s": 29,
-   "average_delay_s": 87
+   "average_delay_s": 145
   }
  },
  "NBC News": {
@@ -2283,13 +2323,12 @@
  },
  "France24_en": {
   "2026-12-29": {
-   "items": 99,
-   "first": 99,
+   "items": 101,
+   "first": 101,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    5,
     7,
     1,
     196,
@@ -2387,10 +2426,12 @@
     196,
     196,
     3266,
+    3266,
+    3266,
     3266
    ],
    "median_delay_s": 196,
-   "average_delay_s": 252
+   "average_delay_s": 315
   }
  },
  "Walla": {
@@ -2461,8 +2502,8 @@
  },
  "osint613": {
   "2026-12-29": {
-   "items": 12,
-   "first": 12,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2478,16 +2519,22 @@
     2622,
     1358,
     1765,
+    2622,
+    1358,
+    1765,
+    2622,
+    1358,
+    1765,
     2622
    ],
    "median_delay_s": 1358,
-   "average_delay_s": 958
+   "average_delay_s": 1277
   }
  },
  "liveuamap": {
   "2026-12-29": {
-   "items": 98,
-   "first": 98,
+   "items": 100,
+   "first": 100,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2589,10 +2636,12 @@
     202,
     202,
     3272,
+    3272,
+    3272,
     3272
    ],
    "median_delay_s": 202,
-   "average_delay_s": 261
+   "average_delay_s": 321
   }
  },
  "Ynet Opinions": {
@@ -2681,16 +2730,17 @@
  },
  "AeroTime": {
   "2026-12-29": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1471
+    1471,
+    1770
    ],
-   "median_delay_s": 1471,
-   "average_delay_s": 1471
+   "median_delay_s": 1770,
+   "average_delay_s": 1620
   }
  },
  "Sigmalive": {
