@@ -1410,13 +1410,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 595,
-   "first": 585,
+   "items": 596,
+   "first": 586,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 45,
    "delays_s": [
-    0,
     21,
     1,
     1,
@@ -1515,7 +1514,8 @@
     0,
     1,
     4,
-    7
+    7,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -1599,8 +1599,8 @@
    "average_delay_s": 468
   },
   "2026-12-30": {
-   "items": 54,
-   "first": 54,
+   "items": 57,
+   "first": 57,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -1658,10 +1658,13 @@
     309,
     175,
     199,
-    429
+    429,
+    120,
+    166,
+    284
    ],
-   "median_delay_s": 255,
-   "average_delay_s": 504
+   "median_delay_s": 238,
+   "average_delay_s": 487
   }
  },
  "ProPublica": {
@@ -2004,15 +2007,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 220,
-   "first": 218,
+   "items": 223,
+   "first": 221,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    58,
-    62,
-    151,
     48,
     71,
     94,
@@ -2109,7 +2109,10 @@
     53,
     62,
     29,
-    66
+    66,
+    61,
+    83,
+    64
    ],
    "median_delay_s": 75,
    "average_delay_s": 105
