@@ -244,10 +244,10 @@
    "average_delay_s": 1026
   },
   "2026-12-30": {
-   "items": 45,
+   "items": 46,
    "first": 44,
-   "late_copies": 1,
-   "late_min": 0.4,
+   "late_copies": 2,
+   "late_min": 0.6,
    "posted": 1,
    "delays_s": [
     206,
@@ -294,10 +294,11 @@
     75,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 491
+   "average_delay_s": 480
   }
  },
  "OSINTLive": {
@@ -531,8 +532,8 @@
    "average_delay_s": 1234
   },
   "2026-12-30": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -560,10 +561,11 @@
     1079,
     962,
     1844,
-    91
+    91,
+    608
    ],
-   "median_delay_s": 962,
-   "average_delay_s": 1151
+   "median_delay_s": 951,
+   "average_delay_s": 1129
   }
  },
  "Al-Masaa Press": {
@@ -1313,14 +1315,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 415,
-   "first": 410,
+   "items": 417,
+   "first": 412,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 29,
    "delays_s": [
-    4,
-    2,
     1,
     62,
     3,
@@ -1418,7 +1418,9 @@
     0,
     1,
     1,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -1889,14 +1891,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 156,
-   "first": 154,
+   "items": 158,
+   "first": 156,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
    "delays_s": [
-    204,
-    209,
     249,
     205,
     210,
@@ -1994,10 +1994,12 @@
     75,
     85,
     118,
-    68
+    68,
+    53,
+    101
    ],
    "median_delay_s": 101,
-   "average_delay_s": 147
+   "average_delay_s": 144
   }
  },
  "The Atlantic": {
@@ -2284,8 +2286,8 @@
    "average_delay_s": 1369
   },
   "2026-12-30": {
-   "items": 32,
-   "first": 32,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2321,10 +2323,11 @@
     1073,
     1146,
     1289,
-    1164
+    1164,
+    561
    ],
-   "median_delay_s": 1001,
-   "average_delay_s": 1065
+   "median_delay_s": 986,
+   "average_delay_s": 1050
   }
  },
  "SANA": {
@@ -2626,8 +2629,8 @@
    "average_delay_s": 1247
   },
   "2026-12-30": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2635,10 +2638,11 @@
     517,
     780,
     198,
-    259
+    259,
+    221
    ],
-   "median_delay_s": 517,
-   "average_delay_s": 438
+   "median_delay_s": 259,
+   "average_delay_s": 395
   }
  },
  "France 24 ES": {
@@ -5638,8 +5642,8 @@
    "average_delay_s": 1752
   },
   "2026-12-30": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -5663,10 +5667,11 @@
     1,
     2,
     13,
-    19
+    19,
+    7
    ],
    "median_delay_s": 3,
-   "average_delay_s": 385
+   "average_delay_s": 367
   }
  },
  "liveuamap": {
