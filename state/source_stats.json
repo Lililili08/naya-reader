@@ -472,18 +472,19 @@
    "average_delay_s": 583
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     437,
     164,
-    239
+    239,
+    81
    ],
    "median_delay_s": 239,
-   "average_delay_s": 280
+   "average_delay_s": 230
   }
  },
  "Ynet": {
@@ -1104,14 +1105,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 156,
-   "first": 154,
+   "items": 158,
+   "first": 156,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 11,
    "delays_s": [
-    1,
-    1,
     1,
     1,
     0,
@@ -1209,7 +1208,9 @@
     0,
     1,
     1,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -3686,8 +3687,8 @@
    "average_delay_s": 249
   },
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3701,10 +3702,11 @@
     136,
     160,
     189,
-    1332
+    1332,
+    121
    ],
-   "median_delay_s": 1109,
-   "average_delay_s": 1107
+   "median_delay_s": 568,
+   "average_delay_s": 1018
   }
  },
  "BBCPersian": {
