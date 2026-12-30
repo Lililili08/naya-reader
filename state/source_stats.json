@@ -1405,15 +1405,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 570,
-   "first": 560,
+   "items": 573,
+   "first": 563,
    "late_copies": 10,
    "late_min": 28.4,
-   "posted": 41,
+   "posted": 42,
    "delays_s": [
-    0,
-    26,
-    37,
     1,
     1,
     0,
@@ -1510,10 +1507,13 @@
     2,
     4,
     0,
-    1
+    1,
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 6
+   "average_delay_s": 5
   }
  },
  "OSINTtechnical": {
@@ -1758,13 +1758,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 137,
-   "first": 136,
+   "items": 138,
+   "first": 137,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    144,
     175,
     202,
     2978,
@@ -1863,10 +1862,11 @@
     61,
     74,
     68,
-    84
+    84,
+    49
    ],
-   "median_delay_s": 87,
-   "average_delay_s": 145
+   "median_delay_s": 84,
+   "average_delay_s": 144
   }
  },
  "Daily Mail US": {
