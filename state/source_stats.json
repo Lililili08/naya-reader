@@ -1063,13 +1063,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 120,
-   "first": 118,
+   "items": 121,
+   "first": 119,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 7,
    "delays_s": [
-    0,
     0,
     1,
     2,
@@ -1168,7 +1167,8 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
@@ -1555,8 +1555,8 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 72,
-   "first": 70,
+   "items": 73,
+   "first": 71,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
@@ -1632,10 +1632,11 @@
     176,
     206,
     74,
-    122
+    122,
+    128
    ],
-   "median_delay_s": 521,
-   "average_delay_s": 996
+   "median_delay_s": 519,
+   "average_delay_s": 984
   }
  },
  "The Atlantic": {
@@ -1923,8 +1924,8 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 19,
-   "first": 18,
+   "items": 20,
+   "first": 19,
    "late_copies": 1,
    "late_min": 13.6,
    "posted": 0,
@@ -1947,10 +1948,11 @@
     142,
     160,
     151,
-    138
+    138,
+    113
    ],
    "median_delay_s": 508,
-   "average_delay_s": 1138
+   "average_delay_s": 1087
   }
  },
  "ABC News": {
@@ -2496,8 +2498,8 @@
    "average_delay_s": 198
   },
   "2026-12-30": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2509,10 +2511,11 @@
     510,
     173,
     185,
-    158
+    158,
+    145
    ],
-   "median_delay_s": 530,
-   "average_delay_s": 1126
+   "median_delay_s": 510,
+   "average_delay_s": 1017
   }
  },
  "N12_news_Israel": {
@@ -2991,8 +2994,8 @@
    "average_delay_s": 850
   },
   "2026-12-30": {
-   "items": 32,
-   "first": 32,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3028,10 +3031,14 @@
     32,
     11,
     9,
-    21
+    21,
+    4,
+    32,
+    4,
+    32
    ],
-   "median_delay_s": 34,
-   "average_delay_s": 884
+   "median_delay_s": 32,
+   "average_delay_s": 787
   }
  },
  "Jerusalem Post": {
@@ -3783,8 +3790,8 @@
    "average_delay_s": 441
   },
   "2026-12-30": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3793,10 +3800,11 @@
     2026,
     676,
     306,
-    224
+    224,
+    274
    ],
    "median_delay_s": 676,
-   "average_delay_s": 1016
+   "average_delay_s": 892
   }
  },
  "Flightradar24 Bluesky": {
@@ -5188,8 +5196,8 @@
  },
  "lebanondebate": {
   "2026-12-30": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5216,10 +5224,11 @@
     4,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 224,
-   "average_delay_s": 756
+   "average_delay_s": 725
   }
  },
  "V_Zelenskiy_official": {
