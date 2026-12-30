@@ -1038,8 +1038,8 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 81,
-   "first": 80,
+   "items": 83,
+   "first": 82,
    "late_copies": 1,
    "late_min": 9.0,
    "posted": 4,
@@ -1123,6 +1123,8 @@
     1,
     1,
     1,
+    0,
+    0,
     0,
     0
    ],
@@ -1319,8 +1321,8 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 42,
-   "first": 41,
+   "items": 43,
+   "first": 42,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
@@ -1366,10 +1368,11 @@
     175,
     202,
     2978,
-    198
+    198,
+    177
    ],
-   "median_delay_s": 744,
-   "average_delay_s": 1301
+   "median_delay_s": 710,
+   "average_delay_s": 1275
   }
  },
  "Daily Mail US": {
@@ -1487,10 +1490,10 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 62,
-   "first": 61,
-   "late_copies": 1,
-   "late_min": 18.1,
+   "items": 65,
+   "first": 63,
+   "late_copies": 2,
+   "late_min": 25.3,
    "posted": 0,
    "delays_s": [
     428,
@@ -1554,10 +1557,13 @@
     249,
     205,
     210,
-    183
+    183,
+    147,
+    159,
+    179
    ],
-   "median_delay_s": 552,
-   "average_delay_s": 1132
+   "median_delay_s": 529,
+   "average_delay_s": 1087
   }
  },
  "The Atlantic": {
@@ -2139,18 +2145,19 @@
    "average_delay_s": 907
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1627,
     1722,
-    2015
+    2015,
+    273
    ],
    "median_delay_s": 1722,
-   "average_delay_s": 1788
+   "average_delay_s": 1409
   }
  },
  "Arutz Sheva": {
