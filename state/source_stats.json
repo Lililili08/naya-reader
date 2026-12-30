@@ -346,14 +346,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 133,
-   "first": 133,
+   "items": 135,
+   "first": 135,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
    "delays_s": [
-    1,
-    1,
     3,
     1,
     1,
@@ -451,7 +449,9 @@
     0,
     0,
     1,
-    0
+    0,
+    7,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -879,8 +879,8 @@
  },
  "N12_news_Israel": {
   "2026-12-29": {
-   "items": 4,
-   "first": 4,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -888,7 +888,10 @@
     1,
     3,
     1,
-    1
+    1,
+    1,
+    2,
+    2
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -964,8 +967,8 @@
  },
  "Jerusalem Post": {
   "2026-12-29": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -976,10 +979,11 @@
     3513,
     1629,
     1537,
-    3286
+    3286,
+    2938
    ],
-   "median_delay_s": 1629,
-   "average_delay_s": 2210
+   "median_delay_s": 2938,
+   "average_delay_s": 2301
   }
  },
  "NYT": {
@@ -1414,6 +1418,20 @@
    ],
    "median_delay_s": 875,
    "average_delay_s": 875
+  }
+ },
+ "Japan Times": {
+  "2026-12-29": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    428
+   ],
+   "median_delay_s": 428,
+   "average_delay_s": 428
   }
  }
 }
