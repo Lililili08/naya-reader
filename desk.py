@@ -327,6 +327,55 @@ FEED_NEXT = {}          # source short name -> earliest next fetch time
 STALE_H = 24            # a feed whose newest item is older than this is "stale"
 
 
+YT_LIVE = re.compile(r'^\W*(?:watch )?live\b|\blive ?(?:stream|blog|coverage|updates?|now)\b|\bwatch live\b|\|\s*live\s*$|🔴', re.I)
+YT_LISTS = {}   # handle -> uploads playlist
+
+
+def read_youtube(src, rec):
+    """Owner 2026-12-30 «بدي تاخد أخبار بس»: titles and descriptions of new videos, no live streams, through YouTube's own free API.
+    (robots.txt closes the channel feeds to readers.) 1 unit a call, 10,000 free a day. Off until the YOUTUBE_KEY secret exists."""
+    key = os.environ.get('YOUTUBE_KEY', '').strip()
+    if not key:
+        rec['status'] = 'waiting for YOUTUBE_KEY'
+        return [], rec
+    api = 'https://www.googleapis.com/youtube/v3/'
+    out = []
+    try:
+        h = src['handle']
+        if h not in YT_LISTS:
+            r = requests.get(api + 'channels', timeout=15, params={'part': 'contentDetails', 'forHandle': h, 'key': key})
+            rec['http'] = r.status_code
+            if r.status_code != 200 or not r.json().get('items'):
+                rec['status'] = 'broken'
+                return out, rec
+            YT_LISTS[h] = r.json()['items'][0]['contentDetails']['relatedPlaylists']['uploads']
+        r = requests.get(api + 'playlistItems', timeout=15, params={'part': 'snippet,contentDetails', 'playlistId': YT_LISTS[h], 'maxResults': 15, 'key': key})
+        rec['http'] = r.status_code
+        if r.status_code != 200:
+            rec['status'] = 'rate-limited' if r.status_code in (403, 429) else 'broken'
+            return out, rec
+        newest = None
+        for i in r.json().get('items', []):
+            sn, vid = i['snippet'], i['contentDetails']['videoId']
+            at = i['contentDetails'].get('videoPublishedAt')
+            title = html.unescape(sn.get('title') or '').strip()
+            if not at or YT_LIVE.search(title):
+                continue
+            d = dt.datetime.fromisoformat(at.replace('Z', '+00:00'))
+            newest = max(newest or d, d)
+            about = ' '.join(l.strip() for l in (sn.get('description') or '').split('\n')
+                             if l.strip() and not re.search(r'https?://|www\.|subscribe|follow us|#\w', l, re.I))
+            out.append({'src': src['short'], 'kind': 'rss', 'title': re.sub(r'\s*[|-]\s*(?:CNN|BBC News|Sky News|NBC News)\s*$', '', title)[:300], 'text': about[:900], 'full': '',
+                        'link': f'https://www.youtube.com/watch?v={vid}', 'date': d, 'access': 'summary', 'outlet': src.get('outlet') or src['short']})
+        rec['items'] = len(out)
+        rec['status'] = 'ok'
+        if newest:
+            rec['newest_age_min'] = round((dt.datetime.now(dt.timezone.utc) - newest).total_seconds() / 60)
+    except Exception as e:
+        rec['status'], rec['error'] = 'broken', type(e).__name__   # never the message: it can hold the key
+    return out, rec
+
+
 def read_rss(sources, emit=None):
     """All due feeds at the same time. Tracks health: ok / stale / broken / blocked; backs off failing feeds.
     Never retries around a refusal (403/401/429 = access refused or rate limit -> long back-off)."""
@@ -341,6 +390,8 @@ def read_rss(sources, emit=None):
             return read_gkg(src, rec)
         if src.get('format') == 'sitemap':
             return read_sitemap(src, rec)
+        if src.get('format') == 'youtube':
+            return read_youtube(src, rec)
         try:
             hd = {'User-Agent': 'NAYA-news-monitor/1.0 (RSS reader; github.com/Lililili08/naya-reader)'}
             v = FEED_VALIDATORS.get(src['url'], {})
