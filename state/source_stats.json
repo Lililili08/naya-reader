@@ -1392,14 +1392,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 547,
-   "first": 537,
+   "items": 549,
+   "first": 539,
    "late_copies": 10,
    "late_min": 28.4,
    "posted": 39,
    "delays_s": [
-    16,
-    8,
     1,
     0,
     1,
@@ -1497,7 +1495,9 @@
     17,
     1,
     0,
-    1
+    1,
+    0,
+    8
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -1983,13 +1983,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 207,
-   "first": 205,
+   "items": 208,
+   "first": 206,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    79,
     88,
     53,
     74,
@@ -2088,7 +2087,8 @@
     126,
     129,
     75,
-    88
+    88,
+    48
    ],
    "median_delay_s": 79,
    "average_delay_s": 109
@@ -2462,8 +2462,8 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 67,
-   "first": 66,
+   "items": 68,
+   "first": 67,
    "late_copies": 1,
    "late_min": 13.6,
    "posted": 1,
@@ -2534,10 +2534,11 @@
     18,
     20,
     26,
-    34
+    34,
+    26
    ],
    "median_delay_s": 61,
-   "average_delay_s": 365
+   "average_delay_s": 360
   }
  },
  "ABC News": {
@@ -2762,8 +2763,8 @@
    "average_delay_s": 1247
   },
   "2026-12-30": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2775,10 +2776,11 @@
     221,
     150,
     746,
-    293
+    293,
+    204
    ],
-   "median_delay_s": 293,
-   "average_delay_s": 396
+   "median_delay_s": 259,
+   "average_delay_s": 374
   }
  },
  "France 24 ES": {
@@ -5045,8 +5047,8 @@
    "average_delay_s": 1130
   },
   "2026-12-30": {
-   "items": 70,
-   "first": 70,
+   "items": 72,
+   "first": 72,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5120,10 +5122,12 @@
     290,
     248,
     398,
-    317
+    317,
+    176,
+    356
    ],
-   "median_delay_s": 398,
-   "average_delay_s": 576
+   "median_delay_s": 396,
+   "average_delay_s": 567
   }
  },
  "Washington Post": {
