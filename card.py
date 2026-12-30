@@ -5,8 +5,10 @@ the headline in large type, a white box with the key line, and the channel name 
 Returns PNG bytes, or None if the Arabic fonts or text shaping are not available (the post then goes out as text).
 """
 import datetime as dt
+import html
 import io
 import os
+import re
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
@@ -114,6 +116,55 @@ def render(kind, headline='', keyline='', flag=''):
     d.text((CX, 262 if top else H // 2 - 8), s['label'], font=f_label, fill=(255, 255, 255), anchor='mm', direction='rtl')
     out = io.BytesIO()
     img.save(out, 'PNG')
+    return out.getvalue()
+
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BOX = (120, 300, 1080, 965)     # where the headline may stand on the 1200 x 1200 card: left, top, right, bottom
+SIZES = range(122, 63, -4)       # the largest size at which the whole headline fits; 64 px is still about 18 px on a small phone
+NOT_TEXT = re.compile('[^\\w\\s\u064b-\u0652«»"“”()،؛:؟!.,…|%$€£/–—+°\'’&-]')
+
+
+def clean_headline(t):
+    t = re.sub(r'<[^>]+>', '', t or '').split('\n')[0]
+    t = NOT_TEXT.sub('', html.unescape(t))
+    return re.sub(r'\s+', ' ', re.sub(r'^\s*(?:عاجل|مقال|خبر)\s*\|\s*', '', t)).strip(' |')
+
+
+def square(kind, headline, flag=''):
+    """Owner 2026-12-30: the square globe card she chose, with the headline on it. JPEG bytes, or None when it cannot be drawn whole."""
+    headline = clean_headline(headline)
+    path = os.path.join(HERE, 'fonts', 'IBMPlexSansArabic-Bold.woff')
+    if not headline or not features.check('raqm') or not os.path.exists(path):
+        return None
+    img = Image.open(os.path.join(HERE, 'cards', (kind if kind in STYLES else 'news') + '.jpg')).convert('RGB')
+    d = ImageDraw.Draw(img)
+    font = lambda n: ImageFont.truetype(path, n, layout_engine=ImageFont.Layout.RAQM)
+    left, top, right, bottom = BOX
+    for size in SIZES:
+        f, step = font(size), int(size * 1.4)
+        if any(d.textlength(w, font=f, direction='rtl') > right - left for w in headline.split()):
+            continue
+        lines = _wrap(d, headline, f, right - left, 99)
+        if len(lines) * step <= bottom - top:
+            break
+    else:
+        return None
+    y = min(400, bottom - len(lines) * step)
+    for n, line in enumerate(lines):
+        d.text((right, y + n * step + step // 2), line, font=f, fill=(255, 255, 255), anchor='rm', direction='rtl')
+    if flag == 'IL':   # owner 2026-12-27: a map pin and the country's name instead of the Israeli flag
+        pin, fp = _flag('📍', 60), font(52)
+        x = 120
+        d.text((x, 176), 'إسرائيل', font=fp, fill=(255, 255, 255), anchor='lm', direction='rtl')
+        if pin is not None:
+            img.paste(pin, (x + int(d.textlength('إسرائيل', font=fp, direction='rtl')) + 14, 176 - pin.height // 2), pin)
+    elif flag:
+        fl = _flag(flag, 104)
+        if fl is not None:
+            img.paste(fl, (120, 178 - fl.height // 2), fl)
+    out = io.BytesIO()
+    img.save(out, 'JPEG', quality=93)
     return out.getvalue()
 
 
