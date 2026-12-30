@@ -1463,13 +1463,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 689,
-   "first": 678,
+   "items": 690,
+   "first": 679,
    "late_copies": 11,
    "late_min": 29.6,
    "posted": 55,
    "delays_s": [
-    0,
     0,
     0,
     1,
@@ -1568,7 +1567,8 @@
     1,
     1,
     1,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -4207,8 +4207,8 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 58,
-   "first": 58,
+   "items": 59,
+   "first": 59,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4270,10 +4270,11 @@
     159,
     71,
     81,
-    114
+    114,
+    117
    ],
    "median_delay_s": 80,
-   "average_delay_s": 215
+   "average_delay_s": 214
   }
  },
  "Haberturk": {
@@ -7240,17 +7241,18 @@
  },
  "CBS Politics": {
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
    "delays_s": [
     250,
-    190
+    190,
+    56
    ],
-   "median_delay_s": 250,
-   "average_delay_s": 220
+   "median_delay_s": 190,
+   "average_delay_s": 165
   }
  },
  "NBC Politics": {
