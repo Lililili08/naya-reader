@@ -1466,13 +1466,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 701,
-   "first": 689,
+   "items": 702,
+   "first": 690,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 56,
    "delays_s": [
-    1,
     1,
     1,
     8,
@@ -1571,7 +1570,8 @@
     0,
     0,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -1656,8 +1656,8 @@
    "average_delay_s": 468
   },
   "2026-12-30": {
-   "items": 73,
-   "first": 73,
+   "items": 76,
+   "first": 76,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -1734,10 +1734,13 @@
     167,
     400,
     127,
-    351
+    351,
+    265,
+    322,
+    335
    ],
-   "median_delay_s": 226,
-   "average_delay_s": 428
+   "median_delay_s": 238,
+   "average_delay_s": 424
   }
  },
  "ProPublica": {
@@ -5074,8 +5077,8 @@
    "average_delay_s": 1086
   },
   "2026-12-30": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5103,10 +5106,11 @@
     1446,
     3135,
     233,
-    453
+    453,
+    140
    ],
-   "median_delay_s": 352,
-   "average_delay_s": 713
+   "median_delay_s": 345,
+   "average_delay_s": 690
   }
  },
  "MarketWatch": {
