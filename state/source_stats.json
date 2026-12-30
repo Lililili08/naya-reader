@@ -410,15 +410,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 195,
-   "first": 195,
+   "items": 198,
+   "first": 198,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
    "delays_s": [
-    0,
-    0,
-    0,
     1,
     0,
     0,
@@ -515,9 +512,12 @@
     0,
     0,
     1,
+    1,
+    1,
+    1,
     1
    ],
-   "median_delay_s": 0,
+   "median_delay_s": 1,
    "average_delay_s": 1
   }
  },
@@ -1235,18 +1235,19 @@
  },
  "Folha Mundo": {
   "2026-12-29": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     340,
     378,
-    462
+    462,
+    643
    ],
-   "median_delay_s": 378,
-   "average_delay_s": 393
+   "median_delay_s": 462,
+   "average_delay_s": 456
   }
  },
  "OilPrice": {
