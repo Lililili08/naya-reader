@@ -1464,14 +1464,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 693,
-   "first": 682,
+   "items": 695,
+   "first": 684,
    "late_copies": 11,
    "late_min": 29.6,
    "posted": 55,
    "delays_s": [
-    4,
-    7,
     0,
     0,
     0,
@@ -1569,6 +1567,8 @@
     1,
     1,
     1,
+    0,
+    0,
     0
    ],
    "median_delay_s": 1,
@@ -4213,8 +4213,8 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 59,
-   "first": 59,
+   "items": 61,
+   "first": 61,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4277,10 +4277,12 @@
     71,
     81,
     114,
-    117
+    117,
+    61,
+    98
    ],
    "median_delay_s": 80,
-   "average_delay_s": 214
+   "average_delay_s": 209
   }
  },
  "Haberturk": {
@@ -7158,8 +7160,8 @@
  },
  "CNN Breaking": {
   "2026-12-30": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7174,10 +7176,11 @@
     23,
     95,
     50,
-    1136
+    1136,
+    47
    ],
-   "median_delay_s": 45,
-   "average_delay_s": 153
+   "median_delay_s": 47,
+   "average_delay_s": 144
   }
  },
  "idfofficial": {
