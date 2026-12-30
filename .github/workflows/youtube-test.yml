@@ -1,0 +1,25 @@
+name: youtube-test      # the silent YouTube test: no drafts, no posts, no AI (Lily approved it on 2026-12-30)
+on:
+  workflow_dispatch:
+    inputs:
+      step: {type: choice, options: [check, deploy, export, remove], default: check}
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python youtube_test/run.py "$STEP"
+        env:
+          STEP: ${{ inputs.step }}
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: inputs.step == 'export'      # encrypted, because this repository is public
+        run: openssl smime -encrypt -binary -aes256 -outform DER -in /tmp/youtube-test.json -out /tmp/youtube-test.p7 youtube_test/public.pem
+      - if: inputs.step == 'export'
+        uses: actions/upload-artifact@v4
+        with: {name: youtube-test, path: /tmp/youtube-test.p7, retention-days: 3}

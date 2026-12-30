@@ -2560,6 +2560,40 @@ def source_day(src):
     return d
 
 
+# silent YouTube test (owner 2026-12-30): when each headline reached NAYA, kept in Lily's free Cloudflare storage, only to compare speeds.
+# It changes nothing in what is chosen or sent, and any failure is ignored. Off when the secrets or the test storage do not exist.
+HEARD = []
+HEARD_AT = [time.time()]
+HEARD_NS = [None]
+
+
+def save_heard(rows):
+    try:
+        acc, tok = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip(), os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
+        if not (acc and tok):
+            return
+        url, h = f'https://api.cloudflare.com/client/v4/accounts/{acc}/storage/kv/namespaces', {'Authorization': 'Bearer ' + tok}
+        if HEARD_NS[0] is None:
+            r = requests.get(url, params={'per_page': 100}, headers=h, timeout=15)
+            HEARD_NS[0] = next((n['id'] for n in r.json().get('result') or [] if n['title'] == 'naya-youtube'), '')
+        if HEARD_NS[0]:
+            requests.put(f'{url}/{HEARD_NS[0]}/values/h:{int(time.time())}', params={'expiration_ttl': 29 * 86400}, headers=h, timeout=15,
+                         data=json.dumps(rows, ensure_ascii=False).encode())
+    except Exception:
+        pass
+
+
+def note_heard(fresh):
+    for x in fresh:
+        if not x.get('heard'):
+            x['heard'] = True
+            HEARD.append([round(x['detected']), round(x['date'].timestamp()), x.get('outlet') or x['src'], x.get('kind') or 'telegram', x['title'][:200]])
+    if HEARD and time.time() - HEARD_AT[0] >= 600:      # one write in 10 minutes, far below the free limit
+        HEARD_AT[0] = time.time()
+        rows, HEARD[:] = HEARD[:], []
+        threading.Thread(target=save_heard, args=(rows,), daemon=True).start()
+
+
 def drop_copies(fresh, st):
     """Counts every source, and drops copies of a story another outlet already brought. A copy is only dropped when the first one was
     posted or rated unimportant; when the first one failed, the copy gets its chance. Returns (items to sort, {original h: [copies]})."""
@@ -2761,6 +2795,7 @@ async def process(raw_items, st, labels, md, client):
             log('too old, before AI:', x['src'], f'{age_min(x):.0f} min |', x['title'][:70])
             st['seen'][k] = time.time(); continue
         fresh.append(x)
+    note_heard(fresh)
     told = posted_marks(st) if fresh else []
     for x in [x for x in fresh if told_copy(x, told)]:
         log('already posted, before AI:', x['src'], '|', x['title'][:70])
