@@ -223,8 +223,8 @@
  },
  "Investing AR": {
   "2026-12-29": {
-   "items": 50,
-   "first": 50,
+   "items": 52,
+   "first": 52,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -278,10 +278,12 @@
     1120,
     1122,
     1147,
-    1152
+    1152,
+    548,
+    1160
    ],
    "median_delay_s": 1018,
-   "average_delay_s": 887
+   "average_delay_s": 886
   }
  },
  "National Review": {
@@ -1608,6 +1610,21 @@
    ],
    "median_delay_s": 175,
    "average_delay_s": 175
+  }
+ },
+ "BBC World": {
+  "2026-12-29": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    879,
+    1886
+   ],
+   "median_delay_s": 1886,
+   "average_delay_s": 1382
   }
  }
 }
