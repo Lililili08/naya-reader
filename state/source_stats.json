@@ -435,14 +435,12 @@
  },
  "Zeteobot": {
   "2026-12-29": {
-   "items": 221,
-   "first": 221,
+   "items": 223,
+   "first": 223,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
    "delays_s": [
-    1,
-    1,
     0,
     1,
     1,
@@ -540,7 +538,9 @@
     0,
     0,
     0,
-    0
+    0,
+    0,
+    1
    ],
    "median_delay_s": 0,
    "average_delay_s": 1
@@ -781,8 +781,8 @@
  },
  "ynetalerts": {
   "2026-12-29": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -791,10 +791,11 @@
     6,
     2,
     20,
-    10
+    10,
+    23
    ],
-   "median_delay_s": 6,
-   "average_delay_s": 8
+   "median_delay_s": 10,
+   "average_delay_s": 10
   }
  },
  "The Hill": {
@@ -1103,8 +1104,8 @@
  },
  "financialjuice": {
   "2026-12-29": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1125,7 +1126,8 @@
     13,
     2,
     2,
-    4
+    4,
+    2
    ],
    "median_delay_s": 7,
    "average_delay_s": 10
@@ -1492,17 +1494,18 @@
  },
  "Financial Times": {
   "2026-12-29": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1368,
-    1945
+    1945,
+    2215
    ],
    "median_delay_s": 1945,
-   "average_delay_s": 1656
+   "average_delay_s": 1843
   }
  },
  "Prensa Latina": {
