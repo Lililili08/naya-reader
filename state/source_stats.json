@@ -1255,13 +1255,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 334,
-   "first": 329,
+   "items": 335,
+   "first": 330,
    "late_copies": 5,
    "late_min": 10.1,
    "posted": 22,
    "delays_s": [
-    11,
     13,
     0,
     12,
@@ -1360,7 +1359,8 @@
     0,
     1,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -2270,8 +2270,8 @@
    "average_delay_s": 473
   },
   "2026-12-30": {
-   "items": 45,
-   "first": 44,
+   "items": 47,
+   "first": 46,
    "late_copies": 1,
    "late_min": 13.6,
    "posted": 1,
@@ -2320,10 +2320,12 @@
     47,
     43,
     27,
-    15
+    15,
+    18,
+    37
    ],
-   "median_delay_s": 118,
-   "average_delay_s": 526
+   "median_delay_s": 113,
+   "average_delay_s": 505
   }
  },
  "ABC News": {
@@ -5958,8 +5960,8 @@
  },
  "lebanondebate": {
   "2026-12-30": {
-   "items": 57,
-   "first": 57,
+   "items": 58,
+   "first": 58,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6020,10 +6022,11 @@
     3,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 308
+   "average_delay_s": 303
   }
  },
  "V_Zelenskiy_official": {
