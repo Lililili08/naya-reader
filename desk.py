@@ -132,6 +132,9 @@ def clean(s):
 
 
 # ---------- state ----------
+CARDS = {}   # draft's message id -> {'kind', 'flag', 'head', 't'}
+
+
 def load_state():
     try:
         st = json.load(open(STATE, encoding='utf-8'))
@@ -141,6 +144,9 @@ def load_state():
     st.setdefault('published', [])
     st.setdefault('x', {})        # drafts for X: message id in the X bot -> its text and status
     st.setdefault('x_edit', None)
+    CARDS.clear()
+    CARDS.update({k: v for k, v in (st.get('cards') or {}).items() if v['t'] > time.time() - 3 * 86400})
+    st['cards'] = CARDS           # drafts whose headline stands on the picture: an edit draws the picture again
     st.setdefault('tg_offset_x', 0)
     st['x'] = {k: v for k, v in st['x'].items() if v['t'] > time.time() - 7 * 86400}
     st.setdefault('events', {})   # event key -> first time any source reported it (owner 2026-12-15: no late re-reports)
@@ -1877,13 +1883,22 @@ def send_card(text, x):
         try:
             import card
             kind = 'article' if '🟠 مقال' in text else 'urgent' if text.startswith('<b>🔴') else 'news'
-            png = card.render(kind, flag=x.get('country', ''))   # owner 2026-12-26: the country's flag on the header
+            head, flag = text.split('\n')[0], x.get('country', '')
+            png = None
+            try:
+                png = card.square(kind, head, flag)   # owner 2026-12-30: the square globe card with the headline on it
+            except Exception as e:
+                log('square card failed', type(e).__name__)
+            on_card = bool(png)
+            png = png or card.render(kind, flag=flag)   # owner 2026-12-26: the country's flag on the header
             if png:
                 tok, chat = bot_token(), post_chat()
                 payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
                 r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', data=payload,
-                                  files={'photo': ('header.png', png)}, timeout=60)
+                                  files={'photo': ('card.jpg' if on_card else 'header.png', png)}, timeout=60)
                 if r.status_code == 200 and r.json().get('ok'):
+                    if on_card:
+                        CARDS[str(r.json()['result']['message_id'])] = {'kind': kind, 'flag': flag, 'head': head, 't': time.time()}
                     return r.json()['result']['message_id']
                 if r.status_code >= 500:
                     return 'uncertain'
@@ -1892,6 +1907,38 @@ def send_card(text, x):
             log('header failed', type(e).__name__, 'falling back to text')
     return send(text)
 
+
+
+def redraw_card(chat, mid, new, markup, ch=None):
+    """An edited headline is drawn on the picture again, on the draft and on the channel's copy. None when the picture can stay as it is."""
+    c, head = CARDS.get(str(mid)), new.split('\n')[0]
+    if not c or c['head'] == head or len(new) > 1024:
+        return None
+    try:
+        import card
+        kind = 'article' if '🟠' in head else 'urgent' if '🔴' in head else 'news' if '🌐' in head else c['kind']
+        img = card.square(kind, head, c['flag'])
+        if not img:
+            return None
+        url = f'https://api.telegram.org/bot{getattr(TL, "tok", None) or bot_token()}/editMessageMedia'
+        media = lambda ref: json.dumps({'type': 'photo', 'media': ref, 'caption': new, 'parse_mode': 'HTML'})
+        r = requests.post(url, data={'chat_id': chat, 'message_id': mid, 'media': media('attach://photo'), 'reply_markup': markup},
+                          files={'photo': ('card.jpg', img)}, timeout=60)
+        j = r.json()
+        if not j.get('ok'):
+            log('card not redrawn', r.status_code, str(j.get('description'))[:80])
+            return None
+        c.update(kind=kind, head=head)
+        if ch:
+            fid = ((j.get('result') or {}).get('photo') or [{}])[-1].get('file_id')
+            r2 = requests.post(url, data={'chat_id': CHANNEL, 'message_id': ch, 'media': media(fid)}, timeout=60).json() if fid else {}
+            if not r2.get('ok'):
+                log('channel card not redrawn', str(r2.get('description'))[:80])
+                bot_api('editMessageCaption', chat_id=CHANNEL, message_id=ch, parse_mode='HTML', caption=new)
+        return j
+    except Exception as e:
+        log('card not redrawn', type(e).__name__)
+        return None
 
 
 TL = threading.local()   # the bot whose button/reply is being handled in this thread
@@ -1998,9 +2045,13 @@ def handle_reply(msg, st):
     approved = str(ed['mid']) in st.get('approved', {})
     mk = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}) if approved else KEYBOARD
     method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
-    code, j = bot_api(method, chat_id=chat, message_id=ed['mid'], parse_mode='HTML', reply_markup=mk, **{field: new})
-    ch = st.get('chan_ids', {}).get(('z:' if getattr(TL, 'tok', None) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip() else '') + str(ed['mid']))
-    if j.get('ok') and approved and ch:
+    zeteo = bool(getattr(TL, 'tok', None)) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip()
+    ch = st.get('chan_ids', {}).get(('z:' if zeteo else '') + str(ed['mid']))
+    j = redraw_card(chat, ed['mid'], new, mk, ch if approved else None) if not zeteo and ed['kind'] == 'caption' else None
+    redrawn = bool(j)
+    if not redrawn:
+        code, j = bot_api(method, chat_id=chat, message_id=ed['mid'], parse_mode='HTML', reply_markup=mk, **{field: new})
+    if j.get('ok') and approved and ch and not redrawn:
         bot_api(method, chat_id=CHANNEL, message_id=ch, parse_mode='HTML', **{field: new})
     for x in (ed.get('prompt'), msg.get('message_id')):
         if x:
