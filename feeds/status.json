@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-30T16:03:31.787944+00:00",
+ "updated": "2026-12-30T16:04:27.428009+00:00",
  "channels": {
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -11,30 +17,6 @@
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -49,15 +31,33 @@
    "items": 1,
    "member": true
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 4,
    "member": true
   },
-  "KyivIndependent_official": {
+  "farsna": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -97,21 +97,15 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 2,
    "member": true
   },
-  "petranews": {
+  "elysee": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
@@ -119,6 +113,12 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": true
   },
   "financialjuice": {
@@ -139,15 +139,15 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -169,15 +169,15 @@
    "items": 5,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
