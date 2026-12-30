@@ -846,8 +846,8 @@
    "average_delay_s": 1056
   },
   "2026-12-30": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -866,10 +866,11 @@
     475,
     579,
     410,
-    471
+    471,
+    336
    ],
    "median_delay_s": 888,
-   "average_delay_s": 975
+   "average_delay_s": 935
   }
  },
  "CiberCuba": {
@@ -1110,17 +1111,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 167,
-   "first": 165,
+   "items": 172,
+   "first": 170,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 11,
    "delays_s": [
-    15,
-    0,
-    1,
-    1,
-    1,
     1,
     0,
     0,
@@ -1215,10 +1211,15 @@
     1,
     1,
     0,
-    0
+    0,
+    1,
+    0,
+    1,
+    3,
+    5
    ],
    "median_delay_s": 1,
-   "average_delay_s": 2
+   "average_delay_s": 1
   }
  },
  "OSINTtechnical": {
@@ -1296,8 +1297,8 @@
    "average_delay_s": 468
   },
   "2026-12-30": {
-   "items": 23,
-   "first": 23,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1324,10 +1325,12 @@
     168,
     190,
     204,
-    235
+    235,
+    396,
+    442
    ],
    "median_delay_s": 417,
-   "average_delay_s": 865
+   "average_delay_s": 829
   }
  },
  "ProPublica": {
@@ -1617,8 +1620,8 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 87,
-   "first": 85,
+   "items": 88,
+   "first": 86,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 0,
@@ -1709,10 +1712,11 @@
     58,
     150,
     175,
-    126
+    126,
+    46
    ],
    "median_delay_s": 452,
-   "average_delay_s": 853
+   "average_delay_s": 844
   }
  },
  "The Atlantic": {
@@ -1916,8 +1920,8 @@
    "average_delay_s": 2126
   },
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1928,7 +1932,8 @@
     1,
     5,
     3,
-    1
+    1,
+    2
    ],
    "median_delay_s": 3,
    "average_delay_s": 3
@@ -2456,8 +2461,8 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 74,
-   "first": 74,
+   "items": 76,
+   "first": 76,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2535,10 +2540,12 @@
     128,
     130,
     30,
-    85
+    85,
+    111,
+    100
    ],
-   "median_delay_s": 550,
-   "average_delay_s": 862
+   "median_delay_s": 547,
+   "average_delay_s": 842
   }
  },
  "White House Briefings": {
@@ -2580,8 +2587,8 @@
    "average_delay_s": 1276
   },
   "2026-12-30": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2593,10 +2600,11 @@
     789,
     580,
     2340,
-    654
+    654,
+    313
    ],
-   "median_delay_s": 789,
-   "average_delay_s": 936
+   "median_delay_s": 689,
+   "average_delay_s": 866
   }
  },
  "Maariv": {
@@ -3341,8 +3349,8 @@
    "average_delay_s": 1066
   },
   "2026-12-30": {
-   "items": 29,
-   "first": 29,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3375,10 +3383,11 @@
     492,
     698,
     430,
-    437
+    437,
+    433
    ],
    "median_delay_s": 560,
-   "average_delay_s": 956
+   "average_delay_s": 938
   }
  },
  "Bloomberg Politics": {
@@ -3580,8 +3589,8 @@
    "average_delay_s": 264
   },
   "2026-12-30": {
-   "items": 26,
-   "first": 26,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3611,10 +3620,11 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 254
+   "average_delay_s": 245
   }
  },
  "Folha Mundo": {
@@ -5351,17 +5361,18 @@
  },
  "NPR": {
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     2499,
-    551
+    551,
+    228
    ],
-   "median_delay_s": 2499,
-   "average_delay_s": 1525
+   "median_delay_s": 551,
+   "average_delay_s": 1093
   }
  },
  "ukrinform_news": {
