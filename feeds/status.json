@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:12:59.301002+00:00",
+ "updated": "2026-12-30T00:14:05.344760+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -13,16 +13,22 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": true
   },
   "ynetalerts": {
@@ -35,12 +41,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -85,10 +85,10 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
+   "title": "The White House",
+   "items": 1,
    "member": true
   },
   "IsraelMFA": {
@@ -97,10 +97,10 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
+  "tass_world": {
    "ok": true,
-   "title": "The White House",
-   "items": 1,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": true
   },
   "elysee": {
@@ -127,21 +127,27 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
    "member": true
   },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
+   "member": true
+  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -151,9 +157,15 @@
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
+  "BBCPersian": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "BBCPersian",
+   "items": 6,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
    "items": 6,
    "member": true
   },
@@ -169,15 +181,9 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
+  "liveuamap": {
    "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": true
-  },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
+   "title": "Liveuamap",
    "items": 6,
    "member": true
   },
@@ -186,12 +192,6 @@
    "title": "",
    "items": 6,
    "member": false
-  },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
-   "items": 6,
-   "member": true
   }
  }
 }
