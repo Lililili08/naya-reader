@@ -2734,6 +2734,22 @@ def us_local(x, c=None):
     return (x['src'] in US_OUTLETS or bool(c and c.get('region') == 'usa' and c['importance'] < 4)) and bool(US_LOCAL.search(t)) and not US_BIG.search(t)
 
 
+# owner 2026-12-30 «كتير تكرر، يعني ممكن مش برأس السنة بس المحتوى»: two posts in 16 minutes, each a judge refusing to stop a Trump plan.
+# Different cases, the same news to a reader: one ruling of a lower US court in three hours, unless it is rated 5 or comes from the Supreme Court
+RULING = re.compile(r"\bjudges?\b|\bappeals? court|\bfederal court|\bdistrict court|\bcourt (?:rules?|blocks?|rejects?|denies|allows?|orders?|upholds?|halts?)|قاضٍ|قاضي|قاضية|محكمة|القضاء (?:ال[أا]مريكي|الفي?درالي)", re.I)
+RULING_US = re.compile(r'أمريكي|أميركي|في?درالي|اتحادي|واشنطن|ترامب|الولايات المتحدة')
+RULING_TOP = re.compile(r'supreme court|\bscotus\b|المحكمة العليا', re.I)
+RULING_GAP_S = 3 * 3600
+
+
+def another_ruling(x, c, st, chosen=()):
+    if c.get('region') != 'usa' or c['importance'] >= 5 or not RULING.search(x['title']) or RULING_TOP.search(x['title']):
+        return False
+    heads = (re.sub(r'<[^>]+>', '', p['text']).split('\n')[0] for p in st['published'][-200:] if p.get('text') and p['t'] > time.time() - RULING_GAP_S)
+    return any(RULING.search(t) and RULING_US.search(t) and not RULING_TOP.search(t) for t in heads) \
+        or any(o[1].get('region') == 'usa' and RULING.search(o[0]['title']) and not RULING_TOP.search(o[0]['title']) for o in chosen)
+
+
 # ---------- fresh news first (owner 2026-12-29) ----------
 # «Prioritize news under 20 minutes old, retain important stories up to 30 minutes, and allow exceptional major developments and
 # exclusive reports up to 60 minutes if NAYA has not already covered them. Reject old news before making any paid AI calls.»
@@ -2922,6 +2938,9 @@ async def process(raw_items, st, labels, md, client):
         tt = tokens(x['title'])
         if routine_raid(x, c) or us_local(x, c):
             log('skipped: routine raid or US local matter', x['src'], c['key'][:50])
+            st['seen'][x['h']] = time.time(); continue
+        if another_ruling(x, c, st, chosen):
+            log('skipped: another US court ruling within three hours', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
         tk = st.get('talks', {}).get(x.get('talk') or '')
         if tk and tk['h'] == x['h']:
