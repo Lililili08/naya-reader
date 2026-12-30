@@ -218,8 +218,8 @@
    "average_delay_s": 1026
   },
   "2026-12-30": {
-   "items": 21,
-   "first": 21,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -244,10 +244,11 @@
     1,
     2,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 206,
-   "average_delay_s": 1047
+   "average_delay_s": 999
   }
  },
  "OSINTLive": {
@@ -1059,13 +1060,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 113,
-   "first": 111,
+   "items": 114,
+   "first": 112,
    "late_copies": 2,
    "late_min": 9.0,
    "posted": 7,
    "delays_s": [
-    11,
     0,
     0,
     1,
@@ -1164,10 +1164,11 @@
     1,
     0,
     7,
-    3
+    3,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 2
+   "average_delay_s": 1
   }
  },
  "OSINTtechnical": {
@@ -3141,8 +3142,8 @@
    "average_delay_s": 716
   },
   "2026-12-30": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3153,10 +3154,11 @@
     577,
     587,
     304,
-    205
+    205,
+    124
    ],
    "median_delay_s": 587,
-   "average_delay_s": 1107
+   "average_delay_s": 984
   }
  },
  "Haberturk": {
@@ -3197,8 +3199,8 @@
    "average_delay_s": 1066
   },
   "2026-12-30": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3220,10 +3222,11 @@
     256,
     508,
     626,
-    430
+    430,
+    397
    ],
-   "median_delay_s": 973,
-   "average_delay_s": 1227
+   "median_delay_s": 910,
+   "average_delay_s": 1184
   }
  },
  "Bloomberg Politics": {
@@ -3248,18 +3251,19 @@
    "average_delay_s": 1120
   },
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     680,
     750,
-    907
+    907,
+    234
    ],
    "median_delay_s": 750,
-   "average_delay_s": 779
+   "average_delay_s": 643
   }
  },
  "CBS News": {
@@ -4376,8 +4380,8 @@
    "average_delay_s": 944
   },
   "2026-12-30": {
-   "items": 5,
-   "first": 5,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -4386,10 +4390,12 @@
     2171,
     2231,
     2531,
-    229
+    229,
+    717,
+    897
    ],
-   "median_delay_s": 2171,
-   "average_delay_s": 1771
+   "median_delay_s": 1691,
+   "average_delay_s": 1495
   }
  },
  "France24_en": {
