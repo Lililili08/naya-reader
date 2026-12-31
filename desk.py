@@ -1859,6 +1859,100 @@ def borrow_media(x, text):
     return None
 
 
+LATE_VIDEO_S = 30 * 60      # a video may join a draft this long after the draft went out
+LATE = {'task': None, 'tried': {}, 'same': {}, 'edits': {}}   # running job; (video, draft) pairs already compared; videos of items held as repeats; the owner's own wording
+
+
+def same_story_video(m, note):
+    """An item was held as a repeat of a post (in any language): its video may belong to that post."""
+    if m is not None and getattr(m, 'video', None) is not None and str(note).startswith('duplicate'):
+        LATE['same'][f'{getattr(m, "chat_id", "")}/{m.id}'] = time.time()
+
+
+def open_drafts(st):
+    """Drafts still waiting for the owner, untouched, one story each and without a video."""
+    ed = str((st.get('editing') or {}).get('mid'))
+    return [w for w in st.get('waves', []) if time.time() - w['first'] < LATE_VIDEO_S and not w.get('video') and not w.get('lines')
+            and len(w['html']) <= 1024 and str(w['mid']) not in st.get('approved', {}) and str(w['mid']) not in st.get('rejected', {}) and str(w['mid']) != ed]
+
+
+def late_pairs(st):
+    """(video message, its possible drafts), newest video first. Free: shared words, or the item was held as a repeat."""
+    now, out = time.time(), []
+    LATE['tried'] = {k: t for k, t in LATE['tried'].items() if t > now - 2 * 3600}
+    LATE['same'] = {k: t for k, t in LATE['same'].items() if t > now - 3600}
+    drafts = open_drafts(st)
+    for link, (t, words, m) in sorted(MEDIA_POOL.items(), key=lambda i: -i[1][0]) if drafts else []:
+        if getattr(m, 'video', None) is None or t < now - LATE_VIDEO_S or getattr(getattr(m, 'chat', None), 'username', '') in NO_PHOTO_FROM:
+            continue
+        size = getattr(getattr(m, 'file', None), 'size', 0) or 0
+        if not 0 < size <= MAX_MEDIA_BYTES:
+            continue
+        near = []
+        for w in drafts:
+            mine = _norm_words(w['html'].split(FOOT_MARK)[0])
+            shared = len(mine & words)
+            if (link, w['mid']) not in LATE['tried'] and (link in LATE['same'] or shared >= 4 and shared / max(1, min(len(mine), len(words))) >= 0.3):
+                near.append(w)
+        if near:
+            out.append((link, m, near[-15:]))
+    return out
+
+
+async def late_video(client, st):
+    """Owner 2026-12-31 «ازا الخبر معاه ڤيديو نزله»: the draft goes out at once, and a video of the same story published after it joins
+    the draft while it still waits for Approve. A post already on the channel is never changed."""
+    for link, m, near in late_pairs(st)[:3]:
+        for w in near:
+            LATE['tried'][(link, w['mid'])] = time.time()
+        plain = lambda t: re.sub(r'<[^>]+>', '', t).split(FOOT_MARK)[0].strip()
+        ans = await asyncio.to_thread(claude, 'A video caption (any language) and numbered Arabic news posts are given. Answer with the number of the post that reports the very same '
+                                      'specific event as the caption (same incident, place, people and occasion), so that the video shows this event. A related story, the same war, '
+                                      'the same country or another speech by the same person does not count. If none, or if unsure, answer 0. Reply with the number only.',
+                                      f'CAPTION: {(getattr(m, "message", "") or "")[:500]}\n\nPOSTS:\n' + '\n'.join(f'{n}. {plain(w["html"])[:250]}' for n, w in enumerate(near, 1)), 5, None, None, 'check')
+        n = re.match(r'\s*(\d+)', ans or '')
+        if not n or not 0 < int(n[1]) <= len(near):
+            continue
+        w = near[int(n[1]) - 1]
+        try:
+            frame = await client.download_media(m, file=bytes, thumb=-1)
+        except Exception:
+            frame = None
+        if frame and not await asyncio.to_thread(photo_fits, frame, w['html']):
+            log('late video does not match the story', link, '|', plain(w['html'])[:60]); continue
+        data = await client.download_media(m, file=bytes)
+        if not data or w not in open_drafts(st):      # decided, edited or changed while the video was on its way
+            continue
+        mid, chat, cap = str(w['mid']), w.get('chat') or post_chat(), w['html']
+        media = json.dumps({'type': 'video', 'media': 'attach://video', 'caption': cap, 'parse_mode': 'HTML', 'supports_streaming': True})
+        r = await asyncio.to_thread(lambda: requests.post(f'https://api.telegram.org/bot{bot_token()}/editMessageMedia', timeout=180, files={'video': ('video.mp4', data)},
+                                    data={'chat_id': chat, 'message_id': w['mid'], 'media': media, 'reply_markup': KEYBOARD}))
+        if not (r.status_code == 200 and r.json().get('ok')):
+            log('late video refused', r.status_code); continue
+        w['video'] = True
+        log('video added to a waiting draft', link, '->', mid, '|', plain(cap)[:60])
+        # the owner may have tapped or edited during the upload: her decision and her wording stay
+        keys = PUBLISHED_KEYS if mid in st.get('approved', {}) else json.dumps({'inline_keyboard': [[{'text': '❌ Rejected', 'callback_data': 'done'}]]}) if mid in st.get('rejected', {}) else None
+        new = LATE['edits'].get(mid) or (w['html'] if w['html'] != cap else None)
+        if new:
+            await asyncio.to_thread(lambda: sure_api('editMessageCaption', chat_id=chat, message_id=w['mid'], caption=new, parse_mode='HTML', reply_markup=keys or KEYBOARD))
+        elif keys:
+            await asyncio.to_thread(lambda: sure_api('editMessageReplyMarkup', chat_id=chat, message_id=w['mid'], reply_markup=keys))
+
+
+def start_late_video(client, st):
+    """Runs beside the desk, one at a time, so an upload never holds up the news."""
+    t = LATE['task']
+    if t is not None:
+        if not t.done():
+            return
+        if not t.cancelled() and t.exception():
+            log('late video failed', type(t.exception()).__name__)
+        LATE['task'] = None
+    if BUTTONS and not budget_level() and late_pairs(st):
+        LATE['task'] = asyncio.create_task(asyncio.wait_for(late_video(client, st), 420))
+
+
 NO_PHOTO_FROM = {'SafaPs'}   # owner 2026-12-29: no images with the Safa logo
 
 
@@ -1932,6 +2026,8 @@ async def send_with_media(client, x, text):
                 r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=payload,
                                   files={field: (fname, data)}, timeout=180)
                 if r.status_code == 200 and r.json().get('ok'):
+                    x['had_video'] = kind == 'video'
+                    log(kind, 'attached', x.get('src'))
                     x['sent_media'] = (kind, data)   # the X draft reuses the same checked photo/video
                     return r.json()['result']['message_id']
                 if r.status_code >= 500:
@@ -2192,6 +2288,7 @@ def handle_reply(msg, st):
         if x:
             bot_api('deleteMessage', chat_id=chat, message_id=x)
     if j.get('ok'):
+        LATE['edits'][str(ed['mid'])] = new
         log('post edited', ed['mid'], 'and channel copy' if approved and ch else '')
         # her wording stays: no line is added to a post she edited
         for w in st.get('groups', {}).values():
@@ -3342,6 +3439,8 @@ async def process(raw_items, st, labels, md, client):
             log('hold', x['src'], str(note)[:120], '| trying', x2['src'])
             x, c, tt = x2, c2, tt2
             ar, note = compose(x, c)
+        if not ar:
+            same_story_video(x.get('msg'), note)
         return x, c, tt, ar, note
     jobs = [asyncio.create_task(asyncio.to_thread(compose_any, x, c, tt)) for x, c, tt in chosen]
 
@@ -3404,7 +3503,7 @@ async def process(raw_items, st, labels, md, client):
             x.pop('sent_media', None)
             if isinstance(mid, int):
                 st['waves'] = [w for w in st.get('waves', []) if time.time() - w['first'] < 3600][-40:] + [
-                    {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0, 'imp': c['importance']}]
+                    {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0, 'imp': c['importance'], 'video': bool(x.get('had_video'))}]
             if topic and isinstance(mid, int):
                 st.setdefault('groups', {})[topic] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0}
             if sp and isinstance(mid, int):
@@ -3588,6 +3687,8 @@ async def main():
                 log('loop error, carrying on:', type(e).__name__, str(e)[:120])
                 n = 0
             n += await flush_groups(st, labels, md, client)
+            if md == 'ON':
+                start_late_video(client, st)
             try:
                 await post_essay(st, labels, md)
             except Exception as e:
@@ -3629,6 +3730,9 @@ async def main():
         await asyncio.wait(set(X_TASKS), timeout=60)   # drafts for X still on their way
     if reader:
         reader.cancel()
+    if LATE['task']:
+        await asyncio.wait({LATE['task']}, timeout=60)
+        LATE['task'].cancel()
     listener.cancel(); x_task.cancel()
     poller.terminate()
     save_json(STATE, st)
