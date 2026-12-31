@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-31T13:22:24.582207+00:00",
+ "updated": "2026-12-31T13:23:29.603413+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 3,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -10,18 +16,6 @@
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 3,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -35,6 +29,12 @@
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -115,15 +115,15 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -157,27 +157,15 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": true
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "OSINTLive": {
    "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "OSINT",
    "items": 6,
    "member": true
   },
@@ -186,6 +174,18 @@
    "title": "Open Source Intel",
    "items": 6,
    "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "liveuamap": {
    "ok": true,
