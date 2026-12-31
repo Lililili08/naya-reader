@@ -1887,18 +1887,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 104,
-   "first": 103,
+   "items": 110,
+   "first": 109,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 5,
    "delays_s": [
-    252,
-    309,
-    1,
-    23,
-    10,
-    1,
     1,
     1,
     1,
@@ -1992,10 +1986,16 @@
     0,
     1,
     1,
-    1
+    1,
+    3,
+    5,
+    1,
+    2,
+    1,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 8
+   "average_delay_s": 2
   }
  },
  "OSINTtechnical": {
@@ -2756,8 +2756,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 59,
-   "first": 57,
+   "items": 60,
+   "first": 58,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 0,
@@ -2820,10 +2820,11 @@
     0,
     75,
     84,
-    94
+    94,
+    97
    ],
-   "median_delay_s": 92,
-   "average_delay_s": 474
+   "median_delay_s": 94,
+   "average_delay_s": 468
   }
  },
  "The Atlantic": {
@@ -3195,8 +3196,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3207,10 +3208,11 @@
     7,
     7,
     6,
-    2
+    2,
+    1
    ],
    "median_delay_s": 7,
-   "average_delay_s": 338
+   "average_delay_s": 296
   }
  },
  "The Hill": {
@@ -3719,20 +3721,21 @@
    "average_delay_s": 461
   },
   "2026-12-31": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     766,
     1340,
     1340,
     1340,
-    4
+    4,
+    1
    ],
    "median_delay_s": 1340,
-   "average_delay_s": 958
+   "average_delay_s": 798
   }
  },
  "NYT World": {
@@ -4219,8 +4222,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 43,
-   "first": 42,
+   "items": 44,
+   "first": 43,
    "late_copies": 1,
    "late_min": 9.3,
    "posted": 1,
@@ -4267,10 +4270,11 @@
     596,
     666,
     79,
-    64
+    64,
+    55
    ],
    "median_delay_s": 79,
-   "average_delay_s": 317
+   "average_delay_s": 311
   }
  },
  "White House Briefings": {
@@ -8723,8 +8727,8 @@
    "average_delay_s": 462
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8737,10 +8741,11 @@
     67,
     132,
     171,
-    93
+    93,
+    48
    ],
    "median_delay_s": 132,
-   "average_delay_s": 257
+   "average_delay_s": 236
   }
  },
  "Defense Arabia": {
