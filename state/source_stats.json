@@ -2049,18 +2049,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 346,
-   "first": 344,
+   "items": 352,
+   "first": 350,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 19,
    "delays_s": [
-    1,
-    0,
-    0,
-    2,
-    4,
-    1,
     1,
     0,
     2,
@@ -2154,6 +2148,12 @@
     2,
     0,
     1,
+    1,
+    5,
+    2,
+    1,
+    2,
+    0,
     1
    ],
    "median_delay_s": 1,
@@ -4602,8 +4602,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 94,
-   "first": 92,
+   "items": 95,
+   "first": 93,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 1,
@@ -4701,10 +4701,11 @@
     29,
     54,
     58,
-    68
+    68,
+    57
    ],
-   "median_delay_s": 70,
-   "average_delay_s": 206
+   "median_delay_s": 69,
+   "average_delay_s": 204
   }
  },
  "White House Briefings": {
@@ -5887,8 +5888,8 @@
    "average_delay_s": 1752
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5896,10 +5897,13 @@
     1191,
     1597,
     1112,
-    1114
+    1114,
+    908,
+    1390,
+    3043
    ],
    "median_delay_s": 1191,
-   "average_delay_s": 1254
+   "average_delay_s": 1479
   }
  },
  "NYT": {
@@ -6696,8 +6700,8 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 24,
+   "items": 27,
+   "first": 26,
    "late_copies": 1,
    "late_min": 14.8,
    "posted": 3,
@@ -6726,10 +6730,12 @@
     4,
     1,
     1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 85
+   "average_delay_s": 79
   }
  },
  "Folha Mundo": {
@@ -9242,16 +9248,17 @@
    "average_delay_s": 1645
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    346
+    346,
+    432
    ],
-   "median_delay_s": 346,
-   "average_delay_s": 346
+   "median_delay_s": 432,
+   "average_delay_s": 389
   }
  },
  "Elnashra": {
