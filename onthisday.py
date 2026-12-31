@@ -8,6 +8,13 @@ MONTHS = 'كانون الثاني/يناير شباط/فبراير آذار/ما
 MONTHS = [m.split('/')[1] for m in MONTHS.replace('كانون ', 'كانون_').replace('تشرين ', 'تشرين_').split()]
 
 
+NOW_DAYS = {'2026-12-31'}      # owner, 2:22 AM «ابعت اليوم بس»: this day's card is sent as soon as the desk can
+
+
+def asked_now(now):
+    return now.strftime('%Y-%m-%d') in NOW_DAYS
+
+
 def text_for(now, sign):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'onthisday.json'), encoding='utf-8') as f:
         events = json.load(f).get(now.strftime('%m-%d'))
@@ -19,7 +26,7 @@ def text_for(now, sign):
 
 def tick(st, now, send, sign, log):
     day = now.strftime('%Y-%m-%d')
-    if now.hour < HOUR or st.get('otd_day') == day:
+    if now.hour < HOUR and not asked_now(now) or st.get('otd_day') == day:
         return
     st['otd_day'] = day          # one try a day: a failed send is never repeated
     text = text_for(now, sign)
