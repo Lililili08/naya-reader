@@ -27,6 +27,7 @@ HANDLE = 'gwnchannel'       # the only TikTok account this may post to
 LINK = 't.me/GlobeWireNews'   # not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
 LIMIT = 15                  # TikTok posts Buffer takes in 24 hours. The drafts themselves have no gap and no cap (owner 2026-12-31: «بدي تنزل على البوت اول بأول»)
 FRESH_S = 2 * 3600          # older news is not offered any more
+LOOKS = (300, 600, 960)      # seconds until the 1st, 2nd and 3rd look at a post's fate: each look is one request, for all cards at once
 RETRY_S = 600
 W, H = 1080, 1920
 # Clear of TikTok's own buttons on the right and its caption below. The profile grid shows only y 240 to 1680, with its photo icon over
@@ -157,6 +158,15 @@ def ask(query, **variables):
     return j['data']
 
 
+def known_channel(st):
+    """channel(), remembered for a week: Buffer Free allows about 1,000 requests a month for each connected account."""
+    c = st.get('buffer_ids') or {}
+    if c.get('handle') != HANDLE or time.time() - c.get('t', 0) > 7 * 86400:
+        org, chan = channel()
+        c = st['buffer_ids'] = {'handle': HANDLE, 'org': org, 'id': chan, 't': time.time()}
+    return c['org'], c['id']
+
+
 def channel():
     """(organisation id, channel id) of @gwnchannel in Buffer. Any other account is never used."""
     for org in ask('query { account { organizations { id } } }')['account']['organizations']:
@@ -183,10 +193,10 @@ def upload(org, blob):
     return j['id']
 
 
-def post(blob, title, caption):
+def post(st, blob, title, caption):
     """Returns ('sending', post id), ('refused', why: nothing was posted) or ('uncertain', '': never retried, to avoid a double post)."""
     try:
-        org, chan = channel()
+        org, chan = known_channel(st)
         asset = upload(org, blob)
     except Refused as e:
         return 'refused', str(e)
@@ -199,11 +209,13 @@ def post(blob, title, caption):
     except requests.ConnectTimeout:
         return 'refused', 'no connection to Buffer'
     except Refused as e:
+        st.pop('buffer_ids', None)       # the next try looks the account up again
         return 'refused', str(e)
     except (requests.RequestException, KeyError):
         return 'uncertain', ''
     if (res.get('post') or {}).get('id'):
         return 'sending', res['post']['id']
+    st.pop('buffer_ids', None)
     return ('refused', str(res['message'])[:200]) if res.get('message') else ('uncertain', '')
 
 
@@ -231,17 +243,22 @@ def edited(st, mid, text, api, chat):
 
 
 def follow(st, api, chat, log):
-    """What became of the cards handed to Buffer: published, or failed at TikTok."""
+    """What became of the cards handed to Buffer: published, or failed at TikTok. One request asks about all of them."""
     now = time.time()
-    for mid, r in st.get('tiktok', {}).items():
-        if r['status'] != 'sending' or not r.get('post') or now < r.get('look', 0):
-            continue
-        r['look'] = now + 60
-        try:
-            p = ask('query($p: PostId!) { post(input: {id: $p}) { status externalLink error { message } } }', p=r['post'])['post']
-        except (Refused, requests.RequestException) as e:
-            log('tiktok status not read', type(e).__name__)
-            p = {}
+    going = [(mid, r) for mid, r in st.get('tiktok', {}).items() if r['status'] == 'sending' and r.get('post')]
+    if not any(now >= r.get('look', 0) for _, r in going):
+        return
+    going = going[:25]
+    try:
+        found = ask('query(' + ' '.join(f'$p{i}: PostId!' for i in range(len(going))) + ') { ' + ' '.join(
+            f'a{i}: post(input: {{id: $p{i}}}) {{ status error {{ message }} }}' for i in range(len(going))) + ' }', **{f'p{i}': r['post'] for i, (_, r) in enumerate(going)})
+    except (Refused, requests.RequestException) as e:
+        log('tiktok status not read', type(e).__name__)
+        found = {}
+    for i, (mid, r) in enumerate(going):
+        p = found.get(f'a{i}') or {}
+        r['looks'] = r.get('looks', 0) + 1
+        r['look'] = now + LOOKS[min(r['looks'], len(LOOKS) - 1)]
         if p.get('status') == 'sent':
             r['status'] = 'sent'
             label = one('✅ On TikTok')
@@ -256,7 +273,6 @@ def follow(st, api, chat, log):
             continue
         log('tiktok', mid, r['status'])
         through(r, api)('editMessageReplyMarkup', chat_id=chat, message_id=num(mid), reply_markup=label)
-        return
 
 
 def tick(st, api, tok, chat, may_send, log):
@@ -322,7 +338,7 @@ def click(q, st, api, sure, log, own=False):
     r['status'], r['posted'] = 'sending', time.time()
     try:
         blob = render(r['kind'], r['text'], r['when'])
-        res, info = post(blob, *words(r['text'])) if blob else ('refused', 'the card could not be drawn')
+        res, info = post(st, blob, *words(r['text'])) if blob else ('refused', 'the card could not be drawn')
     except Exception as e:       # never left on «sending» without a word
         res, info = 'uncertain', ''
         log('tiktok post', type(e).__name__)
@@ -334,7 +350,7 @@ def click(q, st, api, sure, log, own=False):
         r['status'] = 'uncertain'
         keys(one('⚠️ Check TikTok: not confirmed'))
     else:
-        r['post'] = info
+        r['post'], r['look'] = info, time.time() + LOOKS[0]
         keys(one('⏳ On its way to TikTok'))
 
 
