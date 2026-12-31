@@ -18,7 +18,7 @@ import time
 from zoneinfo import ZoneInfo
 
 import requests
-from PIL import Image, ImageDraw, ImageFont, features
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 import card
 
@@ -33,6 +33,7 @@ W, H = 1080, 1920
 # Clear of TikTok's own buttons on the right and its caption below. The profile grid shows only y 240 to 1680, with its photo icon over
 # x 920 to 1030, y 290 to 400 and the view count from y 1530 (measured on the owner's first post, 2026-12-31).
 LEFT, RIGHT, TOP, BOTTOM = 76, 890, 540, 1370
+GLOBE = 1150       # the bright edge of the globe on both backgrounds starts about here
 KINDS = {'urgent': ('عاجل', 'red', (190, 18, 40)), 'statement': ('تصريح', 'green', (10, 110, 95))}
 DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
@@ -124,6 +125,12 @@ def render(kind, text, when):
         break
     else:
         return None
+    end = TOP + len(big) * step + (36 + len(little) * step2 if little else 0)
+    if end > GLOBE:       # a soft shade keeps text that reaches the globe easy to read
+        mask = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(mask).rectangle((0, GLOBE - 40, W, end + 30), fill=205)
+        img.paste(Image.new('RGB', (W, H), img.getpixel((W - 60, 300))), mask=mask.filter(ImageFilter.GaussianBlur(45)))
+        soft = white
     y = TOP
     for line in big:
         d.text((RIGHT, y + step // 2), line, font=f, fill=white, anchor='rm', direction='rtl')
