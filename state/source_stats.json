@@ -356,8 +356,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -368,10 +368,11 @@
     2,
     1,
     2,
-    2
+    2,
+    6
    ],
    "median_delay_s": 2,
-   "average_delay_s": 257
+   "average_delay_s": 225
   }
  },
  "OSINTLive": {
@@ -1170,8 +1171,8 @@
    "average_delay_s": 677
   },
   "2026-12-31": {
-   "items": 15,
-   "first": 15,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1190,10 +1191,14 @@
     929,
     1052,
     1189,
-    1349
+    1349,
+    205,
+    528,
+    845,
+    1054
    ],
-   "median_delay_s": 929,
-   "average_delay_s": 929
+   "median_delay_s": 925,
+   "average_delay_s": 872
   }
  },
  "National Review": {
@@ -1863,8 +1868,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 71,
-   "first": 70,
+   "items": 72,
+   "first": 71,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 4,
@@ -1938,6 +1943,7 @@
     0,
     2,
     0,
+    1,
     1,
     1
    ],
@@ -6572,16 +6578,17 @@
    "average_delay_s": 473
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1384
+    1384,
+    229
    ],
    "median_delay_s": 1384,
-   "average_delay_s": 1384
+   "average_delay_s": 806
   }
  },
  "Flightradar24 Bluesky": {
@@ -7173,8 +7180,8 @@
    "average_delay_s": 17
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7187,10 +7194,13 @@
     32,
     4,
     16,
-    20
+    20,
+    24,
+    28,
+    33
    ],
-   "median_delay_s": 20,
-   "average_delay_s": 88
+   "median_delay_s": 28,
+   "average_delay_s": 73
   }
  },
  "NBC News": {
@@ -8268,8 +8278,8 @@
    "average_delay_s": 575
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -8280,10 +8290,11 @@
     379,
     57,
     330,
-    39
+    39,
+    649
    ],
-   "median_delay_s": 379,
-   "average_delay_s": 682
+   "median_delay_s": 649,
+   "average_delay_s": 678
   }
  },
  "In-Cyprus": {
@@ -8549,8 +8560,8 @@
    "average_delay_s": 462
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8558,10 +8569,11 @@
     1355,
     245,
     33,
-    71
+    71,
+    142
    ],
-   "median_delay_s": 245,
-   "average_delay_s": 426
+   "median_delay_s": 142,
+   "average_delay_s": 369
   }
  },
  "Defense Arabia": {
