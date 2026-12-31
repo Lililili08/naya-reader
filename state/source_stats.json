@@ -2555,8 +2555,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 56,
-   "first": 56,
+   "items": 57,
+   "first": 57,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2616,7 +2616,8 @@
     220,
     182,
     186,
-    120
+    120,
+    231
    ],
    "median_delay_s": 198,
    "average_delay_s": 238
@@ -3230,14 +3231,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 201,
-   "first": 199,
+   "items": 203,
+   "first": 201,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    69,
-    73,
     126,
     43,
     25,
@@ -3335,9 +3334,11 @@
     75,
     83,
     119,
-    82
+    82,
+    77,
+    110
    ],
-   "median_delay_s": 85,
+   "median_delay_s": 87,
    "average_delay_s": 231
   }
  },
@@ -6369,8 +6370,8 @@
    "average_delay_s": 585
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6383,10 +6384,12 @@
     160,
     1770,
     47,
-    130
+    130,
+    637,
+    1627
    ],
-   "median_delay_s": 160,
-   "average_delay_s": 714
+   "median_delay_s": 218,
+   "average_delay_s": 790
   }
  },
  "NY Post": {
@@ -11204,8 +11207,8 @@
    "average_delay_s": 19849
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11228,10 +11231,17 @@
     23726,
     42688,
     554,
-    1675
+    1675,
+    676,
+    728,
+    762,
+    771,
+    796,
+    822,
+    827
    ],
-   "median_delay_s": 15047,
-   "average_delay_s": 16337
+   "median_delay_s": 10032,
+   "average_delay_s": 12146
   }
  },
  "Majalla": {
@@ -11292,8 +11302,8 @@
    "average_delay_s": 17992
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11301,10 +11311,11 @@
     32579,
     34195,
     35087,
-    8
+    8,
+    215
    ],
-   "median_delay_s": 34195,
-   "average_delay_s": 25467
+   "median_delay_s": 32579,
+   "average_delay_s": 20417
   }
  },
  "Guardian Middle East": {
