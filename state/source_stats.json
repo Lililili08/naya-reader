@@ -1863,8 +1863,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 69,
-   "first": 68,
+   "items": 71,
+   "first": 70,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 4,
@@ -1937,7 +1937,9 @@
     0,
     0,
     2,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 17
@@ -8266,8 +8268,8 @@
    "average_delay_s": 575
   },
   "2026-12-31": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -8277,10 +8279,11 @@
     1624,
     379,
     57,
-    330
+    330,
+    39
    ],
-   "median_delay_s": 1084,
-   "average_delay_s": 790
+   "median_delay_s": 379,
+   "average_delay_s": 682
   }
  },
  "In-Cyprus": {
@@ -8391,6 +8394,19 @@
    ],
    "median_delay_s": 1766,
    "average_delay_s": 1646
+  },
+  "2026-12-31": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 1,
+   "delays_s": [
+    1012,
+    1339
+   ],
+   "median_delay_s": 1339,
+   "average_delay_s": 1176
   }
  },
  "Sigmalive": {
