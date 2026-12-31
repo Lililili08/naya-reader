@@ -2192,6 +2192,9 @@ def handle_click(q, st):
         sure_api('answerCallbackQuery', callback_query_id=q['id']); return
     log('button tap', str(q.get('data'))[:10], m.get('message_id'))
     mid, what = m.get('message_id'), q.get('data')
+    if str(what).startswith('poll_'):      # the audience polls have their own buttons (polls.py)
+        import polls
+        return polls.click(q, st, bot_api, sure_api, bot_token(), CHANNEL, log)
     mk = ('z:' if getattr(TL, 'tok', None) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip() else '') + str(mid)   # the two bots number their messages separately
     done = st.setdefault('approved', {})
     if what == 'ok':
@@ -3701,6 +3704,11 @@ async def main():
             await asyncio.to_thread(morning_post, st)
         except Exception as e:
             log('morning post failed:', type(e).__name__)
+        try:      # owner 2026-12-31: anonymous polls, as drafts in her chat; no AI
+            import polls
+            await asyncio.to_thread(polls.tick, st, bot_api, bot_token(), post_chat(), CHANNEL, md == 'ON' and in_window() and BUTTONS, log)
+        except Exception as e:
+            log('polls failed:', type(e).__name__, str(e)[:80])
         saved = n or time.time() - LAST_PUSH[0] > 60
         if saved:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
             try:
