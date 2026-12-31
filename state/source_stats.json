@@ -1512,13 +1512,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 790,
-   "first": 778,
+   "items": 791,
+   "first": 779,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 61,
    "delays_s": [
-    1,
     1,
     0,
     0,
@@ -1615,6 +1614,7 @@
     0,
     0,
     0,
+    1,
     1,
     1,
     1
@@ -2337,8 +2337,8 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 56,
-   "first": 55,
+   "items": 57,
+   "first": 56,
    "late_copies": 1,
    "late_min": 44.2,
    "posted": 6,
@@ -2398,10 +2398,11 @@
     12,
     0,
     27,
-    133
+    133,
+    240
    ],
    "median_delay_s": 228,
-   "average_delay_s": 473
+   "average_delay_s": 469
   }
  },
  "Clarin": {
@@ -7476,17 +7477,18 @@
  },
  "Politico": {
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     564,
-    78
+    78,
+    75
    ],
-   "median_delay_s": 564,
-   "average_delay_s": 321
+   "median_delay_s": 78,
+   "average_delay_s": 239
   }
  },
  "MenchOsint": {
