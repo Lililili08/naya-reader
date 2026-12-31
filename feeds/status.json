@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:46:03.581677+00:00",
+ "updated": "2026-12-31T07:46:34.077252+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -11,6 +11,12 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
    "member": true
   },
   "AlMamlakaTV": {
@@ -25,12 +31,6 @@
    "items": 6,
    "member": true
   },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
-   "member": true
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -41,6 +41,12 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
+   "member": true
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 4,
    "member": true
   },
   "V_Zelenskiy_official": {
@@ -55,10 +61,10 @@
    "items": 6,
    "member": true
   },
-  "idfofficial": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 4,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -73,21 +79,15 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -103,15 +103,15 @@
    "items": 5,
    "member": true
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": true
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -151,6 +151,12 @@
    "items": 6,
    "member": true
   },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
+  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
@@ -169,11 +175,11 @@
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
+  "Zeteobot": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "",
    "items": 6,
-   "member": true
+   "member": false
   },
   "almasirahnews": {
    "ok": true,
@@ -192,12 +198,6 @@
    "title": "MenchOsint 📡",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   }
  }
 }
