@@ -1457,6 +1457,9 @@ def post_chat():
     return TARGET['chat'] or os.environ['TELEGRAM_CHAT_ID'].strip()
 BUTTONS = True   # owner 2026-12-15: Approve / Reject under each post; Approve publishes it to the channel
 KEYBOARD = json.dumps({'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': 'ok'}, {'text': '✏️ Edit', 'callback_data': 'ed'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
+# owner 2026-12-31: one post per person. More words after the post went out come as a draft of the whole post; its Approve updates the post on the channel
+ADD_KEYS = json.dumps({'inline_keyboard': [[{'text': '✅ Update the post', 'callback_data': 'ok'}, {'text': '✏️ Edit', 'callback_data': 'ed'}, {'text': '❌ Reject', 'callback_data': 'no'}]]})
+MORE_KEYS = json.dumps({'inline_keyboard': [[{'text': '✅ Published · more below ⬇️', 'callback_data': 'done'}]]})
 
 
 def send(text):
@@ -2226,11 +2229,22 @@ def handle_click(q, st):
             sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                      reply_markup=PUBLISHED_KEYS)
             sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Already published'); return
-        code, j = bot_api('copyMessage', chat_id=CHANNEL, from_chat_id=chat, message_id=mid,
-                          reply_markup=json.dumps({'inline_keyboard': []}))
+        add, ch = st.get('merge', {}).get(mk), None
+        if add:      # more words by the same person: the post on the channel is corrected, no second post
+            f = 'text' if 'text' in m else 'caption'
+            code, j = bot_api('editMessageText' if f == 'text' else 'editMessageCaption', chat_id=CHANNEL, message_id=add['ch'],
+                              **{f: m.get(f) or '', 'entities' if f == 'text' else 'caption_entities': json.dumps(m.get('entities' if f == 'text' else 'caption_entities') or [])})
+            why = str(j.get('description') or '').lower()
+            if j.get('ok') or 'not modified' in why:
+                j, ch = {'ok': True}, add['ch']
+            elif 'not found' in why:      # the post is no longer on the channel
+                add = None
+        if not add:
+            code, j = bot_api('copyMessage', chat_id=CHANNEL, from_chat_id=chat, message_id=mid,
+                              reply_markup=json.dumps({'inline_keyboard': []}))
         if j.get('ok'):
             done[mk] = time.time()
-            st.setdefault('chan_ids', {})[mk] = (j.get('result') or {}).get('message_id')
+            st.setdefault('chan_ids', {})[mk] = ch or (j.get('result') or {}).get('message_id')
             sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                     reply_markup=PUBLISHED_KEYS)
             sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
@@ -2258,11 +2272,19 @@ def handle_click(q, st):
             st.setdefault('rejected', {})[str(mid)] = time.time()
         # a line added later would bring a rejected draft back with its buttons
         st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(mid)]
+        add = st.get('merge', {}).pop(mk, None)
+        if add:      # only the added words are refused: the post on the channel stays, and later words may still join it
+            for k, v in st.get('live', {}).items():
+                if str(v['mid']) == str(mid):
+                    st['live'][k] = {**add['prev'], 't': v['t']}
+            sure_api('editMessageReplyMarkup', chat_id=chat, message_id=add['old'], reply_markup=PUBLISHED_KEYS)
         for box in ('live', 'groups'):
             st[box] = {k: v for k, v in st.get(box, {}).items() if str(v['mid']) != str(mid)}
         sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                 reply_markup=json.dumps({'inline_keyboard': [[{'text': '❌ Rejected', 'callback_data': 'done'}]]}))
         sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Rejected')
+    elif what == 'done' and any(a['old'] == mk for a in st.get('merge', {}).values()):
+        sure_api('answerCallbackQuery', callback_query_id=q['id'], text='The newer version is below: approve or edit it there')
     elif what == 'done' and mk in done:      # posts published before Edit stayed: a tap on «Published» brings it back
         sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=PUBLISHED_KEYS)
         sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Tap ✏️ Edit to correct it, here and on the channel')
@@ -2295,7 +2317,7 @@ def handle_reply(msg, st):
     head, _, body = raw.partition('\n')
     new = '<b>' + esc(head.strip().replace('**', '')) + '</b>' + ('\n\n' + bold(body.strip()) if body.strip() else '') + '\n\n' + SIGN + ('\n' + esc(tags) if tags else '')
     approved = str(ed['mid']) in st.get('approved', {})
-    mk = PUBLISHED_KEYS if approved else KEYBOARD
+    mk = PUBLISHED_KEYS if approved else keys_for(st, ed['mid'])
     method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
     zeteo = bool(getattr(TL, 'tok', None)) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip()
     ch = st.get('chan_ids', {}).get(('z:' if zeteo else '') + str(ed['mid']))
@@ -2323,12 +2345,14 @@ def handle_reply(msg, st):
                 tiktok.edited(st, ed['mid'], new, bot_api, chat)
             except Exception as e:
                 log('tiktok card not corrected:', type(e).__name__)
-        # her wording stays: no line is added to a post she edited
+        # her wording stays: no other story is added to a post she edited
         for w in st.get('groups', {}).values():
             if str(w['mid']) == str(ed['mid']):
                 w['closed'] = True
         st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(ed['mid'])]
-        st['live'] = {k: v for k, v in st.get('live', {}).items() if str(v['mid']) != str(ed['mid'])}
+        for v in st.get('live', {}).values():      # 2026-12-31: one post per person, so later words go under her corrected text
+            if str(v['mid']) == str(ed['mid']):
+                v['html'] = new
     else:
         log('edit failed', ed['mid'], str(j.get('description'))[:80])
         bot_api('sendMessage', chat_id=chat, text='Edit failed: ' + str(j.get('description'))[:150])
@@ -2701,7 +2725,7 @@ async def x_listener(st, stop_at):
 
 
 DAYS_AR = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
-LIVE_WINDOW_S = 1800   # owner 2026-12-20: an official's later lines within 30 min are added to the same post (fast AND one post)
+LIVE_WINDOW_S = 3600   # owner 2026-12-20: an official's later lines are added to the same post (fast AND one post); 2026-12-31: up to an hour after the last line
 
 
 def speaker_id(sp):
@@ -2709,13 +2733,56 @@ def speaker_id(sp):
     return sp[-1] if sp else ''
 
 
+PLACE = re.compile(r'^(?:ال)?(?:عراق|لبنان|سوريا|يمن|أردن|سعودية|كويت|بحرين|مغرب|جزائر|سودان|صين|يابان|هند|إيران|إسرائيل|فلسطين|غزة|قطر|مصر|تركيا|روسيا|أوكرانيا|فرنسا|بريطانيا|ألمانيا|كوبا|فنزويلا|ليبيا|تونس|عُمان|الإمارات|الولايات المتحدة|واشنطن)\s*:\s*(?=[^:]{2,40}:)')
+
+
+def said_by(t):
+    """A headline of the form «name: words» as (name, words); name is '' when it is not one. A country in front of the name is left out."""
+    head = html.unescape(re.sub(r'<[^>]+>', '', t)).split('\n')[0].replace('🔴 عاجل | ', '').strip()
+    head = PLACE.sub('', re.sub(r'^[^\w«"]+', '', head))
+    who, colon, words = head.partition(':')
+    return (who.strip(), words.strip()) if colon and len(who) <= 110 else ('', head)
+
+
+def spoken(t):
+    return ' '.join(re.findall(r'\w+', re.sub('[\u064B-\u0652]', '', said_by(t)[0])))
+
+
+def live_post(st, sp, ar):
+    """The post that already carries this person's words from the last hour, found by the sorter's name or by the Arabic name itself."""
+    box = {k: v for k, v in st.setdefault('live', {}).items() if time.time() - v['t'] < LIVE_WINDOW_S}
+    if sp in box:
+        return box[sp]
+    a = spoken(ar)
+    for v in box.values():
+        b = spoken(v['html'])
+        if a and b:
+            short, long_ = sorted((a, b), key=len)
+            if short == long_ or long_.endswith(' ' + short) and not short.split()[-1].startswith('ال'):
+                return v
+    return None
+
+
+def said_in(live, ar):
+    """The post already has this sentence, in the same or nearly the same words."""
+    words = lambda t: _stems(t.split(':', 1)[-1])
+    new = words(ar.split('\n')[0].replace('🔴 عاجل | ', ''))
+    return bool(new) and any(len(new & old) >= .75 * min(len(new), len(old)) for l in re.sub(r'<[^>]+>', '', live['html']).split(FOOT_MARK)[0].split('\n')
+                             if len(old := words(l)) >= 3)
+
+
 def same_talk(live, ar):
     """2026-12-28 (owner «وشو وجه الشبه»: a Trump line on Cuba was added under a post on Somalia): the same speaker is not
-    enough. Any doubt or error means a post of its own."""
+    enough. Any doubt or error means a post of its own.
+    2026-12-31 (owner «ما بدي بوستات لتصريحات لنفس الشخص مين ما كان»): two statements («name: words») always share one post,
+    whatever the subject or source; only a report about the person (a decision, a visit) is still asked about."""
+    if _stems(spoken(live['html'])) & _stems(spoken(ar)):
+        return True
     plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).split(FOOT_MARK)[0].strip()
-    sys_ = ('An Arabic news post may get one more line under it. Answer YES only if the new line is about the same subject as the post, or is '
-            'clearly another remark by the same person from the very same speech, interview or press conference. The same person speaking about '
-            'another country or another matter is NO, and so is a post that is only about reactions to that person. If in doubt, NO. '
+    sys_ = ('An Arabic news post may get one more line under it. Answer YES if the post and the new line are both words said or written by the same '
+            'person or by the spokesperson of the same body, whatever the subject, or if the new line is about the same subject as the post. '
+            'Answer NO if either one only reports about that person (a decision signed, a meeting, a visit, what an outlet says about them, '
+            'reactions to them) and the subjects differ. If in doubt, NO. '
             'Reply with one word: YES or NO.')
     try:
         ans = claude(sys_, 'POST:\n' + plain(live['html'])[:900] + '\n\nNEW LINE: ' + plain(ar.split('\n')[0]).replace('🔴 عاجل | ', ''), 5, tag='repeat')
@@ -2787,27 +2854,66 @@ def group_join(st, topic, ar):
     return 'quiet' if time.time() - w['first'] < GROUP_QUIET_S and not RAID_SERIOUS.search(head) else None
 
 
-def append_line(st, live, ar, wave=False):
-    """Add one new statement as a ▪️ line to the speaker's existing draft (never to an approved post)."""
+def with_line(live, ar, wave=False):
+    """The post's text with one more line, or None when it is full or already has it."""
     head = ar.split('\n')[0].replace('🔴 عاجل | ', '').strip()
-    line = head.split(':', 1)[1].strip() if ':' in head[:40] else head
+    line = head
     if wave and ':' in head[:60]:   # the name in front goes only when the post already opens with the same side
         first = re.sub(r'<[^>]+>', '', live['html']).split('\n')[0]
         same = ':' in first and _stems(head.split(':', 1)[0]) & _stems(first.split(':', 1)[0])
         line = head.split(':', 1)[1].strip() if same else head
+    elif not wave and _stems(spoken(ar)) & _stems(re.sub(r'<[^>]+>', '', live['html']).split('\n')[0]):   # the post opens with the same person; any other name stays
+        line = said_by(ar)[1]
     if not line or line in live['html'] or live['lines'] >= 8:
-        return False
+        return None
     esc = lambda t: html.escape(t, quote=False)
     k = live['html'].find('\n\n' + FOOT_MARK)
     base, sig = (live['html'][:k], live['html'][k:]) if k >= 0 else (live['html'], '\n\n' + SIGN)
     sep = '\n' if live['lines'] else '\n\n'
     new = base + sep + '🔹 ' + esc(line) + sig
-    if len(new) > 1000:
+    return new if len(new) <= 1000 else None
+
+
+def keys_for(st, mid):
+    return ADD_KEYS if str(mid) in st.get('merge', {}) else KEYBOARD
+
+
+def add_to_public(st, live, ar):
+    """More words from someone whose post is already on the channel: a draft with the whole post and the new line. Her Approve on it
+    corrects the post on the channel instead of publishing a second one; until then the channel stays as it is."""
+    old, ch = str(live['mid']), st.get('chan_ids', {}).get(str(live['mid']))
+    new = with_line(live, ar)
+    if not new or not ch or str((st.get('editing') or {}).get('mid')) == old:
+        return False
+    chat = str(live.get('chat') or os.environ['TELEGRAM_CHAT_ID'].strip())
+    code, j = bot_api('editMessageReplyMarkup', chat_id=chat, message_id=old, reply_markup=MORE_KEYS)
+    m = j.get('result') if isinstance(j.get('result'), dict) else {}
+    if not m:
+        log('addition not possible', old, str(j.get('description'))[:80]); return False
+    same = dict(chat_id=chat, parse_mode='HTML', reply_markup=ADD_KEYS, reply_parameters=json.dumps({'message_id': int(old), 'allow_sending_without_reply': True}))
+    if 'text' in m:
+        code, j = bot_api('sendMessage', text=new, disable_web_page_preview='true', **same)
+    else:
+        code, j = bot_api('copyMessage', from_chat_id=chat, message_id=old, caption=new, **same)
+    mid = (j.get('result') or {}).get('message_id')
+    if not mid:
+        log('addition not sent', old, str(j.get('description'))[:80])
+        sure_api('editMessageReplyMarkup', chat_id=chat, message_id=old, reply_markup=PUBLISHED_KEYS)
+        return False
+    st.setdefault('merge', {})[str(mid)] = {'ch': ch, 'old': old, 'prev': {**live}, 't': time.time()}
+    live.update(mid=mid, html=new, lines=live['lines'] + 1, t=time.time())
+    return True
+
+
+def append_line(st, live, ar, wave=False):
+    """Add one new statement as a ▪️ line to the speaker's existing draft (never to an approved post)."""
+    new = with_line(live, ar, wave)
+    if not new:
         return False
     chat = str(live.get('chat') or os.environ['TELEGRAM_CHAT_ID'].strip())
     if str(live['mid']) in st.get('approved', {}):   # already public: nothing is added without the owner's approval
         return False
-    mk = KEYBOARD
+    mk = keys_for(st, live['mid'])
     code, j = bot_api('editMessageText', chat_id=chat, message_id=live['mid'], text=new, parse_mode='HTML', reply_markup=mk,
                       disable_web_page_preview='true')
     method = 'editMessageText'
@@ -3540,15 +3646,18 @@ async def process(raw_items, st, labels, md, client):
         # owner 2026-12-27 «مكرررر»: the final text (after any rewrite) is checked again, also against posts sent
         # moments ago in this same round
         sp = speaker_id(c.get('speaker'))
-        live = st.setdefault('live', {}).get(sp) if sp else None
-        # an approved post is already public: a new line there would skip the owner's approval, so it becomes a draft of its own
-        joins = bool(live and md == 'ON' and time.time() - live['t'] < LIVE_WINDOW_S and str(live['mid']) not in st.get('approved', {})
-                     and await asyncio.to_thread(same_talk, live, ar))
+        live = live_post(st, sp, ar)
+        joins = bool(live and md == 'ON' and await asyncio.to_thread(same_talk, live, ar))
+        if joins and said_in(live, ar):
+            log('hold', x['src'], 'the post already has these words', '|', ar.split('\n')[0][:70])
+            continue
         if not joins and await asyncio.to_thread(same_story, ar, st, x['src'], words_only=True):
             log('hold', x['src'], 'repeat found in the final text')
             continue
         if joins:
-            if await asyncio.to_thread(append_line, st, live, line_source(ar, x)):
+            # an approved post is already public: the new words wait for her Approve on a draft of the whole post
+            if await asyncio.to_thread(append_line, st, live, line_source(ar, x)) or (
+                    str(live['mid']) in st.get('approved', {}) and await asyncio.to_thread(add_to_public, st, live, line_source(ar, x))):
                 log('speech line added', sp, live['mid'], '|', ar.split('\n')[0][:70])
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
@@ -3728,6 +3837,7 @@ async def main():
     except Exception:
         pass
     st['approved'] = {k: v for k, v in st.get('approved', {}).items() if v > time.time() - 7 * 86400}
+    st['merge'] = {k: v for k, v in st.get('merge', {}).items() if v['t'] > time.time() - 7 * 86400}
     listener = asyncio.create_task(button_listener(st, start + RUN_MIN * 60))
     global WAKE
     WAKE = asyncio.Event()
