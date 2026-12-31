@@ -2281,13 +2281,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 663,
-   "first": 659,
+   "items": 664,
+   "first": 660,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 31,
    "delays_s": [
-    0,
     1,
     1,
     0,
@@ -2386,7 +2385,8 @@
     0,
     0,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
@@ -7036,8 +7036,8 @@
    "average_delay_s": 544
   },
   "2026-12-31": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7063,10 +7063,11 @@
     238,
     103,
     566,
-    149
+    149,
+    49
    ],
-   "median_delay_s": 403,
-   "average_delay_s": 577
+   "median_delay_s": 397,
+   "average_delay_s": 554
   }
  },
  "almasirahnews": {
@@ -10635,17 +10636,18 @@
    "average_delay_s": 58
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     21,
-    16
+    16,
+    11
    ],
-   "median_delay_s": 21,
-   "average_delay_s": 18
+   "median_delay_s": 16,
+   "average_delay_s": 16
   }
  },
  "alakhbar_news": {
