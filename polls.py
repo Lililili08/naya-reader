@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OPEN_S = 24 * 3600        # how long voting stays open
 GAP_S = 44 * 3600         # between two questions sent to the owner: three or four a week
 RETRY_S = 600             # after a failure
+TITLE = 'سؤال الساعة'      # owner 2026-12-31 «يا بطاقة يا كتابة»: the question and its note stand on the card only
+FORM = 2                  # the look of a draft; one in an older look is offered again in the new one
 key = lambda *rows: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row] for row in rows]})
 DRAFT_KEYS = key([('✅ Approve', 'poll_ok'), ('❌ Reject', 'poll_no')])
 LIVE_KEYS = key([('✅ Published', 'poll_done'), ('📌 Pin', 'poll_pin')])
@@ -39,11 +41,10 @@ def upload(tok, method, data, field, path):
 def send_poll(tok, api, chat, p, markup=None, with_media=None):
     """Card and poll in one message; if Telegram refuses that, the card first and the poll under it.
     with_media: the form the owner saw in her draft, so the channel gets the same one. Returns (message id, with_media, error)."""
-    base = {'chat_id': chat, 'question': p['question'], 'options': json.dumps([{'text': o} for o in p['options']], ensure_ascii=False),
+    base = {'chat_id': chat, 'question': TITLE, 'options': json.dumps([{'text': o} for o in p['options']], ensure_ascii=False),
             'is_anonymous': 'true', **({'reply_markup': markup} if markup else {})}
-    note = {'description': p['note']} if p.get('note') else {}
     if with_media is not False:
-        code, j = upload(tok, 'sendPoll', {**base, **note, 'media': json.dumps({'type': 'photo', 'media': 'attach://card'})}, 'card', p['card'])
+        code, j = upload(tok, 'sendPoll', {**base, 'media': json.dumps({'type': 'photo', 'media': 'attach://card'})}, 'card', p['card'])
         if j.get('ok'):
             return j['result']['message_id'], True, ''
         if with_media or code != 400:      # only a clear refusal is tried in the other form: anything else might have gone out
@@ -85,14 +86,28 @@ def tick(st, api, tok, owner_chat, channel, may_send, log):
                 return
             poll = j['result']
             total = poll['total_voter_count']
+            asked = next((p['question'] for p in questions() if p['id'] == pid), poll['question'])
             r.update(status='closed', total=total, votes=[o['voter_count'] for o in poll['options']])
             log('poll closed', pid, 'votes', total)
             if total:
-                r['result'] = result_text(poll['question'], poll['options'], total)
+                r['result'] = result_text(asked, poll['options'], total)
                 api('sendMessage', chat_id=owner_chat, text=r['result'], parse_mode='HTML', reply_markup=RESULT_KEYS)
             else:
-                api('sendMessage', chat_id=owner_chat, text='انتهى التصويت بلا أصوات: ' + poll['question'])
+                api('sendMessage', chat_id=owner_chat, text='انتهى التصويت بلا أصوات: ' + asked)
             return
+    old = next(((k, r) for k, r in box.items() if r['status'] == 'draft' and r.get('form') != FORM), None)
+    if may_send and old:
+        pid, r = old
+        p = next((p for p in questions() if p['id'] == pid), None)
+        mid, media, why = send_poll(tok, api, owner_chat, p, DRAFT_KEYS) if p else (None, None, 'question gone')
+        if mid is None:
+            st['polls_wait'] = now + RETRY_S
+            log('poll draft not renewed', pid, why[:80])
+            return
+        api('editMessageReplyMarkup', chat_id=owner_chat, message_id=r['mid'], reply_markup=one('🔄 Replaced below'))
+        r.update(mid=mid, media=media, form=FORM, t=now)
+        log('poll draft renewed', pid)
+        return
     if not may_send or any(r['status'] in ('draft', 'live') for r in box.values()):
         return
     if now - max((r['t'] for r in box.values()), default=0) < GAP_S:
@@ -106,7 +121,7 @@ def tick(st, api, tok, owner_chat, channel, may_send, log):
         st['polls_wait'] = now + RETRY_S
         log('poll draft not sent', p['id'], why[:80])
         return
-    box[p['id']] = {'status': 'draft', 't': now, 'mid': mid, 'media': media}
+    box[p['id']] = {'status': 'draft', 't': now, 'mid': mid, 'media': media, 'form': FORM}
     log('poll draft sent', p['id'], 'one message' if media else 'card and poll')
 
 
