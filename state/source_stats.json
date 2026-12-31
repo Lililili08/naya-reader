@@ -403,8 +403,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 59,
-   "first": 57,
+   "items": 60,
+   "first": 58,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 3,
@@ -466,6 +466,7 @@
     2,
     7,
     3,
+    1,
     1,
     1
    ],
@@ -1423,20 +1424,12 @@
    "average_delay_s": 677
   },
   "2026-12-31": {
-   "items": 137,
-   "first": 137,
+   "items": 145,
+   "first": 145,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
    "delays_s": [
-    967,
-    921,
-    525,
-    588,
-    958,
-    981,
-    223,
-    234,
     307,
     327,
     452,
@@ -1528,10 +1521,18 @@
     855,
     1045,
     1088,
-    1230
+    1230,
+    242,
+    276,
+    387,
+    612,
+    979,
+    1100,
+    1114,
+    1243
    ],
-   "median_delay_s": 588,
-   "average_delay_s": 624
+   "median_delay_s": 596,
+   "average_delay_s": 629
   }
  },
  "National Review": {
@@ -2614,8 +2615,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 63,
-   "first": 63,
+   "items": 64,
+   "first": 64,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2682,10 +2683,11 @@
     207,
     194,
     125,
-    169
+    169,
+    118
    ],
    "median_delay_s": 186,
-   "average_delay_s": 231
+   "average_delay_s": 229
   }
  },
  "ProPublica": {
@@ -3296,13 +3298,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 211,
-   "first": 208,
+   "items": 212,
+   "first": 209,
    "late_copies": 3,
    "late_min": 35.6,
    "posted": 1,
    "delays_s": [
-    0,
     96,
     73,
     69,
@@ -3401,7 +3402,8 @@
     852,
     1426,
     79,
-    111
+    111,
+    44
    ],
    "median_delay_s": 95,
    "average_delay_s": 256
@@ -3583,8 +3585,8 @@
    "average_delay_s": 377
   },
   "2026-12-31": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3611,10 +3613,11 @@
     141,
     35,
     45,
-    43
+    43,
+    56
    ],
    "median_delay_s": 118,
-   "average_delay_s": 411
+   "average_delay_s": 397
   }
  },
  "Clarin": {
@@ -4519,8 +4522,8 @@
    "average_delay_s": 330
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4532,10 +4535,11 @@
     177,
     202,
     356,
-    383
+    383,
+    156
    ],
-   "median_delay_s": 285,
-   "average_delay_s": 393
+   "median_delay_s": 202,
+   "average_delay_s": 367
   }
  },
  "France 24 ES": {
