@@ -1,7 +1,9 @@
 """Owner 2026-12-30 «في عدد دخول على المنتدى»: how many people see posts in the channel and in its forum. Read only, no AI, numbers only
 (this repository is public: no names, no private titles). Written once a run to state/audience.json."""
+import asyncio
 import datetime as dt
 import json
+import os
 import re
 import statistics
 
@@ -38,6 +40,34 @@ async def read(client, ent, days=7, limit=700):
                            'topic': getattr(getattr(m, 'reply_to', None), 'reply_to_top_id', None) or getattr(getattr(m, 'reply_to', None), 'reply_to_msg_id', None)})
     return {'posts': len(rows), 'with_views': sum(r[1] is not None for r in rows), 'copies_of_channel_posts': own, 'senders': len(people),
             'by_age': summary(rows, now), 'latest': sample}
+
+
+async def videos(client, channel, sources, log):
+    """Owner 2026-12-31 «بطلت تنزل ڤيديوهات؟!»: how many posts a day carry a video, in the channel and in the sources. Read once, numbers only."""
+    path, now = 'state/videos.json', dt.datetime.now(dt.timezone.utc)
+    if os.path.exists(path):
+        return
+    kind = lambda m: 'video' if getattr(m, 'video', None) is not None else 'photo' if getattr(m, 'photo', None) is not None else 'text'
+    out = {'at': now.isoformat(), 'channel_by_day': {}, 'sources_24h': {}}
+    async for m in client.iter_messages(channel, limit=2500):
+        if (now - m.date).days >= 8:
+            break
+        day = out['channel_by_day'].setdefault((m.date - dt.timedelta(hours=5)).strftime('%m-%d'), {})
+        day[kind(m)] = day.get(kind(m), 0) + 1
+    for name in sources:
+        try:
+            n = {}
+            async for m in client.iter_messages(name, limit=200):
+                if (now - m.date).total_seconds() > 86400:
+                    break
+                n[kind(m)] = n.get(kind(m), 0) + 1
+            out['sources_24h'][name] = n
+        except Exception as e:
+            out['sources_24h'][name] = type(e).__name__
+        await asyncio.sleep(3)
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    log('videos counted')
 
 
 async def audience(client, channel, log):
