@@ -74,8 +74,8 @@
    "average_delay_s": 190
   },
   "2026-12-30": {
-   "items": 65,
-   "first": 62,
+   "items": 66,
+   "first": 63,
    "late_copies": 3,
    "late_min": 24.0,
    "posted": 2,
@@ -144,10 +144,11 @@
     7,
     13,
     2,
-    9
+    9,
+    1
    ],
    "median_delay_s": 8,
-   "average_delay_s": 686
+   "average_delay_s": 676
   }
  },
  "SafaPs": {
@@ -1510,14 +1511,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 787,
-   "first": 775,
+   "items": 789,
+   "first": 777,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 61,
    "delays_s": [
-    1,
-    0,
     1,
     1,
     1,
@@ -1615,7 +1614,9 @@
     1,
     0,
     0,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -2333,8 +2334,8 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 55,
-   "first": 54,
+   "items": 56,
+   "first": 55,
    "late_copies": 1,
    "late_min": 44.2,
    "posted": 6,
@@ -2393,10 +2394,11 @@
     33,
     12,
     0,
-    27
+    27,
+    133
    ],
    "median_delay_s": 228,
-   "average_delay_s": 480
+   "average_delay_s": 473
   }
  },
  "Clarin": {
@@ -4921,8 +4923,8 @@
    "average_delay_s": 674
   },
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4936,10 +4938,13 @@
     205,
     236,
     154,
-    1916
+    1916,
+    102,
+    102,
+    102
    ],
-   "median_delay_s": 342,
-   "average_delay_s": 744
+   "median_delay_s": 236,
+   "average_delay_s": 595
   }
  },
  "OilPrice": {
