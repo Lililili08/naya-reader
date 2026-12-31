@@ -2279,14 +2279,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 654,
-   "first": 650,
+   "items": 656,
+   "first": 652,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    1,
-    1,
     1,
     0,
     1,
@@ -2383,6 +2381,8 @@
     1,
     1,
     11,
+    1,
+    1,
     1,
     1
    ],
@@ -2895,13 +2895,12 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 119,
-   "first": 118,
+   "items": 120,
+   "first": 119,
    "late_copies": 1,
    "late_min": 8.0,
    "posted": 0,
    "delays_s": [
-    93,
     105,
     114,
     80,
@@ -3000,10 +2999,11 @@
     102,
     62,
     48,
-    3
+    3,
+    0
    ],
-   "median_delay_s": 72,
-   "average_delay_s": 207
+   "median_delay_s": 71,
+   "average_delay_s": 206
   }
  },
  "Daily Mail US": {
@@ -3279,13 +3279,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 210,
-   "first": 207,
+   "items": 211,
+   "first": 208,
    "late_copies": 3,
    "late_min": 35.6,
    "posted": 1,
    "delays_s": [
-    58,
     0,
     96,
     73,
@@ -3384,9 +3383,10 @@
     97,
     852,
     1426,
-    79
+    79,
+    111
    ],
-   "median_delay_s": 94,
+   "median_delay_s": 95,
    "average_delay_s": 256
   }
  },
@@ -5699,8 +5699,8 @@
    "average_delay_s": 800
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5723,10 +5723,11 @@
     123,
     179,
     257,
-    552
+    552,
+    326
    ],
    "median_delay_s": 356,
-   "average_delay_s": 411
+   "average_delay_s": 406
   }
  },
  "Axios": {
@@ -11190,8 +11191,8 @@
    "average_delay_s": 289
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11214,10 +11215,11 @@
     1,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 4,
-   "average_delay_s": 641
+   "average_delay_s": 609
   }
  },
  "UN Press": {
