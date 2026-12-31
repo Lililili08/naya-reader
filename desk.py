@@ -2566,6 +2566,7 @@ def x_by_buffer(st):
 
 def x_follow(st):
     """Tells her under each X draft whether X published it. The answers come from tiktok.fates, in the same request as the TikTok cards."""
+    import tiktok
     for mid, r in list(st['x'].items()):
         p = r.pop('fate', None) or {}
         if p.get('status') not in ('sent', 'error', 'unknown'):
@@ -2575,7 +2576,7 @@ def x_follow(st):
         owner = os.environ['TELEGRAM_CHAT_ID'].strip()
         if r['status'] == 'failed':
             bot_api('sendMessage', _tok=x_token(), chat_id=owner, reply_to_message_id=mid, text='X did not take this post: ' + str((p.get('error') or {}).get('message'))[:300])
-        bot_api('editMessageReplyMarkup', _tok=x_token(), chat_id=owner, message_id=mid, reply_markup=json.dumps({'inline_keyboard': [[{'text': label, 'callback_data': 'xdone'}]]}))
+        bot_api('editMessageReplyMarkup', _tok=x_token(), chat_id=owner, message_id=mid, reply_markup=tiktok.live(label, p.get('externalLink') if r['status'] == 'sent' else None, 'xdone'))
 
 
 def x_status(st, mid, status, text=None):
