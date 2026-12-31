@@ -641,11 +641,11 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 30,
-   "first": 30,
+   "items": 40,
+   "first": 40,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 2,
+   "posted": 4,
    "delays_s": [
     478,
     481,
@@ -676,10 +676,20 @@
     15,
     1,
     2,
-    3
+    3,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    12,
+    14,
+    15,
+    16
    ],
    "median_delay_s": 8,
-   "average_delay_s": 343
+   "average_delay_s": 259
   }
  },
  "Guardian World": {
@@ -2007,13 +2017,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 289,
-   "first": 287,
+   "items": 290,
+   "first": 288,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 17,
    "delays_s": [
-    1,
     1,
     0,
     2,
@@ -2112,7 +2121,8 @@
     1,
     5,
     1,
-    5
+    5,
+    9
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
