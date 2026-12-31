@@ -120,17 +120,15 @@ def fill(tags, news):
 
 
 def words(text, kind):
-    """(title, caption) for TikTok: the title holds 90 characters, so a longer headline opens the caption whole."""
+    """(title, caption) for TikTok. The headline shows once (owner 2026-12-31 «ليه مكرر»): as the title when it fits its 90 characters, or else
+    whole in the caption under a short title such as «عاجل | إيران»."""
     head, body, tags = parts(text)
-    news = head + ' ' + body
-    tags = ['#' + t for t in (SWAP.get(t[1:], t[1:]) for t in tags) if t]
+    tags = [t for t in (SWAP.get(t[1:], t[1:]) for t in tags) if t]
+    tags = fill(['عاجل' if kind == 'urgent' else 'خبر'] + tags, head + ' ' + body)
     title = head
-    while len(title) > 89:
-        title = title.rsplit(None, 1)[0] if ' ' in title else title[:89]
-    if title != head:
-        title, body = title.rstrip('،؛: ') + '…', head + ('\n\n' + body if body else '')
-    tags = ['#' + t for t in fill(['عاجل' if kind == 'urgent' else 'خبر'] + [t[1:] for t in tags], news)]      # owner 2026-12-31 «حط هاشتاغ خبر او عاجل»
-    return title, '\n\n'.join(p for p in (body[:1500], 'التفاصيل على تيليغرام: ' + LINK, ' '.join(tags)) if p)
+    if len(head) > 90:
+        title, body = KINDS[kind][0] + ' | ' + tags[1].replace('_', ' '), head + ('\n\n' + body if body else '')
+    return title, '\n\n'.join(p for p in (body[:1500], 'التفاصيل على تيليغرام: ' + LINK, ' '.join('#' + t for t in tags)) if p)
 
 
 # ---------- card ----------
