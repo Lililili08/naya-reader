@@ -2220,13 +2220,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 593,
-   "first": 589,
+   "items": 594,
+   "first": 590,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    0,
     2,
     4,
     0,
@@ -2325,6 +2324,7 @@
     2,
     1,
     1,
+    0,
     0
    ],
    "median_delay_s": 1,
@@ -4121,8 +4121,8 @@
    "average_delay_s": 1435
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4135,10 +4135,11 @@
     71,
     760,
     26,
-    1439
+    1439,
+    176
    ],
    "median_delay_s": 218,
-   "average_delay_s": 460
+   "average_delay_s": 432
   }
  },
  "tass_world": {
@@ -5427,8 +5428,8 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 84,
-   "first": 84,
+   "items": 86,
+   "first": 86,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5516,10 +5517,12 @@
     2,
     1,
     1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 163
+   "average_delay_s": 160
   }
  },
  "Haaretz": {
@@ -7124,8 +7127,8 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 65,
-   "first": 64,
+   "items": 66,
+   "first": 65,
    "late_copies": 1,
    "late_min": 14.8,
    "posted": 6,
@@ -7194,10 +7197,11 @@
     1,
     1,
     5,
-    4
+    4,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 34
+   "average_delay_s": 33
   }
  },
  "Folha Mundo": {
@@ -9018,8 +9022,8 @@
    "average_delay_s": 10
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9027,9 +9031,10 @@
     2,
     5,
     5,
-    4
+    4,
+    3
    ],
-   "median_delay_s": 5,
+   "median_delay_s": 4,
    "average_delay_s": 4
   }
  },
