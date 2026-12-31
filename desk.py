@@ -1947,8 +1947,18 @@ async def send_with_media(client, x, text):
 
 
 def under_card(text):
-    """Owner 2026-12-30 «اما بطاقة اما خبر»: the headline stands on the card, so the text under it starts after the headline."""
-    return text.partition('\n')[2].strip()
+    """Owner 2026-12-30 «اما بطاقة اما خبر», «يا بنرجع للقبل او بطاقات»: the news stands on the card, and under it only the channel and the hashtags.
+    An article keeps its text under the card."""
+    if '🟠' in text.split('\n')[0] or FOOT_MARK not in text:
+        return text.partition('\n')[2].strip()
+    return text[text.rfind(FOOT_MARK):].strip()
+
+
+def body_of(text):
+    """What stands between the headline and the channel's name (a second line, grouped 🔹 lines); it goes on the card. Empty for an article."""
+    if '🟠' in text.split('\n')[0] or FOOT_MARK not in text:
+        return ''
+    return re.sub(r'\n{2,}', '\n', text[:text.rfind(FOOT_MARK)].partition('\n')[2].strip())
 
 
 def send_card(text, x):
@@ -1961,7 +1971,7 @@ def send_card(text, x):
             head, flag = text.split('\n')[0], x.get('country', '')
             png = None
             try:
-                png = card.square(kind, head, flag)   # owner 2026-12-30: the square globe card with the headline on it
+                png = card.square(kind, head, flag, body_of(text))   # owner 2026-12-30: the square globe card with the headline on it
             except Exception as e:
                 log('square card failed', type(e).__name__)
             on_card = bool(png)
@@ -1973,7 +1983,7 @@ def send_card(text, x):
                                   files={'photo': ('card.jpg' if on_card else 'header.png', png)}, timeout=60)
                 if r.status_code == 200 and r.json().get('ok'):
                     if on_card:
-                        CARDS[str(r.json()['result']['message_id'])] = {'kind': kind, 'flag': flag, 'head': head, 'bare': True, 't': time.time()}
+                        CARDS[str(r.json()['result']['message_id'])] = {'kind': kind, 'flag': flag, 'head': head, 'body': body_of(text), 'bare': True, 't': time.time()}
                     return r.json()['result']['message_id']
                 if r.status_code >= 500:
                     return 'uncertain'
@@ -1987,12 +1997,12 @@ def send_card(text, x):
 def redraw_card(chat, mid, new, markup, ch=None):
     """An edited headline is drawn on the picture again, on the draft and on the channel's copy. None when the picture can stay as it is."""
     c, head = CARDS.get(str(mid)), new.split('\n')[0]
-    if not c or c['head'] == head or len(new) > 1024:
+    if not c or c['head'] == head and c.get('body') == body_of(new) or len(new) > 1024:
         return None
     try:
         import card
         kind = 'article' if '🟠' in head else 'urgent' if '🔴' in head else 'news' if '🌐' in head else c['kind']
-        img = card.square(kind, head, c['flag'])
+        img = card.square(kind, head, c['flag'], body_of(new))
         bare = bool(img)
         img = img or card.render(kind, flag=c['flag'])     # a headline too long for the card: the slim header, with the headline in the text
         if not img:
@@ -2006,7 +2016,7 @@ def redraw_card(chat, mid, new, markup, ch=None):
         if not j.get('ok'):
             log('card not redrawn', r.status_code, str(j.get('description'))[:80])
             return None
-        c.update(kind=kind, head=head, bare=bare)
+        c.update(kind=kind, head=head, body=body_of(new), bare=bare)
         if ch:
             fid = ((j.get('result') or {}).get('photo') or [{}])[-1].get('file_id')
             r2 = requests.post(url, data={'chat_id': CHANNEL, 'message_id': ch, 'media': media(fid)}, timeout=60).json() if fid else {}
@@ -2078,7 +2088,7 @@ def handle_click(q, st):
         old = m.get('text') or m.get('caption') or ''
         c = CARDS.get(str(mid)) if not mk.startswith('z:') else None
         if c and c.get('bare'):      # the headline is on the card only: the text to edit shows it again
-            old = html.unescape(re.sub(r'<[^>]+>', '', c['head'])) + '\n\n' + old
+            old = html.unescape(re.sub(r'<[^>]+>', '', c['head'] + '\n\n' + (c['body'] + '\n\n' if c.get('body') else ''))) + old
         code, j = bot_api('sendMessage', chat_id=chat, text='✏️ Send the corrected post as a reply to this message. '
                           'The first line becomes the bold headline; **text** makes bold. Current text:\n\n' + old,
                           reply_markup=json.dumps({'force_reply': True, 'input_field_placeholder': 'Corrected post'}))
@@ -2137,7 +2147,7 @@ def handle_reply(msg, st):
     redrawn = bool(j)
     c = CARDS.get(str(ed['mid'])) if not zeteo else None
     if not redrawn and c and c.get('bare'):
-        if c['head'] == new.split('\n')[0]:
+        if c['head'] == new.split('\n')[0] and c.get('body') == body_of(new):
             new = under_card(new)
         else:                      # the picture could not be drawn again: the corrected headline goes in the text
             c['bare'] = False
@@ -2588,7 +2598,10 @@ def append_line(st, live, ar, wave=False):
     method = 'editMessageText'
     if not j.get('ok') and 'no text' in str(j.get('description', '')).lower():
         method = 'editMessageCaption'
-        code, j = bot_api(method, chat_id=chat, message_id=live['mid'], caption=under_card(new) if (CARDS.get(str(live['mid'])) or {}).get('bare') else new, parse_mode='HTML', reply_markup=mk)
+        j = redraw_card(chat, live['mid'], new, mk)      # on a card the new line is drawn on the card; too many lines: the slim header and the whole text
+        if not j:
+            (CARDS.get(str(live['mid'])) or {}).update(bare=False)
+            code, j = bot_api(method, chat_id=chat, message_id=live['mid'], caption=new, parse_mode='HTML', reply_markup=mk)
     if not j.get('ok'):
         log('speech line not added', str(j.get('description'))[:80]); return False
     n = live['lines'] + 1
