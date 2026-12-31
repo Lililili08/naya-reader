@@ -1859,8 +1859,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 53,
-   "first": 52,
+   "items": 54,
+   "first": 53,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 3,
@@ -1917,10 +1917,11 @@
     4,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 22
+   "average_delay_s": 21
   }
  },
  "OSINTtechnical": {
@@ -2380,8 +2381,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2403,10 +2404,11 @@
     72,
     94,
     97,
-    59
+    59,
+    64
    ],
    "median_delay_s": 89,
-   "average_delay_s": 384
+   "average_delay_s": 367
   }
  },
  "Daily Mail US": {
@@ -8705,6 +8707,18 @@
    ],
    "median_delay_s": 22,
    "average_delay_s": 58
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    21
+   ],
+   "median_delay_s": 21,
+   "average_delay_s": 21
   }
  },
  "alakhbar_news": {
