@@ -2193,15 +2193,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 553,
-   "first": 549,
+   "items": 556,
+   "first": 552,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 27,
    "delays_s": [
-    9,
-    11,
-    0,
     0,
     1,
     1,
@@ -2298,7 +2295,10 @@
     0,
     1,
     0,
-    0
+    0,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -7690,8 +7690,8 @@
    "average_delay_s": 621
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7703,10 +7703,11 @@
     258,
     390,
     110,
-    371
+    371,
+    456
    ],
    "median_delay_s": 371,
-   "average_delay_s": 486
+   "average_delay_s": 483
   }
  },
  "MarketWatch": {
@@ -10113,8 +10114,8 @@
    "average_delay_s": 661
   },
   "2026-12-31": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10128,10 +10129,11 @@
     3,
     3,
     2,
+    2,
     2
    ],
    "median_delay_s": 3,
-   "average_delay_s": 275
+   "average_delay_s": 250
   }
  },
  "lebanondebate": {
