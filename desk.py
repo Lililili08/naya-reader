@@ -3727,7 +3727,12 @@ async def main():
             log('polls failed:', type(e).__name__, str(e)[:80])
         try:      # owner 2026-12-31 «وفقرة حدث في مثل هذا اليوم»: one draft a day, no AI
             import onthisday
-            if md == 'ON' and (in_window() or onthisday.asked_now(dt.datetime.now(NY))):
+            now_ny = dt.datetime.now(NY)
+            sent = onthisday.SENT.get(now_ny.strftime('%Y-%m-%d'))
+            if sent and str(sent) not in CARDS:      # a card sent by hand: Edit draws it again like the others
+                t = onthisday.text_for(now_ny, SIGN)
+                CARDS[str(sent)] = {'kind': 'day', 'flag': '', 'head': t.split('\n')[0], 'body': body_of(t), 'bare': True, 't': time.time()}
+            if md == 'ON' and in_window():
                 await asyncio.to_thread(onthisday.tick, st, dt.datetime.now(NY), send_day, SIGN, log)
         except Exception as e:
             log('on this day failed:', type(e).__name__)
