@@ -1704,8 +1704,8 @@
    "average_delay_s": 1139
   },
   "2026-12-31": {
-   "items": 16,
-   "first": 16,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1725,10 +1725,13 @@
     1598,
     369,
     266,
-    356
+    356,
+    536,
+    576,
+    1334
    ],
-   "median_delay_s": 753,
-   "average_delay_s": 837
+   "median_delay_s": 678,
+   "average_delay_s": 833
   }
  },
  "Zeteobot": {
@@ -1955,13 +1958,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 194,
-   "first": 192,
+   "items": 195,
+   "first": 193,
    "late_copies": 2,
    "late_min": 36.4,
-   "posted": 9,
+   "posted": 10,
    "delays_s": [
-    0,
     1,
     1,
     1,
@@ -2060,7 +2062,8 @@
     1,
     0,
     2,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -4378,8 +4381,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 65,
-   "first": 64,
+   "items": 66,
+   "first": 65,
    "late_copies": 1,
    "late_min": 9.3,
    "posted": 1,
@@ -4448,10 +4451,11 @@
     40,
     61,
     0,
-    32
+    32,
+    84
    ],
-   "median_delay_s": 73,
-   "average_delay_s": 244
+   "median_delay_s": 75,
+   "average_delay_s": 242
   }
  },
  "White House Briefings": {
@@ -5940,8 +5944,8 @@
    "average_delay_s": 599
   },
   "2026-12-31": {
-   "items": 31,
-   "first": 31,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5976,10 +5980,11 @@
     513,
     530,
     542,
-    338
+    338,
+    410
    ],
-   "median_delay_s": 343,
-   "average_delay_s": 523
+   "median_delay_s": 374,
+   "average_delay_s": 519
   }
  },
  "Bloomberg Politics": {
@@ -6341,8 +6346,8 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6355,10 +6360,17 @@
     1,
     1,
     1,
-    1
+    1,
+    1,
+    1,
+    1,
+    1,
+    6,
+    8,
+    11
    ],
    "median_delay_s": 1,
-   "average_delay_s": 231
+   "average_delay_s": 132
   }
  },
  "Folha Mundo": {
@@ -6945,8 +6957,8 @@
    "average_delay_s": 473
   },
   "2026-12-31": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6955,10 +6967,11 @@
     229,
     114,
     147,
-    225
+    225,
+    214
    ],
    "median_delay_s": 225,
-   "average_delay_s": 420
+   "average_delay_s": 386
   }
  },
  "Flightradar24 Bluesky": {
@@ -9050,8 +9063,8 @@
    "average_delay_s": 462
   },
   "2026-12-31": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9068,10 +9081,11 @@
     48,
     195,
     130,
-    674
+    674,
+    128
    ],
    "median_delay_s": 132,
-   "average_delay_s": 258
+   "average_delay_s": 249
   }
  },
  "Defense Arabia": {
