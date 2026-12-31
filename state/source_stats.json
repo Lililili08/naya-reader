@@ -2078,15 +2078,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 375,
-   "first": 372,
+   "items": 378,
+   "first": 375,
    "late_copies": 3,
    "late_min": 40.6,
-   "posted": 20,
+   "posted": 21,
    "delays_s": [
-    1,
-    1,
-    0,
     0,
     1,
     1,
@@ -2183,7 +2180,10 @@
     0,
     0,
     0,
-    2
+    2,
+    1,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -3509,8 +3509,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3534,10 +3534,11 @@
     6,
     5,
     5,
-    2
+    2,
+    3
    ],
    "median_delay_s": 5,
-   "average_delay_s": 122
+   "average_delay_s": 116
   }
  },
  "The Hill": {
@@ -4647,13 +4648,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 104,
-   "first": 102,
+   "items": 105,
+   "first": 103,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 1,
    "delays_s": [
-    590,
     684,
     702,
     838,
@@ -4752,10 +4752,11 @@
     58,
     44,
     20,
-    90
+    90,
+    85
    ],
    "median_delay_s": 67,
-   "average_delay_s": 184
+   "average_delay_s": 179
   }
  },
  "White House Briefings": {
@@ -8058,8 +8059,8 @@
    "average_delay_s": 17
   },
   "2026-12-31": {
-   "items": 20,
-   "first": 20,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8083,10 +8084,13 @@
     16,
     16,
     15,
+    28,
+    37,
+    15,
     28
    ],
    "median_delay_s": 24,
-   "average_delay_s": 51
+   "average_delay_s": 48
   }
  },
  "NBC News": {
@@ -9275,8 +9279,8 @@
    "average_delay_s": 575
   },
   "2026-12-31": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -9297,10 +9301,11 @@
     600,
     72,
     81,
-    78
+    78,
+    52
    ],
    "median_delay_s": 271,
-   "average_delay_s": 419
+   "average_delay_s": 399
   }
  },
  "In-Cyprus": {
