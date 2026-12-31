@@ -2270,14 +2270,13 @@ def handle_click(q, st):
     elif what == 'no':
         if not mk.startswith('z:'):
             st.setdefault('rejected', {})[str(mid)] = time.time()
-        # a line added later would bring a rejected draft back with its buttons
-        st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(mid)]
         add = st.get('merge', {}).pop(mk, None)
         if add:      # only the added words are refused: the post on the channel stays, and later words may still join it
-            for k, v in st.get('live', {}).items():
-                if str(v['mid']) == str(mid):
-                    st['live'][k] = {**add['prev'], 't': v['t']}
+            for v in same_draft(st, mid):
+                v.update({k: add['prev'][k] for k in ('mid', 'html', 'lines')})
             sure_api('editMessageReplyMarkup', chat_id=chat, message_id=add['old'], reply_markup=PUBLISHED_KEYS)
+        # a line added later would bring a rejected draft back with its buttons
+        st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(mid)]
         for box in ('live', 'groups'):
             st[box] = {k: v for k, v in st.get(box, {}).items() if str(v['mid']) != str(mid)}
         sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
@@ -2793,6 +2792,7 @@ def same_talk(live, ar):
     return (ans or '').strip().upper().startswith('YES')
 
 
+WAVE_PUBLIC_S = 3 * 3600   # owner 2026-12-31 «مكرر» on the second half of one tariff order: further points of a post already on the channel update that post
 WAVE_S = 1800        # owner 2026-12-29 «جمع نفس المحتوى ببوست واحد»: reports of one wave join the draft while it waits for approval
 
 
@@ -2801,17 +2801,18 @@ def wave_draft(st, ar, c):
     head = _stems(ar.split('\n')[0])
     best, score = None, 0
     for w in st.get('waves', []):
-        if (time.time() - w['t'] > WAVE_S or time.time() - w['first'] > 3600 or str(w['mid']) in st.get('approved', {})
+        public = str(w['mid']) in st.get('approved', {})
+        if (time.time() - w['first'] > (WAVE_PUBLIC_S if public else 3600) or not public and time.time() - w['t'] > WAVE_S
                 or w['lines'] >= 5 or c['importance'] > w['imp'] or str((st.get('editing') or {}).get('mid')) == str(w['mid'])):
             continue
         n = len(head & _stems(w['html']))
-        if n > score:
+        if n > score and (n >= 3 or not public):
             best, score = w, n
     if not best or score < 2:
         return None
     plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).split(FOOT_MARK)[0].replace('🔴 عاجل | ', '').strip()
     sys_ = ('Two Arabic news items came within an hour. One post should carry both when they belong to the SAME wave: the same side attacking the same country or area '
-            'in one operation (other targets or towns of that operation included), several points of one statement or announcement, or several details of one incident. '
+            'in one operation (other targets or towns of that operation included), several points of one statement, order or announcement (also when one report tells its other half), or several details of one incident. '
             'Answer NO when the attacking side or the attacked country differs, when it is another matter by the same person or state, a reaction by a third party, '
             'or only the same topic. If in doubt, NO. Reply with one word: YES or NO.')
     try:
@@ -2879,11 +2880,17 @@ def keys_for(st, mid):
     return ADD_KEYS if str(mid) in st.get('merge', {}) else KEYBOARD
 
 
-def add_to_public(st, live, ar):
+def same_draft(st, mid, *more):
+    """Every record that points to one draft (it may be a speaker's post, a wave and a group at once)."""
+    recs = list(more) + st.get('waves', []) + list(st.get('live', {}).values()) + list(st.get('groups', {}).values())
+    return list({id(x): x for x in recs if str(x['mid']) == str(mid)}.values())
+
+
+def add_to_public(st, live, ar, wave=False):
     """More words from someone whose post is already on the channel: a draft with the whole post and the new line. Her Approve on it
     corrects the post on the channel instead of publishing a second one; until then the channel stays as it is."""
     old, ch = str(live['mid']), st.get('chan_ids', {}).get(str(live['mid']))
-    new = with_line(live, ar)
+    new = with_line(live, ar, wave)
     if not new or not ch or str((st.get('editing') or {}).get('mid')) == old:
         return False
     chat = str(live.get('chat') or os.environ['TELEGRAM_CHAT_ID'].strip())
@@ -2902,7 +2909,9 @@ def add_to_public(st, live, ar):
         sure_api('editMessageReplyMarkup', chat_id=chat, message_id=old, reply_markup=PUBLISHED_KEYS)
         return False
     st.setdefault('merge', {})[str(mid)] = {'ch': ch, 'old': old, 'prev': {**live}, 't': time.time()}
-    live.update(mid=mid, html=new, lines=live['lines'] + 1, t=time.time())
+    n = live['lines'] + 1
+    for rec in same_draft(st, old, live):
+        rec.update(mid=mid, html=new, lines=n, t=time.time())
     return True
 
 
@@ -3675,7 +3684,8 @@ async def process(raw_items, st, labels, md, client):
         own_video = getattr(msg, 'video', None) is not None or FOOTAGE.search(ar.split('\n')[0])
         if md == 'ON' and not own_video:
             wave = await asyncio.to_thread(wave_draft, st, ar, c)
-            if wave and await asyncio.to_thread(append_line, st, wave, line_source(ar, x), True):
+            if wave and (await asyncio.to_thread(append_line, st, wave, line_source(ar, x), True) or (
+                    str(wave['mid']) in st.get('approved', {}) and await asyncio.to_thread(add_to_public, st, wave, line_source(ar, x), True))):
                 log('joined one post', wave['mid'], '|', ar.split('\n')[0][:80])
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
@@ -3702,7 +3712,7 @@ async def process(raw_items, st, labels, md, client):
                 log('tiktok offer failed:', type(e).__name__)
             x.pop('sent_media', None)
             if isinstance(mid, int):
-                st['waves'] = [w for w in st.get('waves', []) if time.time() - w['first'] < 3600][-40:] + [
+                st['waves'] = [w for w in st.get('waves', []) if time.time() - w['first'] < WAVE_PUBLIC_S][-120:] + [
                     {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0, 'imp': c['importance'], 'video': bool(x.get('had_video'))}]
             if topic and isinstance(mid, int):
                 st.setdefault('groups', {})[topic] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0}
