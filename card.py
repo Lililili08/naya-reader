@@ -71,17 +71,29 @@ def _flag(cc, height):
 
 
 def _chart(way, h):
-    """A clean white chart sign for economy news: three bars and an arrow that rises, falls, or (FLAT) bars alone."""
+    """A clean white chart sign for economy news: three bars and an arrow that rises or falls. FLAT: a dollar coin
+    (owner 2026-12-30: bars alone look like a music sign)."""
     k = 4
     n = h * k
+    if way == 'FLAT':
+        m = Image.new('L', (n, n), 0)
+        d = ImageDraw.Draw(m)
+        d.ellipse((0, 0, n - 1, n - 1), fill=255)
+        d.ellipse((n * .07, n * .07, n * .93, n * .93), outline=0, width=int(n * .035))
+        f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'IBMPlexSansArabic-Bold.woff'), int(n * .66))
+        bb = d.textbbox((0, 0), '$', font=f)
+        d.text(((n - bb[0] - bb[2]) / 2, (n - bb[1] - bb[3]) / 2), '$', font=f, fill=0)
+        im = Image.new('RGBA', (n, n), (255, 255, 255, 0))
+        im.putalpha(m)
+        return im.resize((h, h), Image.LANCZOS)
     im = Image.new('RGBA', (int(n * 1.2), n), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     w, white = im.width, (255, 255, 255, 255)
-    bars = {'UP': (.28, .42, .58), 'DOWN': (.58, .42, .28)}.get(way, (.5, .9, .68))
+    bars = {'UP': (.28, .42, .58), 'DOWN': (.58, .42, .28)}[way]
     for i, b in enumerate(bars):
         x = int(w * (.06 + i * .33))
-        d.rounded_rectangle((x, int(n * (1 - b)), x + int(w * .22), n - 1), int(n * .05), fill=white if way == 'FLAT' else (255, 255, 255, 150))
-    if way != 'FLAT':
+        d.rounded_rectangle((x, int(n * (1 - b)), x + int(w * .22), n - 1), int(n * .05), fill=(255, 255, 255, 150))
+    if way:
         y = (lambda v: v) if way == 'UP' else (lambda v: .64 - v)
         pts = [(w * a, n * y(b)) for a, b in ((.05, .58), (.36, .34), (.55, .44), (.88, .1))]
         t = int(n * .085)
