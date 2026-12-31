@@ -79,9 +79,18 @@ def parts(text):
     return head, '\n'.join(l.strip() for l in lines[1:] if l.strip()), tags
 
 
+# TikTok does not link the names of some armed groups: #الحوثيون stayed plain text in a live post (owner 2026-12-31 «انتبه عالهاشتاغ»). The likely
+# ones give way to the country, only in the TikTok hashtags; the news text and the Telegram tags keep their words. '' = left out.
+SWAP = {'الحوثيون': 'اليمن', 'الحوثيين': 'اليمن', 'الحوثي': 'اليمن', 'أنصار_الله': 'اليمن', 'حزب_الله': 'لبنان', 'كتائب_حزب_الله': 'العراق',
+        'حماس': 'فلسطين', 'حركة_حماس': 'فلسطين', 'كتائب_القسام': 'فلسطين', 'القسام': 'فلسطين', 'الجهاد_الإسلامي': 'فلسطين', 'سرايا_القدس': 'فلسطين',
+        'الحرس_الثوري': 'إيران', 'الحرس_الثوري_الإيراني': 'إيران', 'فيلق_القدس': 'إيران', 'داعش': '', 'تنظيم_الدولة': '', 'القاعدة': '',
+        'تنظيم_القاعدة': '', 'بوكو_حرام': '', 'حركة_الشباب': 'الصومال', 'طالبان': 'أفغانستان'}
+
+
 def words(text, kind):
     """(title, caption) for TikTok: the title holds 90 characters, so a longer headline opens the caption whole."""
     head, body, tags = parts(text)
+    tags = ['#' + t for t in (SWAP.get(t[1:], t[1:]) for t in tags) if t]
     title = head
     while len(title) > 89:
         title = title.rsplit(None, 1)[0] if ' ' in title else title[:89]
