@@ -1844,11 +1844,11 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 13,
+   "items": 16,
+   "first": 15,
    "late_copies": 1,
    "late_min": 0.0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     13,
     75,
@@ -1863,10 +1863,12 @@
     1,
     1,
     1,
+    1,
+    0,
     1
    ],
-   "median_delay_s": 13,
-   "average_delay_s": 77
+   "median_delay_s": 10,
+   "average_delay_s": 67
   }
  },
  "OSINTtechnical": {
@@ -2061,8 +2063,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2076,10 +2078,11 @@
     1224,
     37,
     176,
-    339
+    339,
+    76
    ],
-   "median_delay_s": 409,
-   "average_delay_s": 471
+   "median_delay_s": 400,
+   "average_delay_s": 435
   }
  },
  "ProPublica": {
@@ -2306,8 +2309,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2319,10 +2322,12 @@
     1360,
     1569,
     85,
+    89,
+    48,
     89
    ],
-   "median_delay_s": 969,
-   "average_delay_s": 786
+   "median_delay_s": 792,
+   "average_delay_s": 643
   }
  },
  "Daily Mail US": {
@@ -2584,8 +2589,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2612,10 +2617,11 @@
     1777,
     0,
     86,
-    62
+    62,
+    97
    ],
    "median_delay_s": 959,
-   "average_delay_s": 943
+   "average_delay_s": 908
   }
  },
  "The Atlantic": {
@@ -2967,17 +2973,18 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1173,
-    1173
+    1173,
+    1
    ],
    "median_delay_s": 1173,
-   "average_delay_s": 1173
+   "average_delay_s": 782
   }
  },
  "The Hill": {
