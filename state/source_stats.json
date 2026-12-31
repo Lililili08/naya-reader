@@ -7124,11 +7124,11 @@
    "average_delay_s": 686
   },
   "2026-12-31": {
-   "items": 16,
+   "items": 17,
    "first": 16,
-   "late_copies": 0,
-   "late_min": 0,
-   "posted": 0,
+   "late_copies": 1,
+   "late_min": 6.7,
+   "posted": 1,
    "delays_s": [
     1749,
     863,
@@ -7145,10 +7145,11 @@
     153,
     88,
     112,
-    270
+    270,
+    158
    ],
    "median_delay_s": 108,
-   "average_delay_s": 257
+   "average_delay_s": 251
   }
  },
  "BBCPersian": {
