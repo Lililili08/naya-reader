@@ -2916,13 +2916,12 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 121,
-   "first": 120,
+   "items": 122,
+   "first": 121,
    "late_copies": 1,
    "late_min": 8.0,
    "posted": 0,
    "delays_s": [
-    114,
     80,
     169,
     1243,
@@ -3021,10 +3020,11 @@
     48,
     3,
     0,
-    49
+    49,
+    0
    ],
    "median_delay_s": 69,
-   "average_delay_s": 205
+   "average_delay_s": 204
   }
  },
  "Daily Mail US": {
@@ -5027,13 +5027,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 147,
-   "first": 143,
+   "items": 148,
+   "first": 144,
    "late_copies": 4,
    "late_min": 50.7,
    "posted": 1,
    "delays_s": [
-    30,
     75,
     0,
     24,
@@ -5132,7 +5131,8 @@
     73,
     0,
     59,
-    543
+    543,
+    37
    ],
    "median_delay_s": 58,
    "average_delay_s": 99
@@ -11330,17 +11330,18 @@
    "average_delay_s": 132
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     43,
-    152
+    152,
+    226
    ],
    "median_delay_s": 152,
-   "average_delay_s": 98
+   "average_delay_s": 140
   }
  },
  "NBC Politics": {
