@@ -2078,19 +2078,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 378,
-   "first": 375,
+   "items": 385,
+   "first": 382,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 21,
    "delays_s": [
-    0,
-    1,
-    1,
-    2,
-    1,
-    1,
-    1,
     1,
     5,
     1,
@@ -2183,7 +2176,14 @@
     2,
     1,
     0,
-    1
+    1,
+    8,
+    1,
+    1,
+    1,
+    1,
+    2,
+    5
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -6148,8 +6148,8 @@
    "average_delay_s": 177
   },
   "2026-12-31": {
-   "items": 31,
-   "first": 31,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6184,10 +6184,11 @@
     49,
     45,
     52,
-    91
+    91,
+    11
    ],
    "median_delay_s": 67,
-   "average_delay_s": 381
+   "average_delay_s": 369
   }
  },
  "Haberturk": {
@@ -6330,8 +6331,8 @@
    "average_delay_s": 599
   },
   "2026-12-31": {
-   "items": 47,
-   "first": 47,
+   "items": 48,
+   "first": 48,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6382,10 +6383,11 @@
     320,
     323,
     415,
-    343
+    343,
+    469
    ],
    "median_delay_s": 372,
-   "average_delay_s": 487
+   "average_delay_s": 486
   }
  },
  "Bloomberg Politics": {
@@ -8960,8 +8962,8 @@
    "average_delay_s": 242
   },
   "2026-12-31": {
-   "items": 10,
-   "first": 10,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -8975,7 +8977,9 @@
     5,
     18,
     4,
-    1
+    1,
+    4,
+    8
    ],
    "median_delay_s": 2,
    "average_delay_s": 4
