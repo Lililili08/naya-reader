@@ -159,8 +159,8 @@
    "average_delay_s": 604
   },
   "2026-12-31": {
-   "items": 21,
-   "first": 21,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -185,10 +185,11 @@
     5,
     3,
     7,
-    1
+    1,
+    10
    ],
-   "median_delay_s": 3,
-   "average_delay_s": 133
+   "median_delay_s": 4,
+   "average_delay_s": 127
   }
  },
  "SafaPs": {
@@ -1952,16 +1953,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 187,
-   "first": 186,
-   "late_copies": 1,
-   "late_min": 0.0,
+   "items": 191,
+   "first": 189,
+   "late_copies": 2,
+   "late_min": 36.4,
    "posted": 9,
    "delays_s": [
-    2,
-    1,
-    0,
-    1,
     0,
     0,
     1,
@@ -2057,7 +2054,11 @@
     0,
     0,
     0,
-    2
+    2,
+    1,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2534,8 +2535,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 44,
-   "first": 44,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2583,10 +2584,11 @@
     291,
     30,
     81,
-    0
+    0,
+    79
    ],
-   "median_delay_s": 97,
-   "average_delay_s": 401
+   "median_delay_s": 94,
+   "average_delay_s": 394
   }
  },
  "Daily Mail US": {
@@ -2854,8 +2856,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 78,
-   "first": 76,
+   "items": 80,
+   "first": 78,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 0,
@@ -2937,10 +2939,12 @@
     83,
     65,
     56,
-    109
+    109,
+    61,
+    49
    ],
-   "median_delay_s": 92,
-   "average_delay_s": 379
+   "median_delay_s": 89,
+   "average_delay_s": 371
   }
  },
  "The Atlantic": {
@@ -4369,8 +4373,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 63,
-   "first": 62,
+   "items": 65,
+   "first": 64,
    "late_copies": 1,
    "late_min": 9.3,
    "posted": 1,
@@ -4437,10 +4441,12 @@
     48,
     68,
     40,
-    61
+    61,
+    0,
+    32
    ],
-   "median_delay_s": 75,
-   "average_delay_s": 252
+   "median_delay_s": 73,
+   "average_delay_s": 244
   }
  },
  "White House Briefings": {
@@ -9233,8 +9239,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 53,
-   "first": 53,
+   "items": 54,
+   "first": 54,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -9291,10 +9297,11 @@
     1,
     1,
     5,
-    10
+    10,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 272
+   "average_delay_s": 267
   }
  },
  "V_Zelenskiy_official": {
