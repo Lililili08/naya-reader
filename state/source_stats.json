@@ -1494,14 +1494,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 745,
-   "first": 733,
+   "items": 747,
+   "first": 735,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 59,
    "delays_s": [
-    1,
-    0,
     0,
     1,
     1,
@@ -1599,7 +1597,9 @@
     1,
     1,
     1,
-    20
+    20,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -3233,13 +3233,12 @@
    "average_delay_s": 765
   },
   "2026-12-30": {
-   "items": 180,
-   "first": 179,
+   "items": 181,
+   "first": 180,
    "late_copies": 1,
    "late_min": 14.6,
    "posted": 0,
    "delays_s": [
-    78,
     94,
     99,
     85,
@@ -3338,10 +3337,11 @@
     42,
     51,
     41,
-    63
+    63,
+    28
    ],
-   "median_delay_s": 73,
-   "average_delay_s": 129
+   "median_delay_s": 72,
+   "average_delay_s": 128
   }
  },
  "White House Briefings": {
@@ -3396,8 +3396,8 @@
    "average_delay_s": 1276
   },
   "2026-12-30": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3424,10 +3424,11 @@
     822,
     581,
     1088,
-    543
+    543,
+    589
    ],
    "median_delay_s": 689,
-   "average_delay_s": 815
+   "average_delay_s": 806
   }
  },
  "Maariv": {
