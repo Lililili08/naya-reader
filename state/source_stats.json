@@ -400,8 +400,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 50,
-   "first": 48,
+   "items": 51,
+   "first": 49,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 3,
@@ -455,10 +455,11 @@
     1,
     1,
     2,
+    1,
     1
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 41
+   "median_delay_s": 1,
+   "average_delay_s": 40
   }
  },
  "OSINTLive": {
@@ -915,8 +916,8 @@
    "average_delay_s": 75
   },
   "2026-12-31": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -932,10 +933,11 @@
     788,
     20,
     24,
-    68
+    68,
+    19
    ],
    "median_delay_s": 25,
-   "average_delay_s": 95
+   "average_delay_s": 89
   }
  },
  "Ynet": {
@@ -1390,20 +1392,12 @@
    "average_delay_s": 677
   },
   "2026-12-31": {
-   "items": 98,
-   "first": 98,
+   "items": 108,
+   "first": 108,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
    "delays_s": [
-    1364,
-    1392,
-    1796,
-    285,
-    312,
-    312,
-    403,
-    590,
     911,
     925,
     1125,
@@ -1493,10 +1487,20 @@
     608,
     644,
     823,
-    895
+    895,
+    150,
+    321,
+    439,
+    568,
+    596,
+    600,
+    693,
+    735,
+    743,
+    744
    ],
-   "median_delay_s": 590,
-   "average_delay_s": 664
+   "median_delay_s": 596,
+   "average_delay_s": 642
   }
  },
  "National Review": {
@@ -1697,8 +1701,8 @@
    "average_delay_s": 669
   },
   "2026-12-31": {
-   "items": 40,
-   "first": 40,
+   "items": 41,
+   "first": 41,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -1742,10 +1746,11 @@
     524,
     573,
     686,
-    578
+    578,
+    240
    ],
-   "median_delay_s": 516,
-   "average_delay_s": 533
+   "median_delay_s": 501,
+   "average_delay_s": 526
   }
  },
  "CiberCuba": {
@@ -3231,13 +3236,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 203,
-   "first": 201,
+   "items": 204,
+   "first": 202,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    126,
     43,
     25,
     79,
@@ -3336,9 +3340,10 @@
     119,
     82,
     77,
-    110
+    110,
+    82
    ],
-   "median_delay_s": 87,
+   "median_delay_s": 85,
    "average_delay_s": 231
   }
  },
