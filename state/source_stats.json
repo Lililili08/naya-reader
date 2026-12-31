@@ -159,18 +159,19 @@
    "average_delay_s": 604
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     200,
     1266,
-    1266
+    1266,
+    5
    ],
    "median_delay_s": 1266,
-   "average_delay_s": 911
+   "average_delay_s": 684
   }
  },
  "SafaPs": {
@@ -1407,8 +1408,8 @@
    "average_delay_s": 669
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1421,10 +1422,11 @@
     447,
     700,
     573,
-    477
+    477,
+    528
    ],
    "median_delay_s": 573,
-   "average_delay_s": 749
+   "average_delay_s": 727
   }
  },
  "CiberCuba": {
@@ -1632,8 +1634,8 @@
    "average_delay_s": 1139
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1646,10 +1648,14 @@
     890,
     1555,
     1564,
-    753
+    753,
+    377,
+    1431,
+    1516,
+    1598
    ],
-   "median_delay_s": 753,
-   "average_delay_s": 830
+   "median_delay_s": 836,
+   "average_delay_s": 953
   }
  },
  "Zeteobot": {
@@ -1876,8 +1882,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 90,
-   "first": 89,
+   "items": 91,
+   "first": 90,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 4,
@@ -1971,10 +1977,11 @@
     1,
     2,
     1,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 14
+   "average_delay_s": 13
   }
  },
  "OSINTtechnical": {
@@ -3424,8 +3431,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3446,10 +3453,11 @@
     17,
     23,
     6,
-    15
+    15,
+    16
    ],
    "median_delay_s": 28,
-   "average_delay_s": 447
+   "average_delay_s": 423
   }
  },
  "ABC News": {
@@ -7602,17 +7610,18 @@
    "average_delay_s": 1195
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     142,
-    682
+    682,
+    430
    ],
-   "median_delay_s": 682,
-   "average_delay_s": 412
+   "median_delay_s": 430,
+   "average_delay_s": 418
   }
  },
  "France24_en": {
