@@ -1027,6 +1027,20 @@ def quote_without_speaker(t):
     return bool(q) and len(q[1].split()) >= 4 and ':' not in t[:q.start()] and not SAYS.search(t[:q.start()].rstrip()) and not SAYS.search(t[q.end():])
 
 
+# owner 2026-12-30 «اليمن ولا غزة؟؟»: a blast in Gaza's Sheikh Radwan went out under «اليمن:», guessed by the sorter, and the source had cut the word «غزة» off
+GAZA_CITY = re.compile(r'(?:حي |منطقة |محيط |في |ب)(?:الشيخ رضوان|الشجاعية|الرمال|التفاح|الصبرة|تل الهوا|الدرج|النصر الغربي)(?!\w)|الشيخ رضوان|تل الهوا(?!\w)|مخيم الشاطئ|مستشفى الشفاء|مجمع الشفاء')
+GAZA_STRIP = re.compile(r'خان ?يونس|دير البلح|جباليا|بيت لاهيا|بيت حانون|النصيرات|مخيم البريج|مخيم المغازي|بني سهيلا|القرارة|(?<!\w)[وب]?رفح(?!\w)|مواصي|نتساريم')
+CUT_OFF = re.compile(r'(?<!\w)(?:مدينة|بلدة|حي|قرية|مخيم|محافظة|منطقة|شارع|في|من|على|إلى|عن|قرب|بين|خلال|مع|أن|أو|ضد|داخل|وسط|حول|عبر)$')
+CUT_TEXT, NO_PLACE = 'the headline is cut off', 'the place is not named'
+LOCAL = {'lebanon': {'lebanondebate', 'Al Jadeed', 'Annahar', 'alakhbar_news', 'almanarnews', 'LBCI', 'NNA', 'Elnashra', 'Almodon', 'LBC'},
+         'yemen': {'almasirahnews'}}
+
+
+def in_gaza(t):
+    """A well-known Gaza place in a text that names neither Gaza nor another country."""
+    return bool((GAZA_CITY.search(t) or GAZA_STRIP.search(t)) and not re.search('غزة|مصر|اليمن|لبنان|سوريا|العراق', t))
+
+
 def direct_arabic(x):
     """The source's own headline, trimmed by fixed rules, or None when it needs an editor. No model call."""
     raw = x['title'].strip()
@@ -1066,7 +1080,13 @@ def direct_arabic(x):
     if x['src'] == 'almasirahnews':
         t = re.sub(r'^((?:متحدث |المتحدث باسم )?القوات المسلحة)(?! اليمنية)', r'\1 اليمنية', t)
     t = re.sub(r'\s+', ' ', t).strip(' -–|/.،:!؛')
-    why = ('fragment or too long' if not 4 <= len(t.split()) <= 24 else
+    if in_gaza(t):
+        t = t + ' غزة' if re.search(r'(?<!\w)مدينة$', t) and GAZA_CITY.search(t) else t if ':' in t[:60] else 'غزة: ' + t
+    home = x['src'] in LOCAL.get(x.get('region'), ())
+    named = any(p.replace('_', ' ') in t for p in PLACES[:24]) or re.search('لبنان|اليمن|يمني', t)
+    why = (CUT_TEXT if CUT_OFF.search(t) else
+           NO_PLACE if x.get('region') in LOCAL and ':' not in t[:60] and not home and not named else
+           'fragment or too long' if not 4 <= len(t.split()) <= 24 else
            'lead-in, the news is further on' if NO_NEWS.search(t) else
            'question, teaser or slogan' if re.search(r'[؟|!]|…|\\w[ـ.]\\w*[ـ.]\\w|:.*:.*:|^(?:تابع|اشترك|انضم|احذروا|للاشتراك)|عبر الرابط|جودة منخفضة|حصاد|ترجمة صفا', t) else
            NO_SPEAKER if quote_without_speaker(t) else
@@ -1075,7 +1095,7 @@ def direct_arabic(x):
     if why:
         x['editor'] = why
         return None
-    if x.get('region') in ('lebanon', 'yemen') and ':' not in t[:60]:
+    if home and ':' not in t[:60]:
         place = {'lebanon': 'لبنان', 'yemen': 'اليمن'}[x['region']]
         if not any(p.replace('_', ' ') in t for p in PLACES[:24]) and place[:4] not in t:
             t = place + ': ' + t
@@ -1096,6 +1116,9 @@ def write(x, fix=None, model=None):
         if x['editor'] == NO_SPEAKER and not (len(rest) >= 30 and SAYS.search(rest)):
             log('held: a quote that names nobody, and the source does not say who', x['src'], '|', x['title'][:70])
             return None
+        if x['editor'] == CUT_TEXT and len(rest) < 30:
+            log('held: the source cut the sentence off', x['src'], '|', x['title'][-70:])
+            return None
     x['direct'] = False
     user = f'SOURCE: {x["src"]}\nPUBLISHED: {x["date"].isoformat()}\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}'
     names = verified_names(x['title'] + '\n' + (x['text'] or ''))
@@ -1105,6 +1128,9 @@ def write(x, fix=None, model=None):
     if HOME.get(x['src']):
         user += (f'\nOUTLET BASED IN: {HOME[x["src"]]}. Its domestic news (ministers, army, courts, parliament, parties, towns there) often leaves the country unsaid: '
                  'for such an item that is the place, so do not hold it for a missing place. For news about other countries the usual rule stays.')
+    if x.get('editor') in (CUT_TEXT, NO_PLACE):
+        user += ('\nPLACE: name the country or city only when the source names it or it is certain from a place in the text (e.g. حي الشيخ رضوان is in Gaza City); '
+                 'never guess. If it stays unknown, or the cut sentence cannot be completed from the SUMMARY, hold it.')
     if x.get('access') == 'headline':
         user += ('\n\nHEADLINE-ONLY SOURCE: only the headline above is available; the article was NOT read. '
                  'Write the headline only and an EMPTY body. Do not add any detail that is not in the headline.')
@@ -1876,6 +1902,11 @@ async def send_with_media(client, x, text):
     return send_card(text, x)
 
 
+def under_card(text):
+    """Owner 2026-12-30 «اما بطاقة اما خبر»: the headline stands on the card, so the text under it starts after the headline."""
+    return text.partition('\n')[2].strip()
+
+
 def send_card(text, x):
     """Owner 2026-12-26: posts without their own photo/video go out under a slim coloured header with the
     category only (red عاجل, blue خبر, orange مقال), like DAPHNE's cards. Falls back to plain text."""
@@ -1893,12 +1924,12 @@ def send_card(text, x):
             png = png or card.render(kind, flag=flag)   # owner 2026-12-26: the country's flag on the header
             if png:
                 tok, chat = bot_token(), post_chat()
-                payload = {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
+                payload = {'chat_id': chat, 'caption': under_card(text) if on_card else text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
                 r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', data=payload,
                                   files={'photo': ('card.jpg' if on_card else 'header.png', png)}, timeout=60)
                 if r.status_code == 200 and r.json().get('ok'):
                     if on_card:
-                        CARDS[str(r.json()['result']['message_id'])] = {'kind': kind, 'flag': flag, 'head': head, 't': time.time()}
+                        CARDS[str(r.json()['result']['message_id'])] = {'kind': kind, 'flag': flag, 'head': head, 'bare': True, 't': time.time()}
                     return r.json()['result']['message_id']
                 if r.status_code >= 500:
                     return 'uncertain'
@@ -1918,23 +1949,26 @@ def redraw_card(chat, mid, new, markup, ch=None):
         import card
         kind = 'article' if '🟠' in head else 'urgent' if '🔴' in head else 'news' if '🌐' in head else c['kind']
         img = card.square(kind, head, c['flag'])
+        bare = bool(img)
+        img = img or card.render(kind, flag=c['flag'])     # a headline too long for the card: the slim header, with the headline in the text
         if not img:
             return None
+        cap = under_card(new) if bare else new
         url = f'https://api.telegram.org/bot{getattr(TL, "tok", None) or bot_token()}/editMessageMedia'
-        media = lambda ref: json.dumps({'type': 'photo', 'media': ref, 'caption': new, 'parse_mode': 'HTML'})
+        media = lambda ref: json.dumps({'type': 'photo', 'media': ref, 'caption': cap, 'parse_mode': 'HTML'})
         r = requests.post(url, data={'chat_id': chat, 'message_id': mid, 'media': media('attach://photo'), 'reply_markup': markup},
                           files={'photo': ('card.jpg', img)}, timeout=60)
         j = r.json()
         if not j.get('ok'):
             log('card not redrawn', r.status_code, str(j.get('description'))[:80])
             return None
-        c.update(kind=kind, head=head)
+        c.update(kind=kind, head=head, bare=bare)
         if ch:
             fid = ((j.get('result') or {}).get('photo') or [{}])[-1].get('file_id')
             r2 = requests.post(url, data={'chat_id': CHANNEL, 'message_id': ch, 'media': media(fid)}, timeout=60).json() if fid else {}
             if not r2.get('ok'):
                 log('channel card not redrawn', str(r2.get('description'))[:80])
-                bot_api('editMessageCaption', chat_id=CHANNEL, message_id=ch, parse_mode='HTML', caption=new)
+                bot_api('editMessageCaption', chat_id=CHANNEL, message_id=ch, parse_mode='HTML', caption=new)     # the old headline is still on that picture: the text carries the new one
         return j
     except Exception as e:
         log('card not redrawn', type(e).__name__)
@@ -1998,6 +2032,9 @@ def handle_click(q, st):
                     text='Not published: ' + why + ' (is the bot an admin of the channel with "Post messages"?)')
     elif what == 'ed':   # owner 2026-12-17: edit a post before (or after) publishing
         old = m.get('text') or m.get('caption') or ''
+        c = CARDS.get(str(mid)) if not mk.startswith('z:') else None
+        if c and c.get('bare'):      # the headline is on the card only: the text to edit shows it again
+            old = html.unescape(re.sub(r'<[^>]+>', '', c['head'])) + '\n\n' + old
         code, j = bot_api('sendMessage', chat_id=chat, text='✏️ Send the corrected post as a reply to this message. '
                           'The first line becomes the bold headline; **text** makes bold. Current text:\n\n' + old,
                           reply_markup=json.dumps({'force_reply': True, 'input_field_placeholder': 'Corrected post'}))
@@ -2049,6 +2086,12 @@ def handle_reply(msg, st):
     ch = st.get('chan_ids', {}).get(('z:' if zeteo else '') + str(ed['mid']))
     j = redraw_card(chat, ed['mid'], new, mk, ch if approved else None) if not zeteo and ed['kind'] == 'caption' else None
     redrawn = bool(j)
+    c = CARDS.get(str(ed['mid'])) if not zeteo else None
+    if not redrawn and c and c.get('bare'):
+        if c['head'] == new.split('\n')[0]:
+            new = under_card(new)
+        else:                      # the picture could not be drawn again: the corrected headline goes in the text
+            c['bare'] = False
     if not redrawn:
         code, j = bot_api(method, chat_id=chat, message_id=ed['mid'], parse_mode='HTML', reply_markup=mk, **{field: new})
     if j.get('ok') and approved and ch and not redrawn:
@@ -2496,7 +2539,7 @@ def append_line(st, live, ar, wave=False):
     method = 'editMessageText'
     if not j.get('ok') and 'no text' in str(j.get('description', '')).lower():
         method = 'editMessageCaption'
-        code, j = bot_api(method, chat_id=chat, message_id=live['mid'], caption=new, parse_mode='HTML', reply_markup=mk)
+        code, j = bot_api(method, chat_id=chat, message_id=live['mid'], caption=under_card(new) if (CARDS.get(str(live['mid'])) or {}).get('bare') else new, parse_mode='HTML', reply_markup=mk)
     if not j.get('ok'):
         log('speech line not added', str(j.get('description'))[:80]); return False
     n = live['lines'] + 1
@@ -3042,6 +3085,8 @@ async def process(raw_items, st, labels, md, client):
             continue
         if x['src'] == 'SafaPs' and c['importance'] < 3:      # owner 2026-12-26: from Safa only the important Gaza/West Bank news
             continue
+        if in_gaza(x['title']):
+            c['region'] = 'israel_palestine'
         fill = quiet_fill(x, c, st, len(chosen))
         if not fill and too_minor(x, c):
             continue
