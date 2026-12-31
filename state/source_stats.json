@@ -1321,8 +1321,8 @@
    "average_delay_s": 677
   },
   "2026-12-31": {
-   "items": 56,
-   "first": 56,
+   "items": 64,
+   "first": 64,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -1382,10 +1382,18 @@
     840,
     120,
     849,
-    910
+    910,
+    1018,
+    1092,
+    1142,
+    1154,
+    1180,
+    1194,
+    1207,
+    1473
    ],
-   "median_delay_s": 593,
-   "average_delay_s": 683
+   "median_delay_s": 718,
+   "average_delay_s": 745
   }
  },
  "National Review": {
@@ -2103,13 +2111,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 420,
-   "first": 417,
+   "items": 421,
+   "first": 418,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 22,
    "delays_s": [
-    1,
     6,
     0,
     1,
@@ -2207,6 +2214,7 @@
     0,
     0,
     0,
+    1,
     1,
     1
    ],
@@ -9595,8 +9603,8 @@
    "average_delay_s": 672
   },
   "2026-12-31": {
-   "items": 35,
-   "first": 35,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9635,10 +9643,11 @@
     34,
     80,
     520,
-    60
+    60,
+    31
    ],
    "median_delay_s": 60,
-   "average_delay_s": 320
+   "average_delay_s": 312
   }
  },
  "Al Jadeed": {
