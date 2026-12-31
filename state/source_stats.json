@@ -1993,15 +1993,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 252,
-   "first": 250,
+   "items": 255,
+   "first": 253,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 16,
    "delays_s": [
-    0,
-    1,
-    1,
     1,
     0,
     0,
@@ -2098,7 +2095,10 @@
     0,
     2,
     4,
-    1
+    1,
+    1,
+    0,
+    2
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2578,8 +2578,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 55,
-   "first": 55,
+   "items": 58,
+   "first": 58,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2638,10 +2638,13 @@
     90,
     35,
     78,
-    53
+    53,
+    53,
+    60,
+    76
    ],
    "median_delay_s": 89,
-   "average_delay_s": 390
+   "average_delay_s": 373
   }
  },
  "Daily Mail US": {
@@ -2709,8 +2712,8 @@
    "average_delay_s": 1132
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2722,10 +2725,11 @@
     388,
     478,
     1413,
-    1804
+    1804,
+    1460
    ],
    "median_delay_s": 1413,
-   "average_delay_s": 1163
+   "average_delay_s": 1196
   }
  },
  "Mehr": {
@@ -2909,8 +2913,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 96,
-   "first": 94,
+   "items": 97,
+   "first": 95,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
@@ -3010,10 +3014,11 @@
     109,
     75,
     51,
-    65
+    65,
+    86
    ],
-   "median_delay_s": 89,
-   "average_delay_s": 336
+   "median_delay_s": 86,
+   "average_delay_s": 333
   }
  },
  "The Atlantic": {
@@ -3656,8 +3661,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 39,
-   "first": 39,
+   "items": 40,
+   "first": 40,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3700,10 +3705,11 @@
     25,
     27,
     31,
-    18
+    18,
+    37
    ],
-   "median_delay_s": 28,
-   "average_delay_s": 259
+   "median_delay_s": 30,
+   "average_delay_s": 253
   }
  },
  "ABC News": {
@@ -4480,8 +4486,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 74,
-   "first": 72,
+   "items": 75,
+   "first": 73,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 1,
@@ -4559,10 +4565,11 @@
     46,
     95,
     47,
-    29
+    29,
+    50
    ],
-   "median_delay_s": 75,
-   "average_delay_s": 224
+   "median_delay_s": 73,
+   "average_delay_s": 222
   }
  },
  "White House Briefings": {
@@ -4730,8 +4737,8 @@
    "average_delay_s": 655
   },
   "2026-12-31": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4752,10 +4759,11 @@
     96,
     68,
     86,
-    87
+    87,
+    71
    ],
    "median_delay_s": 88,
-   "average_delay_s": 189
+   "average_delay_s": 182
   }
  },
  "N12_news_Israel": {
@@ -6665,8 +6673,8 @@
    "average_delay_s": 686
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6678,10 +6686,11 @@
     108,
     110,
     68,
-    86
+    86,
+    66
    ],
-   "median_delay_s": 108,
-   "average_delay_s": 394
+   "median_delay_s": 97,
+   "average_delay_s": 358
   }
  },
  "BBCPersian": {
@@ -9123,8 +9132,8 @@
    "average_delay_s": 672
   },
   "2026-12-31": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9150,10 +9159,11 @@
     50,
     72,
     95,
-    35
+    35,
+    55
    ],
-   "median_delay_s": 73,
-   "average_delay_s": 341
+   "median_delay_s": 72,
+   "average_delay_s": 329
   }
  },
  "Al Jadeed": {
@@ -9448,8 +9458,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 62,
-   "first": 62,
+   "items": 63,
+   "first": 63,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
@@ -9515,10 +9525,11 @@
     9,
     3,
     10,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 233
+   "average_delay_s": 229
   }
  },
  "V_Zelenskiy_official": {
