@@ -2205,14 +2205,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 587,
-   "first": 583,
+   "items": 589,
+   "first": 585,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 29,
    "delays_s": [
-    0,
-    1,
     1,
     1,
     5,
@@ -2310,7 +2308,9 @@
     0,
     0,
     1,
-    1
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -3196,13 +3196,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 197,
-   "first": 195,
+   "items": 198,
+   "first": 196,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    41,
     84,
     69,
     63,
@@ -3301,7 +3300,8 @@
     87,
     59,
     73,
-    76
+    76,
+    75
    ],
    "median_delay_s": 84,
    "average_delay_s": 230
@@ -3825,8 +3825,8 @@
    "average_delay_s": 958
   },
   "2026-12-31": {
-   "items": 29,
-   "first": 29,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3859,10 +3859,14 @@
     1603,
     312,
     910,
-    165
+    165,
+    1284,
+    1509,
+    1561,
+    1624
    ],
-   "median_delay_s": 1089,
-   "average_delay_s": 1129
+   "median_delay_s": 1181,
+   "average_delay_s": 1174
   }
  },
  "SANA": {
@@ -6775,8 +6779,8 @@
    "average_delay_s": 789
   },
   "2026-12-31": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6785,10 +6789,11 @@
     430,
     441,
     2821,
-    356
+    356,
+    690
    ],
-   "median_delay_s": 430,
-   "average_delay_s": 833
+   "median_delay_s": 441,
+   "average_delay_s": 809
   }
  },
  "CBS News": {
