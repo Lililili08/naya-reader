@@ -400,8 +400,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 49,
-   "first": 47,
+   "items": 50,
+   "first": 48,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 3,
@@ -454,10 +454,11 @@
     1,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 42
+   "average_delay_s": 41
   }
  },
  "OSINTLive": {
@@ -1007,8 +1008,8 @@
    "average_delay_s": 497
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 25,
+   "items": 37,
+   "first": 37,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -1037,10 +1038,22 @@
     348,
     191,
     425,
-    431
+    431,
+    216,
+    216,
+    216,
+    216,
+    276,
+    276,
+    276,
+    276,
+    276,
+    276,
+    276,
+    276
    ],
-   "median_delay_s": 314,
-   "average_delay_s": 501
+   "median_delay_s": 276,
+   "average_delay_s": 422
   }
  },
  "Foreign Policy": {
@@ -2224,13 +2237,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 603,
-   "first": 599,
+   "items": 604,
+   "first": 600,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    0,
     1,
     3,
     0,
@@ -2329,7 +2341,8 @@
     1,
     3,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2832,13 +2845,12 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 109,
-   "first": 108,
+   "items": 110,
+   "first": 109,
    "late_copies": 1,
    "late_min": 8.0,
    "posted": 0,
    "delays_s": [
-    89,
     43,
     66,
     29,
@@ -2937,10 +2949,11 @@
     0,
     92,
     0,
-    58
+    58,
+    53
    ],
-   "median_delay_s": 74,
-   "average_delay_s": 205
+   "median_delay_s": 72,
+   "average_delay_s": 204
   }
  },
  "Daily Mail US": {
@@ -10503,10 +10516,10 @@
    "average_delay_s": 159
   },
   "2026-12-31": {
-   "items": 31,
+   "items": 32,
    "first": 29,
-   "late_copies": 2,
-   "late_min": 27.6,
+   "late_copies": 3,
+   "late_min": 33.6,
    "posted": 2,
    "delays_s": [
     461,
@@ -10539,6 +10552,7 @@
     4,
     8,
     5,
+    3,
     3
    ],
    "median_delay_s": 5,
