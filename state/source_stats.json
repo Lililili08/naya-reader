@@ -2903,8 +2903,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 94,
-   "first": 92,
+   "items": 95,
+   "first": 93,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
@@ -3002,10 +3002,11 @@
     93,
     66,
     109,
-    75
+    75,
+    51
    ],
-   "median_delay_s": 92,
-   "average_delay_s": 341
+   "median_delay_s": 89,
+   "average_delay_s": 338
   }
  },
  "The Atlantic": {
@@ -5584,8 +5585,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 32,
-   "first": 32,
+   "items": 34,
+   "first": 34,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5621,10 +5622,12 @@
     8,
     3,
     3,
-    16
+    16,
+    3,
+    3
    ],
-   "median_delay_s": 11,
-   "average_delay_s": 514
+   "median_delay_s": 10,
+   "average_delay_s": 484
   }
  },
  "Jerusalem Post": {
@@ -6458,10 +6461,10 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 23,
+   "items": 24,
    "first": 23,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 14.8,
    "posted": 3,
    "delays_s": [
     689,
@@ -6486,10 +6489,11 @@
     6,
     1,
     4,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 93
+   "average_delay_s": 89
   }
  },
  "Folha Mundo": {
@@ -9427,11 +9431,11 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 61,
-   "first": 61,
+   "items": 62,
+   "first": 62,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 5,
+   "posted": 6,
    "delays_s": [
     537,
     931,
@@ -9493,10 +9497,11 @@
     1,
     9,
     3,
-    10
+    10,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 237
+   "average_delay_s": 233
   }
  },
  "V_Zelenskiy_official": {
