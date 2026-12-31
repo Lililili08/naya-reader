@@ -2156,8 +2156,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2180,10 +2180,12 @@
     171,
     250,
     160,
-    209
+    209,
+    303,
+    381
    ],
-   "median_delay_s": 209,
-   "average_delay_s": 319
+   "median_delay_s": 250,
+   "average_delay_s": 321
   }
  },
  "ProPublica": {
@@ -2705,8 +2707,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 48,
-   "first": 47,
+   "items": 49,
+   "first": 48,
    "late_copies": 1,
    "late_min": 13.5,
    "posted": 0,
@@ -2758,10 +2760,11 @@
     20,
     49,
     83,
-    67
+    67,
+    92
    ],
-   "median_delay_s": 120,
-   "average_delay_s": 566
+   "median_delay_s": 108,
+   "average_delay_s": 556
   }
  },
  "The Atlantic": {
@@ -4575,8 +4578,8 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 21,
-   "first": 21,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4601,10 +4604,11 @@
     1,
     1,
     1,
-    6
+    6,
+    1
    ],
    "median_delay_s": 164,
-   "average_delay_s": 645
+   "average_delay_s": 615
   }
  },
  "Haaretz": {
@@ -7662,6 +7666,18 @@
    ],
    "median_delay_s": 15,
    "average_delay_s": 10
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    2
+   ],
+   "median_delay_s": 2,
+   "average_delay_s": 2
   }
  },
  "Walla": {
@@ -7994,6 +8010,19 @@
    ],
    "median_delay_s": 3,
    "average_delay_s": 242
+  },
+  "2026-12-31": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1,
+    1
+   ],
+   "median_delay_s": 1,
+   "average_delay_s": 1
   }
  },
  "liveuamap": {
