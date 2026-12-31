@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31T10:57:51.161681+00:00",
+ "updated": "2026-12-31T10:58:56.408363+00:00",
  "channels": {
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -13,9 +13,9 @@
    "items": 0,
    "member": true
   },
-  "lebanondebate": {
+  "ynetalerts": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -25,16 +25,22 @@
    "items": 0,
    "member": true
   },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
+   "member": true
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "Zelenskiy / Official",
+   "items": 0,
    "member": true
   },
   "SafaPs": {
@@ -47,12 +53,6 @@
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 4,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
@@ -85,22 +85,28 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 5,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "elysee": {
@@ -113,12 +119,6 @@
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
    "member": true
   },
   "financialjuice": {
@@ -169,6 +169,12 @@
    "items": 5,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -180,12 +186,6 @@
    "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   },
   "liveuamap": {
    "ok": true,
