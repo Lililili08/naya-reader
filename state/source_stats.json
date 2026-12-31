@@ -1903,13 +1903,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 122,
-   "first": 121,
+   "items": 123,
+   "first": 122,
    "late_copies": 1,
    "late_min": 0.0,
-   "posted": 5,
+   "posted": 6,
    "delays_s": [
-    1,
     1,
     0,
     1,
@@ -2008,7 +2007,8 @@
     1,
     1,
     6,
-    9
+    9,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2477,8 +2477,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 29,
-   "first": 29,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2511,10 +2511,11 @@
     1254,
     1386,
     1463,
-    1476
+    1476,
+    59
    ],
    "median_delay_s": 97,
-   "average_delay_s": 495
+   "average_delay_s": 481
   }
  },
  "Daily Mail US": {
@@ -6537,18 +6538,19 @@
    "average_delay_s": 486
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     665,
     2350,
-    93
+    93,
+    230
    ],
    "median_delay_s": 665,
-   "average_delay_s": 1036
+   "average_delay_s": 834
   }
  },
  "WaPo Politics": {
@@ -6864,20 +6866,21 @@
    "average_delay_s": 270
   },
   "2026-12-31": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     2845,
     550,
     31,
     23,
-    262
+    262,
+    83
    ],
    "median_delay_s": 262,
-   "average_delay_s": 742
+   "average_delay_s": 632
   }
  },
  "Financial Times": {
@@ -8672,8 +8675,8 @@
    "average_delay_s": 672
   },
   "2026-12-31": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8692,10 +8695,11 @@
     27,
     81,
     59,
-    60
+    60,
+    73
    ],
    "median_delay_s": 81,
-   "average_delay_s": 473
+   "average_delay_s": 448
   }
  },
  "Al Jadeed": {
@@ -8970,8 +8974,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 46,
-   "first": 46,
+   "items": 47,
+   "first": 47,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -9021,10 +9025,11 @@
     1,
     1,
     1,
-    1
+    1,
+    19
    ],
    "median_delay_s": 2,
-   "average_delay_s": 312
+   "average_delay_s": 306
   }
  },
  "V_Zelenskiy_official": {
