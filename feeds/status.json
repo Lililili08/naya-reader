@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:58:02.948925+00:00",
+ "updated": "2026-12-31T23:59:17.229167+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -19,6 +19,12 @@
    "items": 0,
    "member": true
   },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
@@ -35,12 +41,6 @@
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -145,22 +145,16 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
+  "France24_en": {
    "ok": true,
-   "title": "OSINT",
-   "items": 5,
+   "title": "FRANCE 24 English",
+   "items": 6,
    "member": true
   },
   "BBCPersian": {
@@ -169,15 +163,15 @@
    "items": 2,
    "member": true
   },
-  "Zeteobot": {
+  "OSINTLive": {
    "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
+   "title": "OSINT",
+   "items": 5,
+   "member": true
   },
-  "almasirahnews": {
+  "osint613": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -187,9 +181,9 @@
    "items": 1,
    "member": true
   },
-  "osint613": {
+  "almasirahnews": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -198,6 +192,12 @@
    "title": "MenchOsint 📡",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
