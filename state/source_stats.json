@@ -394,8 +394,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 36,
-   "first": 34,
+   "items": 37,
+   "first": 35,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 1,
@@ -435,10 +435,11 @@
     1,
     1,
     1,
+    2,
     2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 53
+   "average_delay_s": 51
   }
  },
  "OSINTLive": {
@@ -2711,8 +2712,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 88,
-   "first": 88,
+   "items": 89,
+   "first": 89,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2804,10 +2805,11 @@
     43,
     44,
     87,
-    74
+    74,
+    82
    ],
    "median_delay_s": 80,
-   "average_delay_s": 270
+   "average_delay_s": 268
   }
  },
  "Daily Mail US": {
@@ -10248,8 +10250,8 @@
    "average_delay_s": 621
   },
   "2026-12-31": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -10266,10 +10268,11 @@
     304,
     119,
     89,
-    269
+    269,
+    682
    ],
-   "median_delay_s": 569,
-   "average_delay_s": 536
+   "median_delay_s": 612,
+   "average_delay_s": 546
   }
  },
  "Italian Government": {
@@ -10930,17 +10933,18 @@
  },
  "Flightradar24": {
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     331,
-    1736
+    1736,
+    247
    ],
-   "median_delay_s": 1736,
-   "average_delay_s": 1034
+   "median_delay_s": 331,
+   "average_delay_s": 771
   }
  }
 }
