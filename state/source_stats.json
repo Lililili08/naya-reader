@@ -1874,8 +1874,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 78,
-   "first": 77,
+   "items": 80,
+   "first": 79,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 4,
@@ -1957,10 +1957,12 @@
     1,
     0,
     0,
-    16
+    16,
+    0,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 16
+   "average_delay_s": 15
   }
  },
  "OSINTtechnical": {
@@ -2960,8 +2962,8 @@
    "average_delay_s": 377
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -2974,10 +2976,11 @@
     193,
     1356,
     1,
-    423
+    423,
+    186
    ],
    "median_delay_s": 355,
-   "average_delay_s": 623
+   "average_delay_s": 579
   }
  },
  "Clarin": {
@@ -3404,8 +3407,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3425,10 +3428,11 @@
     28,
     17,
     23,
-    6
+    6,
+    15
    ],
-   "median_delay_s": 41,
-   "average_delay_s": 474
+   "median_delay_s": 28,
+   "average_delay_s": 447
   }
  },
  "ABC News": {
@@ -6747,17 +6751,18 @@
    "average_delay_s": 270
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     2845,
-    550
+    550,
+    31
    ],
-   "median_delay_s": 2845,
-   "average_delay_s": 1698
+   "median_delay_s": 550,
+   "average_delay_s": 1142
   }
  },
  "Financial Times": {
