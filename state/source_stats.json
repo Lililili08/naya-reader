@@ -1996,15 +1996,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 264,
-   "first": 262,
+   "items": 267,
+   "first": 265,
    "late_copies": 2,
    "late_min": 36.4,
-   "posted": 16,
+   "posted": 17,
    "delays_s": [
-    0,
-    0,
-    1,
     0,
     0,
     3,
@@ -2101,6 +2098,9 @@
     1,
     1,
     1,
+    0,
+    2,
+    0,
     0
    ],
    "median_delay_s": 1,
@@ -2582,8 +2582,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 60,
-   "first": 60,
+   "items": 61,
+   "first": 61,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2647,10 +2647,11 @@
     60,
     76,
     34,
-    67
+    67,
+    86
    ],
    "median_delay_s": 85,
-   "average_delay_s": 363
+   "average_delay_s": 358
   }
  },
  "Daily Mail US": {
@@ -2919,8 +2920,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 98,
-   "first": 96,
+   "items": 99,
+   "first": 97,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
@@ -3022,10 +3023,11 @@
     51,
     65,
     86,
-    41
+    41,
+    84
    ],
    "median_delay_s": 86,
-   "average_delay_s": 330
+   "average_delay_s": 327
   }
  },
  "The Atlantic": {
@@ -5107,8 +5109,8 @@
    "average_delay_s": 800
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5120,10 +5122,12 @@
     370,
     311,
     171,
-    356
+    356,
+    352,
+    461
    ],
    "median_delay_s": 370,
-   "average_delay_s": 436
+   "average_delay_s": 430
   }
  },
  "Axios": {
@@ -5155,17 +5159,18 @@
    "average_delay_s": 1082
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     179,
-    215
+    215,
+    334
    ],
    "median_delay_s": 215,
-   "average_delay_s": 197
+   "average_delay_s": 243
   }
  },
  "financialjuice": {
