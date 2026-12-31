@@ -36,6 +36,7 @@ jobs:
           ZETEO_BOT_TOKEN: ${{ secrets.ZETEO_BOT_TOKEN }}
           IFTTT_KEY: ${{ secrets.IFTTT_KEY }}
           X_BOT_TOKEN: ${{ secrets.X_BOT_TOKEN }}
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}      # TikTok cards (tiktok.py); without it they are off
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}      # silent YouTube test: speed records only
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

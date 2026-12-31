@@ -2216,6 +2216,9 @@ def handle_click(q, st):
     if str(what).startswith('poll_'):      # the audience polls have their own buttons (polls.py)
         import polls
         return polls.click(q, st, bot_api, sure_api, bot_token(), CHANNEL, log)
+    if str(what).startswith('tt_'):        # so do the TikTok cards (tiktok.py)
+        import tiktok
+        return tiktok.click(q, st, bot_api, sure_api, log)
     mk = ('z:' if getattr(TL, 'tok', None) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip() else '') + str(mid)   # the two bots number their messages separately
     done = st.setdefault('approved', {})
     if what == 'ok':
@@ -2232,6 +2235,13 @@ def handle_click(q, st):
                     reply_markup=PUBLISHED_KEYS)
             sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
             log('approved -> channel', mid)
+            if not mk.startswith('z:'):
+                try:      # owner 2026-12-31: an approved urgent post is also offered as a TikTok card; no AI
+                    import tiktok
+                    sp = next((p.get('sp') for p in reversed(st['published']) if p.get('message_id') == mid), '')
+                    tiktok.offer(st, mid, m.get('text') or m.get('caption') or '', sp, FOOTAGE)
+                except Exception as e:
+                    log('tiktok offer failed:', type(e).__name__)
         else:
             why = (j.get('description') or str(code))[:120]
             log('approve failed', code, why)
@@ -2314,6 +2324,12 @@ def handle_reply(msg, st):
     if j.get('ok'):
         LATE['edits'][str(ed['mid'])] = new
         log('post edited', ed['mid'], 'and channel copy' if approved and ch else '')
+        if approved and not zeteo:
+            try:
+                import tiktok
+                tiktok.edited(st, ed['mid'], new, bot_api, chat)
+            except Exception as e:
+                log('tiktok card not corrected:', type(e).__name__)
         # her wording stays: no line is added to a post she edited
         for w in st.get('groups', {}).values():
             if str(w['mid']) == str(ed['mid']):
@@ -3725,6 +3741,11 @@ async def main():
             await asyncio.to_thread(polls.tick, st, bot_api, bot_token(), post_chat(), CHANNEL, md == 'ON' and in_window() and BUTTONS, log)
         except Exception as e:
             log('polls failed:', type(e).__name__, str(e)[:80])
+        try:      # owner 2026-12-31: TikTok cards, as drafts in her chat; nothing runs without BUFFER_KEY
+            import tiktok
+            await asyncio.to_thread(tiktok.tick, st, bot_api, bot_token(), post_chat(), md == 'ON' and in_window() and BUTTONS, log)
+        except Exception as e:
+            log('tiktok failed:', type(e).__name__)
         try:      # owner 2026-12-31 «وفقرة حدث في مثل هذا اليوم»: one draft a day, no AI
             import onthisday
             now_ny = dt.datetime.now(NY)
