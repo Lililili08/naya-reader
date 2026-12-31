@@ -691,8 +691,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 86,
-   "first": 86,
+   "items": 90,
+   "first": 90,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
@@ -782,10 +782,14 @@
     2,
     1,
     4,
-    2
+    2,
+    1,
+    1,
+    1,
+    1
    ],
-   "median_delay_s": 4,
-   "average_delay_s": 124
+   "median_delay_s": 3,
+   "average_delay_s": 119
   }
  },
  "Guardian World": {
@@ -2261,13 +2265,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 642,
-   "first": 638,
+   "items": 643,
+   "first": 639,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    1,
     0,
     1,
     6,
@@ -2366,7 +2369,8 @@
     6,
     1,
     0,
-    1
+    1,
+    2
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
@@ -4966,13 +4970,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 145,
-   "first": 141,
+   "items": 146,
+   "first": 142,
    "late_copies": 4,
    "late_min": 50.7,
    "posted": 1,
    "delays_s": [
-    218,
     322,
     30,
     75,
@@ -5071,10 +5074,11 @@
     1273,
     57,
     73,
-    0
+    0,
+    59
    ],
    "median_delay_s": 58,
-   "average_delay_s": 98
+   "average_delay_s": 96
   }
  },
  "White House Briefings": {
