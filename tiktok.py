@@ -356,6 +356,24 @@ def follow(st, api, chat, log):
         through(r, api)('editMessageReplyMarkup', chat_id=chat, message_id=num(mid), reply_markup=label)
 
 
+def shown_text(r):
+    """The text under a card in her chat: exactly what Approve posts."""
+    title, caption = words(r['text'], r['kind'])
+    t = ('' if r.get('own') else '🎵 TikTok\n\n') + f'{title}\n\n{caption}'      # her own TikTok bot needs no label
+    return t if len(t) <= 1000 else t[:999] + '…'
+
+
+def refresh(st, api, chat, log):
+    """A waiting card made before a change of the caption rules gets the new text, so she always approves what is posted."""
+    for mid, r in list(st.get('tiktok', {}).items()):
+        if r['status'] != 'draft' or r.get('shown') == (new := shown_text(r)):
+            continue
+        if not through(r, api)('editMessageCaption', chat_id=chat, message_id=num(mid), caption=new, reply_markup=DRAFT_KEYS)[1].get('ok'):
+            log('tiktok text not refreshed', mid)
+        r['shown'] = new         # one try only
+        return
+
+
 def tick(st, api, tok, chat, may_send, log):
     """Called every loop: follows cards on their way to TikTok, then sends the card of the next urgent draft, oldest first."""
     now = time.time()
@@ -363,6 +381,7 @@ def tick(st, api, tok, chat, may_send, log):
         return
     box = st['tiktok'] = {k: r for k, r in st.get('tiktok', {}).items() if r['t'] > now - 7 * 86400}
     follow(st, api, chat, log)
+    refresh(st, api, chat, log)
     q = st['tiktok_queue'] = [i for i in st.get('tiktok_queue', []) if now - i['t'] < FRESH_S]
     own = bool(own_token()) and OWN['ok'] is not False
     if not may_send or not q or now < st.get('tiktok_wait', 0) or (own and not OWN['ok']):      # its own bot is still being checked
@@ -373,10 +392,9 @@ def tick(st, api, tok, chat, may_send, log):
         q.remove(item)
         log('tiktok card not drawn: the headline is too long', item['src'])
         return
-    title, caption = words(item['text'], item['kind'])
-    shown = ('' if own else '🎵 TikTok\n\n') + f'{title}\n\n{caption}'      # her own TikTok bot needs no label
+    shown = shown_text({**item, 'own': own})
     r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
-                      data={'chat_id': chat, 'caption': shown if len(shown) <= 1000 else shown[:999] + '…', 'reply_markup': DRAFT_KEYS})
+                      data={'chat_id': chat, 'caption': shown, 'reply_markup': DRAFT_KEYS})
     try:
         j = r.json()
     except ValueError:
@@ -387,9 +405,9 @@ def tick(st, api, tok, chat, may_send, log):
         return
     q.remove(item)
     mid = j['result']['message_id']
-    box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'],
+    box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'], 'shown': shown,
                      **({'again': True} if item.get('again') else {}), **({'own': True} if own else {})}
-    log('tiktok draft', mid, '|', title[:70])
+    log('tiktok draft', mid, '|', item['text'].split('\n')[0][:70])
 
 
 def click(q, st, api, sure, log, own=False):
