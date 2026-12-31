@@ -400,8 +400,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 51,
-   "first": 49,
+   "items": 52,
+   "first": 50,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 3,
@@ -456,10 +456,11 @@
     1,
     2,
     1,
-    1
+    1,
+    2
    ],
-   "median_delay_s": 1,
-   "average_delay_s": 40
+   "median_delay_s": 2,
+   "average_delay_s": 39
   }
  },
  "OSINTLive": {
@@ -2244,14 +2245,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 614,
-   "first": 610,
+   "items": 616,
+   "first": 612,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    0,
-    0,
     1,
     1,
     0,
@@ -2349,7 +2348,9 @@
     0,
     1,
     1,
-    6
+    6,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -4506,8 +4507,8 @@
    "average_delay_s": 501
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4520,10 +4521,11 @@
     580,
     679,
     676,
-    2561
+    2561,
+    36
    ],
    "median_delay_s": 679,
-   "average_delay_s": 1212
+   "average_delay_s": 1094
   }
  },
  "Times of India": {
