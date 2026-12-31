@@ -1961,14 +1961,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 199,
-   "first": 197,
+   "items": 201,
+   "first": 199,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 10,
    "delays_s": [
-    5,
-    0,
     1,
     1,
     1,
@@ -2066,7 +2064,9 @@
     1,
     10,
     0,
-    0
+    0,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2277,8 +2277,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 31,
-   "first": 31,
+   "items": 34,
+   "first": 34,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2313,10 +2313,13 @@
     253,
     282,
     247,
-    257
+    257,
+    94,
+    182,
+    289
    ],
    "median_delay_s": 250,
-   "average_delay_s": 292
+   "average_delay_s": 283
   }
  },
  "ProPublica": {
@@ -2864,8 +2867,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 83,
-   "first": 81,
+   "items": 85,
+   "first": 83,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
@@ -2952,10 +2955,12 @@
     49,
     36,
     62,
-    103
+    103,
+    68,
+    112
    ],
    "median_delay_s": 86,
-   "average_delay_s": 360
+   "average_delay_s": 353
   }
  },
  "The Atlantic": {
@@ -6768,8 +6773,8 @@
    "average_delay_s": 486
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6777,10 +6782,11 @@
     665,
     2350,
     93,
-    230
+    230,
+    361
    ],
-   "median_delay_s": 665,
-   "average_delay_s": 834
+   "median_delay_s": 361,
+   "average_delay_s": 740
   }
  },
  "WaPo Politics": {
