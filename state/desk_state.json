@@ -9646,7 +9646,14 @@
   "4077f75dc3d11dacd70264453c25ad5e": 1798755374.4384913,
   "a97330d673477f1cc25e5e95513529de": 1798755404.6253545,
   "b358d068ec45420bf1fd8adf8d876521": 1798755404.625542,
-  "565d3b6063b3ff7012bbb6e50870feca": 1798755471.2451448
+  "565d3b6063b3ff7012bbb6e50870feca": 1798755471.2451448,
+  "817f7ef1aa6ce44fd0b6f705c4186ebe": 1798755490.7501192,
+  "9d90a8acde60ee4fb90b843d22000abf": 1798755515.9717746,
+  "70c5ebbddf9125d9e811aa3d52e3a766": 1798755515.9717762,
+  "1082bbbfb1735c89bfa2111e422dbc21": 1798755515.9717772,
+  "ddc0252481e8f2f8b1603326516ffe8f": 1798755515.9719296,
+  "c14a3379fa49921a03115903d16e1463": 1798755540.2649064,
+  "ec46e947bc2d378f0599e80231408d92": 1798755540.2653983
  },
  "published": [
   {
@@ -54576,6 +54583,25 @@
    "text": "<b>🌐 صنعاء: أضرار في المنازل والممتلكات جراء هجوم سعودي استهدف حارة بريد حدة بمديرية السبعين</b>\n\n@GlobeWireNews\n#صنعاء",
    "sp": "",
    "message_id": 7487
+  },
+  {
+   "t": 1798755541.16515,
+   "key": "zain syria starts operations jan 2027",
+   "tok": [
+    "2027",
+    "تبدأ",
+    "تشغيل",
+    "حلول",
+    "خدماتها",
+    "زين",
+    "سوريا",
+    "عام"
+   ],
+   "src": "SANA",
+   "link": "https://sana.sy/economy/syrian-economy/2680168/",
+   "text": "<b>🌐 «زين سوريا» تبدأ تشغيل خدماتها مع حلول عام 2027</b>\n\n@GlobeWireNews\n#سوريا",
+   "sp": "",
+   "message_id": 7488
   }
  ],
  "events": {
@@ -56566,7 +56592,9 @@
   "taiz street war risk analysis houthis": 1798755237.2409952,
   "hezbollah year end roads lebanon 2027 analysis": 1798755237.2409956,
   "saudi strike sanaa damage bareed haddah": 1798755404.6250412,
-  "gps jamming iran gulf dec 31": 1798755404.625043
+  "gps jamming iran gulf dec 31": 1798755404.625043,
+  "israel limited goals iran campaign opinion": 1798755515.971883,
+  "zain syria starts operations jan 2027": 1798755540.2650368
  },
  "approved": {
   "5412": 1798148134.4755852,
@@ -57703,11 +57731,6 @@
  "tg_offset": 999936947,
  "mix": [
   [
-   1798748277.500981,
-   "iran",
-   "Zeteobot"
-  ],
-  [
    1798748633.9285967,
    "usa",
    "Maariv"
@@ -57911,6 +57934,11 @@
    1798755410.7006843,
    "yemen",
    "almasirahnews"
+  ],
+  [
+   1798755542.1261132,
+   "syria_iraq",
+   "SANA"
   ]
  ],
  "chan_ids": {
@@ -64898,16 +64926,6 @@
  "tg_offset_x": 95104107,
  "waves": [
   {
-   "mid": 7467,
-   "chat": "7120232222",
-   "t": 1798751863.5889704,
-   "first": 1798751863.5889704,
-   "html": "<b>🌐 «وول ستريت» تسجل مكاسب طفيفة في أسوأ عام للأسهم منذ 2022</b>\n\n@GlobeWireNews\n#وول_ستريت #الأسهم_الأمريكية",
-   "lines": 0,
-   "imp": 3.0,
-   "video": false
-  },
-  {
    "mid": 7469,
    "chat": "7120232222",
    "t": 1798752427.07763,
@@ -65073,6 +65091,16 @@
    "t": 1798755410.7006807,
    "first": 1798755410.7006807,
    "html": "<b>🌐 صنعاء: أضرار في المنازل والممتلكات جراء هجوم سعودي استهدف حارة بريد حدة بمديرية السبعين</b>\n\n@GlobeWireNews\n#صنعاء",
+   "lines": 0,
+   "imp": 2.0,
+   "video": false
+  },
+  {
+   "mid": 7488,
+   "chat": "7120232222",
+   "t": 1798755542.1261091,
+   "first": 1798755542.1261094,
+   "html": "<b>🌐 «زين سوريا» تبدأ تشغيل خدماتها مع حلول عام 2027</b>\n\n@GlobeWireNews\n#سوريا",
    "lines": 0,
    "imp": 2.0,
    "video": false
@@ -65275,6 +65303,16 @@
    "h": "1b3649caa75d1017bf38b16162b15d93",
    "score": 4.0,
    "t": 1798754435.0
+  },
+  {
+   "src": "Haaretz",
+   "title": "Anything but a war of attrition",
+   "text": "Israel must set limited goals for any new campaign against Iran and agree with Washington on how to end the war before it begins",
+   "author": "Danny Citrinowicz",
+   "link": "https://www.haaretz.com/opinion/2027-01-01/ty-article-opinion/.premium/anything-but-a-war-of-attrition/000001a2-cd8b-dc56-a5ef-dfbb885c0000",
+   "h": "ddc0252481e8f2f8b1603326516ffe8f",
+   "score": 4.0,
+   "t": 1798754948.0
   }
  ],
  "talks": {},
