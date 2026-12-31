@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T13:13:56.121141+00:00",
+ "updated": "2026-12-31T13:14:58.419861+00:00",
  "channels": {
-  "ynetalerts": {
+  "idfarabic": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "lebanondebate": {
@@ -16,18 +16,6 @@
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 5,
-   "member": true
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
    "items": 0,
    "member": true
   },
@@ -43,16 +31,28 @@
    "items": 0,
    "member": true
   },
-  "idfofficial": {
+  "ynetalerts": {
    "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 4,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 2,
+   "member": true
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 4,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,12 +79,6 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
@@ -97,10 +91,10 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
+  "tass_world": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": true
   },
   "WhiteHouse": {
@@ -109,16 +103,16 @@
    "items": 5,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
    "member": true
   },
   "financialjuice": {
@@ -127,9 +121,9 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
+  "almanarnews": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -137,6 +131,12 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": true
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -157,28 +157,16 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "OSINTLive": {
    "ok": true,
-   "title": "",
+   "title": "OSINT",
    "items": 6,
-   "member": false
+   "member": true
   },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 5,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 6,
    "member": true
   },
   "osint613": {
@@ -187,17 +175,29 @@
    "items": 6,
    "member": true
   },
-  "liveuamap": {
+  "almasirahnews": {
    "ok": true,
-   "title": "Liveuamap",
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
   "MenchOsint": {
    "ok": true,
    "title": "MenchOsint 📡",
-   "items": 0,
+   "items": 1,
    "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
+   "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
