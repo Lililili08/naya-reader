@@ -1,16 +1,22 @@
 {
- "updated": "2026-12-31T05:28:36.765038+00:00",
+ "updated": "2026-12-31T05:29:39.497883+00:00",
  "channels": {
-  "SafaPs": {
+  "farsna": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "خبرگزاری فارس",
+   "items": 5,
    "member": true
   },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": true
   },
   "i24news_AR": {
@@ -25,28 +31,22 @@
    "items": 6,
    "member": true
   },
-  "lebanondebate": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
-  "farsna": {
+  "SafaPs": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 4,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": true
   },
   "V_Zelenskiy_official": {
@@ -61,6 +61,12 @@
    "items": 6,
    "member": true
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 4,
+   "member": true
+  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
@@ -73,21 +79,15 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 4,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
@@ -101,6 +101,12 @@
    "ok": true,
    "title": "The White House",
    "items": 5,
+   "member": true
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "petranews": {
@@ -121,9 +127,9 @@
    "items": 6,
    "member": true
   },
-  "elysee": {
+  "iraqipmo": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": true
   },
@@ -131,12 +137,6 @@
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
-   "member": true
-  },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
    "member": true
   },
   "France24_en": {
@@ -175,17 +175,17 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "liveuamap": {
    "ok": true,
