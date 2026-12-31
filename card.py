@@ -70,6 +70,32 @@ def _flag(cc, height):
     return None
 
 
+def _chart(way, h):
+    """A clean white chart sign for economy news: three bars and an arrow that rises, falls, or (FLAT) bars alone."""
+    k = 4
+    n = h * k
+    im = Image.new('RGBA', (int(n * 1.2), n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    w, white = im.width, (255, 255, 255, 255)
+    bars = {'UP': (.28, .42, .58), 'DOWN': (.58, .42, .28)}.get(way, (.5, .9, .68))
+    for i, b in enumerate(bars):
+        x = int(w * (.06 + i * .33))
+        d.rounded_rectangle((x, int(n * (1 - b)), x + int(w * .22), n - 1), int(n * .05), fill=white if way == 'FLAT' else (255, 255, 255, 150))
+    if way != 'FLAT':
+        y = (lambda v: v) if way == 'UP' else (lambda v: .64 - v)
+        pts = [(w * a, n * y(b)) for a, b in ((.05, .58), (.36, .34), (.55, .44), (.88, .1))]
+        t = int(n * .085)
+        d.line(pts, fill=white, width=t, joint='curve')
+        for p in (pts[0], pts[-1]):
+            d.ellipse((p[0] - t / 2, p[1] - t / 2, p[0] + t / 2, p[1] + t / 2), fill=white)
+        ex, ey, s = pts[-1][0] + w * .03, pts[-1][1] + (-n * .03 if way == 'UP' else n * .03), n * .24
+        sy = 1 if way == 'UP' else -1
+        d.line([(ex - s, ey), (ex, ey), (ex, ey + sy * s)], fill=white, width=t, joint='curve')
+        for p in ((ex - s, ey), (ex, ey + sy * s), (ex, ey)):
+            d.ellipse((p[0] - t / 2, p[1] - t / 2, p[0] + t / 2, p[1] + t / 2), fill=white)
+    return im.resize((im.width // k, h), Image.LANCZOS)
+
+
 def render(kind, headline='', keyline='', flag=''):
     """Owner 2026-12-26: a slim header with the category only (عاجل / خبر / مقال); the news itself stays as normal text."""
     if not features.check('raqm'):
@@ -97,7 +123,16 @@ def render(kind, headline='', keyline='', flag=''):
     d.rounded_rectangle((70, H // 2 - 70, 210, H // 2 + 70), 32, fill=(255, 255, 255))
     d.text((140, H // 2), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
     d.text((W - 70, H // 2), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='rm')
-    top = None
+    top, chart = None, None
+    if ':' in (flag or ''):            # economy news: the chart, with the country's flag to its right
+        way, flag = flag.split(':', 1)
+        chart = _chart(way, 104)
+        top = True
+        if not flag:
+            img.paste(chart, (CX - chart.width // 2, 60), chart)
+        else:
+            img.paste(chart, (CX - 30 - chart.width - (80 if flag == 'IL' else 0), 60), chart)
+            CX += 90 if flag != 'IL' else 80
     if flag == 'IL':   # owner 2026-12-27: a map pin and the country's name instead of the Israeli flag
         pin = _flag('📍', 84)
         f_place = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 56)
@@ -113,6 +148,7 @@ def render(kind, headline='', keyline='', flag=''):
         if fl is not None:
             img.paste(fl, (CX - fl.width // 2, 112 - fl.height // 2), fl)
             top = True
+    CX = W // 2
     d.text((CX, 262 if top else H // 2 - 8), s['label'], font=f_label, fill=(255, 255, 255), anchor='mm', direction='rtl')
     out = io.BytesIO()
     img.save(out, 'PNG')
@@ -134,6 +170,7 @@ def clean_headline(t):
 def square(kind, headline, flag='', body=''):
     """Owner 2026-12-30: the square globe card she chose, with the headline on it. JPEG bytes, or None when it cannot be drawn whole.
     Owner 2026-12-30 «يا بنرجع للقبل او بطاقات»: a second line or grouped lines (body) stand on the card too, smaller, under the headline."""
+    flag = (flag or '').split(':')[-1]
     headline = clean_headline(headline)
     rows = [(l.strip().startswith('🔹'), clean_headline(l)) for l in re.sub(r'<[^>]+>', '', body or '').split('\n')]
     rows = [(b, t) for b, t in rows if t]

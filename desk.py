@@ -1962,6 +1962,32 @@ def body_of(text):
     return re.sub(r'\n{2,}', '\n', text[:text.rfind(FOOT_MARK)].partition('\n')[2].strip())
 
 
+UN_NEWS = re.compile(r'(?:(?:نائب\w* |مساعد\w* )?(?:ال?أمين العام|المتحدث باسم|المتحدثة باسم|مفوض\w*|خبراء|بعثة|مقرر\w*|منسق\w*|مبعوث\w*|وكالات|قوات|تقرير|مسؤول\w*)(?: في)? )?(?:الأمم المتحدة|للأمم المتحدة)'
+                     r'|مجلس الأمن(?: الدولي|(?= ي)|(?=:))|(?:الجمعية العامة|مجلس حقوق الإنسان)(?! \w*(?:الإيراني|المصري|الوطني|العراقي))|(?:بعثة|خبراء|تقرير|مسؤول\w*|لجنة) (?:تحقيق )?(?:أممي|الأممي)|غوتيريش'
+                     r'|(?:قائد |قوة |قوات |المتحدث باسم )?[«"]?ال?يونيفيل|(?:مدير\w* )?[«"]?(?:ال?يونيسف|ال?أونروا|ال?يونسكو)|(?:منظمة )?الصحة العالمية|برنامج الأغذية العالمي')
+OIL = re.compile(r'(?<!\w)(?:[وبل]?ال|لل|[وبل])?(?:نفط|برنت|أوبك|خام برنت|برميل)(?!\w*ية)')
+RISE = re.compile(r'(?<!\w)[وبل]?(?:ارتفا|[يت]?رتفع|ارتفع|صعود|[يت]صعد|صعد|مكاسب|[يت]قفز|قفز|زيادة|[يت]زيد|نمو|[يت]نمو|انتعاش|[يت]نتعش)')
+FALL = re.compile(r'(?<!\w)[وبل]?(?:تراجع|[يت]تراجع|انخفا|[يت]نخفض|انخفض|هبوط|[يت]هبط|هبط|خسائر|خسارة|[يت]خسر|خسر|انكماش|[يت]نكمش|[يت]هوي|هوى|انهيار|[يت]نهار|تباطؤ|[يت]تباطأ)')
+
+
+def sign_for(text, x):
+    """What stands on the header. Owner 2026-12-30: the UN flag on UN news («الأمم المتحدة 🇺🇳 حط علمها»), and on economy news a modern chart
+    that points up, down («وازا نازل؟») or neither, beside the country's flag. Local rules, no AI."""
+    head = re.sub(r'^[\W_]*(?:عاجل\s*\|\s*)?', '', html.unescape(re.sub(r'<[^>]+>', '', text.split('\n')[0])))
+    if '🟠 مقال' in text:
+        return x.get('country', '')
+    if UN_NEWS.match(head):
+        return 'UN'
+    if x.get('category') != 'economy':
+        return x.get('country', '')
+    main = re.split(r'\s(?:مع|بعد|رغم|وسط|عقب|بسبب|بفعل|نتيجة|قبيل)\s', head)[0]     # «تراجع النفط مع ارتفاع المخزونات» is a fall
+    up, down = bool(RISE.search(main)), bool(FALL.search(main))
+    way = 'UP' if up and not down else 'DOWN' if down and not up else 'FLAT'
+    if OIL.search(head):                 # owner 2026-12-30 «النفط برميل»: the barrel, with the chart when the price moves
+        return '🛢' if way == 'FLAT' else way + ':🛢'
+    return way + ':' + x.get('country', '')
+
+
 def send_card(text, x):
     """Owner 2026-12-26: posts without their own photo/video go out under a slim coloured header with the
     category only (red عاجل, blue خبر, orange مقال), like DAPHNE's cards. Falls back to plain text."""
@@ -1969,7 +1995,7 @@ def send_card(text, x):
         try:
             import card
             kind = 'article' if '🟠 مقال' in text else 'urgent' if text.startswith('<b>🔴') else 'news'
-            head, flag = text.split('\n')[0], x.get('country', '')
+            head, flag = text.split('\n')[0], sign_for(text, x)
             png = None
             try:
                 png = card.square(kind, head, flag, body_of(text)) if SQUARE else None   # owner 2026-12-30: the square globe card with the headline on it
@@ -3263,6 +3289,7 @@ async def process(raw_items, st, labels, md, client):
             if told_already(x, st, c):
                 return None, 'duplicate, seen before writing'
             x['region'] = c.get('region')
+            x['category'] = c.get('category')
             ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
