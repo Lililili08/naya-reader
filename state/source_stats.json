@@ -1510,14 +1510,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 782,
-   "first": 770,
+   "items": 784,
+   "first": 772,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 60,
    "delays_s": [
-    1,
-    9,
     1,
     1,
     1,
@@ -1615,6 +1613,8 @@
     1,
     1,
     1,
+    1,
+    0,
     1
    ],
    "median_delay_s": 1,
@@ -3099,8 +3099,8 @@
    "average_delay_s": 907
   },
   "2026-12-30": {
-   "items": 33,
-   "first": 33,
+   "items": 34,
+   "first": 34,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3137,10 +3137,11 @@
     973,
     973,
     1117,
-    1429
+    1429,
+    1287
    ],
-   "median_delay_s": 896,
-   "average_delay_s": 920
+   "median_delay_s": 967,
+   "average_delay_s": 931
   }
  },
  "Arutz Sheva": {
@@ -5244,8 +5245,8 @@
    "average_delay_s": 1086
   },
   "2026-12-30": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5277,10 +5278,11 @@
     140,
     643,
     241,
-    801
+    801,
+    333
    ],
-   "median_delay_s": 352,
-   "average_delay_s": 676
+   "median_delay_s": 345,
+   "average_delay_s": 664
   }
  },
  "MarketWatch": {
