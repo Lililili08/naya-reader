@@ -3546,6 +3546,12 @@ async def main():
     client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
     await leave_removed(client, names, st)
     joiner = asyncio.create_task(ensure_joined(client, names, st))
+    try:                      # owner 2026-12-30: views in the channel and its forum, read once a run, no AI
+        import audience
+        counting = asyncio.create_task(asyncio.wait_for(audience.audience(client, CHANNEL, log), 240))
+        counting.add_done_callback(lambda t: t.cancelled() or t.exception() and log('audience not read', type(t.exception()).__name__))
+    except Exception as e:
+        log('audience not read', type(e).__name__)
     # owner 2026-12-27: no listener on @Zeteobot — its own program reads its buttons
 
     reader = None      # the full round of all channels, running in the background
