@@ -1424,6 +1424,8 @@ COMMUNITY = ''   # NAYA posts to the owner's chat (2026-12-18: community request
 TARGET = {'chat': None, 'id': None}
 
 
+# owner 2026-12-30 «ازا صار في خطأ مافي مجال تتصحح»: Edit stays after Approve, and corrects the draft and the channel's copy together
+PUBLISHED_KEYS = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}, {'text': '✏️ Edit', 'callback_data': 'ed'}]]})
 AGE_MARK_S = 45 * 60    # owner 2026-12-30 «الخبر قبل ساعة»: a draft still waiting after this shows when it arrived, above its buttons
 
 
@@ -2056,7 +2058,7 @@ def handle_click(q, st):
     if what == 'ok':
         if mk in done:
             sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
-                     reply_markup=json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}))
+                     reply_markup=PUBLISHED_KEYS)
             sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Already published'); return
         code, j = bot_api('copyMessage', chat_id=CHANNEL, from_chat_id=chat, message_id=mid,
                           reply_markup=json.dumps({'inline_keyboard': []}))
@@ -2064,7 +2066,7 @@ def handle_click(q, st):
             done[mk] = time.time()
             st.setdefault('chan_ids', {})[mk] = (j.get('result') or {}).get('message_id')
             sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
-                    reply_markup=json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}))
+                    reply_markup=PUBLISHED_KEYS)
             sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
             log('approved -> channel', mid)
         else:
@@ -2095,6 +2097,9 @@ def handle_click(q, st):
         sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid,
                 reply_markup=json.dumps({'inline_keyboard': [[{'text': '❌ Rejected', 'callback_data': 'done'}]]}))
         sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Rejected')
+    elif what == 'done' and mk in done:      # posts published before Edit stayed: a tap on «Published» brings it back
+        sure_api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=PUBLISHED_KEYS)
+        sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Tap ✏️ Edit to correct it, here and on the channel')
     else:
         sure_api('answerCallbackQuery', callback_query_id=q['id'])
 
@@ -2124,7 +2129,7 @@ def handle_reply(msg, st):
     head, _, body = raw.partition('\n')
     new = '<b>' + esc(head.strip().replace('**', '')) + '</b>' + ('\n\n' + bold(body.strip()) if body.strip() else '') + '\n\n' + SIGN + ('\n' + esc(tags) if tags else '')
     approved = str(ed['mid']) in st.get('approved', {})
-    mk = json.dumps({'inline_keyboard': [[{'text': '✅ Published', 'callback_data': 'done'}]]}) if approved else KEYBOARD
+    mk = PUBLISHED_KEYS if approved else KEYBOARD
     method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
     zeteo = bool(getattr(TL, 'tok', None)) and TL.tok == os.environ.get('ZETEO_BOT_TOKEN', '').strip()
     ch = st.get('chan_ids', {}).get(('z:' if zeteo else '') + str(ed['mid']))
