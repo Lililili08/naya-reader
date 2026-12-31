@@ -2162,15 +2162,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 521,
-   "first": 518,
+   "items": 524,
+   "first": 521,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 27,
    "delays_s": [
-    2,
-    1,
-    0,
     0,
     0,
     6,
@@ -2267,7 +2264,10 @@
     1,
     0,
     1,
-    0
+    0,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2936,8 +2936,8 @@
    "average_delay_s": 1132
   },
   "2026-12-31": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2953,10 +2953,11 @@
     1460,
     420,
     1392,
-    1184
+    1184,
+    78
    ],
-   "median_delay_s": 1392,
-   "average_delay_s": 1147
+   "median_delay_s": 1184,
+   "average_delay_s": 1065
   }
  },
  "Mehr": {
@@ -5487,8 +5488,8 @@
    "average_delay_s": 800
   },
   "2026-12-31": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5507,10 +5508,11 @@
     241,
     574,
     623,
-    611
+    611,
+    123
    ],
    "median_delay_s": 370,
-   "average_delay_s": 446
+   "average_delay_s": 426
   }
  },
  "Axios": {
@@ -6996,8 +6998,8 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 43,
-   "first": 42,
+   "items": 49,
+   "first": 48,
    "late_copies": 1,
    "late_min": 14.8,
    "posted": 4,
@@ -7044,10 +7046,16 @@
     1,
     4,
     5,
+    1,
+    12,
+    1,
+    1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 50
+   "average_delay_s": 44
   }
  },
  "Folha Mundo": {
@@ -10292,8 +10300,8 @@
    "average_delay_s": 159
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 23,
+   "items": 26,
+   "first": 24,
    "late_copies": 2,
    "late_min": 27.6,
    "posted": 2,
@@ -10322,10 +10330,11 @@
     17,
     3,
     2,
-    34
+    34,
+    4
    ],
    "median_delay_s": 6,
-   "average_delay_s": 30
+   "average_delay_s": 29
   }
  },
  "TheTimesOfIsrael2022": {
