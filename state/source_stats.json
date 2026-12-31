@@ -445,15 +445,12 @@
    "average_delay_s": 582
   },
   "2026-12-30": {
-   "items": 164,
-   "first": 164,
+   "items": 167,
+   "first": 167,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    4,
-    2,
-    4,
     5,
     2,
     1,
@@ -550,7 +547,10 @@
     1,
     1,
     2,
-    2
+    2,
+    7,
+    4,
+    7
    ],
    "median_delay_s": 2,
    "average_delay_s": 5
@@ -1508,14 +1508,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 780,
-   "first": 768,
+   "items": 782,
+   "first": 770,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 60,
    "delays_s": [
-    0,
-    0,
     1,
     9,
     1,
@@ -1610,6 +1608,8 @@
     1,
     1,
     0,
+    1,
+    1,
     1,
     1,
     1,
@@ -1905,13 +1905,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 160,
-   "first": 159,
+   "items": 161,
+   "first": 160,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    91,
     0,
     0,
     69,
@@ -2010,10 +2009,11 @@
     65,
     0,
     0,
+    0,
     0
    ],
-   "median_delay_s": 69,
-   "average_delay_s": 81
+   "median_delay_s": 68,
+   "average_delay_s": 80
   }
  },
  "Daily Mail US": {
@@ -5507,13 +5507,12 @@
    "average_delay_s": 1130
   },
   "2026-12-30": {
-   "items": 101,
-   "first": 101,
+   "items": 102,
+   "first": 102,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
    "delays_s": [
-    1045,
     1076,
     1237,
     1404,
@@ -5612,10 +5611,11 @@
     195,
     243,
     155,
-    566
+    566,
+    289
    ],
-   "median_delay_s": 368,
-   "average_delay_s": 490
+   "median_delay_s": 356,
+   "average_delay_s": 482
   }
  },
  "Washington Post": {
