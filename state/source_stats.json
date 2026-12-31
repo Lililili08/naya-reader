@@ -368,11 +368,11 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1,
     1786,
@@ -384,10 +384,11 @@
     6,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 164
+   "average_delay_s": 150
   }
  },
  "OSINTLive": {
@@ -9384,18 +9385,20 @@
    "average_delay_s": 621
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
    "delays_s": [
     1204,
     569,
-    689
+    689,
+    242,
+    482
    ],
-   "median_delay_s": 689,
-   "average_delay_s": 821
+   "median_delay_s": 569,
+   "average_delay_s": 637
   }
  },
  "Italian Government": {
