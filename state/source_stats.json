@@ -1970,14 +1970,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 231,
-   "first": 229,
+   "items": 233,
+   "first": 231,
    "late_copies": 2,
    "late_min": 36.4,
-   "posted": 12,
+   "posted": 13,
    "delays_s": [
-    1,
-    1,
     1,
     3,
     6,
@@ -2075,7 +2073,9 @@
     6,
     0,
     1,
-    0
+    0,
+    19,
+    21
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -2883,8 +2883,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 92,
-   "first": 90,
+   "items": 93,
+   "first": 91,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
@@ -2980,10 +2980,11 @@
     694,
     50,
     93,
-    66
+    66,
+    109
    ],
    "median_delay_s": 92,
-   "average_delay_s": 347
+   "average_delay_s": 344
   }
  },
  "The Atlantic": {
@@ -3620,8 +3621,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 35,
-   "first": 35,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3660,10 +3661,11 @@
     30,
     638,
     1300,
-    11
+    11,
+    25
    ],
    "median_delay_s": 30,
-   "average_delay_s": 286
+   "average_delay_s": 278
   }
  },
  "ABC News": {
