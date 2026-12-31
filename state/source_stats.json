@@ -1475,13 +1475,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 721,
-   "first": 709,
+   "items": 722,
+   "first": 710,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 59,
    "delays_s": [
-    1,
     1,
     0,
     1,
@@ -1580,6 +1579,7 @@
     0,
     1,
     0,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -4195,8 +4195,8 @@
    "average_delay_s": 1120
   },
   "2026-12-30": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4210,10 +4210,11 @@
     231,
     527,
     894,
-    1090
+    1090,
+    297
    ],
-   "median_delay_s": 527,
-   "average_delay_s": 655
+   "median_delay_s": 297,
+   "average_delay_s": 622
   }
  },
  "NY Post": {
@@ -4970,8 +4971,8 @@
    "average_delay_s": 542
   },
   "2026-12-30": {
-   "items": 21,
-   "first": 21,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4996,10 +4997,12 @@
     4,
     4,
     7,
-    17
+    17,
+    5,
+    5
    ],
-   "median_delay_s": 8,
-   "average_delay_s": 351
+   "median_delay_s": 7,
+   "average_delay_s": 321
   }
  },
  "The National": {
@@ -7306,18 +7309,19 @@
  },
  "CBS Politics": {
   "2026-12-30": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
    "delays_s": [
     250,
     190,
-    56
+    56,
+    95
    ],
    "median_delay_s": 190,
-   "average_delay_s": 165
+   "average_delay_s": 148
   }
  },
  "NBC Politics": {
