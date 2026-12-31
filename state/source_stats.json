@@ -399,8 +399,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 48,
-   "first": 46,
+   "items": 49,
+   "first": 47,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 3,
@@ -452,10 +452,11 @@
     1,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 43
+   "average_delay_s": 42
   }
  },
  "OSINTLive": {
@@ -2203,16 +2204,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 576,
-   "first": 572,
+   "items": 580,
+   "first": 576,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 29,
    "delays_s": [
-    1,
-    1,
-    1,
-    1,
     1,
     127,
     129,
@@ -2308,7 +2305,11 @@
     0,
     4,
     6,
-    1
+    1,
+    6,
+    9,
+    6,
+    9
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -3193,13 +3194,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 195,
-   "first": 193,
+   "items": 196,
+   "first": 194,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    65,
     86,
     41,
     84,
@@ -3298,7 +3298,8 @@
     61,
     80,
     87,
-    59
+    59,
+    73
    ],
    "median_delay_s": 85,
    "average_delay_s": 230
@@ -4448,8 +4449,8 @@
    "average_delay_s": 501
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4461,10 +4462,11 @@
     223,
     580,
     679,
-    676
+    676,
+    2561
    ],
    "median_delay_s": 679,
-   "average_delay_s": 1043
+   "average_delay_s": 1212
   }
  },
  "Times of India": {
@@ -6306,8 +6308,8 @@
    "average_delay_s": 585
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6319,10 +6321,11 @@
     30,
     160,
     1770,
-    47
+    47,
+    130
    ],
-   "median_delay_s": 218,
-   "average_delay_s": 788
+   "median_delay_s": 160,
+   "average_delay_s": 714
   }
  },
  "NY Post": {
