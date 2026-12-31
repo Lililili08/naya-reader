@@ -959,7 +959,7 @@ SWAPS = [(re.compile(a), b) for a, b in [
     (r'\bالعدوان (السعودي|الأمريكي|الأميركي|الاميركي|الامريكي|الإسرائيلي|الاسرائيلي)\b', r'الهجوم \1'), (r'\bعدوان (سعودي|أمريكي|أميركي|إسرائيلي|اسرائيلي)\b', r'هجوم \1'),
     (r'(الضفة(?: الغربية)?|القدس) المحتلة\b', r'\1'), (r'\bشهداء\b', 'قتلى'), (r'\bالشهداء\b', 'القتلى'), (r'\bإعلام العدو السعودي\b', 'إعلام سعودي'), (r'\bشهيد(?:اً|ًا|ا)', 'قتيلاً'), (r'\bشهيدين\b', 'قتيلين'), (r'\bشهيد\b', 'قتيل'), (r'\bاستشهاد\b', 'مقتل'),
     (r'\b(?:ال)?(?:مليشيا|ميليشيا|مليشيات|ميليشيات)(?:ت)? (?:الحوثي|الحوثية)(?: الإرهابية)?\b', 'الحوثيين'),
-    (r'\s*\bبفضل الله(?: تعالى)?\b', ''), (r'\bالغاشم(?:ة)?\b\s*', '')]]
+    (r'(إسرائيلية?) معادية?\b', r'\1'), (r'\s*\bبفضل الله(?: تعالى)?\b', ''), (r'\bالغاشم(?:ة)?\b\s*', '')]]
 LOADED = re.compile(r'\b(?:و|ب|ل|لل|ال|وال|بال)?(?:عدو|عدوان|إرهابي|إرهابية|إرهابيين|مليشيا|ميليشيا|مرتزقة|مجرم|جريمة|جرائم|مجزرة|معتدي|صهيوني|صهيونية|كيان|احتلال|مجاهدين)\b')
 SLUR = re.compile(r'إرهابي|ارهابي|مليشيا|ميليشيا|مرتزقة|صهيوني|شهيد|شهداء|مجرم|\bالعدو\b|\bالعدوان (?:السعودي|الأمريكي|الأميركي)')
 PADDING = re.compile(r'\s*[،,.]?\s*(?:وذلك|في ظل|في وقت|في خطوة|يأتي ذلك|يأتي هذا|ويأتي|جاء ذلك|حيث|علماً|علما|يذكر أن|يُذكر أن|وسط أجواء|في انتهاك (?:صارخ|فاضح|واضح))\s.*$')
@@ -1030,10 +1030,20 @@ def quote_without_speaker(t):
 # owner 2026-12-30 «اليمن ولا غزة؟؟»: a blast in Gaza's Sheikh Radwan went out under «اليمن:», guessed by the sorter, and the source had cut the word «غزة» off
 GAZA_CITY = re.compile(r'(?:حي |منطقة |محيط |في |ب)(?:الشيخ رضوان|الشجاعية|الرمال|التفاح|الصبرة|تل الهوا|الدرج|النصر الغربي)(?!\w)|الشيخ رضوان|تل الهوا(?!\w)|مخيم الشاطئ|مستشفى الشفاء|مجمع الشفاء')
 GAZA_STRIP = re.compile(r'خان ?يونس|دير البلح|جباليا|بيت لاهيا|بيت حانون|النصيرات|مخيم البريج|مخيم المغازي|بني سهيلا|القرارة|(?<!\w)[وب]?رفح(?!\w)|مواصي|نتساريم')
-CUT_OFF = re.compile(r'(?<!\w)(?:مدينة|بلدة|حي|قرية|مخيم|محافظة|منطقة|شارع|في|من|على|إلى|عن|قرب|بين|خلال|مع|أن|أو|ضد|داخل|وسط|حول|عبر)$')
+CUT_OFF = re.compile(r'(?<!\w)(?<!\d )(?:مدينة|بلدة|حي|قرية|مخيم|محافظة|منطقة|شارع|في|من|على|إلى|عن|قرب|بين|خلال|مع|أن|أو|ضد|داخل|وسط|حول|عبر)$')
 CUT_TEXT, NO_PLACE = 'the headline is cut off', 'the place is not named'
 LOCAL = {'lebanon': {'lebanondebate', 'Al Jadeed', 'Annahar', 'alakhbar_news', 'almanarnews', 'LBCI', 'NNA', 'Elnashra', 'Almodon', 'LBC'},
          'yemen': {'almasirahnews'}}
+
+
+# owner 2026-12-30 «دقق في الأخبار»: slips of the sources in items that go out as they are, put right for free
+SPELL = [(re.compile(a), b) for a, b in [
+    (r'(?<!\w)(و?)ا(صابة|صابات|ضرار|طلاق|علان|غلاق|خلاء|سقاط)(?!\w)', lambda m: m[1] + ('أ' if m[2] == 'ضرار' else 'إ') + m[2]),
+    (r'(?<!\w)(إثر|جراء|بعد|قبل|خلال|قرب)(?=(?:غارة|غارات|عدوان|هجوم|قصف|انفجار|استهداف)(?!\w))', r'\1 '),
+    (r'(\d00) ?شخصا(?!\w)', r'\1 شخص'), (r'(\d) ?شخصا(?!\w)', r'\1 شخصاً')]]
+# a place the reader cannot know, or a sentence translated by machine: these need the editor, not a copy
+VAGUE = re.compile(r'(?<!\w)(?:في|من|إلى|على) (?:هذه |هذا )?(?:المدينة|البلدة|القرية|المحافظة|الحي)(?: نفسها)?$|(?<!\w)(?:مدينة|بلدة|قرية|محافظة) (?:سودانية|سورية|عراقية|يمنية|لبنانية|إيرانية|أوكرانية|روسية|كوبية)(?!\w)')
+ROUGH = re.compile(r'«هنا \d+»|تنطلق على عجل|الهجوم المفاجئ الذي')
 
 
 def in_gaza(t):
@@ -1080,11 +1090,17 @@ def direct_arabic(x):
     if x['src'] == 'almasirahnews':
         t = re.sub(r'^((?:متحدث |المتحدث باسم )?القوات المسلحة)(?! اليمنية)', r'\1 اليمنية', t)
     t = re.sub(r'\s+', ' ', t).strip(' -–|/.،:!؛')
+    if not quoted or not SLUR.search(t):
+        t = re.sub(r'(إسرائيلية?) معادية?(?!\w)', r'\1', t)
+    for rx, new in SPELL:
+        t = rx.sub(new, t)
     if in_gaza(t):
         t = t + ' غزة' if re.search(r'(?<!\w)مدينة$', t) and GAZA_CITY.search(t) else t if ':' in t[:60] else 'غزة: ' + t
     home = x['src'] in LOCAL.get(x.get('region'), ())
     named = any(p.replace('_', ' ') in t for p in PLACES[:24]) or re.search('لبنان|اليمن|يمني', t)
     why = (CUT_TEXT if CUT_OFF.search(t) else
+           NO_PLACE if VAGUE.search(t) else
+           'machine translation' if ROUGH.search(t) else
            NO_PLACE if x.get('region') in LOCAL and ':' not in t[:60] and not home and not named else
            'fragment or too long' if not 4 <= len(t.split()) <= 24 else
            'lead-in, the news is further on' if NO_NEWS.search(t) else
@@ -1406,6 +1422,29 @@ LEAD_WAW = _LeadWaw()
 CHANNEL = '@GlobeWireNews'
 COMMUNITY = ''   # NAYA posts to the owner's chat (2026-12-18: community request was about DAPHNE, not NAYA)
 TARGET = {'chat': None, 'id': None}
+
+
+AGE_MARK_S = 45 * 60    # owner 2026-12-30 «الخبر قبل ساعة»: a draft still waiting after this shows when it arrived, above its buttons
+
+
+def mark_waiting(st):
+    """Drafts that have waited long get a line «⏰ وصل 5:57 مساءً» over their buttons. Free, silent, once per draft, never on a decided one."""
+    now, since = time.time(), st.setdefault('rejects_kept_from', time.time())     # earlier rejections were not recorded: those drafts are left alone
+    st['rejected'] = {k: t for k, t in st.get('rejected', {}).items() if t > now - 2 * 86400}
+    n = 0
+    for p in st.get('published', []):
+        mid = str(p.get('message_id') or '')
+        if (not mid.isdigit() or p.get('aged') or p['t'] <= since or not AGE_MARK_S < now - p['t'] < 6 * 3600 or mid in st.get('approved', {})
+                or mid in st['rejected'] or str((st.get('editing') or {}).get('mid')) == mid):
+            continue
+        at = dt.datetime.fromtimestamp(p['t'], NY)
+        rows = [[{'text': f'⏰ وصل {at.hour % 12 or 12}:{at.minute:02d} {"صباحاً" if at.hour < 12 else "مساءً"}', 'callback_data': 'age'}]] + json.loads(KEYBOARD)['inline_keyboard']
+        p['aged'] = True
+        bot_api('editMessageReplyMarkup', chat_id=post_chat(), message_id=int(mid), reply_markup=json.dumps({'inline_keyboard': rows}))
+        n += 1
+        if n == 5:
+            break
+    return n
 
 
 def post_chat():
@@ -2044,6 +2083,8 @@ def handle_click(q, st):
                          'prompt': (j.get('result') or {}).get('message_id')}
         sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Send the corrected text')
     elif what == 'no':
+        if not mk.startswith('z:'):
+            st.setdefault('rejected', {})[str(mid)] = time.time()
         # a line added later would bring a rejected draft back with its buttons
         st['waves'] = [w for w in st.get('waves', []) if str(w['mid']) != str(mid)]
         for box in ('live', 'groups'):
@@ -3502,6 +3543,11 @@ async def main():
             except Exception as e:
                 log('state save failed, carrying on:', type(e).__name__)
             LAST_PUSH[0] = time.time()
+            if BUTTONS:
+                try:
+                    await asyncio.to_thread(mark_waiting, st)
+                except Exception as e:
+                    log('waiting drafts not marked:', type(e).__name__)
         if USAGE['calls'] and USAGE['calls'] % 50 == 0:
             log('api use', USAGE)
         if saved or time.time() - t0 >= 2:   # quiet rounds: one line a minute is enough
