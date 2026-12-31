@@ -2030,15 +2030,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 305,
-   "first": 303,
+   "items": 308,
+   "first": 306,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 17,
    "delays_s": [
-    51,
-    0,
-    1,
     9,
     11,
     51,
@@ -2135,10 +2132,13 @@
     31,
     33,
     40,
+    0,
+    0,
+    1,
     0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 5
+   "average_delay_s": 4
   }
  },
  "OSINTtechnical": {
@@ -5715,8 +5715,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 39,
-   "first": 39,
+   "items": 40,
+   "first": 40,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5759,10 +5759,11 @@
     7,
     8,
     7,
-    8
+    8,
+    7
    ],
    "median_delay_s": 9,
-   "average_delay_s": 423
+   "average_delay_s": 412
   }
  },
  "Jerusalem Post": {
@@ -7197,8 +7198,8 @@
    "average_delay_s": 621
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7206,10 +7207,11 @@
     393,
     1792,
     214,
-    362
+    362,
+    258
    ],
-   "median_delay_s": 393,
-   "average_delay_s": 690
+   "median_delay_s": 362,
+   "average_delay_s": 604
   }
  },
  "MarketWatch": {
@@ -7701,17 +7703,18 @@
    "average_delay_s": 243
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1834,
-    326
+    326,
+    115
    ],
-   "median_delay_s": 1834,
-   "average_delay_s": 1080
+   "median_delay_s": 326,
+   "average_delay_s": 758
   }
  },
  "CNA Asia": {
@@ -9793,8 +9796,8 @@
    "average_delay_s": 159
   },
   "2026-12-31": {
-   "items": 16,
-   "first": 15,
+   "items": 17,
+   "first": 16,
    "late_copies": 1,
    "late_min": 21.3,
    "posted": 1,
@@ -9814,10 +9817,11 @@
     2,
     7,
     6,
-    43
+    43,
+    2
    ],
    "median_delay_s": 6,
-   "average_delay_s": 40
+   "average_delay_s": 38
   }
  },
  "TheTimesOfIsrael2022": {
@@ -10142,8 +10146,8 @@
    "average_delay_s": 122
   },
   "2026-12-31": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10152,7 +10156,8 @@
     48,
     52,
     48,
-    8
+    8,
+    44
    ],
    "median_delay_s": 48,
    "average_delay_s": 46
