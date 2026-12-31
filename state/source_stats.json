@@ -2941,11 +2941,11 @@
    "average_delay_s": 1096
   },
   "2026-12-30": {
-   "items": 57,
-   "first": 57,
+   "items": 58,
+   "first": 58,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 3,
+   "posted": 4,
    "delays_s": [
     651,
     911,
@@ -3003,10 +3003,11 @@
     1,
     26,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 516
+   "average_delay_s": 507
   }
  },
  "NYT World": {
@@ -7495,17 +7496,20 @@
  },
  "White House": {
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     221,
-    1248
+    1248,
+    985,
+    1211,
+    1356
    ],
-   "median_delay_s": 1248,
-   "average_delay_s": 734
+   "median_delay_s": 1211,
+   "average_delay_s": 1004
   }
  },
  "CNN Breaking": {
