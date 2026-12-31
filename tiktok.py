@@ -2,7 +2,10 @@
 
 When the owner approves an urgent (🔴) post for the channel, the same text is drawn on a vertical card and sent to her private chat.
 Only her Approve there posts it to TikTok, through Buffer (free plan). Without the BUFFER_KEY secret nothing here runs.
+The cards go to her chat with a bot of their own (owner 2026-12-31: @Tayyoun_bot, secret TIKTOK_BOT_TOKEN). When that secret is missing
+or the bot cannot be used, they come to the NAYA chat instead.
 Backgrounds: cards/tiktok/<colour>.jpg, 1080 x 1920. To change one, replace the file."""
+import asyncio
 import base64
 import datetime as dt
 import html
@@ -37,6 +40,21 @@ one = lambda label: key((label, 'tt_done'))
 
 def buffer_key():
     return os.environ.get('BUFFER_KEY', '').strip()
+
+
+OWN = {'ok': None}          # the cards' own bot: None = not checked yet in this run, True = in use, False = unusable, the NAYA chat is used
+
+
+def own_token():
+    return os.environ.get('TIKTOK_BOT_TOKEN', '').strip()
+
+
+def through(r, api):
+    """The Telegram caller for the bot that sent this card."""
+    return (lambda m, **d: api(m, _tok=own_token(), **d)) if r.get('own') else api
+
+
+num = lambda k: int(str(k).lstrip('t'))      # the two bots number their messages separately: 't12' is message 12 of the cards' own bot
 
 
 # ---------- text ----------
@@ -205,7 +223,7 @@ def edited(st, mid, text, api, chat):
     for card_mid, r in list(st.get('tiktok', {}).items()):
         if r['src'] == str(mid) and r['status'] == 'draft':
             r['status'] = 'replaced'
-            api('editMessageReplyMarkup', chat_id=chat, message_id=card_mid, reply_markup=one('🔄 Corrected card below'))
+            through(r, api)('editMessageReplyMarkup', chat_id=chat, message_id=num(card_mid), reply_markup=one('🔄 Corrected card below'))
             st.setdefault('tiktok_queue', []).append({'src': str(mid), 't': time.time(), 'text': new, 'kind': r['kind'], 'again': True})
 
 
@@ -227,14 +245,14 @@ def follow(st, api, chat, log):
         elif p.get('status') == 'error':
             r['status'] = 'failed'
             label = one('⚠️ TikTok did not take it')
-            api('sendMessage', chat_id=chat, reply_to_message_id=mid, text='TikTok did not take this card: ' + str((p.get('error') or {}).get('message'))[:300])
+            through(r, api)('sendMessage', chat_id=chat, reply_to_message_id=num(mid), text='TikTok did not take this card: ' + str((p.get('error') or {}).get('message'))[:300])
         elif now - r['posted'] > 1800:
             r['status'] = 'uncertain'
             label = one('⚠️ Check TikTok: not confirmed')
         else:
             continue
         log('tiktok', mid, r['status'])
-        api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=label)
+        through(r, api)('editMessageReplyMarkup', chat_id=chat, message_id=num(mid), reply_markup=label)
         return
 
 
@@ -246,7 +264,8 @@ def tick(st, api, tok, chat, may_send, log):
     box = st['tiktok'] = {k: r for k, r in st.get('tiktok', {}).items() if r['t'] > now - 7 * 86400}
     follow(st, api, chat, log)
     q = st['tiktok_queue'] = [i for i in st.get('tiktok_queue', []) if now - i['t'] < FRESH_S]
-    if not may_send or not q or now < st.get('tiktok_wait', 0):
+    own = bool(own_token()) and OWN['ok'] is not False
+    if not may_send or not q or now < st.get('tiktok_wait', 0) or (own and not OWN['ok']):      # its own bot is still being checked
         return
     item = next((i for i in q if i.get('again')), None)
     if not item:
@@ -261,7 +280,7 @@ def tick(st, api, tok, chat, may_send, log):
         return
     title, caption = words(item['text'])
     shown = f'🎵 TikTok\n\n{title}\n\n{caption}'
-    r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
+    r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
                       data={'chat_id': chat, 'caption': shown if len(shown) <= 1000 else shown[:999] + '…', 'reply_markup': DRAFT_KEYS})
     try:
         j = r.json()
@@ -273,18 +292,19 @@ def tick(st, api, tok, chat, may_send, log):
         return
     q.remove(item)
     mid = j['result']['message_id']
-    box[str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'],
-                     **({'again': True} if item.get('again') else {})}
+    box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'],
+                     **({'again': True} if item.get('again') else {}), **({'own': True} if own else {})}
     log('tiktok draft', mid, '|', title[:70])
 
 
-def click(q, st, api, sure, log):
-    """The owner's tap under a card. desk.handle_click has already checked that it is her, in her chat."""
+def click(q, st, api, sure, log, own=False):
+    """The owner's tap under a card. desk.handle_click, or listener() for the cards' own bot, has already checked that it is her, in her chat."""
+    api, sure = through({'own': own}, api), through({'own': own}, sure)
     m, what = q['message'], q['data']
     chat, mid = m['chat']['id'], m['message_id']
     say = lambda t: sure('answerCallbackQuery', callback_query_id=q['id'], text=t[:190])
     keys = lambda k: sure('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=k)
-    r = st.get('tiktok', {}).get(str(mid))
+    r = st.get('tiktok', {}).get(('t' if own else '') + str(mid))
     if what == 'tt_done' or not r:
         return say('' if what == 'tt_done' else 'This card is too old')
     if r['status'] != 'draft':
@@ -312,3 +332,53 @@ def click(q, st, api, sure, log):
     else:
         r['post'] = info
         keys(one('⏳ On its way to TikTok'))
+
+
+async def listener(st, stop_at, api, sure, owner, log):
+    """Long-polls the cards' own bot for the owner's taps, apart from NAYA's and X's listeners. A bot that another program
+    already reads is never taken over: the cards then stay in the NAYA chat."""
+    if not own_token() or not buffer_key():
+        return
+    mine = through({'own': True}, api)
+    clashes = 0
+
+    def unusable(why):
+        OWN['ok'] = False
+        log('tiktok bot not used, cards go to the NAYA chat:', why)
+
+    while time.time() < stop_at:
+        try:
+            if not OWN['ok']:
+                code, me = await asyncio.to_thread(mine, 'getMe')
+                if code in (401, 404):
+                    return unusable('Telegram refused TIKTOK_BOT_TOKEN')
+                code, wh = await asyncio.to_thread(mine, 'getWebhookInfo')
+                if (wh.get('result') or {}).get('url'):
+                    return unusable('another program has a webhook on it')
+                code, c = await asyncio.to_thread(mine, 'getChat', chat_id=owner)
+                if code in (400, 403):
+                    return unusable('the owner has not pressed Start in it')
+                if not (me.get('ok') and wh.get('ok') and c.get('ok')):
+                    await asyncio.sleep(5); continue
+            code, j = await asyncio.to_thread(mine, 'getUpdates', offset=st.get('tg_offset_tt', 0), timeout=25 if OWN['ok'] else 0,
+                                              allowed_updates=json.dumps(['callback_query']))
+            if code == 409:      # the previous job may still be reading for a moment; a lasting clash is another program
+                clashes += 1
+                if clashes >= 6:
+                    return unusable('another program reads its messages')
+                await asyncio.sleep(20); continue
+            if not j.get('ok'):
+                await asyncio.sleep(5); continue
+            clashes = 0
+            if not OWN['ok']:
+                OWN['ok'] = True
+                log('tiktok bot ready', me['result'].get('username'))
+            for u in j.get('result', []):
+                st['tg_offset_tt'] = u['update_id'] + 1
+                q = u.get('callback_query') or {}
+                chat = str(((q.get('message') or {}).get('chat') or {}).get('id'))
+                if q and str((q.get('from') or {}).get('id')) == owner == chat and str(q.get('data')).startswith('tt_'):
+                    await asyncio.to_thread(click, q, st, api, sure, log, True)
+        except Exception as e:
+            log('tiktok listener', type(e).__name__)
+            await asyncio.sleep(5)
