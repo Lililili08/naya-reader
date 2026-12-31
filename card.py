@@ -141,11 +141,11 @@ def _neon(s):
     spot = Image.new('L', (W, H), 0)
     ImageDraw.Draw(spot).ellipse((120, -120, W - 120, H + 120), fill=255)
     img = Image.composite(Image.new('RGB', (W, H), s['mid']), Image.new('RGB', (W, H), s['dark']), spot.filter(ImageFilter.GaussianBlur(130)))
-    for box, a0, a1, w in (((-200, 120, W + 200, 378), 0, 180, 9), ((-200, 26, W + 200, 280), 180, 360, 5)):
-        line = lambda q, w=w: q.arc(box, a0, a1, fill=255, width=w)
+    for y in (24, H - 25):      # owner 2026-12-31 «لو الخطين متوازين ومستقيمين»
+        line = lambda q: q.line((0, y, W, y), fill=255, width=7)
         img = _lit(img, line, s['glow'], 12)
         core = Image.new('L', (W * 2, H * 2), 0)
-        ImageDraw.Draw(core).arc(tuple(v * 2 for v in box), a0, a1, fill=255, width=w * 2)
+        ImageDraw.Draw(core).line((0, y * 2, W * 2, y * 2), fill=255, width=14)
         img.paste(tuple(int(c + (255 - c) * .6) for c in s['glow']), (0, 0), core.resize((W, H), Image.LANCZOS))
     return img
 
