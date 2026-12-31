@@ -159,8 +159,8 @@
    "average_delay_s": 604
   },
   "2026-12-31": {
-   "items": 31,
-   "first": 31,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -195,10 +195,11 @@
     5,
     6,
     8,
-    2
+    2,
+    3
    ],
    "median_delay_s": 4,
-   "average_delay_s": 91
+   "average_delay_s": 89
   }
  },
  "SafaPs": {
@@ -2003,13 +2004,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 285,
-   "first": 283,
+   "items": 286,
+   "first": 284,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 17,
    "delays_s": [
-    0,
     2,
     1,
     1,
@@ -2106,6 +2106,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -2730,8 +2731,8 @@
    "average_delay_s": 1132
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2744,10 +2745,12 @@
     478,
     1413,
     1804,
-    1460
+    1460,
+    420,
+    1392
    ],
-   "median_delay_s": 1413,
-   "average_delay_s": 1196
+   "median_delay_s": 1392,
+   "average_delay_s": 1143
   }
  },
  "Mehr": {
@@ -7893,6 +7896,19 @@
    ],
    "median_delay_s": 502,
    "average_delay_s": 738
+  },
+  "2026-12-31": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    380,
+    977
+   ],
+   "median_delay_s": 977,
+   "average_delay_s": 678
   }
  },
  "UK Gov news": {
