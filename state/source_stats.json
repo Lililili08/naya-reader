@@ -2119,14 +2119,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 436,
-   "first": 433,
+   "items": 438,
+   "first": 435,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 25,
    "delays_s": [
-    1,
-    0,
     4,
     2,
     0,
@@ -2224,7 +2222,9 @@
     0,
     1,
     1,
-    1
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -3854,8 +3854,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 58,
-   "first": 58,
+   "items": 59,
+   "first": 59,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3917,10 +3917,11 @@
     30,
     27,
     13,
-    35
+    35,
+    14
    ],
    "median_delay_s": 28,
-   "average_delay_s": 211
+   "average_delay_s": 207
   }
  },
  "ABC News": {
@@ -4722,13 +4723,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 118,
-   "first": 116,
+   "items": 119,
+   "first": 117,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 1,
    "delays_s": [
-    47,
     40,
     59,
     67,
@@ -4827,7 +4827,8 @@
     75,
     68,
     90,
-    81
+    81,
+    42
    ],
    "median_delay_s": 67,
    "average_delay_s": 113
@@ -5243,8 +5244,8 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 72,
-   "first": 72,
+   "items": 73,
+   "first": 73,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5320,10 +5321,11 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 190
+   "average_delay_s": 188
   }
  },
  "Haaretz": {
@@ -5925,8 +5927,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 53,
-   "first": 53,
+   "items": 54,
+   "first": 54,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -5983,10 +5985,11 @@
     7,
     16,
     11,
+    8,
     8
    ],
    "median_delay_s": 9,
-   "average_delay_s": 314
+   "average_delay_s": 308
   }
  },
  "Jerusalem Post": {
@@ -9075,8 +9078,8 @@
    "average_delay_s": 242
   },
   "2026-12-31": {
-   "items": 13,
-   "first": 13,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -9093,10 +9096,12 @@
     1,
     4,
     8,
-    36
+    36,
+    1,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 7
+   "average_delay_s": 6
   }
  },
  "liveuamap": {
