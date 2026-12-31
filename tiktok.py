@@ -1,6 +1,7 @@
 """TikTok cards for @gwnchannel (owner 2026-12-31 «beddy auto», «ana awafe2 aw la2 mtl naya»). No AI.
 
-When the owner approves an urgent (🔴) post for the channel, the same text is drawn on a vertical card and sent to her private chat.
+Each new urgent (🔴) draft is also drawn on a vertical card and sent to her private chat at once, whatever she does with the draft in NAYA
+(owner 2026-12-31 «شو خص نايا», «بدي تنزل على البوت اول بأول»).
 Only her Approve there posts it to TikTok, through Buffer (free plan). Without the BUFFER_KEY secret nothing here runs.
 The cards go to her chat with a bot of their own (owner 2026-12-31: @Tayyoun_bot, secret TIKTOK_BOT_TOKEN). When that secret is missing
 or the bot cannot be used, they come to the NAYA chat instead.
@@ -24,8 +25,7 @@ import card
 HERE = os.path.dirname(os.path.abspath(__file__))
 HANDLE = 'gwnchannel'       # the only TikTok account this may post to
 LINK = 't.me/GlobeWireNews'   # not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
-PER_DAY = 12                # card drafts a day; Buffer takes 15 TikTok posts in 24 hours
-GAP_S = 30 * 60             # between two card drafts
+LIMIT = 15                  # TikTok posts Buffer takes in 24 hours. The drafts themselves have no gap and no cap (owner 2026-12-31: «بدي تنزل على البوت اول بأول»)
 FRESH_S = 2 * 3600          # older news is not offered any more
 RETRY_S = 600
 W, H = 1080, 1920
@@ -209,7 +209,8 @@ def post(blob, title, caption):
 
 # ---------- drafts ----------
 def offer(st, mid, text, sp='', skip=None):
-    """A post the owner has just approved for the channel. The card itself is sent by tick()."""
+    """A new draft in the NAYA chat. The card itself is sent by tick()."""
+    text = html.unescape(re.sub(r'<[^>]+>', '', text or ''))
     if not buffer_key() or not text.lstrip().startswith('🔴') or (skip and skip.search(card.clean_headline(text))):
         return
     q = [i for i in st.get('tiktok_queue', []) if i['src'] != str(mid)]
@@ -217,7 +218,7 @@ def offer(st, mid, text, sp='', skip=None):
 
 
 def edited(st, mid, text, api, chat):
-    """She corrected a post after approving it: a waiting card with the old words is withdrawn and drawn again."""
+    """She corrected a post in NAYA: a waiting card with the old words is withdrawn and drawn again."""
     new = html.unescape(re.sub(r'<[^>]+>', '', text))
     for i in st.get('tiktok_queue', []):
         if i['src'] == str(mid):
@@ -259,7 +260,7 @@ def follow(st, api, chat, log):
 
 
 def tick(st, api, tok, chat, may_send, log):
-    """Called every loop: follows cards on their way to TikTok, then offers the newest approved urgent post as a card."""
+    """Called every loop: follows cards on their way to TikTok, then sends the card of the next urgent draft, oldest first."""
     now = time.time()
     if not buffer_key():
         return
@@ -269,12 +270,7 @@ def tick(st, api, tok, chat, may_send, log):
     own = bool(own_token()) and OWN['ok'] is not False
     if not may_send or not q or now < st.get('tiktok_wait', 0) or (own and not OWN['ok']):      # its own bot is still being checked
         return
-    item = next((i for i in q if i.get('again')), None)
-    if not item:
-        firsts = [r['t'] for r in box.values() if not r.get('again')]
-        if now - max(firsts, default=0) < GAP_S or sum(t > now - 86400 for t in firsts) >= PER_DAY:
-            return
-        item = max(q, key=lambda i: i['t'])
+    item = next((i for i in q if i.get('again')), None) or min(q, key=lambda i: i['t'])
     blob = render(item['kind'], item['text'], item['t'])
     if not blob:
         q.remove(item)
@@ -316,6 +312,12 @@ def click(q, st, api, sure, log, own=False):
         keys(one('❌ Rejected')); return say('Rejected')
     if what != 'tt_ok':
         return say('')
+    used = sorted(v['posted'] for v in st['tiktok'].values() if v.get('posted', 0) > time.time() - 86400 and v['status'] in ('sending', 'sent', 'uncertain'))
+    if len(used) >= LIMIT:       # the card keeps its buttons
+        free = dt.datetime.fromtimestamp(used[-LIMIT] + 86400, ZoneInfo('America/New_York'))
+        sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text=f'Not posted: TikTok takes {LIMIT} posts in 24 hours and all are used. '
+             f'The next place opens {free:%a} at {free:%I:%M %p} New York time. Approve this card again after that if the news is still current.')
+        return say('TikTok limit reached')
     say('Sending to TikTok…')
     r['status'], r['posted'] = 'sending', time.time()
     try:

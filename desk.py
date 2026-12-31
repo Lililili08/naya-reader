@@ -2235,13 +2235,6 @@ def handle_click(q, st):
                     reply_markup=PUBLISHED_KEYS)
             sure_api('answerCallbackQuery', callback_query_id=q['id'], text='Published ✅')
             log('approved -> channel', mid)
-            if not mk.startswith('z:'):
-                try:      # owner 2026-12-31: an approved urgent post is also offered as a TikTok card; no AI
-                    import tiktok
-                    sp = next((p.get('sp') for p in reversed(st['published']) if p.get('message_id') == mid), '')
-                    tiktok.offer(st, mid, m.get('text') or m.get('caption') or '', sp, FOOTAGE)
-                except Exception as e:
-                    log('tiktok offer failed:', type(e).__name__)
         else:
             why = (j.get('description') or str(code))[:120]
             log('approve failed', code, why)
@@ -2324,7 +2317,7 @@ def handle_reply(msg, st):
     if j.get('ok'):
         LATE['edits'][str(ed['mid'])] = new
         log('post edited', ed['mid'], 'and channel copy' if approved and ch else '')
-        if approved and not zeteo:
+        if not zeteo:
             try:
                 import tiktok
                 tiktok.edited(st, ed['mid'], new, bot_api, chat)
@@ -3535,6 +3528,11 @@ async def process(raw_items, st, labels, md, client):
             rec['message_id'] = mid
             if c['importance'] >= X_MIN_IMPORTANCE:
                 queue_x(x, text, st)
+            try:      # owner 2026-12-31 «شو خص نايا»: the TikTok card goes out with the draft and does not wait for Approve here; no AI
+                import tiktok
+                tiktok.offer(st, mid, text, sp, FOOTAGE)
+            except Exception as e:
+                log('tiktok offer failed:', type(e).__name__)
             x.pop('sent_media', None)
             if isinstance(mid, int):
                 st['waves'] = [w for w in st.get('waves', []) if time.time() - w['first'] < 3600][-40:] + [
