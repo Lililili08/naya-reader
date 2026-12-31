@@ -2038,14 +2038,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 313,
-   "first": 311,
+   "items": 315,
+   "first": 313,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 18,
    "delays_s": [
-    0,
-    1,
     0,
     1,
     1,
@@ -2143,6 +2141,8 @@
     2,
     1,
     0,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -3259,8 +3259,8 @@
    "average_delay_s": 377
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3278,10 +3278,11 @@
     0,
     14,
     23,
-    2496
+    2496,
+    67
    ],
-   "median_delay_s": 193,
-   "average_delay_s": 595
+   "median_delay_s": 186,
+   "average_delay_s": 560
   }
  },
  "Clarin": {
@@ -4766,8 +4767,8 @@
    "average_delay_s": 832
   },
   "2026-12-31": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4781,10 +4782,11 @@
     210,
     644,
     268,
-    262
+    262,
+    280
    ],
-   "median_delay_s": 359,
-   "average_delay_s": 349
+   "median_delay_s": 280,
+   "average_delay_s": 342
   }
  },
  "Maariv": {
@@ -5726,8 +5728,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 40,
-   "first": 40,
+   "items": 41,
+   "first": 41,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5771,10 +5773,11 @@
     8,
     7,
     8,
-    7
+    7,
+    8
    ],
-   "median_delay_s": 9,
-   "average_delay_s": 412
+   "median_delay_s": 8,
+   "average_delay_s": 402
   }
  },
  "Jerusalem Post": {
@@ -7648,8 +7651,8 @@
    "average_delay_s": 365
   },
   "2026-12-31": {
-   "items": 31,
-   "first": 31,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7684,10 +7687,11 @@
     138,
     227,
     159,
-    192
+    192,
+    167
    ],
    "median_delay_s": 227,
-   "average_delay_s": 464
+   "average_delay_s": 454
   }
  },
  "Washington Post": {
@@ -8792,8 +8796,8 @@
    "average_delay_s": 242
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -8805,7 +8809,8 @@
     2,
     2,
     5,
-    18
+    18,
+    4
    ],
    "median_delay_s": 2,
    "average_delay_s": 4
