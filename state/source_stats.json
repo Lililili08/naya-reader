@@ -1859,8 +1859,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 46,
-   "first": 45,
+   "items": 50,
+   "first": 49,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 3,
@@ -1910,10 +1910,14 @@
     1,
     4,
     5,
-    1
+    1,
+    1,
+    1,
+    1,
+    4
    ],
    "median_delay_s": 1,
-   "average_delay_s": 25
+   "average_delay_s": 23
   }
  },
  "OSINTtechnical": {
@@ -6608,16 +6612,17 @@
    "average_delay_s": 270
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    2845
+    2845,
+    550
    ],
    "median_delay_s": 2845,
-   "average_delay_s": 2845
+   "average_delay_s": 1698
   }
  },
  "Financial Times": {
@@ -8730,18 +8735,19 @@
    "average_delay_s": 159
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     461,
     21,
-    2
+    2,
+    6
    ],
    "median_delay_s": 21,
-   "average_delay_s": 161
+   "average_delay_s": 122
   }
  },
  "TheTimesOfIsrael2022": {
@@ -8992,16 +8998,17 @@
    "average_delay_s": 122
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    73
+    73,
+    48
    ],
    "median_delay_s": 73,
-   "average_delay_s": 73
+   "average_delay_s": 60
   }
  },
  "idfofficial": {
