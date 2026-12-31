@@ -1,0 +1,27 @@
+name: buffer-check
+on:
+  push:
+    branches: [claude/buffer-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow
+      - name: Read-only look at Buffer, nothing is posted
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+        run: |
+          python - <<'P'
+          import tiktok
+          if not tiktok.buffer_key():
+              raise SystemExit('::error::BUFFER_KEY is empty or missing')
+          try:
+              tiktok.channel()
+          except Exception as e:
+              raise SystemExit(f'::error::{type(e).__name__}: {str(e)[:200]}')
+          print('::notice::BUFFER_KEY works and @gwnchannel is connected')
+          P
