@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-31T08:12:18.053720+00:00",
+ "updated": "2026-12-31T08:13:22.038498+00:00",
  "channels": {
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 4,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -17,6 +11,12 @@
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -31,12 +31,6 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
@@ -49,16 +43,22 @@
    "items": 4,
    "member": true
   },
-  "KyivIndependent_official": {
+  "farsna": {
    "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
+   "title": "خبرگزاری فارس",
+   "items": 4,
    "member": true
   },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 4,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -79,12 +79,6 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 6,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -97,10 +91,10 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
+  "UkraineNow": {
    "ok": true,
-   "title": "The White House",
-   "items": 5,
+   "title": "Ukraine NOW",
+   "items": 6,
    "member": true
   },
   "elysee": {
@@ -109,10 +103,10 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "petranews": {
@@ -124,6 +118,12 @@
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -169,21 +169,9 @@
    "items": 5,
    "member": true
   },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
    "items": 6,
    "member": true
   },
@@ -192,6 +180,18 @@
    "title": "",
    "items": 6,
    "member": false
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 6,
+   "member": true
   },
   "MenchOsint": {
    "ok": true,
