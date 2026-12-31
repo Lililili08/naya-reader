@@ -2161,14 +2161,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 519,
-   "first": 516,
+   "items": 521,
+   "first": 518,
    "late_copies": 3,
    "late_min": 40.6,
-   "posted": 26,
+   "posted": 27,
    "delays_s": [
-    1,
-    1,
     2,
     1,
     0,
@@ -2265,6 +2263,8 @@
     0,
     0,
     1,
+    1,
+    0,
     1,
     0
    ],
@@ -6024,8 +6024,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 55,
-   "first": 55,
+   "items": 56,
+   "first": 56,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6084,10 +6084,11 @@
     11,
     8,
     8,
-    8
+    8,
+    16
    ],
    "median_delay_s": 9,
-   "average_delay_s": 303
+   "average_delay_s": 298
   }
  },
  "Jerusalem Post": {
@@ -6670,18 +6671,19 @@
    "average_delay_s": 789
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     116,
     430,
-    441
+    441,
+    2821
    ],
-   "median_delay_s": 430,
-   "average_delay_s": 329
+   "median_delay_s": 441,
+   "average_delay_s": 952
   }
  },
  "CBS News": {
