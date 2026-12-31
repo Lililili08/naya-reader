@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-31T18:33:29.423378+00:00",
+ "updated": "2026-12-31T18:34:32.317517+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -19,21 +13,15 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 5,
-   "member": true
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
    "items": 0,
    "member": true
   },
@@ -43,15 +31,21 @@
    "items": 6,
    "member": true
   },
-  "KyivIndependent_official": {
+  "ynetalerts": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
-  "V_Zelenskiy_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "Zelenskiy / Official",
+   "title": "Israel Defense Forces",
+   "items": 5,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
@@ -61,22 +55,16 @@
    "items": 6,
    "member": true
   },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 6,
+   "member": true
+  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 2,
-   "member": true
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": true
   },
   "tass_agency": {
@@ -91,15 +79,27 @@
    "items": 5,
    "member": true
   },
-  "WhiteHouse": {
+  "tass_world": {
    "ok": true,
-   "title": "The White House",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
    "items": 6,
    "member": true
   },
@@ -139,6 +139,12 @@
    "items": 6,
    "member": true
   },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
@@ -148,12 +154,6 @@
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -181,6 +181,12 @@
    "items": 6,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
@@ -192,12 +198,6 @@
    "title": "MenchOsint 📡",
    "items": 4,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   }
  }
 }

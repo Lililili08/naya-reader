@@ -1995,17 +1995,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 256,
-   "first": 254,
+   "items": 261,
+   "first": 259,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 16,
    "delays_s": [
-    0,
-    0,
-    0,
-    0,
-    0,
     11,
     13,
     1,
@@ -2098,6 +2093,11 @@
     4,
     1,
     1,
+    0,
+    2,
+    1,
+    0,
+    0,
     0,
     2,
     1
@@ -2918,8 +2918,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 97,
-   "first": 95,
+   "items": 98,
+   "first": 96,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
@@ -3020,10 +3020,11 @@
     75,
     51,
     65,
-    86
+    86,
+    41
    ],
    "median_delay_s": 86,
-   "average_delay_s": 333
+   "average_delay_s": 330
   }
  },
  "The Atlantic": {
@@ -3397,8 +3398,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3415,10 +3416,11 @@
     12,
     3,
     8,
-    3
+    3,
+    4
    ],
    "median_delay_s": 7,
-   "average_delay_s": 185
+   "average_delay_s": 172
   }
  },
  "The Hill": {
@@ -5363,8 +5365,8 @@
    "average_delay_s": 417
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5382,10 +5384,11 @@
     1,
     4,
     3,
-    3
+    3,
+    2
    ],
-   "median_delay_s": 51,
-   "average_delay_s": 611
+   "median_delay_s": 21,
+   "average_delay_s": 570
   }
  },
  "farsna": {
@@ -5612,8 +5615,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 35,
-   "first": 35,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5652,10 +5655,11 @@
     16,
     3,
     3,
-    10
+    10,
+    7
    ],
    "median_delay_s": 10,
-   "average_delay_s": 470
+   "average_delay_s": 457
   }
  },
  "Jerusalem Post": {
@@ -6086,8 +6090,8 @@
    "average_delay_s": 599
   },
   "2026-12-31": {
-   "items": 41,
-   "first": 41,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6132,10 +6136,12 @@
     343,
     363,
     412,
-    417
+    417,
+    372,
+    412
    ],
    "median_delay_s": 372,
-   "average_delay_s": 505
+   "average_delay_s": 500
   }
  },
  "Bloomberg Politics": {
