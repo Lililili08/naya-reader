@@ -3677,6 +3677,8 @@ async def main():
     global WAKE
     WAKE = asyncio.Event()
     x_task = asyncio.create_task(x_listener(st, start + RUN_MIN * 60))
+    import tiktok      # the TikTok cards have a bot of their own (owner 2026-12-31)
+    tt_task = asyncio.create_task(tiktok.listener(st, start + RUN_MIN * 60, bot_api, sure_api, os.environ['TELEGRAM_CHAT_ID'].strip(), log))
     client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
     await leave_removed(client, names, st)
     joiner = asyncio.create_task(ensure_joined(client, names, st))
@@ -3789,7 +3791,7 @@ async def main():
     if LATE['task']:
         await asyncio.wait({LATE['task']}, timeout=60)
         LATE['task'].cancel()
-    listener.cancel(); x_task.cancel()
+    listener.cancel(); x_task.cancel(); tt_task.cancel()
     poller.terminate()
     save_json(STATE, st)
     save_json(SPEND_FILE, _spend())
