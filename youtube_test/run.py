@@ -1,5 +1,5 @@
 """Silent YouTube test: check | deploy | export | remove. Free plans only; no key, token or video title is ever printed."""
-import datetime as dt, hashlib, json, os, sys, requests
+import datetime as dt, hashlib, json, os, sys, time, requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONF = json.load(open(os.path.join(HERE, 'channels.json'), encoding='utf-8'))
 NAME = 'naya-youtube'
@@ -20,8 +20,12 @@ def account():
 
 
 def cf(method, path, ok404=False, **kw):
-    r = requests.request(method, f'https://api.cloudflare.com/client/v4/accounts/{account()}/{path}', timeout=30,
-                         headers={'Authorization': 'Bearer ' + env('CLOUDFLARE_API_TOKEN')}, **kw)
+    for wait in (20, 60, 120, 120, 0):      # Cloudflare allows 1,200 calls in 5 minutes
+        r = requests.request(method, f'https://api.cloudflare.com/client/v4/accounts/{account()}/{path}', timeout=30,
+                             headers={'Authorization': 'Bearer ' + env('CLOUDFLARE_API_TOKEN')}, **kw)
+        if r.status_code != 429 or not wait:
+            break
+        time.sleep(wait)
     if r.status_code == 404 and ok404:
         return None
     if r.status_code >= 300:

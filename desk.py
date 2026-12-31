@@ -3482,6 +3482,8 @@ async def main():
     git_save('desk: end of run')
     await client.disconnect()
     start_next_job()
+    if HEARD:      # the last minutes of the job count too in the YouTube comparison; the next job is already on its way
+        save_heard(HEARD[:])
 
 
 def start_next_job():
