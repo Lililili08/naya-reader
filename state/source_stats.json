@@ -159,8 +159,8 @@
    "average_delay_s": 604
   },
   "2026-12-31": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -181,10 +181,11 @@
     5,
     1,
     2,
-    4
+    4,
+    5
    ],
-   "median_delay_s": 3,
-   "average_delay_s": 163
+   "median_delay_s": 4,
+   "average_delay_s": 154
   }
  },
  "SafaPs": {
@@ -618,8 +619,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 16,
-   "first": 16,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -639,10 +640,12 @@
     5,
     1,
     1,
-    5
+    5,
+    2,
+    1
    ],
-   "median_delay_s": 5,
-   "average_delay_s": 633
+   "median_delay_s": 4,
+   "average_delay_s": 563
   }
  },
  "Guardian World": {
@@ -1946,13 +1949,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 178,
-   "first": 177,
+   "items": 179,
+   "first": 178,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 9,
    "delays_s": [
-    0,
     0,
     0,
     1,
@@ -2050,6 +2052,7 @@
     1,
     0,
     0,
+    1,
     1,
     1
    ],
@@ -2528,8 +2531,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 41,
-   "first": 41,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2574,10 +2577,12 @@
     720,
     220,
     266,
-    291
+    291,
+    30,
+    81
    ],
-   "median_delay_s": 105,
-   "average_delay_s": 428
+   "median_delay_s": 97,
+   "average_delay_s": 410
   }
  },
  "Daily Mail US": {
@@ -3976,18 +3981,19 @@
    "average_delay_s": 501
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     922,
     2534,
-    513
+    513,
+    2216
    ],
-   "median_delay_s": 922,
-   "average_delay_s": 1323
+   "median_delay_s": 2216,
+   "average_delay_s": 1546
   }
  },
  "Times of India": {
@@ -4518,8 +4524,8 @@
    "average_delay_s": 832
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4530,10 +4536,11 @@
     106,
     576,
     263,
-    210
+    210,
+    644
    ],
-   "median_delay_s": 359,
-   "average_delay_s": 330
+   "median_delay_s": 391,
+   "average_delay_s": 370
   }
  },
  "Maariv": {
