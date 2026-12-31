@@ -2004,14 +2004,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 286,
-   "first": 284,
+   "items": 288,
+   "first": 286,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 17,
    "delays_s": [
-    2,
-    1,
     1,
     1,
     1,
@@ -2109,6 +2107,8 @@
     1,
     1,
     1,
+    1,
+    5,
     1
    ],
    "median_delay_s": 1,
@@ -2591,8 +2591,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 64,
-   "first": 64,
+   "items": 66,
+   "first": 66,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2660,10 +2660,12 @@
     86,
     58,
     109,
-    102
+    102,
+    42,
+    89
    ],
    "median_delay_s": 86,
-   "average_delay_s": 345
+   "average_delay_s": 337
   }
  },
  "Daily Mail US": {
@@ -2934,13 +2936,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 104,
-   "first": 102,
+   "items": 105,
+   "first": 103,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    706,
     790,
     844,
     882,
@@ -3039,10 +3040,11 @@
     63,
     69,
     73,
-    126
+    126,
+    43
    ],
    "median_delay_s": 83,
-   "average_delay_s": 314
+   "average_delay_s": 308
   }
  },
  "The Atlantic": {
@@ -4519,8 +4521,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 81,
-   "first": 79,
+   "items": 82,
+   "first": 80,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 1,
@@ -4605,10 +4607,11 @@
     78,
     35,
     72,
-    22
+    22,
+    41
    ],
    "median_delay_s": 72,
-   "average_delay_s": 210
+   "average_delay_s": 208
   }
  },
  "White House Briefings": {
@@ -8204,8 +8207,8 @@
    "average_delay_s": 1195
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8213,9 +8216,10 @@
     142,
     682,
     430,
-    1304
+    1304,
+    643
    ],
-   "median_delay_s": 682,
+   "median_delay_s": 643,
    "average_delay_s": 640
   }
  },
