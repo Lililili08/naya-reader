@@ -1887,16 +1887,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 98,
-   "first": 97,
+   "items": 104,
+   "first": 103,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 5,
    "delays_s": [
-    13,
-    75,
-    191,
-    193,
     252,
     309,
     1,
@@ -1990,10 +1986,16 @@
     0,
     1,
     1,
+    1,
+    3,
+    5,
+    0,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 12
+   "average_delay_s": 8
   }
  },
  "OSINTtechnical": {
@@ -3516,16 +3518,17 @@
    "average_delay_s": 1435
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    218
+    218,
+    161
    ],
    "median_delay_s": 218,
-   "average_delay_s": 218
+   "average_delay_s": 190
   }
  },
  "tass_world": {
