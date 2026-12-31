@@ -197,9 +197,59 @@ def clean_headline(t):
     return re.sub(r'\s+', ' ', re.sub(r'^\s*(?:عاجل|مقال|خبر)\s*\|\s*', '', t)).strip(' |')
 
 
+def day(headline, body):
+    """«حدث في مثل هذا اليوم» on the blue globe card (owner 2026-12-31 «بطاقات»): the date, then a row for each year. JPEG bytes, or None when it does not fit."""
+    path = os.path.join(HERE, 'fonts', 'IBMPlexSansArabic-Bold.woff')
+    label, _, date = clean_headline(headline).partition('|')
+    label, date = label.strip(), date.strip()
+    rows = [clean_headline(l) for l in re.sub(r'<[^>]+>', '', body or '').split('\n')]
+    rows = [(m[1], m[2]) if (m := re.match(r'(\d{3,4})\s*:\s*(.+)', t)) else ('', t) for t in rows if t]
+    if not label or not rows or not features.check('raqm') or not os.path.exists(path):
+        return None
+    img = Image.open(os.path.join(HERE, 'cards', 'news.jpg')).convert('RGB')
+    d = ImageDraw.Draw(img)
+    font = lambda n: ImageFont.truetype(path, n, layout_engine=ImageFont.Layout.RAQM)
+    fl = font(54)
+    wide = int(d.textlength(label, font=fl, direction='rtl')) + 72
+    if wide > 860:
+        return None
+    d.rectangle((1080 - max(wide, 187), 120, 1080, 228), fill=(255, 255, 255))      # over the ready «خبر» label
+    d.text((1080 - max(wide, 187) // 2, 172), label, font=fl, fill=(28, 52, 150), anchor='mm', direction='rtl')
+    y0, bottom = 285, 960
+    if date:
+        d.text((1080, y0 + 60), date, font=font(100), fill=(255, 255, 255), anchor='rm', direction='rtl')
+        y0 += 150
+    for size in range(60, 39, -2):
+        f, step, edge = font(size), int(size * 1.42), 1080 - int(size * 2.9)
+        if any(d.textlength(w, font=f, direction='rtl') > edge - 120 for _, t in rows for w in t.split()):
+            continue
+        parts = [(yr, _wrap(d, t, f, (edge if yr else 1080) - 120, 99)) for yr, t in rows]
+        text = sum(len(p) for _, p in parts) * step
+        gap = min(56, (bottom - y0 - text) // max(1, len(parts) - 1)) if len(parts) > 1 else 0
+        if text <= bottom - y0 and gap >= 20 or len(parts) == 1 and text <= bottom - y0:
+            break
+    else:
+        return None
+    y = y0
+    for n, (yr, part) in enumerate(parts):
+        if n:
+            d.line((120, y - gap // 2, 1080, y - gap // 2), fill=(120, 150, 228), width=2)
+        if yr:
+            d.text((1080, y + step // 2), yr, font=f, fill=(255, 214, 102), anchor='rm')
+        for line in part:
+            d.text((edge if yr else 1080, y + step // 2), line, font=f, fill=(255, 255, 255), anchor='rm', direction='rtl')
+            y += step
+        y += gap
+    out = io.BytesIO()
+    img.save(out, 'JPEG', quality=93)
+    return out.getvalue()
+
+
 def square(kind, headline, flag='', body=''):
     """Owner 2026-12-30: the square globe card she chose, with the headline on it. JPEG bytes, or None when it cannot be drawn whole.
     Owner 2026-12-30 «يا بنرجع للقبل او بطاقات»: a second line or grouped lines (body) stand on the card too, smaller, under the headline."""
+    if kind == 'day':
+        return day(headline, body)
     flag = (flag or '').split(':')[-1]
     headline = clean_headline(headline)
     rows = [(l.strip().startswith('🔹'), clean_headline(l)) for l in re.sub(r'<[^>]+>', '', body or '').split('\n')]

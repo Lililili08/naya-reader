@@ -2123,6 +2123,27 @@ def send_card(text, x):
 
 
 
+def send_day(text):
+    """«حدث في مثل هذا اليوم» as a card, with the channel and the hashtag under it; Edit draws the card again. Plain text if the card cannot be drawn or is refused."""
+    head, body = text.split('\n')[0], body_of(text)
+    try:
+        import card
+        img = card.day(head, body)
+    except Exception as e:
+        log('day card failed', type(e).__name__); img = None
+    if img:
+        r = requests.post(f'https://api.telegram.org/bot{bot_token()}/sendPhoto', files={'photo': ('card.jpg', img)}, timeout=60,
+                          data={'chat_id': post_chat(), 'caption': under_card(text), 'parse_mode': 'HTML', 'reply_markup': KEYBOARD})
+        if r.status_code == 200 and r.json().get('ok'):
+            mid = r.json()['result']['message_id']
+            CARDS[str(mid)] = {'kind': 'day', 'flag': '', 'head': head, 'body': body, 'bare': True, 't': time.time()}
+            return mid
+        if r.status_code >= 500:
+            return 'uncertain'
+        log('day card refused', r.status_code)
+    return send(text)
+
+
 def redraw_card(chat, mid, new, markup, ch=None):
     """An edited headline is drawn on the picture again, on the draft and on the channel's copy. None when the picture can stay as it is."""
     c, head = CARDS.get(str(mid)), new.split('\n')[0]
@@ -3712,7 +3733,7 @@ async def main():
         try:      # owner 2026-12-31 «وفقرة حدث في مثل هذا اليوم»: one draft a day, no AI
             if md == 'ON' and in_window():
                 import onthisday
-                await asyncio.to_thread(onthisday.tick, st, dt.datetime.now(NY), send, SIGN, log)
+                await asyncio.to_thread(onthisday.tick, st, dt.datetime.now(NY), send_day, SIGN, log)
         except Exception as e:
             log('on this day failed:', type(e).__name__)
         saved = n or time.time() - LAST_PUSH[0] > 60
