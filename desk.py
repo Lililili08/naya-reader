@@ -2417,9 +2417,8 @@ def x_len(t):
 
 
 def x_text(text):
-    """The Telegram post as an X post: plain text, no channel name, whole sentences only, at most 280 characters."""
+    """The Telegram post as an X post: plain text, no channel name and no hashtags (owner 2026-12-31 «بوستات X شيل منها الهاشتاج»), whole sentences only, at most 280 characters."""
     lines = html.unescape(re.sub(r'<[^>]+>', '', text)).split('\n')
-    tags = [t for l in lines if re.fullmatch(r'\s*(#\S+\s*)+', l) for t in l.split()][:2]
     lines = [l for l in lines if l.strip() != SIGN and not re.fullmatch(r'\s*(#\S+\s*)+', l)]
     head, body = lines[0].strip(), '\n'.join(lines[1:]).strip()
     if x_len(head) > X_LIMIT:
@@ -2432,11 +2431,7 @@ def x_text(text):
         if x_len(cand) > X_LIMIT:
             break
         out = cand
-    out = out.rstrip('؛ ')
-    for n in range(len(tags), 0, -1):
-        if x_len(out + '\n\n' + ' '.join(tags[:n])) <= X_LIMIT:
-            return out + '\n\n' + ' '.join(tags[:n])
-    return out
+    return out.rstrip('؛ ')
 
 
 def send_x(text, media):
