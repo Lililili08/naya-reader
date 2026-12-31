@@ -954,8 +954,8 @@
    "average_delay_s": 497
   },
   "2026-12-31": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -979,10 +979,11 @@
     358,
     140,
     502,
-    220
+    220,
+    368
    ],
    "median_delay_s": 298,
-   "average_delay_s": 538
+   "average_delay_s": 530
   }
  },
  "Foreign Policy": {
@@ -1834,8 +1835,8 @@
    "average_delay_s": 1139
   },
   "2026-12-31": {
-   "items": 30,
-   "first": 30,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -1869,10 +1870,12 @@
     573,
     951,
     203,
-    863
+    863,
+    1198,
+    1416
    ],
-   "median_delay_s": 753,
-   "average_delay_s": 821
+   "median_delay_s": 836,
+   "average_delay_s": 852
   }
  },
  "Zeteobot": {
@@ -2099,15 +2102,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 416,
-   "first": 413,
+   "items": 419,
+   "first": 416,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 22,
    "delays_s": [
-    1,
-    1,
-    0,
     2,
     1,
     6,
@@ -2204,7 +2204,10 @@
     0,
     4,
     1,
-    0
+    0,
+    0,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2691,8 +2694,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 86,
-   "first": 86,
+   "items": 88,
+   "first": 88,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2782,10 +2785,12 @@
     65,
     72,
     43,
-    44
+    44,
+    87,
+    74
    ],
    "median_delay_s": 80,
-   "average_delay_s": 275
+   "average_delay_s": 270
   }
  },
  "Daily Mail US": {
@@ -4691,13 +4696,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 113,
-   "first": 111,
+   "items": 114,
+   "first": 112,
    "late_copies": 2,
    "late_min": 13.5,
    "posted": 1,
    "delays_s": [
-    80,
     92,
     49,
     18,
@@ -4796,7 +4800,8 @@
     90,
     11,
     31,
-    53
+    53,
+    104
    ],
    "median_delay_s": 64,
    "average_delay_s": 112
@@ -7038,8 +7043,8 @@
    "average_delay_s": 686
   },
   "2026-12-31": {
-   "items": 13,
-   "first": 13,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7056,10 +7061,12 @@
     118,
     47,
     107,
-    153
+    153,
+    88,
+    112
    ],
    "median_delay_s": 107,
-   "average_delay_s": 281
+   "average_delay_s": 256
   }
  },
  "BBCPersian": {
@@ -10242,6 +10249,18 @@
    ],
    "median_delay_s": 3480,
    "average_delay_s": 3480
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    737
+   ],
+   "median_delay_s": 737,
+   "average_delay_s": 737
   }
  },
  "Africanews": {
