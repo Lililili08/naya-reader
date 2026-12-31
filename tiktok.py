@@ -70,7 +70,7 @@ def parts(text):
     return head, '\n'.join(l.strip() for l in lines[1:] if l.strip()), tags
 
 
-def words(text):
+def words(text, kind):
     """(title, caption) for TikTok: the title holds 90 characters, so a longer headline opens the caption whole."""
     head, body, tags = parts(text)
     title = head
@@ -78,7 +78,7 @@ def words(text):
         title = title.rsplit(None, 1)[0] if ' ' in title else title[:89]
     if title != head:
         title, body = title.rstrip('،؛: ') + '…', head + ('\n\n' + body if body else '')
-    tags = list(dict.fromkeys(tags[:4] + ['#أخبار']))
+    tags = list(dict.fromkeys(['#عاجل' if kind == 'urgent' else '#خبر'] + tags[:4]))      # owner 2026-12-31 «حط هاشتاغ خبر او عاجل»
     return title, '\n\n'.join(p for p in (body[:1500], 'التفاصيل على تيليغرام: ' + LINK, ' '.join(tags)) if p)
 
 
@@ -318,7 +318,7 @@ def tick(st, api, tok, chat, may_send, log):
         q.remove(item)
         log('tiktok card not drawn: the headline is too long', item['src'])
         return
-    title, caption = words(item['text'])
+    title, caption = words(item['text'], item['kind'])
     shown = ('' if own else '🎵 TikTok\n\n') + f'{title}\n\n{caption}'      # her own TikTok bot needs no label
     r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
                       data={'chat_id': chat, 'caption': shown if len(shown) <= 1000 else shown[:999] + '…', 'reply_markup': DRAFT_KEYS})
@@ -363,7 +363,7 @@ def click(q, st, api, sure, log, own=False):
     r['status'], r['posted'] = 'sending', time.time()
     try:
         blob = render(r['kind'], r['text'], r['when'])
-        res, info = post(st, blob, *words(r['text'])) if blob else ('refused', 'the card could not be drawn')
+        res, info = post(st, blob, *words(r['text'], r['kind'])) if blob else ('refused', 'the card could not be drawn')
     except Exception as e:       # never left on «sending» without a word
         res, info = 'uncertain', ''
         log('tiktok post', type(e).__name__)
