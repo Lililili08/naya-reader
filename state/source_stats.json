@@ -1847,8 +1847,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 31,
-   "first": 30,
+   "items": 34,
+   "first": 33,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 2,
@@ -1883,10 +1883,13 @@
     4,
     1,
     1,
-    0
+    0,
+    1,
+    3,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 36
+   "average_delay_s": 33
   }
  },
  "OSINTtechnical": {
@@ -2330,8 +2333,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2349,10 +2352,11 @@
     43,
     66,
     29,
-    30
+    30,
+    72
    ],
    "median_delay_s": 89,
-   "average_delay_s": 471
+   "average_delay_s": 444
   }
  },
  "Daily Mail US": {
@@ -4190,8 +4194,8 @@
    "average_delay_s": 655
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4202,10 +4206,11 @@
     104,
     78,
     83,
-    70
+    70,
+    76
    ],
    "median_delay_s": 104,
-   "average_delay_s": 335
+   "average_delay_s": 303
   }
  },
  "N12_news_Israel": {
@@ -5420,8 +5425,8 @@
    "average_delay_s": 599
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 14,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5439,10 +5444,12 @@
     197,
     230,
     294,
-    305
+    305,
+    279,
+    343
    ],
-   "median_delay_s": 398,
-   "average_delay_s": 626
+   "median_delay_s": 343,
+   "average_delay_s": 587
   }
  },
  "Bloomberg Politics": {
@@ -8468,11 +8475,11 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 18,
-   "first": 18,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     537,
     931,
@@ -8491,10 +8498,12 @@
     6,
     8,
     1,
+    1,
+    2,
     1
    ],
    "median_delay_s": 931,
-   "average_delay_s": 794
+   "average_delay_s": 715
   }
  },
  "V_Zelenskiy_official": {
