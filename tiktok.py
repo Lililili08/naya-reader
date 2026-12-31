@@ -23,7 +23,7 @@ import card
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HANDLE = 'gwnchannel'       # the only TikTok account this may post to
-LINK = 't.me/GlobeWireNews'   # not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
+LINK = 't.me/GlobeWireNews'   # the whole caption (owner 2026-12-31: «اسفل البطاقة فقط اللينك»); not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
 PER_DAY = 12                # card drafts a day; Buffer takes 15 TikTok posts in 24 hours
 GAP_S = 30 * 60             # between two card drafts
 FRESH_S = 2 * 3600          # older news is not offered any more
@@ -65,18 +65,6 @@ def parts(text):
     lines = [l for l in lines if l.strip() != '@GlobeWireNews' and not re.fullmatch(r'\s*(#\S+\s*)+', l)]
     head = card.clean_headline(lines[0]) if lines else ''
     return head, '\n'.join(l.strip() for l in lines[1:] if l.strip()), tags
-
-
-def words(text):
-    """(title, caption) for TikTok: the title holds 90 characters, so a longer headline opens the caption whole."""
-    head, body, tags = parts(text)
-    title = head
-    while len(title) > 89:
-        title = title.rsplit(None, 1)[0] if ' ' in title else title[:89]
-    if title != head:
-        title, body = title.rstrip('،؛: ') + '…', head + ('\n\n' + body if body else '')
-    tags = list(dict.fromkeys(tags[:4] + ['#أخبار']))
-    return title, '\n\n'.join(p for p in (body[:1500], 'التفاصيل على تيليغرام: ' + LINK, ' '.join(tags)) if p)
 
 
 # ---------- card ----------
@@ -181,7 +169,7 @@ def upload(org, blob):
     return j['id']
 
 
-def post(blob, title, caption):
+def post(blob, caption):
     """Returns ('sending', post id), ('refused', why: nothing was posted) or ('uncertain', '': never retried, to avoid a double post)."""
     try:
         org, chan = channel()
@@ -193,7 +181,7 @@ def post(blob, title, caption):
     q = ('mutation($i: CreatePostInput!) { createPost(input: $i) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }')
     try:
         res = ask(q, i={'channelId': chan, 'text': caption, 'schedulingType': 'automatic', 'mode': 'shareNow',
-                        'assets': [{'image': {'id': asset}}], 'metadata': {'tiktok': {'title': title}}})['createPost'] or {}
+                        'assets': [{'image': {'id': asset}}]})['createPost'] or {}
     except requests.ConnectTimeout:
         return 'refused', 'no connection to Buffer'
     except Refused as e:
@@ -278,10 +266,8 @@ def tick(st, api, tok, chat, may_send, log):
         q.remove(item)
         log('tiktok card not drawn: the headline is too long', item['src'])
         return
-    title, caption = words(item['text'])
-    shown = f'🎵 TikTok\n\n{title}\n\n{caption}'
     r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
-                      data={'chat_id': chat, 'caption': shown if len(shown) <= 1000 else shown[:999] + '…', 'reply_markup': DRAFT_KEYS})
+                      data={'chat_id': chat, 'caption': LINK if own else '🎵 TikTok\n\n' + LINK, 'reply_markup': DRAFT_KEYS})
     try:
         j = r.json()
     except ValueError:
@@ -294,7 +280,7 @@ def tick(st, api, tok, chat, may_send, log):
     mid = j['result']['message_id']
     box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'],
                      **({'again': True} if item.get('again') else {}), **({'own': True} if own else {})}
-    log('tiktok draft', mid, '|', title[:70])
+    log('tiktok draft', mid, '|', parts(item['text'])[0][:70])
 
 
 def click(q, st, api, sure, log, own=False):
@@ -318,7 +304,7 @@ def click(q, st, api, sure, log, own=False):
     r['status'], r['posted'] = 'sending', time.time()
     try:
         blob = render(r['kind'], r['text'], r['when'])
-        res, info = post(blob, *words(r['text'])) if blob else ('refused', 'the card could not be drawn')
+        res, info = post(blob, LINK) if blob else ('refused', 'the card could not be drawn')
     except Exception as e:       # never left on «sending» without a word
         res, info = 'uncertain', ''
         log('tiktok post', type(e).__name__)
