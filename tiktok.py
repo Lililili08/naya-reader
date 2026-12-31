@@ -1,0 +1,314 @@
+"""TikTok cards for @gwnchannel (owner 2026-12-31 «beddy auto», «ana awafe2 aw la2 mtl naya»). No AI.
+
+When the owner approves an urgent (🔴) post for the channel, the same text is drawn on a vertical card and sent to her private chat.
+Only her Approve there posts it to TikTok, through Buffer (free plan). Without the BUFFER_KEY secret nothing here runs.
+Backgrounds: cards/tiktok/<colour>.jpg, 1080 x 1920. To change one, replace the file."""
+import base64
+import datetime as dt
+import html
+import io
+import json
+import os
+import re
+import time
+from zoneinfo import ZoneInfo
+
+import requests
+from PIL import Image, ImageDraw, ImageFont, features
+
+import card
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HANDLE = 'gwnchannel'       # the only TikTok account this may post to
+LINK = 't.me/GlobeWireNews'   # not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
+PER_DAY = 12                # card drafts a day; Buffer takes 15 TikTok posts in 24 hours
+GAP_S = 30 * 60             # between two card drafts
+FRESH_S = 2 * 3600          # older news is not offered any more
+RETRY_S = 600
+W, H = 1080, 1920
+LEFT, RIGHT, TOP, BOTTOM = 76, 930, 440, 1270     # clear of TikTok's own buttons on the right and its caption below
+KINDS = {'urgent': ('عاجل', 'red', (190, 18, 40)), 'statement': ('تصريح', 'green', (10, 110, 95))}
+DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+key = lambda *row: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row]]})
+DRAFT_KEYS = key(('✅ Approve for TikTok', 'tt_ok'), ('❌ Reject', 'tt_no'))
+one = lambda label: key((label, 'tt_done'))
+
+
+def buffer_key():
+    return os.environ.get('BUFFER_KEY', '').strip()
+
+
+# ---------- text ----------
+def parts(text):
+    """A channel post as (headline, body, hashtags), plain text."""
+    lines = html.unescape(re.sub(r'<[^>]+>', '', text or '')).split('\n')
+    tags = [t for l in lines if re.fullmatch(r'\s*(#\S+\s*)+', l) for t in l.split()]
+    lines = [l for l in lines if l.strip() != '@GlobeWireNews' and not re.fullmatch(r'\s*(#\S+\s*)+', l)]
+    head = card.clean_headline(lines[0]) if lines else ''
+    return head, '\n'.join(l.strip() for l in lines[1:] if l.strip()), tags
+
+
+def words(text):
+    """(title, caption) for TikTok: the title holds 90 characters, so a longer headline opens the caption whole."""
+    head, body, tags = parts(text)
+    title = head
+    while len(title) > 89:
+        title = title.rsplit(None, 1)[0] if ' ' in title else title[:89]
+    if title != head:
+        title, body = title.rstrip('،؛: ') + '…', head + ('\n\n' + body if body else '')
+    tags = list(dict.fromkeys(tags[:4] + ['#أخبار']))
+    return title, '\n\n'.join(p for p in (body[:1500], 'التفاصيل على تيليغرام: ' + LINK, ' '.join(tags)) if p)
+
+
+# ---------- card ----------
+def font(size, weight='ExtraBold'):
+    return ImageFont.truetype(os.path.join(HERE, 'fonts', f'Cairo-{weight}.ttf'), size, layout_engine=ImageFont.Layout.RAQM)
+
+
+def render(kind, text, when):
+    """JPEG bytes, or None when the headline does not fit whole."""
+    if not features.check('raqm'):
+        return None
+    head, body, _ = parts(text)
+    label, colour, ink = KINDS[kind]
+    if not head:
+        return None
+    img = Image.open(os.path.join(HERE, 'cards', 'tiktok', colour + '.jpg')).convert('RGB').resize((W, H), Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    white, soft = (255, 255, 255), (225, 230, 240)
+    d.text((LEFT, 212), 'GWN', font=font(76), fill=white, anchor='lm')
+    d.text((LEFT, 296), '@GlobeWireNews', font=font(33, 'SemiBold'), fill=soft, anchor='lm')
+    f = font(50)
+    wide = int(d.textlength(label, font=f, direction='rtl')) + 64
+    d.rounded_rectangle((RIGHT - wide, 200, RIGHT, 300), 12, fill=white)
+    d.text((RIGHT - wide // 2, 247), label, font=f, fill=ink, anchor='mm', direction='rtl')
+    day = dt.datetime.fromtimestamp(when, ZoneInfo('America/New_York'))
+    d.text((RIGHT, 340), f'{DAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}', font=font(34, 'SemiBold'), fill=soft, anchor='rm', direction='rtl')
+    width = RIGHT - LEFT
+    rows = [card.clean_headline(l) for l in body.split('\n')]
+    rows = [r for r in rows if r]
+    for small in ([rows, []] if rows else [[]]):          # the detail stays off the card when both do not fit
+        for size in range(96, 59, -4):
+            f, step = font(size), int(size * 1.42)
+            f2, step2 = font(max(44, int(size * .54)), 'SemiBold'), int(max(44, int(size * .54)) * 1.5)
+            if any(d.textlength(w, font=f, direction='rtl') > width for w in head.split()):
+                continue
+            big = card._wrap(d, head, f, width, 99)
+            little = [l for r in small for l in card._wrap(d, r, f2, width, 99)]
+            if len(big) * step + (36 + len(little) * step2 if little else 0) <= BOTTOM - TOP:
+                break
+        else:
+            continue
+        break
+    else:
+        return None
+    y = TOP
+    for line in big:
+        d.text((RIGHT, y + step // 2), line, font=f, fill=white, anchor='rm', direction='rtl')
+        y += step
+    y += 36
+    for line in little:
+        d.text((RIGHT, y + step2 // 2), line, font=f2, fill=soft, anchor='rm', direction='rtl')
+        y += step2
+    out = io.BytesIO()
+    img.save(out, 'JPEG', quality=94)
+    return out.getvalue()
+
+
+# ---------- Buffer ----------
+class Refused(Exception):
+    """Nothing was posted, so another try is safe."""
+
+
+def ask(query, **variables):
+    r = requests.post('https://api.buffer.com', headers={'Authorization': 'Bearer ' + buffer_key()},
+                      json={'query': query, 'variables': variables}, timeout=40)
+    if r.status_code in (401, 403):
+        raise Refused('Buffer refused the key. It may have expired: make a new one and update the BUFFER_KEY secret')
+    if r.status_code >= 500:
+        raise requests.RequestException('Buffer ' + str(r.status_code))
+    try:
+        j = r.json()
+    except ValueError:
+        raise Refused('Buffer answered ' + str(r.status_code))
+    if j.get('errors') or not j.get('data'):
+        raise Refused(str(((j.get('errors') or [{}])[0]).get('message') or r.status_code)[:150])
+    return j['data']
+
+
+def channel():
+    """(organisation id, channel id) of @gwnchannel in Buffer. Any other account is never used."""
+    for org in ask('query { account { organizations { id } } }')['account']['organizations']:
+        q = 'query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service externalLink isDisconnected } }'
+        for c in ask(q, o=org['id'])['channels']:
+            names = {str(c.get('name') or '').lower().lstrip('@'), str(c.get('externalLink') or '').lower().rstrip('/').split('@')[-1]}
+            if str(c['service']).lower() == 'tiktok' and HANDLE in names:
+                if c.get('isDisconnected'):
+                    raise Refused('TikTok is disconnected in Buffer: connect @' + HANDLE + ' again')
+                return org['id'], c['id']
+    raise Refused('@' + HANDLE + ' is not connected in Buffer')
+
+
+def upload(org, blob):
+    b64 = lambda t: base64.b64encode(t.encode()).decode()
+    r = requests.post('https://uploads.buffer.com/uploads', data=blob, timeout=90, headers={
+        'Authorization': 'Bearer ' + buffer_key(), 'Tus-Resumable': '1.0.0', 'Content-Type': 'application/offset+octet-stream',
+        'Upload-Length': str(len(blob)), 'Upload-Metadata': f'filename {b64("card.jpg")},organizationId {b64(org)}'})
+    if r.status_code != 201:
+        raise Refused('Buffer did not take the picture: ' + str(r.status_code))
+    j = r.json()
+    if j.get('status') not in (None, 'ready'):
+        raise Refused('Buffer is still preparing the picture. Tap Approve again in a minute')
+    return j['id']
+
+
+def post(blob, title, caption):
+    """Returns ('sending', post id), ('refused', why: nothing was posted) or ('uncertain', '': never retried, to avoid a double post)."""
+    try:
+        org, chan = channel()
+        asset = upload(org, blob)
+    except Refused as e:
+        return 'refused', str(e)
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        return 'refused', 'no connection to Buffer (' + type(e).__name__ + ')'
+    q = ('mutation($i: CreatePostInput!) { createPost(input: $i) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }')
+    try:
+        res = ask(q, i={'channelId': chan, 'text': caption, 'schedulingType': 'automatic', 'mode': 'shareNow',
+                        'assets': [{'image': {'id': asset}}], 'metadata': {'tiktok': {'title': title}}})['createPost'] or {}
+    except requests.ConnectTimeout:
+        return 'refused', 'no connection to Buffer'
+    except Refused as e:
+        return 'refused', str(e)
+    except (requests.RequestException, KeyError):
+        return 'uncertain', ''
+    if (res.get('post') or {}).get('id'):
+        return 'sending', res['post']['id']
+    return ('refused', str(res['message'])[:200]) if res.get('message') else ('uncertain', '')
+
+
+# ---------- drafts ----------
+def offer(st, mid, text, sp='', skip=None):
+    """A post the owner has just approved for the channel. The card itself is sent by tick()."""
+    if not buffer_key() or not text.lstrip().startswith('🔴') or (skip and skip.search(card.clean_headline(text))):
+        return
+    q = [i for i in st.get('tiktok_queue', []) if i['src'] != str(mid)]
+    st['tiktok_queue'] = q + [{'src': str(mid), 't': time.time(), 'text': text, 'kind': 'statement' if sp else 'urgent'}]
+
+
+def edited(st, mid, text, api, chat):
+    """She corrected a post after approving it: a waiting card with the old words is withdrawn and drawn again."""
+    new = html.unescape(re.sub(r'<[^>]+>', '', text))
+    for i in st.get('tiktok_queue', []):
+        if i['src'] == str(mid):
+            i['text'] = new
+    for card_mid, r in list(st.get('tiktok', {}).items()):
+        if r['src'] == str(mid) and r['status'] == 'draft':
+            r['status'] = 'replaced'
+            api('editMessageReplyMarkup', chat_id=chat, message_id=card_mid, reply_markup=one('🔄 Corrected card below'))
+            st.setdefault('tiktok_queue', []).append({'src': str(mid), 't': time.time(), 'text': new, 'kind': r['kind'], 'again': True})
+
+
+def follow(st, api, chat, log):
+    """What became of the cards handed to Buffer: published, or failed at TikTok."""
+    now = time.time()
+    for mid, r in st.get('tiktok', {}).items():
+        if r['status'] != 'sending' or not r.get('post') or now < r.get('look', 0):
+            continue
+        r['look'] = now + 60
+        try:
+            p = ask('query($p: PostId!) { post(input: {id: $p}) { status externalLink error { message } } }', p=r['post'])['post']
+        except (Refused, requests.RequestException) as e:
+            log('tiktok status not read', type(e).__name__)
+            p = {}
+        if p.get('status') == 'sent':
+            r['status'] = 'sent'
+            label = one('✅ On TikTok')
+        elif p.get('status') == 'error':
+            r['status'] = 'failed'
+            label = one('⚠️ TikTok did not take it')
+            api('sendMessage', chat_id=chat, reply_to_message_id=mid, text='TikTok did not take this card: ' + str((p.get('error') or {}).get('message'))[:300])
+        elif now - r['posted'] > 1800:
+            r['status'] = 'uncertain'
+            label = one('⚠️ Check TikTok: not confirmed')
+        else:
+            continue
+        log('tiktok', mid, r['status'])
+        api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=label)
+        return
+
+
+def tick(st, api, tok, chat, may_send, log):
+    """Called every loop: follows cards on their way to TikTok, then offers the newest approved urgent post as a card."""
+    now = time.time()
+    if not buffer_key():
+        return
+    box = st['tiktok'] = {k: r for k, r in st.get('tiktok', {}).items() if r['t'] > now - 7 * 86400}
+    follow(st, api, chat, log)
+    q = st['tiktok_queue'] = [i for i in st.get('tiktok_queue', []) if now - i['t'] < FRESH_S]
+    if not may_send or not q or now < st.get('tiktok_wait', 0):
+        return
+    item = next((i for i in q if i.get('again')), None)
+    if not item:
+        firsts = [r['t'] for r in box.values() if not r.get('again')]
+        if now - max(firsts, default=0) < GAP_S or sum(t > now - 86400 for t in firsts) >= PER_DAY:
+            return
+        item = max(q, key=lambda i: i['t'])
+    blob = render(item['kind'], item['text'], item['t'])
+    if not blob:
+        q.remove(item)
+        log('tiktok card not drawn: the headline is too long', item['src'])
+        return
+    title, caption = words(item['text'])
+    shown = f'🎵 TikTok\n\n{title}\n\n{caption}'
+    r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
+                      data={'chat_id': chat, 'caption': shown if len(shown) <= 1000 else shown[:999] + '…', 'reply_markup': DRAFT_KEYS})
+    try:
+        j = r.json()
+    except ValueError:
+        j = {}
+    if not j.get('ok'):
+        st['tiktok_wait'] = now + RETRY_S
+        log('tiktok draft not sent', r.status_code, str(j.get('description'))[:80])
+        return
+    q.remove(item)
+    mid = j['result']['message_id']
+    box[str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'],
+                     **({'again': True} if item.get('again') else {})}
+    log('tiktok draft', mid, '|', title[:70])
+
+
+def click(q, st, api, sure, log):
+    """The owner's tap under a card. desk.handle_click has already checked that it is her, in her chat."""
+    m, what = q['message'], q['data']
+    chat, mid = m['chat']['id'], m['message_id']
+    say = lambda t: sure('answerCallbackQuery', callback_query_id=q['id'], text=t[:190])
+    keys = lambda k: sure('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=k)
+    r = st.get('tiktok', {}).get(str(mid))
+    if what == 'tt_done' or not r:
+        return say('' if what == 'tt_done' else 'This card is too old')
+    if r['status'] != 'draft':
+        return say({'rejected': 'Already rejected', 'replaced': 'A corrected card is below'}.get(r['status'], 'Already sent to TikTok'))
+    if what == 'tt_no':
+        r['status'] = 'rejected'
+        keys(one('❌ Rejected')); return say('Rejected')
+    if what != 'tt_ok':
+        return say('')
+    say('Sending to TikTok…')
+    r['status'], r['posted'] = 'sending', time.time()
+    try:
+        blob = render(r['kind'], r['text'], r['when'])
+        res, info = post(blob, *words(r['text'])) if blob else ('refused', 'the card could not be drawn')
+    except Exception as e:       # never left on «sending» without a word
+        res, info = 'uncertain', ''
+        log('tiktok post', type(e).__name__)
+    log('tiktok post', mid, res)
+    if res == 'refused':         # the buttons stay, so she can try again
+        r['status'] = 'draft'
+        sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text='Not posted to TikTok: ' + info)
+    elif res == 'uncertain':
+        r['status'] = 'uncertain'
+        keys(one('⚠️ Check TikTok: not confirmed'))
+    else:
+        r['post'] = info
+        keys(one('⏳ On its way to TikTok'))
