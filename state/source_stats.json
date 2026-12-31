@@ -1882,8 +1882,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 91,
-   "first": 90,
+   "items": 92,
+   "first": 91,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 4,
@@ -1978,7 +1978,8 @@
     2,
     1,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 13
@@ -2742,8 +2743,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 56,
-   "first": 54,
+   "items": 59,
+   "first": 57,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 0,
@@ -2803,10 +2804,13 @@
     67,
     67,
     120,
-    0
+    0,
+    75,
+    84,
+    94
    ],
-   "median_delay_s": 97,
-   "average_delay_s": 495
+   "median_delay_s": 92,
+   "average_delay_s": 474
   }
  },
  "The Atlantic": {
@@ -5228,8 +5232,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5251,10 +5255,11 @@
     10,
     17,
     9,
-    6
+    6,
+    8
    ],
-   "median_delay_s": 880,
-   "average_delay_s": 907
+   "median_delay_s": 17,
+   "average_delay_s": 859
   }
  },
  "Jerusalem Post": {
@@ -5509,8 +5514,8 @@
    "average_delay_s": 177
   },
   "2026-12-31": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5529,10 +5534,11 @@
     60,
     1037,
     28,
-    95
+    95,
+    45
    ],
    "median_delay_s": 89,
-   "average_delay_s": 714
+   "average_delay_s": 672
   }
  },
  "Haberturk": {
@@ -8583,8 +8589,8 @@
    "average_delay_s": 672
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8602,10 +8608,11 @@
     91,
     27,
     81,
-    59
+    59,
+    60
    ],
-   "median_delay_s": 91,
-   "average_delay_s": 502
+   "median_delay_s": 81,
+   "average_delay_s": 473
   }
  },
  "Al Jadeed": {
@@ -8876,8 +8883,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 42,
-   "first": 42,
+   "items": 44,
+   "first": 44,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -8923,10 +8930,12 @@
     1,
     4,
     1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 342
+   "average_delay_s": 327
   }
  },
  "V_Zelenskiy_official": {
@@ -9219,6 +9228,18 @@
    ],
    "median_delay_s": 1712,
    "average_delay_s": 1423
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1274
+   ],
+   "median_delay_s": 1274,
+   "average_delay_s": 1274
   }
  },
  "Maariv News": {
@@ -9614,15 +9635,16 @@
    "average_delay_s": 58
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    46
+    46,
+    47
    ],
-   "median_delay_s": 46,
+   "median_delay_s": 47,
    "average_delay_s": 46
   }
  },
