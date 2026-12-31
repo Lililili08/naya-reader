@@ -400,8 +400,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 52,
-   "first": 50,
+   "items": 53,
+   "first": 51,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 3,
@@ -457,7 +457,8 @@
     2,
     1,
     1,
-    2
+    2,
+    24
    ],
    "median_delay_s": 2,
    "average_delay_s": 39
@@ -1702,8 +1703,8 @@
    "average_delay_s": 669
   },
   "2026-12-31": {
-   "items": 41,
-   "first": 41,
+   "items": 42,
+   "first": 42,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -1748,10 +1749,11 @@
     573,
     686,
     578,
-    240
+    240,
+    1440
    ],
-   "median_delay_s": 501,
-   "average_delay_s": 526
+   "median_delay_s": 516,
+   "average_delay_s": 548
   }
  },
  "CiberCuba": {
@@ -2562,8 +2564,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 57,
-   "first": 57,
+   "items": 58,
+   "first": 58,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2624,10 +2626,11 @@
     182,
     186,
     120,
-    231
+    231,
+    124
    ],
    "median_delay_s": 198,
-   "average_delay_s": 238
+   "average_delay_s": 236
   }
  },
  "ProPublica": {
@@ -3869,8 +3872,8 @@
    "average_delay_s": 958
   },
   "2026-12-31": {
-   "items": 33,
-   "first": 33,
+   "items": 37,
+   "first": 37,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3907,10 +3910,14 @@
     1284,
     1509,
     1561,
-    1624
+    1624,
+    708,
+    1014,
+    1183,
+    1589
    ],
    "median_delay_s": 1181,
-   "average_delay_s": 1174
+   "average_delay_s": 1168
   }
  },
  "SANA": {
@@ -5903,11 +5910,11 @@
    "average_delay_s": 417
   },
   "2026-12-31": {
-   "items": 44,
-   "first": 44,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 10,
+   "posted": 11,
    "delays_s": [
     1401,
     1417,
@@ -5952,10 +5959,11 @@
     3,
     4,
     5,
-    14
+    14,
+    69
    ],
    "median_delay_s": 4,
-   "average_delay_s": 198
+   "average_delay_s": 195
   }
  },
  "farsna": {
@@ -6524,8 +6532,8 @@
    "average_delay_s": 177
   },
   "2026-12-31": {
-   "items": 45,
-   "first": 45,
+   "items": 46,
+   "first": 46,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6574,10 +6582,11 @@
     64,
     76,
     151,
-    84
+    84,
+    57
    ],
    "median_delay_s": 67,
-   "average_delay_s": 282
+   "average_delay_s": 277
   }
  },
  "Haberturk": {
