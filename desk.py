@@ -3731,8 +3731,8 @@ async def main():
         except Exception as e:
             log('polls failed:', type(e).__name__, str(e)[:80])
         try:      # owner 2026-12-31 «وفقرة حدث في مثل هذا اليوم»: one draft a day, no AI
-            if md == 'ON' and in_window():
-                import onthisday
+            import onthisday
+            if md == 'ON' and (in_window() or onthisday.asked_now(dt.datetime.now(NY))):
                 await asyncio.to_thread(onthisday.tick, st, dt.datetime.now(NY), send_day, SIGN, log)
         except Exception as e:
             log('on this day failed:', type(e).__name__)
