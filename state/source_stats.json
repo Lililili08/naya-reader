@@ -2200,16 +2200,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 565,
-   "first": 561,
+   "items": 569,
+   "first": 565,
    "late_copies": 4,
    "late_min": 58.2,
-   "posted": 27,
+   "posted": 28,
    "delays_s": [
-    0,
-    0,
-    1,
-    1,
     1,
     1,
     1,
@@ -2304,6 +2300,10 @@
     0,
     1,
     1,
+    0,
+    1,
+    1,
+    0,
     0,
     1
    ],
@@ -2517,8 +2517,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 53,
-   "first": 53,
+   "items": 55,
+   "first": 55,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2575,10 +2575,12 @@
     302,
     99,
     347,
-    220
+    220,
+    182,
+    186
    ],
-   "median_delay_s": 207,
-   "average_delay_s": 242
+   "median_delay_s": 198,
+   "average_delay_s": 240
   }
  },
  "ProPublica": {
@@ -11067,8 +11069,8 @@
    "average_delay_s": 19849
   },
   "2026-12-31": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11090,10 +11092,11 @@
     33166,
     23726,
     42688,
-    554
+    554,
+    1675
    ],
-   "median_delay_s": 18054,
-   "average_delay_s": 17151
+   "median_delay_s": 15047,
+   "average_delay_s": 16337
   }
  },
  "Majalla": {
@@ -11282,6 +11285,20 @@
    ],
    "median_delay_s": 331,
    "average_delay_s": 771
+  }
+ },
+ "ABC Politics": {
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    259
+   ],
+   "median_delay_s": 259,
+   "average_delay_s": 259
   }
  }
 }
