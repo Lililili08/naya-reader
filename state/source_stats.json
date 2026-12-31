@@ -159,8 +159,8 @@
    "average_delay_s": 604
   },
   "2026-12-31": {
-   "items": 30,
-   "first": 30,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -194,10 +194,11 @@
     5,
     5,
     6,
-    8
+    8,
+    2
    ],
    "median_delay_s": 4,
-   "average_delay_s": 94
+   "average_delay_s": 91
   }
  },
  "SafaPs": {
@@ -383,10 +384,10 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 20,
+   "items": 21,
    "first": 20,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 0.0,
    "posted": 1,
    "delays_s": [
     1,
@@ -408,10 +409,11 @@
     1,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 1,
-   "average_delay_s": 91
+   "average_delay_s": 87
   }
  },
  "OSINTLive": {
@@ -2001,14 +2003,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 283,
-   "first": 281,
+   "items": 285,
+   "first": 283,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 17,
    "delays_s": [
-    0,
-    0,
     0,
     2,
     1,
@@ -2106,6 +2106,8 @@
     1,
     1,
     2,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -3411,8 +3413,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3431,10 +3433,11 @@
     8,
     3,
     4,
-    3
+    3,
+    4
    ],
    "median_delay_s": 6,
-   "average_delay_s": 161
+   "average_delay_s": 151
   }
  },
  "The Hill": {
