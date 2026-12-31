@@ -2592,8 +2592,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 61,
-   "first": 61,
+   "items": 63,
+   "first": 63,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2658,10 +2658,12 @@
     124,
     161,
     207,
-    194
+    194,
+    125,
+    169
    ],
-   "median_delay_s": 194,
-   "average_delay_s": 233
+   "median_delay_s": 186,
+   "average_delay_s": 231
   }
  },
  "ProPublica": {
@@ -9587,11 +9589,11 @@
    "average_delay_s": 242
   },
   "2026-12-31": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 6,
+   "posted": 7,
    "delays_s": [
     1,
     1,
@@ -9619,6 +9621,7 @@
     2,
     3,
     40,
+    1,
     1
    ],
    "median_delay_s": 3,
