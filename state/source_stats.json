@@ -1962,18 +1962,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 204,
-   "first": 202,
+   "items": 210,
+   "first": 208,
    "late_copies": 2,
    "late_min": 36.4,
-   "posted": 10,
+   "posted": 11,
    "delays_s": [
-    3,
-    5,
-    1,
-    2,
-    1,
-    0,
     10,
     3,
     5,
@@ -2067,10 +2061,16 @@
     1,
     1,
     0,
-    1
+    1,
+    51,
+    51,
+    0,
+    1,
+    9,
+    11
    ],
    "median_delay_s": 1,
-   "average_delay_s": 2
+   "average_delay_s": 3
   }
  },
  "OSINTtechnical": {
@@ -2547,8 +2547,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 46,
-   "first": 46,
+   "items": 47,
+   "first": 47,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2598,10 +2598,11 @@
     81,
     0,
     79,
-    3210
+    3210,
+    41
    ],
-   "median_delay_s": 97,
-   "average_delay_s": 455
+   "median_delay_s": 94,
+   "average_delay_s": 446
   }
  },
  "Daily Mail US": {
@@ -3601,8 +3602,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 32,
-   "first": 32,
+   "items": 34,
+   "first": 34,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3638,10 +3639,12 @@
     42,
     38,
     30,
-    30
+    30,
+    638,
+    1300
    ],
    "median_delay_s": 30,
-   "average_delay_s": 252
+   "average_delay_s": 294
   }
  },
  "ABC News": {
@@ -9325,8 +9328,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 55,
-   "first": 55,
+   "items": 56,
+   "first": 56,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -9385,10 +9388,11 @@
     5,
     10,
     1,
+    2,
     2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 262
+   "average_delay_s": 257
   }
  },
  "V_Zelenskiy_official": {
