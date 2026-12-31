@@ -1785,11 +1785,11 @@
    "average_delay_s": 1139
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 25,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     292,
     349,
@@ -1815,10 +1815,13 @@
     1087,
     617,
     1277,
-    1570
+    1570,
+    128,
+    573,
+    951
    ],
    "median_delay_s": 753,
-   "average_delay_s": 877
+   "average_delay_s": 842
   }
  },
  "Zeteobot": {
@@ -2045,13 +2048,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 333,
-   "first": 331,
+   "items": 334,
+   "first": 332,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 19,
    "delays_s": [
-    0,
     1,
     1,
     1,
@@ -2150,7 +2152,8 @@
     1,
     24,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
