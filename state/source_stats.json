@@ -1874,8 +1874,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 86,
-   "first": 85,
+   "items": 89,
+   "first": 88,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 4,
@@ -1965,7 +1965,10 @@
     0,
     1,
     1,
-    0
+    0,
+    1,
+    2,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 14
@@ -2532,8 +2535,8 @@
    "average_delay_s": 1132
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2541,10 +2544,11 @@
     2008,
     2874,
     273,
-    68
+    68,
+    388
    ],
-   "median_delay_s": 2008,
-   "average_delay_s": 1306
+   "median_delay_s": 388,
+   "average_delay_s": 1122
   }
  },
  "Mehr": {
@@ -2728,8 +2732,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 55,
-   "first": 53,
+   "items": 56,
+   "first": 54,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 0,
@@ -2788,10 +2792,11 @@
     103,
     67,
     67,
-    120
+    120,
+    0
    ],
    "median_delay_s": 97,
-   "average_delay_s": 504
+   "average_delay_s": 495
   }
  },
  "The Atlantic": {
@@ -4326,18 +4331,20 @@
    "average_delay_s": 832
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     359,
     391,
-    408
+    408,
+    106,
+    576
    ],
    "median_delay_s": 391,
-   "average_delay_s": 386
+   "average_delay_s": 368
   }
  },
  "Maariv": {
@@ -8856,8 +8863,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 41,
-   "first": 41,
+   "items": 42,
+   "first": 42,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -8902,10 +8909,11 @@
     1,
     1,
     4,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 350
+   "average_delay_s": 342
   }
  },
  "V_Zelenskiy_official": {
@@ -9277,17 +9285,18 @@
    "average_delay_s": 122
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     73,
-    48
+    48,
+    52
    ],
-   "median_delay_s": 73,
-   "average_delay_s": 60
+   "median_delay_s": 52,
+   "average_delay_s": 58
   }
  },
  "idfofficial": {
