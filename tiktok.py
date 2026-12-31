@@ -27,7 +27,7 @@ HANDLE = 'gwnchannel'       # the only TikTok account this may post to
 LINK = 't.me/GlobeWireNews'   # not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
 LIMIT = 15                  # TikTok posts Buffer takes in 24 hours. The drafts themselves have no gap and no cap (owner 2026-12-31: «بدي تنزل على البوت اول بأول»)
 FRESH_S = 2 * 3600          # older news is not offered any more
-LOOKS = (300, 600, 960)      # seconds until the 1st, 2nd and 3rd look at a post's fate: each look is one request, for all cards at once
+LOOKS = (180, 420, 960)      # seconds until the 1st, 2nd and 3rd look at a post's fate: each look is one request, for all cards at once
 RETRY_S = 600
 W, H = 1080, 1920
 # Clear of TikTok's own buttons on the right and its caption below. The profile grid shows only y 240 to 1680, with its photo icon over
@@ -40,6 +40,14 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
 key = lambda *row: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row]]})
 DRAFT_KEYS = key(('✅ Approve for TikTok', 'tt_ok'), ('❌ Reject', 'tt_no'))
 one = lambda label: key((label, 'tt_done'))
+
+
+def live(label, link, done):
+    """A button that opens the published post, when Buffer gives its address."""
+    b = {'url': link} if str(link or '').startswith('https://') else {'callback_data': done}
+    return json.dumps({'inline_keyboard': [[{'text': label + (' (open)' if 'url' in b else ''), **b}]]})
+
+
 
 
 def buffer_key():
@@ -274,7 +282,7 @@ def fates(st, log):
     going = going[:25]
     try:
         found = ask('query(' + ' '.join(f'$p{i}: PostId!' for i in range(len(going))) + ') { ' + ' '.join(
-            f'a{i}: post(input: {{id: $p{i}}}) {{ status error {{ message }} }}' for i in range(len(going))) + ' }', **{f'p{i}': r['post'] for i, (_, r) in enumerate(going)})
+            f'a{i}: post(input: {{id: $p{i}}}) {{ status externalLink error {{ message }} }}' for i in range(len(going))) + ' }', **{f'p{i}': r['post'] for i, (_, r) in enumerate(going)})
     except (Refused, requests.RequestException) as e:
         log('buffer status not read', type(e).__name__)
         found = {}
@@ -294,7 +302,7 @@ def follow(st, api, chat, log):
         p = r.pop('fate', None) or {}
         if p.get('status') == 'sent':
             r['status'] = 'sent'
-            label = one('✅ On TikTok')
+            label = live('✅ On TikTok', p.get('externalLink'), 'tt_done')
         elif p.get('status') == 'error':
             r['status'] = 'failed'
             label = one('⚠️ TikTok did not take it')
@@ -366,7 +374,8 @@ def click(q, st, api, sure, log, own=False):
         sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text=f'Not posted: TikTok takes {LIMIT} posts in 24 hours and all are used. '
              f'The next place opens {free:%a} at {free:%I:%M %p} New York time. Approve this card again after that if the news is still current.')
         return say('TikTok limit reached')
-    say('Sending to TikTok…')
+    say('Sending to TikTok. It shows there in a few minutes')
+    keys(one('⏳ Sending…'))      # at once: the upload takes some seconds
     r['status'], r['posted'] = 'sending', time.time()
     try:
         blob = render(r['kind'], r['text'], r['when'])
@@ -377,13 +386,14 @@ def click(q, st, api, sure, log, own=False):
     log('tiktok post', mid, res)
     if res == 'refused':         # the buttons stay, so she can try again
         r['status'] = 'draft'
+        keys(DRAFT_KEYS)
         sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text='Not posted to TikTok: ' + info)
     elif res == 'uncertain':
         r['status'] = 'uncertain'
         keys(one('⚠️ Check TikTok: not confirmed'))
     else:
         r['post'], r['look'] = info, time.time() + LOOKS[0]
-        keys(one('⏳ On its way to TikTok'))
+        keys(one('⏳ TikTok is publishing it: up to 5 minutes'))
 
 
 async def listener(st, stop_at, api, sure, owner, log):
