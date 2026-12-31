@@ -394,8 +394,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 35,
-   "first": 33,
+   "items": 36,
+   "first": 34,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 1,
@@ -434,10 +434,11 @@
     1,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 54
+   "average_delay_s": 53
   }
  },
  "OSINTLive": {
@@ -869,8 +870,8 @@
    "average_delay_s": 75
   },
   "2026-12-31": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -879,10 +880,11 @@
     28,
     25,
     25,
-    15
+    15,
+    17
    ],
    "median_delay_s": 25,
-   "average_delay_s": 24
+   "average_delay_s": 23
   }
  },
  "Ynet": {
@@ -955,8 +957,8 @@
    "average_delay_s": 497
   },
   "2026-12-31": {
-   "items": 21,
-   "first": 21,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -981,10 +983,11 @@
     140,
     502,
     220,
-    368
+    368,
+    348
    ],
-   "median_delay_s": 298,
-   "average_delay_s": 530
+   "median_delay_s": 314,
+   "average_delay_s": 522
   }
  },
  "Foreign Policy": {
@@ -2114,16 +2117,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 426,
-   "first": 423,
+   "items": 430,
+   "first": 427,
    "late_copies": 3,
    "late_min": 40.6,
-   "posted": 23,
+   "posted": 24,
    "delays_s": [
-    3,
-    5,
-    0,
-    1,
     24,
     1,
     1,
@@ -2219,7 +2218,11 @@
     1,
     0,
     0,
-    0
+    0,
+    6,
+    8,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
