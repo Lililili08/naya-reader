@@ -1533,13 +1533,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 877,
-   "first": 865,
+   "items": 878,
+   "first": 866,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 68,
    "delays_s": [
-    1,
     1,
     1,
     1,
@@ -1638,7 +1637,8 @@
     1,
     0,
     0,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -2365,8 +2365,8 @@
    "average_delay_s": 872
   },
   "2026-12-30": {
-   "items": 77,
-   "first": 76,
+   "items": 78,
+   "first": 77,
    "late_copies": 1,
    "late_min": 44.2,
    "posted": 8,
@@ -2447,10 +2447,11 @@
     0,
     54,
     0,
+    0,
     0
    ],
    "median_delay_s": 152,
-   "average_delay_s": 384
+   "average_delay_s": 380
   }
  },
  "Clarin": {
@@ -5859,17 +5860,18 @@
    "average_delay_s": 502
   },
   "2026-12-30": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     553,
-    171
+    171,
+    36
    ],
-   "median_delay_s": 553,
-   "average_delay_s": 362
+   "median_delay_s": 171,
+   "average_delay_s": 253
   }
  },
  "WhiteHouse": {
@@ -6974,8 +6976,8 @@
    "average_delay_s": 1294
   },
   "2026-12-30": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7004,10 +7006,11 @@
     203,
     26,
     481,
-    1774
+    1774,
+    96
    ],
    "median_delay_s": 144,
-   "average_delay_s": 595
+   "average_delay_s": 575
   }
  },
  "In-Cyprus": {
