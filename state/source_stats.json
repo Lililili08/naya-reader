@@ -2204,14 +2204,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 580,
-   "first": 576,
+   "items": 582,
+   "first": 578,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 29,
    "delays_s": [
-    1,
-    127,
     129,
     12,
     0,
@@ -2309,10 +2307,12 @@
     6,
     9,
     6,
-    9
+    9,
+    0,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 4
+   "average_delay_s": 3
   }
  },
  "OSINTtechnical": {
@@ -2811,13 +2811,12 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 108,
-   "first": 107,
+   "items": 109,
+   "first": 108,
    "late_copies": 1,
    "late_min": 8.0,
    "posted": 0,
    "delays_s": [
-    48,
     89,
     43,
     66,
@@ -2916,7 +2915,8 @@
     602,
     0,
     92,
-    0
+    0,
+    58
    ],
    "median_delay_s": 74,
    "average_delay_s": 205
@@ -3194,13 +3194,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 196,
-   "first": 194,
+   "items": 197,
+   "first": 195,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    86,
     41,
     84,
     69,
@@ -3299,9 +3298,10 @@
     80,
     87,
     59,
-    73
+    73,
+    76
    ],
-   "median_delay_s": 85,
+   "median_delay_s": 84,
    "average_delay_s": 230
   }
  },
@@ -3977,8 +3977,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 69,
-   "first": 69,
+   "items": 70,
+   "first": 70,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -4051,10 +4051,11 @@
     11,
     18,
     34,
-    33
+    33,
+    9
    ],
    "median_delay_s": 29,
-   "average_delay_s": 181
+   "average_delay_s": 179
   }
  },
  "ABC News": {
@@ -8172,8 +8173,8 @@
    "average_delay_s": 365
   },
   "2026-12-31": {
-   "items": 50,
-   "first": 50,
+   "items": 52,
+   "first": 52,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8227,10 +8228,12 @@
     198,
     2210,
     163,
-    159
+    159,
+    164,
+    252
    ],
    "median_delay_s": 227,
-   "average_delay_s": 465
+   "average_delay_s": 455
   }
  },
  "Washington Post": {
@@ -11023,16 +11026,18 @@
    "average_delay_s": 594
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    427
+    427,
+    258,
+    988
    ],
    "median_delay_s": 427,
-   "average_delay_s": 427
+   "average_delay_s": 558
   }
  },
  "NPR Politics": {
