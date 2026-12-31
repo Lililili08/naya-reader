@@ -1874,8 +1874,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 84,
-   "first": 83,
+   "items": 86,
+   "first": 85,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 4,
@@ -1963,7 +1963,9 @@
     0,
     1,
     0,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 14
@@ -4961,8 +4963,8 @@
    "average_delay_s": 417
   },
   "2026-12-31": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4977,10 +4979,11 @@
     3,
     21,
     51,
-    1
+    1,
+    4
    ],
    "median_delay_s": 1401,
-   "average_delay_s": 777
+   "average_delay_s": 712
   }
  },
  "farsna": {
@@ -6764,18 +6767,19 @@
    "average_delay_s": 270
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     2845,
     550,
-    31
+    31,
+    23
    ],
    "median_delay_s": 550,
-   "average_delay_s": 1142
+   "average_delay_s": 862
   }
  },
  "Financial Times": {
@@ -8073,12 +8077,13 @@
    "average_delay_s": 242
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
+    1,
     1,
     1
    ],
@@ -8293,8 +8298,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -8304,10 +8309,11 @@
     188,
     1261,
     170,
-    48
+    48,
+    79
    ],
-   "median_delay_s": 188,
-   "average_delay_s": 350
+   "median_delay_s": 184,
+   "average_delay_s": 312
   }
  },
  "Politis": {
@@ -8370,8 +8376,8 @@
    "average_delay_s": 575
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -8384,10 +8390,11 @@
     330,
     39,
     649,
-    271
+    271,
+    50
    ],
    "median_delay_s": 379,
-   "average_delay_s": 633
+   "average_delay_s": 575
   }
  },
  "In-Cyprus": {
@@ -8849,8 +8856,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 39,
-   "first": 39,
+   "items": 41,
+   "first": 41,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -8893,10 +8900,12 @@
     1,
     1,
     1,
+    1,
+    4,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 368
+   "average_delay_s": 350
   }
  },
  "V_Zelenskiy_official": {
