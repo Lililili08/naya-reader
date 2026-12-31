@@ -3709,6 +3709,12 @@ async def main():
             await asyncio.to_thread(polls.tick, st, bot_api, bot_token(), post_chat(), CHANNEL, md == 'ON' and in_window() and BUTTONS, log)
         except Exception as e:
             log('polls failed:', type(e).__name__, str(e)[:80])
+        try:      # owner 2026-12-31 «وفقرة حدث في مثل هذا اليوم»: one draft a day, no AI
+            if md == 'ON' and in_window():
+                import onthisday
+                await asyncio.to_thread(onthisday.tick, st, dt.datetime.now(NY), send, SIGN, log)
+        except Exception as e:
+            log('on this day failed:', type(e).__name__)
         saved = n or time.time() - LAST_PUSH[0] > 60
         if saved:      # owner 2026-12-21: pushing state every loop cost seconds; now once a minute (or when something was posted)
             try:
