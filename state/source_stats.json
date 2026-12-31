@@ -1966,17 +1966,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 223,
-   "first": 221,
+   "items": 228,
+   "first": 226,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 12,
    "delays_s": [
-    1,
-    0,
-    0,
-    1,
-    1,
     1,
     0,
     1,
@@ -2071,7 +2066,12 @@
     1,
     1,
     1,
-    1
+    1,
+    9,
+    1,
+    1,
+    1,
+    6
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -2551,8 +2551,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 49,
-   "first": 49,
+   "items": 51,
+   "first": 51,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2605,10 +2605,12 @@
     3210,
     41,
     22,
-    51
+    51,
+    77,
+    77
    ],
-   "median_delay_s": 93,
-   "average_delay_s": 430
+   "median_delay_s": 89,
+   "average_delay_s": 416
   }
  },
  "Daily Mail US": {
@@ -2876,8 +2878,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 90,
-   "first": 88,
+   "items": 91,
+   "first": 89,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
@@ -2971,10 +2973,11 @@
     247,
     612,
     694,
-    50
+    50,
+    93
    ],
    "median_delay_s": 92,
-   "average_delay_s": 353
+   "average_delay_s": 350
   }
  },
  "The Atlantic": {
@@ -3900,8 +3903,8 @@
    "average_delay_s": 461
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3914,10 +3917,11 @@
     1,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 4,
-   "average_delay_s": 533
+   "average_delay_s": 480
   }
  },
  "NYT World": {
@@ -5537,8 +5541,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5570,10 +5574,11 @@
     9,
     7,
     8,
-    13
+    13,
+    8
    ],
-   "median_delay_s": 13,
-   "average_delay_s": 586
+   "median_delay_s": 11,
+   "average_delay_s": 566
   }
  },
  "Jerusalem Post": {
@@ -7022,8 +7027,8 @@
    "average_delay_s": 473
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7034,10 +7039,11 @@
     147,
     225,
     214,
-    720
+    720,
+    97
    ],
    "median_delay_s": 225,
-   "average_delay_s": 433
+   "average_delay_s": 391
   }
  },
  "Flightradar24 Bluesky": {
