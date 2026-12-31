@@ -10,14 +10,14 @@ import io
 import os
 import re
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, features
 
 W, H = 1200, 400   # owner 2026-12-27: 3:1 so every Telegram app (Android, desktop) shows it whole; 6.4:1 was cropped on some
 FONT_DIRS = ['/usr/share/fonts/truetype/noto', '/usr/share/fonts/opentype/noto', os.path.dirname(__file__) + '/fonts']
 STYLES = {
-    'urgent': {'label': 'عاجل', 'c1': (214, 40, 57), 'c2': (150, 18, 36), 'accent': (214, 40, 57)},
-    'news': {'label': 'خبر', 'c1': (52, 104, 232), 'c2': (28, 58, 170), 'accent': (40, 80, 200)},
-    'article': {'label': 'مقال', 'c1': (242, 140, 40), 'c2': (204, 92, 16), 'accent': (204, 100, 20)},
+    'urgent': {'label': 'عاجل', 'glow': (255, 24, 56), 'mid': (196, 0, 36), 'dark': (26, 2, 10), 'accent': (225, 10, 45)},
+    'news': {'label': 'خبر', 'glow': (30, 140, 255), 'mid': (10, 62, 232), 'dark': (4, 9, 40), 'accent': (16, 84, 235)},
+    'article': {'label': 'مقال', 'glow': (255, 140, 0), 'mid': (236, 92, 0), 'dark': (70, 18, 0), 'accent': (232, 96, 0)},
 }
 
 
@@ -126,6 +126,30 @@ def _chart(way, h):
     return im.resize((im.width // k, h), Image.LANCZOS)
 
 
+def _lit(img, draw, colour, blur):
+    """A neon halo in the given colour behind whatever draw() puts on the mask."""
+    m = Image.new('L', (W, H), 0)
+    draw(ImageDraw.Draw(m))
+    for b in (blur * 2, blur):
+        halo = m.filter(ImageFilter.GaussianBlur(b)).point(lambda v: min(255, int(v * 1.5)))
+        img = ImageChops.screen(img, Image.composite(Image.new('RGB', (W, H), colour), Image.new('RGB', (W, H)), halo))
+    return img
+
+
+def _neon(s):
+    """Owner 2026-12-31: red, blue and orange, but neon: a dark ground, a strong light in the middle and glowing light trails."""
+    spot = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(spot).ellipse((120, -120, W - 120, H + 120), fill=255)
+    img = Image.composite(Image.new('RGB', (W, H), s['mid']), Image.new('RGB', (W, H), s['dark']), spot.filter(ImageFilter.GaussianBlur(130)))
+    for box, a0, a1, w in (((-200, 120, W + 200, 378), 0, 180, 9), ((-200, 26, W + 200, 280), 180, 360, 5)):
+        line = lambda q, w=w: q.arc(box, a0, a1, fill=255, width=w)
+        img = _lit(img, line, s['glow'], 12)
+        core = Image.new('L', (W * 2, H * 2), 0)
+        ImageDraw.Draw(core).arc(tuple(v * 2 for v in box), a0, a1, fill=255, width=w * 2)
+        img.paste(tuple(int(c + (255 - c) * .6) for c in s['glow']), (0, 0), core.resize((W, H), Image.LANCZOS))
+    return img
+
+
 def render(kind, headline='', keyline='', flag=''):
     """Owner 2026-12-26: a slim header with the category only (عاجل / خبر / مقال); the news itself stays as normal text."""
     if not features.check('raqm'):
@@ -136,20 +160,14 @@ def render(kind, headline='', keyline='', flag=''):
     if not all([f_label, f_logo, f_small]):
         return None
     s = STYLES.get(kind, STYLES['news'])
-    img = Image.new('RGB', (W, H))
-    g = ImageDraw.Draw(img)
-    for x in range(W):
-        t = x / W
-        g.line([(x, 0), (x, H)], fill=tuple(int(s['c2'][i] + (s['c1'][i] - s['c2'][i]) * t) for i in range(3)))
-    deco = Image.new('L', (W, H), 0)
-    dd = ImageDraw.Draw(deco)
-    dd.ellipse((-160, -220, 280, 220), fill=40)
-    dd.ellipse((W - 420, H - 120, W - 100, H + 200), fill=30)
-    img.paste((255, 255, 255), (0, 0), deco.filter(ImageFilter.GaussianBlur(2)))
+    img = _neon(s)
     d = ImageDraw.Draw(img)
     # owner 2026-12-27: Telegram's Media tab shows a square from the middle of each picture, so the flag and the
     # category sit in the centre (they fill that square); GWN and the handle go to the sides
     CX = W // 2
+    img = _lit(img, lambda q: q.rounded_rectangle((70, H // 2 - 70, 210, H // 2 + 70), 32, fill=255), s['glow'], 16)
+    img = _lit(img, lambda q: q.text((CX, 262 if flag else H // 2 - 8), s['label'], font=f_label, fill=255, anchor='mm', direction='rtl'), s['glow'], 14)
+    d = ImageDraw.Draw(img)
     d.rounded_rectangle((70, H // 2 - 70, 210, H // 2 + 70), 32, fill=(255, 255, 255))
     d.text((140, H // 2), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
     d.text((W - 70, H // 2), '@GlobeWireNews', font=f_small, fill=(255, 255, 255), anchor='rm')
