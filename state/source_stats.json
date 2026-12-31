@@ -2238,14 +2238,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 606,
-   "first": 602,
+   "items": 608,
+   "first": 604,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    0,
-    0,
     0,
     1,
     0,
@@ -2343,6 +2341,8 @@
     1,
     0,
     0,
+    0,
+    1,
     0
    ],
    "median_delay_s": 1,
@@ -3230,13 +3230,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 200,
-   "first": 198,
+   "items": 201,
+   "first": 199,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    63,
     69,
     73,
     126,
@@ -3335,7 +3334,8 @@
     76,
     75,
     83,
-    119
+    119,
+    82
    ],
    "median_delay_s": 85,
    "average_delay_s": 231
@@ -4018,8 +4018,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 72,
-   "first": 72,
+   "items": 73,
+   "first": 73,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -4095,10 +4095,11 @@
     33,
     9,
     14,
-    8
+    8,
+    19
    ],
    "median_delay_s": 28,
-   "average_delay_s": 174
+   "average_delay_s": 172
   }
  },
  "ABC News": {
@@ -11066,6 +11067,18 @@
    ],
    "median_delay_s": 167,
    "average_delay_s": 352
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    357
+   ],
+   "median_delay_s": 357,
+   "average_delay_s": 357
   }
  },
  "CBS Politics": {
