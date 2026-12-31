@@ -1903,14 +1903,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 123,
-   "first": 122,
+   "items": 125,
+   "first": 124,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 6,
    "delays_s": [
-    1,
-    0,
     1,
     5,
     4,
@@ -2008,6 +2006,8 @@
     1,
     6,
     9,
+    0,
+    1,
     0
    ],
    "median_delay_s": 1,
@@ -2219,8 +2219,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2247,10 +2247,11 @@
     303,
     381,
     198,
-    325
+    325,
+    130
    ],
    "median_delay_s": 250,
-   "average_delay_s": 316
+   "average_delay_s": 308
   }
  },
  "ProPublica": {
@@ -2477,8 +2478,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 30,
-   "first": 30,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -2512,10 +2513,11 @@
     1386,
     1463,
     1476,
-    59
+    59,
+    83
    ],
-   "median_delay_s": 97,
-   "average_delay_s": 481
+   "median_delay_s": 94,
+   "average_delay_s": 468
   }
  },
  "Daily Mail US": {
@@ -3753,8 +3755,8 @@
    "average_delay_s": 461
   },
   "2026-12-31": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3764,10 +3766,11 @@
     1340,
     1340,
     4,
+    1,
     1
    ],
-   "median_delay_s": 1340,
-   "average_delay_s": 798
+   "median_delay_s": 766,
+   "average_delay_s": 685
   }
  },
  "NYT World": {
@@ -4255,8 +4258,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 47,
-   "first": 46,
+   "items": 48,
+   "first": 47,
    "late_copies": 1,
    "late_min": 9.3,
    "posted": 1,
@@ -4307,10 +4310,11 @@
     55,
     172,
     218,
-    322
+    322,
+    30
    ],
    "median_delay_s": 80,
-   "average_delay_s": 307
+   "average_delay_s": 301
   }
  },
  "White House Briefings": {
@@ -8876,8 +8880,8 @@
    "average_delay_s": 661
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8885,10 +8889,11 @@
     104,
     1311,
     1311,
-    2
+    2,
+    5
    ],
-   "median_delay_s": 1311,
-   "average_delay_s": 682
+   "median_delay_s": 104,
+   "average_delay_s": 547
   }
  },
  "lebanondebate": {
