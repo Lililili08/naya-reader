@@ -395,8 +395,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 43,
-   "first": 41,
+   "items": 44,
+   "first": 42,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 2,
@@ -443,10 +443,11 @@
     1,
     118,
     10,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 47
+   "average_delay_s": 46
   }
  },
  "OSINTLive": {
@@ -673,8 +674,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 63,
-   "first": 63,
+   "items": 68,
+   "first": 68,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
@@ -741,10 +742,15 @@
     11,
     14,
     7,
-    8
+    8,
+    1,
+    1,
+    1,
+    1,
+    1
    ],
-   "median_delay_s": 8,
-   "average_delay_s": 169
+   "median_delay_s": 7,
+   "average_delay_s": 157
   }
  },
  "Guardian World": {
@@ -2465,8 +2471,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 44,
-   "first": 44,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2514,10 +2520,11 @@
     107,
     365,
     156,
-    207
+    207,
+    83
    ],
-   "median_delay_s": 209,
-   "average_delay_s": 256
+   "median_delay_s": 207,
+   "average_delay_s": 252
   }
  },
  "ProPublica": {
@@ -3122,13 +3129,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 183,
-   "first": 181,
+   "items": 184,
+   "first": 182,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    68,
     112,
     103,
     247,
@@ -3227,7 +3233,8 @@
     105,
     97,
     98,
-    57
+    57,
+    89
    ],
    "median_delay_s": 94,
    "average_delay_s": 244
@@ -4364,8 +4371,8 @@
    "average_delay_s": 501
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4376,10 +4383,11 @@
     2216,
     223,
     580,
-    679
+    679,
+    676
    ],
    "median_delay_s": 679,
-   "average_delay_s": 1095
+   "average_delay_s": 1043
   }
  },
  "Times of India": {
@@ -4783,13 +4791,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 136,
-   "first": 133,
+   "items": 137,
+   "first": 134,
    "late_copies": 3,
    "late_min": 50.7,
    "posted": 1,
    "delays_s": [
-    71,
     88,
     373,
     596,
@@ -4888,9 +4895,10 @@
     81,
     121,
     212,
-    46
+    46,
+    62
    ],
-   "median_delay_s": 64,
+   "median_delay_s": 62,
    "average_delay_s": 103
   }
  },
