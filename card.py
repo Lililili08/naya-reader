@@ -131,9 +131,12 @@ def clean_headline(t):
     return re.sub(r'\s+', ' ', re.sub(r'^\s*(?:عاجل|مقال|خبر)\s*\|\s*', '', t)).strip(' |')
 
 
-def square(kind, headline, flag=''):
-    """Owner 2026-12-30: the square globe card she chose, with the headline on it. JPEG bytes, or None when it cannot be drawn whole."""
+def square(kind, headline, flag='', body=''):
+    """Owner 2026-12-30: the square globe card she chose, with the headline on it. JPEG bytes, or None when it cannot be drawn whole.
+    Owner 2026-12-30 «يا بنرجع للقبل او بطاقات»: a second line or grouped lines (body) stand on the card too, smaller, under the headline."""
     headline = clean_headline(headline)
+    rows = [(l.strip().startswith('🔹'), clean_headline(l)) for l in re.sub(r'<[^>]+>', '', body or '').split('\n')]
+    rows = [(b, t) for b, t in rows if t]
     path = os.path.join(HERE, 'fonts', 'IBMPlexSansArabic-Bold.woff')
     if not headline or not features.check('raqm') or not os.path.exists(path):
         return None
@@ -141,18 +144,38 @@ def square(kind, headline, flag=''):
     d = ImageDraw.Draw(img)
     font = lambda n: ImageFont.truetype(path, n, layout_engine=ImageFont.Layout.RAQM)
     left, top, right, bottom = BOX
+    fits = lambda t, f, w: all(d.textlength(x, font=f, direction='rtl') <= w for x in t.split())
     for size in SIZES:
         f, step = font(size), int(size * 1.4)
-        if any(d.textlength(w, font=f, direction='rtl') > right - left for w in headline.split()):
+        if not fits(headline, f, right - left):
             continue
         lines = _wrap(d, headline, f, right - left, 99)
-        if len(lines) * step <= bottom - top:
+        tall, small = len(lines) * step, []
+        if rows:
+            n2 = max(48, min(66, int(size * .72)))
+            f2, step2, tall = font(n2), int(n2 * 1.4), tall + 34
+            for dot, t in rows:
+                w = right - left - (46 if dot else 0)
+                if not fits(t, f2, w):
+                    tall = 9999; break
+                part = _wrap(d, t, f2, w, 99)
+                small.append((dot, part)); tall += len(part) * step2 + 12
+        if tall <= bottom - top:
             break
     else:
         return None
-    y = min(400, bottom - len(lines) * step)
+    y = min(400 if not rows else 330, bottom - tall)
     for n, line in enumerate(lines):
         d.text((right, y + n * step + step // 2), line, font=f, fill=(255, 255, 255), anchor='rm', direction='rtl')
+    y += len(lines) * step + 34
+    for dot, part in small:
+        if dot:
+            cx, cy = right - 13, y + step2 // 2
+            d.polygon([(cx, cy - 13), (cx + 13, cy), (cx, cy + 13), (cx - 13, cy)], fill=(255, 255, 255))
+        for line in part:
+            d.text((right - (46 if dot else 0), y + step2 // 2), line, font=f2, fill=(255, 255, 255), anchor='rm', direction='rtl')
+            y += step2
+        y += 12
     if flag == 'IL':   # owner 2026-12-27: a map pin and the country's name instead of the Israeli flag
         pin, fp = _flag('📍', 60), font(52)
         x = 120
