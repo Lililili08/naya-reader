@@ -2265,15 +2265,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 643,
-   "first": 639,
+   "items": 646,
+   "first": 642,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    0,
-    1,
-    6,
     8,
     10,
     1,
@@ -2370,7 +2367,10 @@
     1,
     0,
     1,
-    2
+    2,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
@@ -9221,8 +9221,8 @@
    "average_delay_s": 551
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9234,10 +9234,11 @@
     148,
     225,
     626,
-    26
+    26,
+    340
    ],
    "median_delay_s": 327,
-   "average_delay_s": 319
+   "average_delay_s": 322
   }
  },
  "ABC International": {
@@ -10307,17 +10308,18 @@
    "average_delay_s": 845
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     50,
-    205
+    205,
+    479
    ],
    "median_delay_s": 205,
-   "average_delay_s": 128
+   "average_delay_s": 245
   }
  },
  "ukrinform_news": {
