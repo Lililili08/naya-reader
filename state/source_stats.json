@@ -5027,13 +5027,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 146,
-   "first": 142,
+   "items": 147,
+   "first": 143,
    "late_copies": 4,
    "late_min": 50.7,
    "posted": 1,
    "delays_s": [
-    322,
     30,
     75,
     0,
@@ -5132,10 +5131,11 @@
     57,
     73,
     0,
-    59
+    59,
+    543
    ],
    "median_delay_s": 58,
-   "average_delay_s": 96
+   "average_delay_s": 99
   }
  },
  "White House Briefings": {
@@ -6850,8 +6850,8 @@
    "average_delay_s": 599
   },
   "2026-12-31": {
-   "items": 58,
-   "first": 58,
+   "items": 63,
+   "first": 63,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6913,10 +6913,15 @@
     614,
     508,
     678,
-    278
+    278,
+    261,
+    284,
+    311,
+    428,
+    445
    ],
-   "median_delay_s": 374,
-   "average_delay_s": 482
+   "median_delay_s": 372,
+   "average_delay_s": 471
   }
  },
  "Bloomberg Politics": {
@@ -11237,8 +11242,8 @@
    "average_delay_s": 289
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11267,10 +11272,11 @@
     4,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 4,
-   "average_delay_s": 488
+   "average_delay_s": 469
   }
  },
  "UN Press": {
