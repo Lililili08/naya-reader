@@ -1,21 +1,15 @@
 {
- "updated": "2026-12-31T16:16:17.582197+00:00",
+ "updated": "2026-12-31T16:17:24.733058+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
    "member": true
   },
-  "farsna": {
+  "lebanondebate": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -25,9 +19,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -35,6 +29,12 @@
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -67,15 +67,21 @@
    "items": 5,
    "member": true
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": true
+  },
   "rian_ru": {
    "ok": true,
    "title": "РИА Новости",
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "UkraineNow": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -88,12 +94,6 @@
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
    "items": 6,
    "member": true
   },
@@ -127,16 +127,16 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": true
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -157,12 +157,6 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
@@ -175,17 +169,17 @@
    "items": 6,
    "member": true
   },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 6,
+   "member": true
+  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   },
   "liveuamap": {
    "ok": true,
@@ -198,6 +192,12 @@
    "title": "MenchOsint 📡",
    "items": 4,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
