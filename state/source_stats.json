@@ -2200,15 +2200,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 569,
-   "first": 565,
+   "items": 572,
+   "first": 568,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 28,
    "delays_s": [
-    1,
-    1,
-    1,
     1,
     1,
     1,
@@ -2305,7 +2302,10 @@
     1,
     0,
     0,
-    1
+    1,
+    0,
+    6,
+    9
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2807,13 +2807,12 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 107,
-   "first": 106,
+   "items": 108,
+   "first": 107,
    "late_copies": 1,
    "late_min": 8.0,
    "posted": 0,
    "delays_s": [
-    89,
     48,
     89,
     43,
@@ -2912,10 +2911,11 @@
     0,
     602,
     0,
-    92
+    92,
+    0
    ],
-   "median_delay_s": 75,
-   "average_delay_s": 206
+   "median_delay_s": 74,
+   "average_delay_s": 205
   }
  },
  "Daily Mail US": {
@@ -3973,8 +3973,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 67,
-   "first": 67,
+   "items": 69,
+   "first": 69,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -4045,10 +4045,12 @@
     38,
     41,
     11,
-    18
+    18,
+    34,
+    33
    ],
-   "median_delay_s": 28,
-   "average_delay_s": 186
+   "median_delay_s": 29,
+   "average_delay_s": 181
   }
  },
  "ABC News": {
@@ -6299,8 +6301,8 @@
    "average_delay_s": 585
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6311,10 +6313,11 @@
     26,
     30,
     160,
-    1770
+    1770,
+    47
    ],
    "median_delay_s": 218,
-   "average_delay_s": 893
+   "average_delay_s": 788
   }
  },
  "NY Post": {
@@ -7085,8 +7088,8 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 58,
-   "first": 57,
+   "items": 60,
+   "first": 59,
    "late_copies": 1,
    "late_min": 14.8,
    "posted": 6,
@@ -7148,10 +7151,12 @@
     0,
     1,
     1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 38
+   "average_delay_s": 36
   }
  },
  "Folha Mundo": {
