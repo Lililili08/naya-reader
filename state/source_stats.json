@@ -2119,14 +2119,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 433,
-   "first": 430,
+   "items": 435,
+   "first": 432,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 24,
    "delays_s": [
-    0,
-    1,
     1,
     1,
     0,
@@ -2224,7 +2222,9 @@
     1,
     7,
     9,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -5000,8 +5000,8 @@
    "average_delay_s": 655
   },
   "2026-12-31": {
-   "items": 29,
-   "first": 29,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5034,10 +5034,11 @@
     7,
     335,
     20,
-    49
+    49,
+    24
    ],
    "median_delay_s": 80,
-   "average_delay_s": 140
+   "average_delay_s": 136
   }
  },
  "N12_news_Israel": {
@@ -6429,8 +6430,8 @@
    "average_delay_s": 599
   },
   "2026-12-31": {
-   "items": 50,
-   "first": 50,
+   "items": 51,
+   "first": 51,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6484,10 +6485,11 @@
     343,
     469,
     324,
-    510
+    510,
+    529
    ],
    "median_delay_s": 372,
-   "average_delay_s": 484
+   "average_delay_s": 485
   }
  },
  "Bloomberg Politics": {
