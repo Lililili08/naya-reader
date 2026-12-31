@@ -2137,13 +2137,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 469,
-   "first": 466,
+   "items": 470,
+   "first": 467,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 25,
    "delays_s": [
-    1,
     0,
     0,
     0,
@@ -2241,6 +2240,7 @@
     8,
     0,
     0,
+    1,
     1,
     1
    ],
@@ -3993,8 +3993,8 @@
    "average_delay_s": 1435
   },
   "2026-12-31": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4004,10 +4004,11 @@
     1048,
     233,
     184,
-    71
+    71,
+    760
    ],
    "median_delay_s": 218,
-   "average_delay_s": 319
+   "average_delay_s": 382
   }
  },
  "tass_world": {
@@ -6286,8 +6287,8 @@
    "average_delay_s": 177
   },
   "2026-12-31": {
-   "items": 34,
-   "first": 34,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6325,10 +6326,11 @@
     91,
     11,
     20,
-    21
+    21,
+    68
    ],
    "median_delay_s": 66,
-   "average_delay_s": 348
+   "average_delay_s": 340
   }
  },
  "Haberturk": {
@@ -7956,8 +7958,8 @@
    "average_delay_s": 365
   },
   "2026-12-31": {
-   "items": 37,
-   "first": 37,
+   "items": 38,
+   "first": 38,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7998,10 +8000,11 @@
     236,
     227,
     324,
-    2754
+    2754,
+    141
    ],
    "median_delay_s": 235,
-   "average_delay_s": 498
+   "average_delay_s": 488
   }
  },
  "Washington Post": {
@@ -10602,6 +10605,18 @@
    ],
    "median_delay_s": 15,
    "average_delay_s": 12
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    11
+   ],
+   "median_delay_s": 11,
+   "average_delay_s": 11
   }
  },
  "Politico": {
