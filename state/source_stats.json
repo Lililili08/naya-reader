@@ -2274,13 +2274,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 649,
-   "first": 645,
+   "items": 650,
+   "first": 646,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 30,
    "delays_s": [
-    0,
     1,
     0,
     0,
@@ -2374,6 +2373,7 @@
     0,
     1,
     2,
+    1,
     1,
     1,
     1,
@@ -7653,8 +7653,8 @@
    "average_delay_s": 214
   },
   "2026-12-31": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7680,10 +7680,11 @@
     13,
     10,
     8,
-    11
+    11,
+    7
    ],
    "median_delay_s": 8,
-   "average_delay_s": 40
+   "average_delay_s": 39
   }
  },
  "The National": {
@@ -8356,8 +8357,8 @@
    "average_delay_s": 365
   },
   "2026-12-31": {
-   "items": 60,
-   "first": 60,
+   "items": 61,
+   "first": 61,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8421,10 +8422,11 @@
     41,
     201,
     405,
-    189
+    189,
+    115
    ],
-   "median_delay_s": 225,
-   "average_delay_s": 422
+   "median_delay_s": 223,
+   "average_delay_s": 417
   }
  },
  "Washington Post": {
@@ -11169,8 +11171,8 @@
    "average_delay_s": 289
   },
   "2026-12-31": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11191,10 +11193,11 @@
     2,
     5,
     1,
+    1,
     1
    ],
    "median_delay_s": 5,
-   "average_delay_s": 716
+   "average_delay_s": 677
   }
  },
  "UN Press": {
@@ -11277,18 +11280,19 @@
    "average_delay_s": 594
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     427,
     258,
-    988
+    988,
+    678
    ],
-   "median_delay_s": 427,
-   "average_delay_s": 558
+   "median_delay_s": 678,
+   "average_delay_s": 588
   }
  },
  "NPR Politics": {
