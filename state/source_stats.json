@@ -395,8 +395,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 42,
-   "first": 40,
+   "items": 43,
+   "first": 41,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 2,
@@ -442,10 +442,11 @@
     2,
     1,
     118,
-    10
+    10,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 49
+   "average_delay_s": 47
   }
  },
  "OSINTLive": {
@@ -3121,13 +3122,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 179,
-   "first": 177,
+   "items": 180,
+   "first": 178,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    49,
     36,
     62,
     103,
@@ -3226,7 +3226,8 @@
     85,
     80,
     94,
-    80
+    80,
+    105
    ],
    "median_delay_s": 93,
    "average_delay_s": 243
