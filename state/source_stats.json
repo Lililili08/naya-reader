@@ -391,8 +391,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 26,
-   "first": 24,
+   "items": 27,
+   "first": 25,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 1,
@@ -422,10 +422,11 @@
     40,
     4,
     2,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 72
+   "average_delay_s": 70
   }
  },
  "OSINTLive": {
@@ -2048,14 +2049,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 340,
-   "first": 338,
+   "items": 342,
+   "first": 340,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 19,
    "delays_s": [
-    3,
-    1,
     1,
     1,
     22,
@@ -2153,7 +2152,9 @@
     1,
     0,
     4,
-    2
+    2,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -3472,8 +3473,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3496,10 +3497,11 @@
     4,
     6,
     5,
-    5
+    5,
+    2
    ],
    "median_delay_s": 5,
-   "average_delay_s": 128
+   "average_delay_s": 122
   }
  },
  "The Hill": {
@@ -3748,8 +3750,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 48,
-   "first": 48,
+   "items": 49,
+   "first": 49,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3801,10 +3803,11 @@
     45,
     25,
     7,
-    53
+    53,
+    24
    ],
-   "median_delay_s": 29,
-   "average_delay_s": 250
+   "median_delay_s": 28,
+   "average_delay_s": 246
   }
  },
  "ABC News": {
@@ -4409,8 +4412,8 @@
    "average_delay_s": 783
   },
   "2026-12-31": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -4426,10 +4429,11 @@
     1378,
     1439,
     1497,
-    294
+    294,
+    46
    ],
-   "median_delay_s": 1214,
-   "average_delay_s": 973
+   "median_delay_s": 1181,
+   "average_delay_s": 901
   }
  },
  "IRNA": {
@@ -5104,8 +5108,8 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 65,
-   "first": 65,
+   "items": 67,
+   "first": 67,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5174,10 +5178,12 @@
     1,
     1,
     1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 211
+   "average_delay_s": 205
   }
  },
  "Haaretz": {
@@ -10403,6 +10409,18 @@
    ],
    "median_delay_s": 381,
    "average_delay_s": 594
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    427
+   ],
+   "median_delay_s": 427,
+   "average_delay_s": 427
   }
  },
  "NPR Politics": {
