@@ -2159,14 +2159,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 516,
-   "first": 513,
+   "items": 518,
+   "first": 515,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 26,
    "delays_s": [
-    0,
-    0,
     1,
     1,
     1,
@@ -2264,7 +2262,9 @@
     1,
     1,
     0,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2757,8 +2757,8 @@
    "average_delay_s": 59
   },
   "2026-12-31": {
-   "items": 98,
-   "first": 97,
+   "items": 99,
+   "first": 98,
    "late_copies": 1,
    "late_min": 8.0,
    "posted": 0,
@@ -2860,10 +2860,11 @@
     66,
     0,
     0,
-    1589
+    1589,
+    61
    ],
-   "median_delay_s": 78,
-   "average_delay_s": 263
+   "median_delay_s": 77,
+   "average_delay_s": 261
   }
  },
  "Daily Mail US": {
@@ -4604,8 +4605,8 @@
    "average_delay_s": 783
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -4628,10 +4629,11 @@
     477,
     701,
     1578,
-    2181
+    2181,
+    21
    ],
    "median_delay_s": 1074,
-   "average_delay_s": 933
+   "average_delay_s": 887
   }
  },
  "IRNA": {
@@ -7648,8 +7650,8 @@
    "average_delay_s": 473
   },
   "2026-12-31": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7665,10 +7667,11 @@
     232,
     84,
     109,
-    183
+    183,
+    249
    ],
    "median_delay_s": 214,
-   "average_delay_s": 312
+   "average_delay_s": 307
   }
  },
  "Flightradar24 Bluesky": {
