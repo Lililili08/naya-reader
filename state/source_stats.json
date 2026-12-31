@@ -2289,15 +2289,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 665,
-   "first": 661,
+   "items": 668,
+   "first": 664,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 31,
    "delays_s": [
-    1,
-    0,
-    0,
     1,
     0,
     6,
@@ -2394,10 +2391,13 @@
     1,
     1,
     0,
-    0
+    0,
+    13,
+    0,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 1
+   "average_delay_s": 2
   }
  },
  "OSINTtechnical": {
@@ -5548,8 +5548,8 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 87,
-   "first": 87,
+   "items": 89,
+   "first": 89,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5640,10 +5640,12 @@
     1,
     1,
     1,
+    2,
+    1,
     2
    ],
    "median_delay_s": 1,
-   "average_delay_s": 158
+   "average_delay_s": 154
   }
  },
  "Haaretz": {
@@ -9092,8 +9094,8 @@
    "average_delay_s": 1195
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9106,10 +9108,11 @@
     918,
     361,
     785,
-    975
+    975,
+    766
    ],
-   "median_delay_s": 682,
-   "average_delay_s": 693
+   "median_delay_s": 766,
+   "average_delay_s": 701
   }
  },
  "France24_en": {
@@ -11211,8 +11214,8 @@
    "average_delay_s": 289
   },
   "2026-12-31": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11239,10 +11242,11 @@
     1,
     8,
     4,
+    1,
     1
    ],
    "median_delay_s": 4,
-   "average_delay_s": 530
+   "average_delay_s": 508
   }
  },
  "UN Press": {
