@@ -1427,6 +1427,9 @@ TARGET = {'chat': None, 'id': None}
 AGE_MARK_S = 45 * 60    # owner 2026-12-30 «الخبر قبل ساعة»: a draft still waiting after this shows when it arrived, above its buttons
 
 
+MARK_WAITING = False      # owner 2026-12-30 «لا ما تغير شي»: not wanted; the drafts stay as they were
+
+
 def mark_waiting(st):
     """Drafts that have waited long get a line «⏰ وصل 5:57 مساءً» over their buttons. Free, silent, once per draft, never on a decided one."""
     now, since = time.time(), st.setdefault('rejects_kept_from', time.time())     # earlier rejections were not recorded: those drafts are left alone
@@ -3543,7 +3546,7 @@ async def main():
             except Exception as e:
                 log('state save failed, carrying on:', type(e).__name__)
             LAST_PUSH[0] = time.time()
-            if BUTTONS:
+            if BUTTONS and MARK_WAITING:
                 try:
                     await asyncio.to_thread(mark_waiting, st)
                 except Exception as e:
