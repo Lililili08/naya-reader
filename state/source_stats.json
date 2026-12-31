@@ -1921,13 +1921,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 167,
-   "first": 166,
+   "items": 168,
+   "first": 167,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    100,
     88,
     160,
     192,
@@ -2026,9 +2025,10 @@
     0,
     0,
     41,
-    0
+    0,
+    61
    ],
-   "median_delay_s": 65,
+   "median_delay_s": 64,
    "average_delay_s": 77
   }
  },
@@ -2166,13 +2166,12 @@
    "average_delay_s": 745
   },
   "2026-12-30": {
-   "items": 258,
-   "first": 256,
+   "items": 259,
+   "first": 257,
    "late_copies": 2,
    "late_min": 25.3,
    "posted": 1,
    "delays_s": [
-    63,
     72,
     111,
     69,
@@ -2271,7 +2270,8 @@
     77,
     106,
     61,
-    75
+    75,
+    10
    ],
    "median_delay_s": 75,
    "average_delay_s": 76
@@ -3127,8 +3127,8 @@
    "average_delay_s": 907
   },
   "2026-12-30": {
-   "items": 34,
-   "first": 34,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3166,10 +3166,11 @@
     973,
     1117,
     1429,
-    1287
+    1287,
+    310
    ],
-   "median_delay_s": 967,
-   "average_delay_s": 931
+   "median_delay_s": 896,
+   "average_delay_s": 913
   }
  },
  "Arutz Sheva": {
@@ -7467,16 +7468,17 @@
  },
  "White House": {
   "2026-12-30": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    221
+    221,
+    1248
    ],
-   "median_delay_s": 221,
-   "average_delay_s": 221
+   "median_delay_s": 1248,
+   "average_delay_s": 734
   }
  },
  "CNN Breaking": {
