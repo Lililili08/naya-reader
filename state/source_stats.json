@@ -356,8 +356,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -365,10 +365,11 @@
     1,
     1786,
     2,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 448
+   "average_delay_s": 358
   }
  },
  "OSINTLive": {
@@ -595,8 +596,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 6,
-   "first": 6,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -606,10 +607,13 @@
     2286,
     2286,
     2286,
-    2286
+    2286,
+    1,
+    1,
+    2
    ],
-   "median_delay_s": 2286,
-   "average_delay_s": 1684
+   "median_delay_s": 481,
+   "average_delay_s": 1123
   }
  },
  "Guardian World": {
@@ -3149,17 +3153,21 @@
    "average_delay_s": 958
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1089,
-    1352
+    1352,
+    639,
+    887,
+    1399,
+    1433
    ],
    "median_delay_s": 1352,
-   "average_delay_s": 1220
+   "average_delay_s": 1133
   }
  },
  "SANA": {
@@ -4018,8 +4026,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4047,10 +4055,11 @@
     59,
     67,
     89,
-    77
+    77,
+    38
    ],
-   "median_delay_s": 293,
-   "average_delay_s": 410
+   "median_delay_s": 92,
+   "average_delay_s": 395
   }
  },
  "White House Briefings": {
@@ -8529,8 +8538,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -8559,10 +8568,11 @@
     2,
     2,
     2,
+    1,
     1
    ],
    "median_delay_s": 18,
-   "average_delay_s": 572
+   "average_delay_s": 550
   }
  },
  "V_Zelenskiy_official": {
@@ -8633,17 +8643,18 @@
    "average_delay_s": 159
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     461,
-    21
+    21,
+    2
    ],
-   "median_delay_s": 461,
-   "average_delay_s": 241
+   "median_delay_s": 21,
+   "average_delay_s": 161
   }
  },
  "TheTimesOfIsrael2022": {
