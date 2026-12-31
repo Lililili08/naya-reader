@@ -3548,7 +3548,10 @@ async def main():
     joiner = asyncio.create_task(ensure_joined(client, names, st))
     try:                      # owner 2026-12-30: views in the channel and its forum, read once a run, no AI
         import audience
-        counting = asyncio.create_task(asyncio.wait_for(audience.audience(client, CHANNEL, log), 240))
+        async def count():
+            await audience.audience(client, CHANNEL, log)
+            await audience.videos(client, CHANNEL, names, log)
+        counting = asyncio.create_task(asyncio.wait_for(count(), 900))
         counting.add_done_callback(lambda t: t.cancelled() or t.exception() and log('audience not read', type(t.exception()).__name__))
     except Exception as e:
         log('audience not read', type(e).__name__)
