@@ -1537,14 +1537,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 880,
-   "first": 868,
+   "items": 882,
+   "first": 870,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 68,
    "delays_s": [
-    1,
-    1,
     0,
     1,
     0,
@@ -1642,6 +1640,8 @@
     0,
     1,
     12,
+    1,
+    0,
     1
    ],
    "median_delay_s": 1,
@@ -1941,13 +1941,12 @@
    "average_delay_s": 869
   },
   "2026-12-30": {
-   "items": 190,
-   "first": 189,
+   "items": 191,
+   "first": 190,
    "late_copies": 1,
    "late_min": 11.2,
    "posted": 0,
    "delays_s": [
-    77,
     77,
     27,
     43,
@@ -2046,7 +2045,8 @@
     82,
     0,
     0,
-    55
+    55,
+    84
    ],
    "median_delay_s": 55,
    "average_delay_s": 59
@@ -5271,8 +5271,8 @@
    "average_delay_s": 542
   },
   "2026-12-30": {
-   "items": 34,
-   "first": 34,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5310,10 +5310,11 @@
     13,
     9,
     4,
-    4
+    4,
+    12
    ],
    "median_delay_s": 8,
-   "average_delay_s": 220
+   "average_delay_s": 214
   }
  },
  "The National": {
@@ -6946,8 +6947,8 @@
    "average_delay_s": 1162
   },
   "2026-12-30": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6968,10 +6969,11 @@
     77,
     0,
     34,
-    44
+    44,
+    4
    ],
    "median_delay_s": 123,
-   "average_delay_s": 368
+   "average_delay_s": 347
   }
  },
  "Politis": {
