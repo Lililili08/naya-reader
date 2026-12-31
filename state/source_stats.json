@@ -2139,16 +2139,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 472,
-   "first": 469,
+   "items": 476,
+   "first": 473,
    "late_copies": 3,
    "late_min": 40.6,
    "posted": 25,
    "delays_s": [
-    0,
-    0,
-    2,
-    1,
     0,
     1,
     8,
@@ -2240,6 +2236,10 @@
     8,
     0,
     0,
+    1,
+    1,
+    1,
+    1,
     1,
     1,
     1,
@@ -3998,8 +3998,8 @@
    "average_delay_s": 1435
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4010,10 +4010,11 @@
     233,
     184,
     71,
-    760
+    760,
+    26
    ],
    "median_delay_s": 218,
-   "average_delay_s": 382
+   "average_delay_s": 338
   }
  },
  "tass_world": {
@@ -6687,8 +6688,8 @@
    "average_delay_s": 544
   },
   "2026-12-31": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6708,10 +6709,11 @@
     538,
     538,
     858,
-    173
+    173,
+    168
    ],
-   "median_delay_s": 527,
-   "average_delay_s": 698
+   "median_delay_s": 436,
+   "average_delay_s": 666
   }
  },
  "almasirahnews": {
