@@ -52,6 +52,8 @@ def _flag(cc, height):
     """Owner 2026-12-26: the country's flag (colour emoji font), so the reader sees where the news is from before reading."""
     if not cc:
         return None
+    if cc in MONEY:
+        return _coin(cc, height)
     for d in ['/usr/share/fonts/truetype/noto', '/usr/share/fonts/noto']:
         p = os.path.join(d, 'NotoColorEmoji.ttf')
         if os.path.exists(p):
@@ -70,41 +72,57 @@ def _flag(cc, height):
     return None
 
 
+MONEY = '$€£¥₪₽₺₹₩₿'
+
+
+def _coin(sign, h):
+    """A white coin with a currency's own sign cut out of it (owner 2026-12-30 «وازا ين وغيره؟»)."""
+    n = h * 4
+    m = Image.new('L', (n, n), 0)
+    d = ImageDraw.Draw(m)
+    d.ellipse((0, 0, n - 1, n - 1), fill=255)
+    d.ellipse((n * .07, n * .07, n * .93, n * .93), outline=0, width=int(n * .035))
+    f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'IBMPlexSansArabic-Bold.woff'), int(n * .62))
+    bb = d.textbbox((0, 0), sign, font=f)
+    d.text(((n - bb[0] - bb[2]) / 2, (n - bb[1] - bb[3]) / 2), sign, font=f, fill=0)
+    im = Image.new('RGBA', (n, n), (255, 255, 255, 0))
+    im.putalpha(m)
+    return im.resize((h, h), Image.LANCZOS)
+
+
 def _chart(way, h):
-    """A clean white chart sign for economy news: three bars and an arrow that rises or falls. FLAT: a dollar coin
+    """A clean white chart sign for economy news: three bars and an arrow that rises or falls. FLAT: a line on two axes
     (owner 2026-12-30: bars alone look like a music sign)."""
     k = 4
     n = h * k
-    if way == 'FLAT':
-        m = Image.new('L', (n, n), 0)
-        d = ImageDraw.Draw(m)
-        d.ellipse((0, 0, n - 1, n - 1), fill=255)
-        d.ellipse((n * .07, n * .07, n * .93, n * .93), outline=0, width=int(n * .035))
-        f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'IBMPlexSansArabic-Bold.woff'), int(n * .66))
-        bb = d.textbbox((0, 0), '$', font=f)
-        d.text(((n - bb[0] - bb[2]) / 2, (n - bb[1] - bb[3]) / 2), '$', font=f, fill=0)
-        im = Image.new('RGBA', (n, n), (255, 255, 255, 0))
-        im.putalpha(m)
-        return im.resize((h, h), Image.LANCZOS)
     im = Image.new('RGBA', (int(n * 1.2), n), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     w, white = im.width, (255, 255, 255, 255)
+    if way == 'FLAT':
+        t = int(n * .085)
+        d.line([(t, t), (t, n - t), (w - t, n - t)], fill=white, width=t, joint='curve')
+        for p in ((t, t), (w - t, n - t), (t, n - t)):
+            d.ellipse((p[0] - t / 2, p[1] - t / 2, p[0] + t / 2, p[1] + t / 2), fill=white)
+        pts = [(w * a, n * b) for a, b in ((.24, .62), (.44, .34), (.64, .56), (.88, .26))]
+        d.line(pts, fill=white, width=int(t * .8), joint='curve')
+        for p in pts:
+            d.ellipse((p[0] - t * .95, p[1] - t * .95, p[0] + t * .95, p[1] + t * .95), fill=white)
+        return im.resize((im.width // k, h), Image.LANCZOS)
     bars = {'UP': (.28, .42, .58), 'DOWN': (.58, .42, .28)}[way]
     for i, b in enumerate(bars):
         x = int(w * (.06 + i * .33))
         d.rounded_rectangle((x, int(n * (1 - b)), x + int(w * .22), n - 1), int(n * .05), fill=(255, 255, 255, 150))
-    if way:
-        y = (lambda v: v) if way == 'UP' else (lambda v: .64 - v)
-        pts = [(w * a, n * y(b)) for a, b in ((.05, .58), (.36, .34), (.55, .44), (.88, .1))]
-        t = int(n * .085)
-        d.line(pts, fill=white, width=t, joint='curve')
-        for p in (pts[0], pts[-1]):
-            d.ellipse((p[0] - t / 2, p[1] - t / 2, p[0] + t / 2, p[1] + t / 2), fill=white)
-        ex, ey, s = pts[-1][0] + w * .03, pts[-1][1] + (-n * .03 if way == 'UP' else n * .03), n * .24
-        sy = 1 if way == 'UP' else -1
-        d.line([(ex - s, ey), (ex, ey), (ex, ey + sy * s)], fill=white, width=t, joint='curve')
-        for p in ((ex - s, ey), (ex, ey + sy * s), (ex, ey)):
-            d.ellipse((p[0] - t / 2, p[1] - t / 2, p[0] + t / 2, p[1] + t / 2), fill=white)
+    y = (lambda v: v) if way == 'UP' else (lambda v: .64 - v)
+    pts = [(w * a, n * y(b)) for a, b in ((.05, .58), (.36, .34), (.55, .44), (.88, .1))]
+    t = int(n * .085)
+    d.line(pts, fill=white, width=t, joint='curve')
+    for p in (pts[0], pts[-1]):
+        d.ellipse((p[0] - t / 2, p[1] - t / 2, p[0] + t / 2, p[1] + t / 2), fill=white)
+    ex, ey, s = pts[-1][0] + w * .03, pts[-1][1] + (-n * .03 if way == 'UP' else n * .03), n * .24
+    sy = 1 if way == 'UP' else -1
+    d.line([(ex - s, ey), (ex, ey), (ex, ey + sy * s)], fill=white, width=t, joint='curve')
+    for p in ((ex - s, ey), (ex, ey + sy * s), (ex, ey)):
+        d.ellipse((p[0] - t / 2, p[1] - t / 2, p[0] + t / 2, p[1] + t / 2), fill=white)
     return im.resize((im.width // k, h), Image.LANCZOS)
 
 
