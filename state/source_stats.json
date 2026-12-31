@@ -1929,15 +1929,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 143,
-   "first": 142,
+   "items": 146,
+   "first": 145,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 8,
    "delays_s": [
-    4,
-    5,
-    1,
     1,
     1,
     1,
@@ -2034,7 +2031,10 @@
     4,
     1,
     1,
-    0
+    0,
+    1,
+    2,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -5116,11 +5116,11 @@
    "average_delay_s": 417
   },
   "2026-12-31": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1401,
     1417,
@@ -5133,10 +5133,11 @@
     21,
     51,
     1,
-    4
+    4,
+    3
    ],
-   "median_delay_s": 1401,
-   "average_delay_s": 712
+   "median_delay_s": 51,
+   "average_delay_s": 658
   }
  },
  "farsna": {
@@ -8774,8 +8775,8 @@
    "average_delay_s": 672
   },
   "2026-12-31": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8795,10 +8796,11 @@
     81,
     59,
     60,
-    73
+    73,
+    84
    ],
    "median_delay_s": 81,
-   "average_delay_s": 448
+   "average_delay_s": 426
   }
  },
  "Al Jadeed": {
