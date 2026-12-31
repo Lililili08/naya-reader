@@ -4992,6 +4992,18 @@
    ],
    "median_delay_s": 142,
    "average_delay_s": 1082
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    179
+   ],
+   "median_delay_s": 179,
+   "average_delay_s": 179
   }
  },
  "financialjuice": {
@@ -5736,11 +5748,11 @@
    "average_delay_s": 177
   },
   "2026-12-31": {
-   "items": 21,
-   "first": 21,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     258,
     1582,
@@ -5762,10 +5774,11 @@
     29,
     66,
     67,
-    28
+    28,
+    69
    ],
-   "median_delay_s": 67,
-   "average_delay_s": 526
+   "median_delay_s": 69,
+   "average_delay_s": 505
   }
  },
  "Haberturk": {
@@ -7099,17 +7112,18 @@
    "average_delay_s": 1045
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     810,
-    2444
+    2444,
+    1528
    ],
-   "median_delay_s": 2444,
-   "average_delay_s": 1627
+   "median_delay_s": 1528,
+   "average_delay_s": 1594
   }
  },
  "Prensa Latina": {
@@ -9212,8 +9226,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 52,
-   "first": 52,
+   "items": 53,
+   "first": 53,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -9269,10 +9283,11 @@
     1,
     1,
     1,
-    5
+    5,
+    10
    ],
    "median_delay_s": 2,
-   "average_delay_s": 277
+   "average_delay_s": 272
   }
  },
  "V_Zelenskiy_official": {
