@@ -132,6 +132,7 @@ def clean(s):
 
 
 # ---------- state ----------
+SQUARE = False   # owner 2026-12-30 «نرجع للنظام القديم»: the slim header with the whole text under it; True brings back the square globe card
 CARDS = {}   # draft's message id -> {'kind', 'flag', 'head', 't'}
 
 
@@ -1971,7 +1972,7 @@ def send_card(text, x):
             head, flag = text.split('\n')[0], x.get('country', '')
             png = None
             try:
-                png = card.square(kind, head, flag, body_of(text))   # owner 2026-12-30: the square globe card with the headline on it
+                png = card.square(kind, head, flag, body_of(text)) if SQUARE else None   # owner 2026-12-30: the square globe card with the headline on it
             except Exception as e:
                 log('square card failed', type(e).__name__)
             on_card = bool(png)
