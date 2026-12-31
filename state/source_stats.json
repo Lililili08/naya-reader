@@ -1454,8 +1454,8 @@
    "average_delay_s": 669
   },
   "2026-12-31": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -1472,10 +1472,11 @@
     528,
     1229,
     641,
-    131
+    131,
+    231
    ],
    "median_delay_s": 573,
-   "average_delay_s": 713
+   "average_delay_s": 679
   }
  },
  "CiberCuba": {
@@ -3407,11 +3408,11 @@
    "average_delay_s": 958
   },
   "2026-12-31": {
-   "items": 10,
-   "first": 10,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1089,
     1352,
@@ -3422,10 +3423,13 @@
     1692,
     742,
     1257,
-    1181
+    1181,
+    519,
+    1001,
+    1783
    ],
-   "median_delay_s": 1257,
-   "average_delay_s": 1167
+   "median_delay_s": 1181,
+   "average_delay_s": 1152
   }
  },
  "SANA": {
@@ -5682,8 +5686,8 @@
    "average_delay_s": 177
   },
   "2026-12-31": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5705,10 +5709,11 @@
     95,
     45,
     103,
-    29
+    29,
+    66
    ],
-   "median_delay_s": 89,
-   "average_delay_s": 604
+   "median_delay_s": 72,
+   "average_delay_s": 576
   }
  },
  "Haberturk": {
@@ -6796,18 +6801,19 @@
    "average_delay_s": 621
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     393,
     1792,
-    214
+    214,
+    362
    ],
    "median_delay_s": 393,
-   "average_delay_s": 800
+   "average_delay_s": 690
   }
  },
  "MarketWatch": {
