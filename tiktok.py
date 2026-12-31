@@ -23,13 +23,15 @@ import card
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HANDLE = 'gwnchannel'       # the only TikTok account this may post to
-LINK = 't.me/GlobeWireNews'   # the whole caption (owner 2026-12-31: «اسفل البطاقة فقط اللينك»); not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
+LINK = 't.me/GlobeWireNews'   # not @GlobeWireNews in the caption: on TikTok an @ can point to somebody else's account
 PER_DAY = 12                # card drafts a day; Buffer takes 15 TikTok posts in 24 hours
 GAP_S = 30 * 60             # between two card drafts
 FRESH_S = 2 * 3600          # older news is not offered any more
 RETRY_S = 600
 W, H = 1080, 1920
-LEFT, RIGHT, TOP, BOTTOM = 76, 930, 440, 1270     # clear of TikTok's own buttons on the right and its caption below
+# Clear of TikTok's own buttons on the right and its caption below. The profile grid shows only y 240 to 1680, with its photo icon over
+# x 920 to 1030, y 290 to 400 and the view count from y 1530 (measured on the owner's first post, 2026-12-31).
+LEFT, RIGHT, TOP, BOTTOM = 76, 890, 540, 1370
 KINDS = {'urgent': ('عاجل', 'red', (190, 18, 40)), 'statement': ('تصريح', 'green', (10, 110, 95))}
 DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
@@ -67,6 +69,18 @@ def parts(text):
     return head, '\n'.join(l.strip() for l in lines[1:] if l.strip()), tags
 
 
+def words(text):
+    """(title, caption) for TikTok: the title holds 90 characters, so a longer headline opens the caption whole."""
+    head, body, tags = parts(text)
+    title = head
+    while len(title) > 89:
+        title = title.rsplit(None, 1)[0] if ' ' in title else title[:89]
+    if title != head:
+        title, body = title.rstrip('،؛: ') + '…', head + ('\n\n' + body if body else '')
+    tags = list(dict.fromkeys(tags[:4] + ['#أخبار']))
+    return title, '\n\n'.join(p for p in (body[:1500], 'التفاصيل على تيليغرام: ' + LINK, ' '.join(tags)) if p)
+
+
 # ---------- card ----------
 def font(size, weight='ExtraBold'):
     return ImageFont.truetype(os.path.join(HERE, 'fonts', f'Cairo-{weight}.ttf'), size, layout_engine=ImageFont.Layout.RAQM)
@@ -83,19 +97,19 @@ def render(kind, text, when):
     img = Image.open(os.path.join(HERE, 'cards', 'tiktok', colour + '.jpg')).convert('RGB').resize((W, H), Image.LANCZOS)
     d = ImageDraw.Draw(img)
     white, soft = (255, 255, 255), (225, 230, 240)
-    d.text((LEFT, 212), 'GWN', font=font(76), fill=white, anchor='lm')
-    d.text((LEFT, 296), '@GlobeWireNews', font=font(33, 'SemiBold'), fill=soft, anchor='lm')
+    d.text((LEFT, 312), 'GWN', font=font(76), fill=white, anchor='lm')
+    d.text((LEFT, 396), '@GlobeWireNews', font=font(33, 'SemiBold'), fill=soft, anchor='lm')
     f = font(50)
     wide = int(d.textlength(label, font=f, direction='rtl')) + 64
-    d.rounded_rectangle((RIGHT - wide, 200, RIGHT, 300), 12, fill=white)
-    d.text((RIGHT - wide // 2, 247), label, font=f, fill=ink, anchor='mm', direction='rtl')
+    d.rounded_rectangle((RIGHT - wide, 300, RIGHT, 400), 12, fill=white)
+    d.text((RIGHT - wide // 2, 347), label, font=f, fill=ink, anchor='mm', direction='rtl')
     day = dt.datetime.fromtimestamp(when, ZoneInfo('America/New_York'))
-    d.text((RIGHT, 340), f'{DAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}', font=font(34, 'SemiBold'), fill=soft, anchor='rm', direction='rtl')
+    d.text((RIGHT, 440), f'{DAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}', font=font(34, 'SemiBold'), fill=soft, anchor='rm', direction='rtl')
     width = RIGHT - LEFT
     rows = [card.clean_headline(l) for l in body.split('\n')]
     rows = [r for r in rows if r]
     for small in ([rows, []] if rows else [[]]):          # the detail stays off the card when both do not fit
-        for size in range(96, 59, -4):
+        for size in range(84, 59, -4):
             f, step = font(size), int(size * 1.42)
             f2, step2 = font(max(44, int(size * .54)), 'SemiBold'), int(max(44, int(size * .54)) * 1.5)
             if any(d.textlength(w, font=f, direction='rtl') > width for w in head.split()):
@@ -169,7 +183,7 @@ def upload(org, blob):
     return j['id']
 
 
-def post(blob, caption):
+def post(blob, title, caption):
     """Returns ('sending', post id), ('refused', why: nothing was posted) or ('uncertain', '': never retried, to avoid a double post)."""
     try:
         org, chan = channel()
@@ -181,7 +195,7 @@ def post(blob, caption):
     q = ('mutation($i: CreatePostInput!) { createPost(input: $i) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }')
     try:
         res = ask(q, i={'channelId': chan, 'text': caption, 'schedulingType': 'automatic', 'mode': 'shareNow',
-                        'assets': [{'image': {'id': asset}}]})['createPost'] or {}
+                        'assets': [{'image': {'id': asset}}], 'metadata': {'tiktok': {'title': title}}})['createPost'] or {}
     except requests.ConnectTimeout:
         return 'refused', 'no connection to Buffer'
     except Refused as e:
@@ -266,8 +280,10 @@ def tick(st, api, tok, chat, may_send, log):
         q.remove(item)
         log('tiktok card not drawn: the headline is too long', item['src'])
         return
+    title, caption = words(item['text'])
+    shown = ('' if own else '🎵 TikTok\n\n') + f'{title}\n\n{caption}'      # her own TikTok bot needs no label
     r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
-                      data={'chat_id': chat, 'caption': LINK if own else '🎵 TikTok\n\n' + LINK, 'reply_markup': DRAFT_KEYS})
+                      data={'chat_id': chat, 'caption': shown if len(shown) <= 1000 else shown[:999] + '…', 'reply_markup': DRAFT_KEYS})
     try:
         j = r.json()
     except ValueError:
@@ -280,7 +296,7 @@ def tick(st, api, tok, chat, may_send, log):
     mid = j['result']['message_id']
     box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'],
                      **({'again': True} if item.get('again') else {}), **({'own': True} if own else {})}
-    log('tiktok draft', mid, '|', parts(item['text'])[0][:70])
+    log('tiktok draft', mid, '|', title[:70])
 
 
 def click(q, st, api, sure, log, own=False):
@@ -304,7 +320,7 @@ def click(q, st, api, sure, log, own=False):
     r['status'], r['posted'] = 'sending', time.time()
     try:
         blob = render(r['kind'], r['text'], r['when'])
-        res, info = post(blob, LINK) if blob else ('refused', 'the card could not be drawn')
+        res, info = post(blob, *words(r['text'])) if blob else ('refused', 'the card could not be drawn')
     except Exception as e:       # never left on «sending» without a word
         res, info = 'uncertain', ''
         log('tiktok post', type(e).__name__)
