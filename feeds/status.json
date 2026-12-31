@@ -1,10 +1,22 @@
 {
- "updated": "2026-12-31T21:26:17.773526+00:00",
+ "updated": "2026-12-31T21:26:52.046788+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": true
   },
   "farsna": {
@@ -17,18 +29,6 @@
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
-   "member": true
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
    "member": true
   },
   "AlMamlakaTV": {
@@ -73,21 +73,15 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
+  "rian_ru": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 1,
+   "title": "РИА Новости",
+   "items": 6,
    "member": true
   },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
-  "rian_ru": {
-   "ok": true,
-   "title": "РИА Новости",
    "items": 6,
    "member": true
   },
@@ -97,16 +91,22 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 6,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 1,
+   "member": true
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "petranews": {
@@ -133,21 +133,9 @@
    "items": 0,
    "member": true
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -163,11 +151,17 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "TheTimesOfIsrael2022": {
    "ok": true,
-   "title": "",
+   "title": "The Times of Israel",
    "items": 6,
-   "member": false
+   "member": true
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
   },
   "OSINTLive": {
    "ok": true,
@@ -192,6 +186,12 @@
    "title": "Liveuamap",
    "items": 2,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "MenchOsint": {
    "ok": true,
