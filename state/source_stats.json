@@ -390,8 +390,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 23,
+   "items": 26,
+   "first": 24,
    "late_copies": 2,
    "late_min": 0.1,
    "posted": 1,
@@ -420,10 +420,11 @@
     10,
     40,
     4,
+    2,
     2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 75
+   "average_delay_s": 72
   }
  },
  "OSINTLive": {
@@ -2041,17 +2042,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 320,
-   "first": 318,
+   "items": 325,
+   "first": 323,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 18,
    "delays_s": [
-    1,
-    1,
-    1,
-    9,
-    1,
     1,
     1,
     6,
@@ -2146,7 +2142,12 @@
     1,
     1,
     0,
-    2
+    2,
+    1,
+    6,
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2977,13 +2978,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 111,
-   "first": 109,
+   "items": 112,
+   "first": 110,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 1,
    "delays_s": [
-    1307,
     1408,
     1465,
     1494,
@@ -3082,10 +3082,11 @@
     48,
     73,
     84,
-    58
+    58,
+    0
    ],
-   "median_delay_s": 77,
-   "average_delay_s": 255
+   "median_delay_s": 75,
+   "average_delay_s": 242
   }
  },
  "The Atlantic": {
@@ -3461,8 +3462,8 @@
    "average_delay_s": 7
   },
   "2026-12-31": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3484,10 +3485,11 @@
     3,
     4,
     6,
+    5,
     5
    ],
-   "median_delay_s": 6,
-   "average_delay_s": 135
+   "median_delay_s": 5,
+   "average_delay_s": 128
   }
  },
  "The Hill": {
@@ -5746,8 +5748,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 42,
-   "first": 42,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5793,10 +5795,11 @@
     8,
     7,
     8,
-    10
+    10,
+    15
    ],
    "median_delay_s": 9,
-   "average_delay_s": 393
+   "average_delay_s": 384
   }
  },
  "Jerusalem Post": {
