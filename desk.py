@@ -2500,6 +2500,8 @@ def queue_x(x, text, st):
 
 
 IFTTT_EVENT = 'naya_x'
+X_HANDLE = 'LilyZ008'      # X posts go to this account through Buffer Free once it is connected there (owner 2026-12-31 «خلينا على buffer»). Empty = always IFTTT
+X_LIMIT_24H = 15           # posts on X in 24 hours through Buffer (owner 2026-12-31 «وبرضه 15 على X»)
 
 
 def ifttt_key():
@@ -2517,6 +2519,39 @@ def post_to_x(text):
         return 'uncertain'
     log('ifttt answered', r.status_code)
     return 'sent' if r.status_code == 200 else 'uncertain' if r.status_code >= 500 else 'refused'
+
+
+def x_by_buffer(st):
+    """True once the X account has been seen in Buffer, and for good from then on: a later problem is reported to her and never sends a post
+    back through IFTTT, where it could go out twice. Until then every post goes through IFTTT, as before."""
+    if not X_HANDLE or st.get('x_buffer') == X_HANDLE:
+        return bool(X_HANDLE)
+    import tiktok
+    if not tiktok.buffer_key() or time.time() < st.get('x_buffer_look', 0):
+        return False
+    st['x_buffer_look'] = time.time() + 900
+    try:
+        tiktok.known_channel(st, 'twitter', X_HANDLE)
+    except Exception as e:
+        log('x stays on ifttt:', type(e).__name__)
+        return False
+    st['x_buffer'] = X_HANDLE
+    log('x now goes through buffer')
+    return True
+
+
+def x_follow(st):
+    """Tells her under each X draft whether X published it. The answers come from tiktok.fates, in the same request as the TikTok cards."""
+    for mid, r in list(st['x'].items()):
+        p = r.pop('fate', None) or {}
+        if p.get('status') not in ('sent', 'error', 'unknown'):
+            continue
+        r['status'], label = {'sent': ('sent', '✅ On X'), 'error': ('failed', '⚠️ X did not take it'), 'unknown': ('uncertain', '⚠️ Check X: not confirmed')}[p['status']]
+        log('x', mid, r['status'])
+        owner = os.environ['TELEGRAM_CHAT_ID'].strip()
+        if r['status'] == 'failed':
+            bot_api('sendMessage', _tok=x_token(), chat_id=owner, reply_to_message_id=mid, text='X did not take this post: ' + str((p.get('error') or {}).get('message'))[:300])
+        bot_api('editMessageReplyMarkup', _tok=x_token(), chat_id=owner, message_id=mid, reply_markup=json.dumps({'inline_keyboard': [[{'text': label, 'callback_data': 'xdone'}]]}))
 
 
 def x_status(st, mid, status, text=None):
@@ -2537,7 +2572,7 @@ def handle_x_click(q, st):
         api('answerCallbackQuery', callback_query_id=q['id']); return
     log('x button tap', str(what)[:10], mid)
     label = lambda t: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': 'xdone'}]]})
-    if what == 'xok' and ifttt_key():
+    if what == 'xok' and (X_HANDLE or ifttt_key()):
         text = (m.get('text') or m.get('caption') or '').strip()
         say = lambda t: api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true', text=t)
         if (st['x'].get(str(mid)) or {}).get('status') in ('sending', 'sent', 'uncertain'):
@@ -2546,6 +2581,28 @@ def handle_x_click(q, st):
             say('Not posted: the text is empty or too long for X.'); return
         if FOOTAGE.search(text.split('\n')[0]):   # posts are text only for now, and a footage post needs its video
             say('Not posted: this post announces footage and video is not supported on X yet. Edit the headline first.'); return
+        if x_by_buffer(st):      # IFTTT is never tried as well, so nothing goes out twice
+            import tiktok
+            free = tiktok.next_place(st['x'].values(), X_LIMIT_24H)
+            if free:
+                say(f'Not posted: {X_LIMIT_24H} posts went to X in the last 24 hours. The next place opens {free:%a} at {free:%I:%M %p} New York time.'); return
+            rec = st['x'].setdefault(str(mid), {'t': time.time(), 'text': text})
+            rec['status'], rec['posted'] = 'sending', time.time()
+            try:
+                res, info = tiktok.post_x(st, X_HANDLE, text)
+            except Exception as e:
+                res, info = 'uncertain', ''
+                log('x post', type(e).__name__)
+            log('x post', mid, res)
+            if res == 'refused':   # the buttons stay, so she can try again
+                rec['status'] = 'waiting'
+                say(('Not posted to X: ' + info)[:190]); return
+            if res == 'uncertain':
+                rec['status'] = res
+            else:
+                rec['post'], rec['look'], rec['looks'] = info, time.time() + tiktok.LOOKS[0], 0
+            api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=label('⏳ On its way to X' if res == 'sending' else '⚠️ Check X: not confirmed'))
+            api('answerCallbackQuery', callback_query_id=q['id'], text='Sending to X…' if res == 'sending' else 'Check X before posting it again'); return
         x_status(st, mid, 'sending')
         res = post_to_x(text)
         x_status(st, mid, 'waiting' if res == 'refused' else res)
@@ -3744,6 +3801,8 @@ async def main():
         try:      # owner 2026-12-31: TikTok cards, as drafts in her chat; nothing runs without BUFFER_KEY
             import tiktok
             await asyncio.to_thread(tiktok.tick, st, bot_api, bot_token(), post_chat(), md == 'ON' and in_window() and BUTTONS, log)
+            if X_HANDLE:
+                await asyncio.to_thread(x_follow, st)
         except Exception as e:
             log('tiktok failed:', type(e).__name__)
         try:      # owner 2026-12-31 «وفقرة حدث في مثل هذا اليوم»: one draft a day, no AI

@@ -158,26 +158,27 @@ def ask(query, **variables):
     return j['data']
 
 
-def known_channel(st):
+def known_channel(st, service='tiktok', handle=HANDLE):
     """channel(), remembered for a week: Buffer Free allows about 1,000 requests a month for each connected account."""
-    c = st.get('buffer_ids') or {}
-    if c.get('handle') != HANDLE or time.time() - c.get('t', 0) > 7 * 86400:
-        org, chan = channel()
-        c = st['buffer_ids'] = {'handle': HANDLE, 'org': org, 'id': chan, 't': time.time()}
+    c = st.get('buffer_ids_' + service) or {}
+    if c.get('handle') != handle or time.time() - c.get('t', 0) > 7 * 86400:
+        org, chan = channel(service, handle)
+        c = st['buffer_ids_' + service] = {'handle': handle, 'org': org, 'id': chan, 't': time.time()}
     return c['org'], c['id']
 
 
-def channel():
-    """(organisation id, channel id) of @gwnchannel in Buffer. Any other account is never used."""
+def channel(service, handle):
+    """(organisation id, channel id) of this account in Buffer. Any other account is never used."""
+    name = {'tiktok': 'TikTok', 'twitter': 'X'}[service]
     for org in ask('query { account { organizations { id } } }')['account']['organizations']:
         q = 'query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service externalLink isDisconnected } }'
         for c in ask(q, o=org['id'])['channels']:
-            names = {str(c.get('name') or '').lower().lstrip('@'), str(c.get('externalLink') or '').lower().rstrip('/').split('@')[-1]}
-            if str(c['service']).lower() == 'tiktok' and HANDLE in names:
+            names = {str(c.get('name') or '').lower().lstrip('@'), re.split('[@/]', str(c.get('externalLink') or '').lower().rstrip('/'))[-1]}
+            if str(c['service']).lower() == service and handle.lower() in names:
                 if c.get('isDisconnected'):
-                    raise Refused('TikTok is disconnected in Buffer: connect @' + HANDLE + ' again')
+                    raise Refused(f'{name} is disconnected in Buffer: connect @{handle} again')
                 return org['id'], c['id']
-    raise Refused('@' + HANDLE + ' is not connected in Buffer')
+    raise Refused(f'{name} account @{handle} is not connected in Buffer')
 
 
 def upload(org, blob):
@@ -193,30 +194,45 @@ def upload(org, blob):
     return j['id']
 
 
-def post(st, blob, title, caption):
+def create(st, service, make):
     """Returns ('sending', post id), ('refused', why: nothing was posted) or ('uncertain', '': never retried, to avoid a double post)."""
     try:
-        org, chan = known_channel(st)
-        asset = upload(org, blob)
+        org, chan = known_channel(st, *service)
+        post = make(org)
     except Refused as e:
         return 'refused', str(e)
     except (requests.RequestException, ValueError, KeyError, TypeError) as e:
         return 'refused', 'no connection to Buffer (' + type(e).__name__ + ')'
     q = ('mutation($i: CreatePostInput!) { createPost(input: $i) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }')
+    ids = 'buffer_ids_' + service[0]
     try:
-        res = ask(q, i={'channelId': chan, 'text': caption, 'schedulingType': 'automatic', 'mode': 'shareNow',
-                        'assets': [{'image': {'id': asset}}], 'metadata': {'tiktok': {'title': title}}})['createPost'] or {}
+        res = ask(q, i={'channelId': chan, 'schedulingType': 'automatic', 'mode': 'shareNow', **post})['createPost'] or {}
     except requests.ConnectTimeout:
         return 'refused', 'no connection to Buffer'
     except Refused as e:
-        st.pop('buffer_ids', None)       # the next try looks the account up again
+        st.pop(ids, None)       # the next try looks the account up again
         return 'refused', str(e)
     except (requests.RequestException, KeyError):
         return 'uncertain', ''
     if (res.get('post') or {}).get('id'):
         return 'sending', res['post']['id']
-    st.pop('buffer_ids', None)
+    st.pop(ids, None)
     return ('refused', str(res['message'])[:200]) if res.get('message') else ('uncertain', '')
+
+
+def post(st, blob, title, caption):
+    return create(st, ('tiktok', HANDLE), lambda org: {'text': caption, 'assets': [{'image': {'id': upload(org, blob)}}], 'metadata': {'tiktok': {'title': title}}})
+
+
+def post_x(st, handle, text):
+    """A short text-only post on X. desk.handle_x_click calls it after the owner's Approve in the X bot."""
+    return create(st, ('twitter', handle), lambda org: {'text': text})
+
+
+def next_place(records, limit):
+    """None while a post still fits in the last 24 hours, or else when the next place opens (New York time)."""
+    used = sorted(v['posted'] for v in list(records) if v.get('posted', 0) > time.time() - 86400 and v['status'] in ('sending', 'sent', 'uncertain'))
+    return dt.datetime.fromtimestamp(used[-limit] + 86400, ZoneInfo('America/New_York')) if len(used) >= limit else None
 
 
 # ---------- drafts ----------
@@ -242,10 +258,10 @@ def edited(st, mid, text, api, chat):
             st.setdefault('tiktok_queue', []).append({'src': str(mid), 't': time.time(), 'text': new, 'kind': r['kind'], 'again': True})
 
 
-def follow(st, api, chat, log):
-    """What became of the cards handed to Buffer: published, or failed at TikTok. One request asks about all of them."""
+def fates(st, log):
+    """What became of the posts handed to Buffer, for TikTok and X together. One request asks about all of them; each answer is left in r['fate']."""
     now = time.time()
-    going = [(mid, r) for mid, r in st.get('tiktok', {}).items() if r['status'] == 'sending' and r.get('post')]
+    going = [(mid, r) for box in ('tiktok', 'x') for mid, r in list(st.get(box, {}).items()) if r['status'] == 'sending' and r.get('post')]
     if not any(now >= r.get('look', 0) for _, r in going):
         return
     going = going[:25]
@@ -253,12 +269,22 @@ def follow(st, api, chat, log):
         found = ask('query(' + ' '.join(f'$p{i}: PostId!' for i in range(len(going))) + ') { ' + ' '.join(
             f'a{i}: post(input: {{id: $p{i}}}) {{ status error {{ message }} }}' for i in range(len(going))) + ' }', **{f'p{i}': r['post'] for i, (_, r) in enumerate(going)})
     except (Refused, requests.RequestException) as e:
-        log('tiktok status not read', type(e).__name__)
+        log('buffer status not read', type(e).__name__)
         found = {}
     for i, (mid, r) in enumerate(going):
-        p = found.get(f'a{i}') or {}
+        p = r['fate'] = found.get(f'a{i}') or {}
         r['looks'] = r.get('looks', 0) + 1
         r['look'] = now + LOOKS[min(r['looks'], len(LOOKS) - 1)]
+        p.setdefault('status', '')
+        if p['status'] not in ('sent', 'error') and now - r['posted'] > 1800:
+            p['status'] = 'unknown'
+
+
+def follow(st, api, chat, log):
+    """Tells her under each card whether TikTok published it."""
+    fates(st, log)
+    for mid, r in st.get('tiktok', {}).items():
+        p = r.pop('fate', None) or {}
         if p.get('status') == 'sent':
             r['status'] = 'sent'
             label = one('✅ On TikTok')
@@ -266,7 +292,7 @@ def follow(st, api, chat, log):
             r['status'] = 'failed'
             label = one('⚠️ TikTok did not take it')
             through(r, api)('sendMessage', chat_id=chat, reply_to_message_id=num(mid), text='TikTok did not take this card: ' + str((p.get('error') or {}).get('message'))[:300])
-        elif now - r['posted'] > 1800:
+        elif p.get('status') == 'unknown':
             r['status'] = 'uncertain'
             label = one('⚠️ Check TikTok: not confirmed')
         else:
@@ -328,9 +354,8 @@ def click(q, st, api, sure, log, own=False):
         keys(one('❌ Rejected')); return say('Rejected')
     if what != 'tt_ok':
         return say('')
-    used = sorted(v['posted'] for v in st['tiktok'].values() if v.get('posted', 0) > time.time() - 86400 and v['status'] in ('sending', 'sent', 'uncertain'))
-    if len(used) >= LIMIT:       # the card keeps its buttons
-        free = dt.datetime.fromtimestamp(used[-LIMIT] + 86400, ZoneInfo('America/New_York'))
+    free = next_place(st['tiktok'].values(), LIMIT)
+    if free:       # the card keeps its buttons
         sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text=f'Not posted: TikTok takes {LIMIT} posts in 24 hours and all are used. '
              f'The next place opens {free:%a} at {free:%I:%M %p} New York time. Approve this card again after that if the news is still current.')
         return say('TikTok limit reached')
