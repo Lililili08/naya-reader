@@ -378,8 +378,8 @@
    "average_delay_s": 375
   },
   "2026-12-31": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -398,10 +398,11 @@
     1,
     1,
     6,
-    6
+    6,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 121
+   "average_delay_s": 114
   }
  },
  "OSINTLive": {
@@ -791,17 +792,18 @@
    "average_delay_s": 75
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     28,
-    28
+    28,
+    25
    ],
    "median_delay_s": 28,
-   "average_delay_s": 28
+   "average_delay_s": 27
   }
  },
  "Ynet": {
@@ -1970,16 +1972,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 240,
-   "first": 238,
+   "items": 244,
+   "first": 242,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 14,
    "delays_s": [
-    1,
-    1,
-    0,
-    1,
     2,
     1,
     1,
@@ -2075,7 +2073,11 @@
     1,
     1,
     4,
-    6
+    6,
+    3,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -3621,8 +3623,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 36,
-   "first": 36,
+   "items": 38,
+   "first": 38,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3662,10 +3664,12 @@
     638,
     1300,
     11,
-    25
+    25,
+    27,
+    31
    ],
    "median_delay_s": 30,
-   "average_delay_s": 278
+   "average_delay_s": 265
   }
  },
  "ABC News": {
@@ -5554,8 +5558,8 @@
    "average_delay_s": 194
   },
   "2026-12-31": {
-   "items": 31,
-   "first": 31,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5590,10 +5594,11 @@
     13,
     8,
     3,
-    3
+    3,
+    16
    ],
-   "median_delay_s": 10,
-   "average_delay_s": 530
+   "median_delay_s": 11,
+   "average_delay_s": 514
   }
  },
  "Jerusalem Post": {
@@ -8181,16 +8186,17 @@
    "average_delay_s": 10
   },
   "2026-12-31": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    2
+    2,
+    5
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 2
+   "median_delay_s": 5,
+   "average_delay_s": 4
   }
  },
  "Walla": {
@@ -9377,8 +9383,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 59,
-   "first": 59,
+   "items": 60,
+   "first": 60,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -9441,10 +9447,11 @@
     2,
     1,
     1,
-    9
+    9,
+    3
    ],
    "median_delay_s": 2,
-   "average_delay_s": 245
+   "average_delay_s": 240
   }
  },
  "V_Zelenskiy_official": {
