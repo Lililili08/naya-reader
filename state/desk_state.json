@@ -9868,7 +9868,11 @@
   "0107b6efdd61c1a63b1a6d5c42b6c5d1": 1798739731.2246387,
   "ad3222273e2c5ba95ad7a2b5c487e5c6": 1798739756.3533282,
   "c39d769651e7908bc904295c465d04c1": 1798739756.353832,
-  "ffec8bbba01debc5630119307e629290": 1798739756.3539047
+  "ffec8bbba01debc5630119307e629290": 1798739756.3539047,
+  "edaa6f9ac0197f000452ed4d6c004364": 1798739787.311277,
+  "2a38f0e933b21b0a3e44050e4880b279": 1798739797.2673347,
+  "c14e3b89a13ef9c3eafd95ed5c1aea37": 1798739804.9964721,
+  "69d700b8f4e2c77caf84eb7825c520ee": 1798739805.337794
  },
  "published": [
   {
@@ -56342,7 +56346,9 @@
   "israeli drone explosive canister hadatha": 1798739585.7776296,
   "lebanese army beirut deployment hezbollah road blocks dec 31": 1798739632.4051366,
   "kashmir avalanche village dead missing dec 31": 1798739682.148348,
-  "netanyahu calls saturday protest": 1798739756.3535037
+  "netanyahu calls saturday protest": 1798739756.3535037,
+  "turkey 2027 budget law published": 1798739787.3114436,
+  "chrupalla merz debt ukraine": 1798739797.2674954
  },
  "approved": {
   "5347": 1798137832.7173605,
@@ -57411,9 +57417,10 @@
   "7345": 1798737110.9126766,
   "7346": 1798737115.238481,
   "7347": 1798737192.3731186,
-  "7348": 1798737317.2488174
+  "7348": 1798737317.2488174,
+  "7350": 1798739828.0529046
  },
- "tg_offset": 999936811,
+ "tg_offset": 999936813,
  "mix": [
   [
    1798732830.6883502,
@@ -59494,7 +59501,9 @@
   "7345": 84171,
   "7346": 84172,
   "7347": 84173,
-  "7348": 84177
+  "7348": 84177,
+  "poll:1-escalation": 84178,
+  "7350": 84179
  },
  "live": {
   "barrot": {
@@ -64834,11 +64843,13 @@
  },
  "polls": {
   "1-escalation": {
-   "status": "draft",
+   "status": "live",
    "t": 1798737495.5743504,
    "mid": 7349,
    "media": true,
-   "form": 2
+   "form": 2,
+   "channel_mid": 84178,
+   "live_t": 1798739821.0639508
   }
  }
 }
