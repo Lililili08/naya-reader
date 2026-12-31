@@ -33,7 +33,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 595,
+  "newest_age_min": 596,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -59,7 +59,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 359,
+  "newest_age_min": 360,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -490,12 +490,10 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
   "checked": "12-31 16:55",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 25,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -699,7 +697,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 80,
+  "newest_age_min": 81,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -795,7 +793,7 @@
  },
  "Sky News Politics": {
   "url": "https://feeds.skynews.com/feeds/rss/politics.xml",
-  "checked": "12-31 16:54",
+  "checked": "12-31 16:55",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -823,7 +821,9 @@
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
   "checked": "12-31 16:55",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 31,
   "status": "ok",
   "fails_in_row": 0
  },
