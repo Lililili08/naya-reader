@@ -1899,15 +1899,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 116,
-   "first": 115,
+   "items": 119,
+   "first": 118,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 5,
    "delays_s": [
-    4,
-    0,
-    2,
     7,
     9,
     1,
@@ -2004,6 +2001,9 @@
     5,
     1,
     1,
+    1,
+    0,
+    0,
     1
    ],
    "median_delay_s": 1,
@@ -2215,8 +2215,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2242,10 +2242,11 @@
     209,
     303,
     381,
-    198
+    198,
+    325
    ],
    "median_delay_s": 250,
-   "average_delay_s": 315
+   "average_delay_s": 316
   }
  },
  "ProPublica": {
@@ -2768,8 +2769,8 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 60,
-   "first": 58,
+   "items": 62,
+   "first": 60,
    "late_copies": 2,
    "late_min": 25.9,
    "posted": 0,
@@ -2833,10 +2834,12 @@
     75,
     84,
     94,
-    97
+    97,
+    77,
+    118
    ],
    "median_delay_s": 94,
-   "average_delay_s": 468
+   "average_delay_s": 456
   }
  },
  "The Atlantic": {
@@ -8938,8 +8941,8 @@
    "average_delay_s": 207
   },
   "2026-12-31": {
-   "items": 45,
-   "first": 45,
+   "items": 46,
+   "first": 46,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -8988,10 +8991,11 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 319
+   "average_delay_s": 312
   }
  },
  "V_Zelenskiy_official": {
@@ -9223,6 +9227,19 @@
    ],
    "median_delay_s": 2270,
    "average_delay_s": 1977
+  },
+  "2026-12-31": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    463,
+    784
+   ],
+   "median_delay_s": 784,
+   "average_delay_s": 624
   }
  },
  "UK FCDO": {
