@@ -1859,8 +1859,8 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 51,
-   "first": 50,
+   "items": 53,
+   "first": 52,
    "late_copies": 1,
    "late_min": 0.0,
    "posted": 3,
@@ -1915,10 +1915,12 @@
     1,
     1,
     4,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 23
+   "average_delay_s": 22
   }
  },
  "OSINTtechnical": {
@@ -2472,18 +2474,19 @@
    "average_delay_s": 1132
   },
   "2026-12-31": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     2008,
     2874,
-    273
+    273,
+    68
    ],
    "median_delay_s": 2008,
-   "average_delay_s": 1718
+   "average_delay_s": 1306
   }
  },
  "Mehr": {
@@ -3334,8 +3337,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3349,10 +3352,11 @@
     44,
     14,
     45,
-    813
+    813,
+    41
    ],
-   "median_delay_s": 813,
-   "average_delay_s": 746
+   "median_delay_s": 45,
+   "average_delay_s": 681
   }
  },
  "ABC News": {
@@ -7098,8 +7102,8 @@
    "average_delay_s": 17
   },
   "2026-12-31": {
-   "items": 7,
-   "first": 7,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7110,10 +7114,12 @@
     42,
     4,
     32,
-    4
+    4,
+    16,
+    20
    ],
-   "median_delay_s": 32,
-   "average_delay_s": 108
+   "median_delay_s": 20,
+   "average_delay_s": 88
   }
  },
  "NBC News": {
@@ -8905,6 +8911,19 @@
    ],
    "median_delay_s": 406,
    "average_delay_s": 489
+  },
+  "2026-12-31": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    362,
+    429
+   ],
+   "median_delay_s": 429,
+   "average_delay_s": 396
   }
  },
  "Politico Congress": {
