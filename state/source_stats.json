@@ -1962,15 +1962,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 212,
-   "first": 210,
+   "items": 215,
+   "first": 213,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 11,
    "delays_s": [
-    5,
-    1,
-    1,
     1,
     0,
     0,
@@ -2067,7 +2064,10 @@
     9,
     11,
     51,
-    0
+    0,
+    0,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -3604,8 +3604,8 @@
    "average_delay_s": 347
   },
   "2026-12-31": {
-   "items": 34,
-   "first": 34,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -3643,10 +3643,11 @@
     30,
     30,
     638,
-    1300
+    1300,
+    11
    ],
    "median_delay_s": 30,
-   "average_delay_s": 294
+   "average_delay_s": 286
   }
  },
  "ABC News": {
@@ -4420,8 +4421,8 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 71,
-   "first": 70,
+   "items": 72,
+   "first": 71,
    "late_copies": 1,
    "late_min": 9.3,
    "posted": 1,
@@ -4496,10 +4497,11 @@
     95,
     99,
     165,
-    46
+    46,
+    95
    ],
-   "median_delay_s": 75,
-   "average_delay_s": 232
+   "median_delay_s": 77,
+   "average_delay_s": 230
   }
  },
  "White House Briefings": {
@@ -8803,8 +8805,8 @@
    "average_delay_s": 575
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -8822,10 +8824,11 @@
     200,
     274,
     70,
-    600
+    600,
+    72
    ],
-   "median_delay_s": 330,
-   "average_delay_s": 492
+   "median_delay_s": 274,
+   "average_delay_s": 464
   }
  },
  "In-Cyprus": {
@@ -9596,8 +9599,8 @@
    "average_delay_s": 621
   },
   "2026-12-31": {
-   "items": 5,
-   "first": 5,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -9606,10 +9609,12 @@
     569,
     689,
     242,
-    482
+    482,
+    612,
+    792
    ],
-   "median_delay_s": 569,
-   "average_delay_s": 637
+   "median_delay_s": 612,
+   "average_delay_s": 656
   }
  },
  "Italian Government": {
