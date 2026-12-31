@@ -1518,13 +1518,12 @@
    "average_delay_s": 115
   },
   "2026-12-30": {
-   "items": 804,
-   "first": 792,
+   "items": 805,
+   "first": 793,
    "late_copies": 12,
    "late_min": 29.7,
    "posted": 62,
    "delays_s": [
-    5,
     1,
     0,
     25,
@@ -1623,7 +1622,8 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -4631,8 +4631,8 @@
    "average_delay_s": 1120
   },
   "2026-12-30": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -4660,10 +4660,11 @@
     687,
     1016,
     1330,
-    906
+    906,
+    791
    ],
    "median_delay_s": 687,
-   "average_delay_s": 737
+   "average_delay_s": 739
   }
  },
  "CBS News": {
