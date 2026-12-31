@@ -2000,13 +2000,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 280,
-   "first": 278,
+   "items": 281,
+   "first": 279,
    "late_copies": 2,
    "late_min": 36.4,
    "posted": 17,
    "delays_s": [
-    1,
     4,
     1,
     0,
@@ -2105,6 +2104,7 @@
     1,
     0,
     0,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -4766,8 +4766,8 @@
    "average_delay_s": 655
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4790,10 +4790,12 @@
     86,
     87,
     71,
-    78
+    78,
+    80,
+    85
    ],
-   "median_delay_s": 87,
-   "average_delay_s": 177
+   "median_delay_s": 86,
+   "average_delay_s": 168
   }
  },
  "N12_news_Israel": {
@@ -4996,8 +4998,8 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 54,
-   "first": 54,
+   "items": 56,
+   "first": 56,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5055,10 +5057,12 @@
     2,
     4,
     4,
-    5
+    5,
+    1,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 253
+   "average_delay_s": 244
   }
  },
  "Haaretz": {
@@ -9204,8 +9208,8 @@
    "average_delay_s": 672
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9234,10 +9238,11 @@
     35,
     55,
     37,
-    37
+    37,
+    20
    ],
    "median_delay_s": 60,
-   "average_delay_s": 305
+   "average_delay_s": 294
   }
  },
  "Al Jadeed": {
