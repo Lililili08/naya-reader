@@ -1,16 +1,22 @@
 {
- "updated": "2026-12-31T21:26:52.046788+00:00",
+ "updated": "2026-12-31T21:27:49.429373+00:00",
  "channels": {
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
    "member": true
   },
-  "i24news_AR": {
+  "SafaPs": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "lebanondebate": {
@@ -19,16 +25,10 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "i24news_AR": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
+   "title": "i24NEWS Arabic",
+   "items": 0,
    "member": true
   },
   "AlMamlakaTV": {
@@ -37,9 +37,9 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "farsna": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -73,9 +73,9 @@
    "items": 6,
    "member": true
   },
-  "rian_ru": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "РИА Новости",
+   "title": "The White House",
    "items": 6,
    "member": true
   },
@@ -85,16 +85,16 @@
    "items": 6,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
-   "member": true
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 6,
    "member": true
   },
   "UkraineNow": {
@@ -103,27 +103,27 @@
    "items": 1,
    "member": true
   },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
-   "member": true
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
-  "almanarnews": {
+  "rian_ru": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "РИА Новости",
    "items": 6,
    "member": true
   },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
+   "items": 6,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -139,15 +139,9 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
+  "alakhbar_news": {
    "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -157,17 +151,29 @@
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 6,
    "member": true
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 6,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "osint613": {
    "ok": true,
@@ -186,12 +192,6 @@
    "title": "Liveuamap",
    "items": 2,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   },
   "MenchOsint": {
    "ok": true,
