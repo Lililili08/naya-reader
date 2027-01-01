@@ -2252,11 +2252,11 @@
    "average_delay_s": 516
   },
   "2027-01-01": {
-   "items": 26,
-   "first": 26,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1383,
     145,
@@ -2283,10 +2283,13 @@
     484,
     316,
     276,
-    502
+    502,
+    67,
+    190,
+    521
    ],
-   "median_delay_s": 502,
-   "average_delay_s": 591
+   "median_delay_s": 484,
+   "average_delay_s": 556
   }
  },
  "CiberCuba": {
@@ -3401,8 +3404,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 42,
-   "first": 42,
+   "items": 48,
+   "first": 48,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3448,10 +3451,16 @@
     264,
     392,
     294,
-    251
+    251,
+    154,
+    227,
+    232,
+    236,
+    239,
+    242
    ],
-   "median_delay_s": 306,
-   "average_delay_s": 542
+   "median_delay_s": 268,
+   "average_delay_s": 502
   }
  },
  "ProPublica": {
@@ -4319,21 +4328,12 @@
    "average_delay_s": 321
   },
   "2027-01-01": {
-   "items": 183,
-   "first": 183,
+   "items": 192,
+   "first": 192,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    66,
-    65,
-    97,
-    113,
-    142,
-    212,
-    250,
-    329,
-    368,
     423,
     671,
     678,
@@ -4424,10 +4424,19 @@
     55,
     66,
     198,
-    76
+    76,
+    421,
+    453,
+    486,
+    537,
+    567,
+    836,
+    1231,
+    1507,
+    1689
    ],
-   "median_delay_s": 96,
-   "average_delay_s": 195
+   "median_delay_s": 99,
+   "average_delay_s": 256
   }
  },
  "The Atlantic": {
@@ -14839,8 +14848,8 @@
    "average_delay_s": 10963
   },
   "2027-01-01": {
-   "items": 15,
-   "first": 15,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -14859,10 +14868,12 @@
     39271,
     826,
     48551,
-    873
+    873,
+    241,
+    301
    ],
-   "median_delay_s": 1254,
-   "average_delay_s": 12832
+   "median_delay_s": 1176,
+   "average_delay_s": 11354
   }
  },
  "Majalla": {
