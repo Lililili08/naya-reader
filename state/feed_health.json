@@ -33,7 +33,7 @@
   "access": "summary",
   "http": 200,
   "items": 19,
-  "newest_age_min": 38,
+  "newest_age_min": 39,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -140,12 +140,10 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
   "checked": "12-31 23:59",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 11,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -195,7 +193,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 287,
+  "newest_age_min": 288,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -265,7 +263,7 @@
   "access": "summary",
   "http": 200,
   "items": 37,
-  "newest_age_min": 49,
+  "newest_age_min": 50,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -319,7 +317,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 662,
+  "newest_age_min": 663,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -339,7 +337,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 287,
+  "newest_age_min": 288,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -357,7 +355,9 @@
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
   "checked": "12-31 23:59",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 455,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -373,7 +373,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "12-31 23:59",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -497,7 +499,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 97,
+  "newest_age_min": 98,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -505,7 +507,9 @@
   "url": "https://www.prensa-latina.cu/feed/",
   "checked": "12-31 23:59",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -515,7 +519,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 14,
+  "newest_age_min": 15,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -551,7 +555,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": -1,
+  "newest_age_min": 0,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -622,12 +626,12 @@
   "fails_in_row": 0
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
   "checked": "12-31 23:59",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 59,
+  "newest_age_min": 273,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -645,9 +649,7 @@
   "url": "https://www.ft.com/rss/home",
   "checked": "12-31 23:59",
   "access": "summary",
-  "http": 200,
-  "items": 9,
-  "newest_age_min": 100,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -683,7 +685,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 544,
+  "newest_age_min": 545,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -789,7 +791,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 899,
+  "newest_age_min": 900,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -823,7 +825,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 486,
+  "newest_age_min": 487,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -849,7 +851,9 @@
   "url": "https://nypost.com/news/feed/",
   "checked": "12-31 23:59",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 19,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -859,7 +863,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 113,
+  "newest_age_min": 114,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -988,7 +992,7 @@
   "access": "summary",
   "http": 200,
   "items": 18,
-  "newest_age_min": 129,
+  "newest_age_min": 130,
   "status": "ok",
   "fails_in_row": 0
  },
