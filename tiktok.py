@@ -5,7 +5,9 @@ Each new urgent (🔴) draft is also drawn on a vertical card and sent to her pr
 Only her Approve there posts it to TikTok, through Buffer (free plan). Without the BUFFER_KEY secret nothing here runs.
 The cards go to her chat with a bot of their own (owner 2026-12-31: @Tayyoun_bot, secret TIKTOK_BOT_TOKEN). When that secret is missing
 or the bot cannot be used, they come to the NAYA chat instead.
-Backgrounds: cards/tiktok/<colour>.jpg, 1080 x 1920. To change one, replace the file."""
+Backgrounds: cards/tiktok/<colour>.jpg, 1080 x 1920. To change one, replace the file.
+It is posted as a 10-second still video with music (owner 2027-01-01 «بدنا موسيقى للعاجل وشي تاني لغير العاجل»), because Buffer has no music
+setting for pictures. Music: cards/tiktok/urgent.m4a and statement.m4a, made for GWN, no rights of others. To change one, replace the file."""
 import asyncio
 import base64
 import datetime as dt
@@ -14,6 +16,8 @@ import io
 import json
 import os
 import re
+import subprocess
+import tempfile
 import time
 from zoneinfo import ZoneInfo
 
@@ -138,6 +142,12 @@ def words(text, kind):
     return title, '\n\n'.join(p for p in (body[:1500], 'التفاصيل على تيليغرام: ' + LINK, ' '.join('#' + t for t in tags)) if p)
 
 
+def whole(text, kind):
+    """The description of a video, which has no title of its own: the headline once, then the rest."""
+    title, caption = words(text, kind)
+    return caption if len(parts(text)[0]) > 90 else title + '\n\n' + caption
+
+
 # ---------- card ----------
 def font(size, weight='ExtraBold'):
     return ImageFont.truetype(os.path.join(HERE, 'fonts', f'Cairo-{weight}.ttf'), size, layout_engine=ImageFont.Layout.RAQM)
@@ -243,16 +253,34 @@ def channel(service, handle):
     raise Refused(f'{name} account @{handle} is not connected in Buffer')
 
 
-def upload(org, blob):
+def video(blob, kind, log):
+    """The card as a still video with the music of its kind, or None when it cannot be made (the picture is used then)."""
+    try:
+        import imageio_ffmpeg
+        with tempfile.TemporaryDirectory() as d:
+            pic, out = os.path.join(d, 'card.jpg'), os.path.join(d, 'card.mp4')
+            with open(pic, 'wb') as f:
+                f.write(blob)
+            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-loop', '1', '-framerate', '30', '-i', pic, '-i', os.path.join(HERE, 'cards', 'tiktok', kind + '.m4a'),
+                            '-t', '10', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '18', '-vf', 'scale=out_range=tv,format=yuv420p', '-c:a', 'copy',
+                            '-movflags', '+faststart', out], check=True, timeout=120, capture_output=True)
+            with open(out, 'rb') as f:
+                return f.read()
+    except Exception as e:
+        log('tiktok video not made', type(e).__name__)
+        return None
+
+
+def upload(org, blob, name='card.jpg'):
     b64 = lambda t: base64.b64encode(t.encode()).decode()
     r = requests.post('https://uploads.buffer.com/uploads', data=blob, timeout=90, headers={
         'Authorization': 'Bearer ' + buffer_key(), 'Tus-Resumable': '1.0.0', 'Content-Type': 'application/offset+octet-stream',
-        'Upload-Length': str(len(blob)), 'Upload-Metadata': f'filename {b64("card.jpg")},organizationId {b64(org)}'})
+        'Upload-Length': str(len(blob)), 'Upload-Metadata': f'filename {b64(name)},organizationId {b64(org)}'})
     if r.status_code != 201:
-        raise Refused('Buffer did not take the picture: ' + str(r.status_code))
+        raise Refused('Buffer did not take the file: ' + str(r.status_code))
     j = r.json()
     if j.get('status') not in (None, 'ready'):
-        raise Refused('Buffer is still preparing the picture. Tap Approve again in a minute')
+        raise Refused('Buffer is still preparing the file. Tap Approve again in a minute')
     return j['id']
 
 
@@ -284,6 +312,10 @@ def create(st, service, make):
 
 def post(st, blob, title, caption):
     return create(st, ('tiktok', HANDLE), lambda org: {'text': caption, 'assets': [{'image': {'id': upload(org, blob)}}], 'metadata': {'tiktok': {'title': title}}})
+
+
+def post_video(st, clip, caption):
+    return create(st, ('tiktok', HANDLE), lambda org: {'text': caption, 'assets': [{'video': {'id': upload(org, clip, 'card.mp4')}}]})
 
 
 def post_x(st, handle, text):
@@ -369,8 +401,7 @@ def follow(st, api, chat, log):
 
 def shown_text(r):
     """The text under a card in her chat: exactly what Approve posts."""
-    title, caption = words(r['text'], r['kind'])
-    t = ('' if r.get('own') else '🎵 TikTok\n\n') + f'{title}\n\n{caption}'      # her own TikTok bot needs no label
+    t = ('' if r.get('own') else '🎵 TikTok\n\n') + whole(r['text'], r['kind'])      # her own TikTok bot needs no label
     return t if len(t) <= 1000 else t[:999] + '…'
 
 
@@ -422,16 +453,19 @@ def tick(st, api, tok, chat, may_send, log):
 
 
 def hand_over(r, api, chat, mid, log):
-    """Past TikTok's limit she posts the card herself (owner 2027-01-01): the title and the text, each copied with a tap, then the picture in
-    full size, as a file because Telegram shrinks photos. True when all of it arrived."""
+    """Past TikTok's limit she posts the card herself (owner 2027-01-01): the text, copied with a tap, then the video with its music.
+    Without a video, the picture as a file, because Telegram shrinks photos. True when all of it arrived."""
     try:
         blob = render(r['kind'], r['text'], r['when'])
         if not blob:
             return False
-        title, caption = (html.escape(t, quote=False) for t in words(r['text'], r['kind']))
+        clip = video(blob, r['kind'], log)
         ok = api('sendMessage', chat_id=chat, reply_to_message_id=mid, parse_mode='HTML', disable_web_page_preview='true', text=(
             f'📲 The {LIMIT} automatic TikTok posts of the last 24 hours are used. Post this one by hand, it will not go out by itself.\n\n'
-            f'Title (tap to copy):\n<code>{title}</code>\n\nDescription (tap to copy):\n<pre>{caption}</pre>'))[1].get('ok')
+            f'Description (tap to copy):\n<pre>{html.escape(whole(r["text"], r["kind"]), quote=False)}</pre>'))[1].get('ok')
+        if ok and clip:
+            return bool(api('sendVideo', _files={'video': ('GWN.mp4', clip, 'video/mp4')}, chat_id=chat, reply_to_message_id=mid, width=W, height=H, duration=10,
+                            supports_streaming='true', caption='Full-size video with its music: tap Share, then Save Video.')[1].get('ok'))
         return bool(ok and api('sendDocument', _files={'document': ('GWN.jpg', blob, 'image/jpeg')}, chat_id=chat, reply_to_message_id=mid,
                                caption='Full-size card: open it, tap Share, then Save Image.')[1].get('ok'))
     except Exception as e:
@@ -471,7 +505,9 @@ def click(q, st, api, sure, log, own=False):
     r['status'], r['posted'] = 'sending', time.time()
     try:
         blob = render(r['kind'], r['text'], r['when'])
-        res, info = post(st, blob, *words(r['text'], r['kind'])) if blob else ('refused', 'the card could not be drawn')
+        clip = video(blob, r['kind'], log) if blob else None
+        res, info = (post_video(st, clip, whole(r['text'], r['kind'])) if clip else post(st, blob, *words(r['text'], r['kind'])) if blob
+                     else ('refused', 'the card could not be drawn'))
     except Exception as e:       # never left on «sending» without a word
         res, info = 'uncertain', ''
         log('tiktok post', type(e).__name__)

@@ -22,6 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install telethon==1.46.0 feedparser requests pillow
+      - run: pip install imageio-ffmpeg==0.6.0 || true      # makes the TikTok cards into videos with music; without it they are posted as pictures
       - run: sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji libraqm0 >/dev/null || true   # Arabic header cards (owner 2026-12-26)
       - run: |
           git config user.name "naya-desk"
