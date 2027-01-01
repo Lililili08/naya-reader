@@ -448,6 +448,9 @@ def next_place(records, limit):
     return dt.datetime.fromtimestamp(used[-limit] + 86400, ZoneInfo('America/New_York')) if len(used) >= limit else None
 
 
+clock = lambda t: t.strftime('%I:%M %p').lstrip('0')
+
+
 # ---------- drafts ----------
 def offer(st, mid, text, sp='', skip=None, key='', score=None, log=lambda *a: None):
     """A new draft in the NAYA chat: urgent 🔴 or regular 🌐 news (owner 2027-01-01 «All news to dephne not only urgent»). The card itself is sent by tick().
@@ -598,16 +601,31 @@ def tick(st, api, tok, chat, may_send, log):
     log('tiktok draft', mid, '|', item['text'].split('\n')[0][:70])
 
 
-def hand_over(r, api, chat, mid, log):
+def patient(api, log):
+    """Files for her to post by hand: a dropped connection is tried again (2027-01-01: two videos were lost that way). A second copy does no harm."""
+    def call(method, **d):
+        for n in range(3):
+            try:
+                return api(method, **d)
+            except requests.RequestException as e:
+                log('tiktok by hand, try', n + 1, method, type(e).__name__)
+                if n == 2:
+                    raise
+                time.sleep(1 + 2 * n)
+    return call
+
+
+def hand_over(r, api, chat, mid, log, opens=None):
     """Past TikTok's limit she posts the card herself (owner 2027-01-01): the text, copied with a tap, then the video with its music.
     Without a video, the picture as a file, because Telegram shrinks photos. True when all of it arrived."""
     try:
         blob = render(r['kind'], r['text'], r['when'])
         if not blob:
             return False
-        clip = video(blob, r['kind'], log, r)
+        clip, api = video(blob, r['kind'], log, r), patient(api, log)
         ok = api('sendMessage', chat_id=chat, reply_to_message_id=mid, parse_mode='HTML', disable_web_page_preview='true', text=(
-            '📲 Post this one by hand: it will not go out by itself.\n\n'
+            '📲 Post this one by hand: it will not go out by itself.\n'
+            + (f"TikTok's {LIMIT} automatic posts for 24 hours are used. The next place opens at {clock(opens)} New York time.\n" if opens else '') + '\n'
             f'Description (tap to copy):\n<pre>{html.escape(whole(r["text"], r["kind"]), quote=False)}</pre>'))[1].get('ok')
         if ok and clip:
             return bool(api('sendVideo', _files={'video': ('GWN.mp4', clip, 'video/mp4')}, chat_id=chat, reply_to_message_id=mid, width=W, height=H, duration=10,
@@ -619,13 +637,13 @@ def hand_over(r, api, chat, mid, log):
         return False
 
 
-def give(r, api, chat, mid, log):
+def give(r, api, chat, mid, log, opens=None):
     r['status'] = 'by_hand'      # for good, and before anything is sent: a card she may have posted herself never goes out through Buffer
     try:
         api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=HAND_KEYS)
     except requests.RequestException as e:
         log('tiktok button', type(e).__name__)
-    done = hand_over(r, api, chat, mid, log)
+    done = hand_over(r, api, chat, mid, log, opens)
     log('tiktok by hand', mid, done)
     if not done:
         api('sendMessage', chat_id=chat, reply_to_message_id=mid, text='The card or its text did not arrive. Tap the button under the card to get them again.')
@@ -651,9 +669,10 @@ def click(q, st, api, sure, log, own=False):
         keys(one('❌ Rejected')); return say('Rejected')
     if what != 'tt_ok' and not by_hand:
         return say('')
-    if by_hand or next_place(st['tiktok'].values(), LIMIT):
-        say('Sending you the card and its text')
-        return give(r, api, chat, mid, log)
+    opens = next_place(st['tiktok'].values(), LIMIT)
+    if by_hand or opens:
+        say(f'Automatic posts are used up until {clock(opens)} New York. Sending you the video and text to post by hand' if opens else 'Sending you the video and its text')
+        return give(r, api, chat, mid, log, opens)
     say('Sending to TikTok. It shows there in a few minutes')
     keys(one('⏳ Sending…'))      # at once: the upload takes some seconds
     r['status'], r['posted'] = 'sending', time.time()
