@@ -2321,14 +2321,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 741,
-   "first": 737,
+   "items": 743,
+   "first": 739,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 36,
    "delays_s": [
-    1,
-    2,
     1,
     1,
     1,
@@ -2426,7 +2424,9 @@
     0,
     1,
     0,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -4504,8 +4504,8 @@
    "average_delay_s": 461
   },
   "2026-12-31": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -4533,10 +4533,11 @@
     1,
     1,
     19,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 202
+   "average_delay_s": 193
   }
  },
  "NYT World": {
