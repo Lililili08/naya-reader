@@ -9069,7 +9069,11 @@
   "9d241f2582b36cbfca86a85698437c3c": 1798837077.8902497,
   "a684c9f47cfe5092c371da0c89998477": 1798837077.890253,
   "2bd0515edf9c1a0bb4ff6d66946f4957": 1798837081.5267491,
-  "1fac0397594aa0dcfb118f23034eedb6": 1798837101.5044916
+  "1fac0397594aa0dcfb118f23034eedb6": 1798837101.5044916,
+  "db0926d88c1a862b04f0b3bb7d6d04ab": 1798837134.3382347,
+  "31a075d2f34a8c2724b1144265e95554": 1798837134.338615,
+  "ee5beac0842094ccd40c64a049e58f36": 1798837134.3388624,
+  "89552ce3caec4f88bac2fc8121ab3de4": 1798837134.3390386
  },
  "published": [
   {
@@ -49230,6 +49234,25 @@
    "text": "<b>🔴 نيويورك بوست عن مصادر: ترامب يُتوقع أن يجيز ضربات جوية جديدة مكثفة على إيران</b>\n\n@GlobeWireNews\n#إيران #ترامب",
    "sp": "",
    "message_id": 7671
+  },
+  {
+   "t": 1798837135.9518142,
+   "key": "abiy denies ethiopia sudan involvement",
+   "tok": [
+    "آبي",
+    "أحمد",
+    "إثيوبيا",
+    "السوداني",
+    "الصراع",
+    "تدخل",
+    "عدم",
+    "يدعي"
+   ],
+   "src": "Zeteobot",
+   "link": "https://t.me/Zeteobot/1101473",
+   "text": "<b>🌐 آبي أحمد يدعي عدم تدخل إثيوبيا في الصراع السوداني</b>\n\n@GlobeWireNews",
+   "sp": "abiy",
+   "message_id": 7672
   }
  ],
  "events": {
@@ -50770,7 +50793,9 @@
   "trump expected authorize new iran strikes jan 1": 1798836766.9955232,
   "france new year night car burnings": 1798836925.6790364,
   "ambassadors pay price criticizing washington": 1798836948.731538,
-  "israeli drones drop booby trapped boxes jabalia": 1798837058.0022926
+  "israeli drones drop booby trapped boxes jabalia": 1798837058.0022926,
+  "rezaei warns enemy economic crisis": 1798837134.3383765,
+  "abiy denies ethiopia sudan involvement": 1798837134.3383777
  },
  "approved": {
   "5808": 1798231639.9581773,
@@ -51962,16 +51987,6 @@
  "tg_offset": 999937120,
  "mix": [
   [
-   1798829767.9456928,
-   "iran",
-   "TheTimesOfIsrael2022"
-  ],
-  [
-   1798829933.2680147,
-   "israel_palestine",
-   "Zeteobot"
-  ],
-  [
    1798830099.4411383,
    "israel_palestine",
    "Zeteobot"
@@ -52160,6 +52175,11 @@
    1798836787.9019969,
    "iran",
    "NY Post"
+  ],
+  [
+   1798837137.0372992,
+   "africa",
+   "Zeteobot"
   ]
  ],
  "chan_ids": {
@@ -56678,6 +56698,13 @@
    "t": 1798833293.4291923,
    "html": "<b>🌐 حميدتي ينفي وجود قواته بإثيوبيا ويكشف عن أسرى من تيغراي</b>\n\n@GlobeWireNews",
    "lines": 0
+  },
+  "abiy": {
+   "mid": 7672,
+   "chat": "7120232222",
+   "t": 1798837137.0372963,
+   "html": "<b>🌐 آبي أحمد يدعي عدم تدخل إثيوبيا في الصراع السوداني</b>\n\n@GlobeWireNews",
+   "lines": 0
   }
  },
  "articles": [
@@ -60172,6 +60199,16 @@
    "lines": 0,
    "imp": 4.0,
    "video": false
+  },
+  {
+   "mid": 7672,
+   "chat": "7120232222",
+   "t": 1798837137.037293,
+   "first": 1798837137.037293,
+   "html": "<b>🌐 آبي أحمد يدعي عدم تدخل إثيوبيا في الصراع السوداني</b>\n\n@GlobeWireNews",
+   "lines": 0,
+   "imp": 3.0,
+   "video": false
   }
  ],
  "essays": [
@@ -61586,7 +61623,15 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7672",
+   "t": 1798837137.0372646,
+   "text": "🌐 آبي أحمد يدعي عدم تدخل إثيوبيا في الصراع السوداني\n\n@GlobeWireNews",
+   "kind": "statement",
+   "key": "abiy denies ethiopia sudan involvement"
+  }
+ ],
  "tg_offset_tt": 215887051,
  "merge": {
   "7522": {
@@ -62277,7 +62322,15 @@
    "when": 1798836787.9019637
   }
  },
- "youtube_queue": [],
+ "youtube_queue": [
+  {
+   "src": "7672",
+   "t": 1798837137.0372646,
+   "text": "🌐 آبي أحمد يدعي عدم تدخل إثيوبيا في الصراع السوداني\n\n@GlobeWireNews",
+   "kind": "statement",
+   "key": "abiy denies ethiopia sudan involvement"
+  }
+ ],
  "otd_day": "2027-01-01",
  "dropped": [
   {
