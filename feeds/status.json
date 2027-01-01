@@ -1,10 +1,28 @@
 {
- "updated": "2027-01-01T10:41:57.405881+00:00",
+ "updated": "2027-01-01T10:43:01.824114+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5,
    "member": true
   },
   "ynetalerts": {
@@ -19,22 +37,10 @@
    "items": 0,
    "member": true
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -43,21 +49,21 @@
    "items": 4,
    "member": true
   },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 6,
+   "member": true
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "tass_agency": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -65,12 +71,6 @@
    "ok": true,
    "title": "Укрінформ | Новини України",
    "items": 4,
-   "member": true
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
    "member": true
   },
   "rian_ru": {
@@ -85,15 +85,33 @@
    "items": 3,
    "member": true
   },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": true
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -103,22 +121,10 @@
    "items": 6,
    "member": true
   },
-  "petranews": {
+  "financialjuice": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": true
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 5,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "FinancialJuice",
+   "items": 6,
    "member": true
   },
   "N12_news_Israel": {
@@ -145,12 +151,6 @@
    "items": 6,
    "member": true
   },
-  "financialjuice": {
-   "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
-   "member": true
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
@@ -161,6 +161,12 @@
    "ok": true,
    "title": "BBCPersian",
    "items": 1,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 5,
    "member": true
   },
   "osint613": {
@@ -175,27 +181,21 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 5,
-   "member": true
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
   },
-  "MenchOsint": {
-   "ok": true,
-   "title": "MenchOsint 📡",
-   "items": 2,
-   "member": true
-  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
+   "items": 2,
+   "member": true
+  },
+  "MenchOsint": {
+   "ok": true,
+   "title": "MenchOsint 📡",
    "items": 2,
    "member": true
   }
