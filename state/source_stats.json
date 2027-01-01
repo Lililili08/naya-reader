@@ -2955,13 +2955,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 447,
-   "first": 436,
+   "items": 448,
+   "first": 437,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 39,
    "delays_s": [
-    0,
     1,
     1,
     9,
@@ -3060,6 +3059,7 @@
     0,
     0,
     1,
+    0,
     0
    ],
    "median_delay_s": 1,
@@ -3801,14 +3801,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 108,
-   "first": 107,
+   "items": 110,
+   "first": 109,
    "late_copies": 1,
    "late_min": 5.7,
    "posted": 1,
    "delays_s": [
-    46,
-    117,
     60,
     41,
     64,
@@ -3906,10 +3904,12 @@
     86,
     0,
     0,
-    0
+    0,
+    0,
+    43
    ],
-   "median_delay_s": 72,
-   "average_delay_s": 180
+   "median_delay_s": 71,
+   "average_delay_s": 178
   }
  },
  "Daily Mail US": {
@@ -6553,13 +6553,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 130,
-   "first": 130,
+   "items": 131,
+   "first": 131,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    68,
     40,
     70,
     0,
@@ -6658,9 +6657,10 @@
     42,
     56,
     45,
-    51
+    51,
+    61
    ],
-   "median_delay_s": 64,
+   "median_delay_s": 62,
    "average_delay_s": 173
   }
  },
@@ -8128,8 +8128,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 53,
-   "first": 53,
+   "items": 54,
+   "first": 54,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -8186,10 +8186,11 @@
     6,
     6,
     8,
+    8,
     8
    ],
    "median_delay_s": 8,
-   "average_delay_s": 103
+   "average_delay_s": 101
   }
  },
  "Jerusalem Post": {
@@ -9772,8 +9773,8 @@
    "average_delay_s": 230
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -9793,10 +9794,11 @@
     124,
     120,
     73,
-    740
+    740,
+    114
    ],
-   "median_delay_s": 124,
-   "average_delay_s": 343
+   "median_delay_s": 120,
+   "average_delay_s": 330
   }
  },
  "BBCPersian": {
