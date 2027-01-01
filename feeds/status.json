@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01T21:50:20.773424+00:00",
+ "updated": "2027-01-01T21:51:31.844851+00:00",
  "channels": {
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -11,12 +11,6 @@
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
-   "member": true
-  },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
    "member": true
   },
   "AlMamlakaTV": {
@@ -28,12 +22,12 @@
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
-   "items": 3,
+   "items": 4,
    "member": true
   },
-  "SafaPs": {
+  "ynetalerts": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -47,6 +41,12 @@
    "ok": true,
    "title": "Israel Defense Forces",
    "items": 3,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,16 +79,16 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 4,
    "member": true
   },
   "IsraelMFA": {
@@ -145,15 +145,15 @@
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -181,12 +181,6 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
@@ -198,6 +192,12 @@
    "title": "MenchOsint 📡",
    "items": 5,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   }
  }
 }
