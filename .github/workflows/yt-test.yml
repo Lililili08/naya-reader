@@ -1,0 +1,31 @@
+name: yt-test
+on:
+  push:
+    branches: [claude/youtube-one-test]
+permissions:
+  contents: read
+jobs:
+  one-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    if: github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests pillow imageio-ffmpeg==0.6.0
+      - run: sudo apt-get install -y -qq fonts-noto-core libraqm0 >/dev/null
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'P'
+          import json, re, tiktok as T, shorts as Y
+          r = json.load(open('state/desk_state.json'))['tiktok']['t42']
+          clip = T.video(T.render(r['kind'], r['text'], r['when']), r['kind'], print)
+          assert clip and len(clip) > 100000
+          w = T.whole(r['text'], r['kind'])
+          print('::notice::result', *Y.upload(clip, T.parts(r['text'])[0], w, re.findall(r'#\S+', w.split('\n')[-1]), privacy='unlisted'))
+          P
