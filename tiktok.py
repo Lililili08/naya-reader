@@ -146,9 +146,17 @@ TEASER = re.compile(r'[؟?…]|\.\.\.|^(قريبا|تفاصيل|لماذا|كي�
                     r'اللحظة التي|يقلب الطاولة|القصة الكاملة|كل ما نعرفه|ما نعرفه عن')
 
 
+def named(text):
+    """The headline says who or where."""
+    head, _, tags = parts(text)
+    flat = re.sub(r'\W+', ' ', re.sub('[\u064b-\u0652]', '', head))
+    own = [t[1:] for t in tags if t[1:] not in VAGUE and all(w.removeprefix('ال') in flat for w in t[1:].split('_'))]
+    return bool(own or set(fill([], head)) - VAGUE or re.search('[A-Za-z]{4}', head))
+
+
 def weak(text, score=None):
     """Why a regular story is not good enough for a card, or ''."""
-    head, _, tags = parts(text)
+    head = parts(text)[0]
     plain = re.sub('[\u064b-\u0652]', '', head)
     if score is not None and score < CARD_MIN:
         return 'minor'
@@ -156,9 +164,18 @@ def weak(text, score=None):
         return 'teaser or opinion'
     if len(plain.split()) < 6:
         return 'says too little'
-    flat = re.sub(r'\W+', ' ', plain)
-    own = [t[1:] for t in tags if t[1:] not in VAGUE and all(w.removeprefix('ال') in flat for w in t[1:].split('_'))]
-    return '' if own or set(fill([], head)) - VAGUE or re.search('[A-Za-z]{4}', head) else 'names nobody and no place'
+    return '' if named(text) else 'names nobody and no place'
+
+
+def empty(text):
+    """Why a regular story should not reach the owner at all, or ''. Narrower than weak(): a teaser or opinion title, or a few words that name nobody
+    and no place with nothing under them."""
+    head, body, _ = parts(text)
+    if not text.lstrip().startswith(('🌐', '🔵')):
+        return ''
+    if not re.match('فيديو|بالفيديو|بالصور|تحليل', head) and weak(text) == 'teaser or opinion':
+        return 'teaser or opinion'
+    return 'names nobody and no place' if not body and len(head.split()) <= 7 and not named(text) else ''
 
 
 def words(text, kind):
