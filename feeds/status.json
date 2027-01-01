@@ -1,10 +1,16 @@
 {
- "updated": "2027-01-01T01:05:14.497793+00:00",
+ "updated": "2027-01-01T01:06:19.735799+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 6,
    "member": true
   },
   "lebanondebate": {
@@ -31,21 +37,9 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
    "items": 6,
    "member": true
   },
@@ -61,10 +55,10 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 5,
+   "title": "Zelenskiy / Official",
+   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -73,10 +67,10 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
+   "title": "Укрінформ | Новини України",
+   "items": 5,
    "member": true
   },
   "rian_ru": {
@@ -91,10 +85,10 @@
    "items": 0,
    "member": true
   },
-  "UkraineNow": {
+  "tass_world": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 3,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": true
   },
   "WhiteHouse": {
@@ -103,9 +97,21 @@
    "items": 6,
    "member": true
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 3,
+   "member": true
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -113,12 +119,6 @@
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
    "items": 6,
-   "member": true
-  },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
    "member": true
   },
   "financialjuice": {
@@ -139,21 +139,9 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "alakhbar_news": {
    "ok": true,
    "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
-  "TheTimesOfIsrael2022": {
-   "ok": true,
-   "title": "The Times of Israel",
    "items": 6,
    "member": true
   },
@@ -163,15 +151,27 @@
    "items": 0,
    "member": true
   },
-  "OSINTLive": {
+  "France24_en": {
    "ok": true,
-   "title": "OSINT",
-   "items": 5,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
+  "TheTimesOfIsrael2022": {
+   "ok": true,
+   "title": "The Times of Israel",
+   "items": 6,
    "member": true
   },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -181,16 +181,16 @@
    "items": 6,
    "member": false
   },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 5,
+   "member": true
+  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
    "items": 1,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
    "member": true
   },
   "MenchOsint": {
