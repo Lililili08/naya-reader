@@ -2795,15 +2795,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 207,
-   "first": 202,
+   "items": 210,
+   "first": 205,
    "late_copies": 5,
    "late_min": 36.5,
-   "posted": 17,
+   "posted": 18,
    "delays_s": [
-    122,
-    4,
-    0,
     1,
     1,
     0,
@@ -2900,10 +2897,13 @@
     0,
     1,
     51,
-    12
+    12,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 7
+   "average_delay_s": 6
   }
  },
  "OSINTtechnical": {
@@ -11139,18 +11139,19 @@
    "average_delay_s": 686
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     857,
     695,
-    1217
+    1217,
+    1004
    ],
-   "median_delay_s": 857,
-   "average_delay_s": 923
+   "median_delay_s": 1004,
+   "average_delay_s": 943
   }
  },
  "France24_en": {
