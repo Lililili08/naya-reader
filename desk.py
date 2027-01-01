@@ -1076,6 +1076,10 @@ def in_gaza(t):
     return bool((GAZA_CITY.search(t) or GAZA_STRIP.search(t)) and not re.search('غزة|مصر|اليمن|لبنان|سوريا|العراق', t))
 
 
+SAUDI = re.compile('سعودي')
+YEMEN_ARMY = re.compile(r'((?:المتحدث |متحدث |الناطق )(?:العسكري |الرسمي )?(?:باسم )?)?القوات المسلحة اليمنية')
+
+
 def direct_arabic(x):
     """The source's own headline, trimmed by fixed rules, or None when it needs an editor. No model call."""
     raw = ownlines.clean(x['title'].strip()) or x['title'].strip()      # owner 2027-01-01: «تفاصيل أكثر مع مراسلنا …» is the source's line, not ours
@@ -1119,6 +1123,8 @@ def direct_arabic(x):
         t = re.sub(r'(إسرائيلية?) معادية?(?!\w)', r'\1', t)
     for rx, new in SPELL:
         t = rx.sub(new, t)
+    if SAUDI.search(t):      # both sides in Yemen call themselves this; the one that counts Saudi raids is the Houthis
+        t = YEMEN_ARMY.sub(lambda m: (m[1] or '') + ('الحوثيين' if m[1] else 'الحوثيون'), t)
     if in_gaza(t):
         t = t + ' غزة' if re.search(r'(?<!\w)مدينة$', t) and GAZA_CITY.search(t) else t if ':' in t[:60] else 'غزة: ' + t
     home = x['src'] in LOCAL.get(x.get('region'), ())
@@ -1681,6 +1687,10 @@ def same_story(ar, st, src='', words_only=False):
     return story_verdict(ar, st, src, words_only)[0] == 'SAME'
 
 
+# owner 2027-01-01 «شو هالخبر»: Friday's count of raids on Yemen was taken for Tuesday's, and the post said «يعود الحدث إلى يوم الثلاثاء»
+TALLY = re.compile(r'24 ساعة|\d+ غار(?:ة|ات)')
+
+
 def story_verdict(ar, st, src='', words_only=False):
     """('SAME' | 'NEW' | 'DATED', the earlier post): DATED = a real development of something that happened on an earlier day,
     while the new post reads as if it had just happened (owner 2026-12-29 «بدي أخبار اللحظة مش امبارح إلا إذا صار تطور»)."""
@@ -1748,6 +1758,9 @@ def story_verdict(ar, st, src='', words_only=False):
     old = near[int(m[2]) - 1] if m[2] and 0 < int(m[2]) <= len(near) else near[0]
     if m[1] == 'DATED' and dt.datetime.fromtimestamp(old['t'], NY).date() == dt.datetime.now(NY).date():
         return 'NEW', None   # the earlier post is from today: nothing to date
+    if m[1] == 'DATED' and TALLY.search(plain(ar)) and TALLY.search(plain(old['text'])):
+        log('a new daily count, not an earlier event', '|', plain(ar)[:80])
+        return 'NEW', None
     log('told before' if m[1] == 'SAME' else 'development of an earlier day', '| new:', plain(ar)[:80], '| earlier:', plain(old['text'])[:80])
     return m[1], old
 
