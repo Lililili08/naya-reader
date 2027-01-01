@@ -12,6 +12,7 @@ Each breaking (🔴) post also goes to the owner as a short draft for X, through
 Secrets: TG_API_ID, TG_API_HASH, TG_SESSION, ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, X_BOT_TOKEN.
 No secret is ever printed.
 """
+import ownlines
 import threading
 import asyncio, datetime as dt, hashlib, html, json, math, multiprocessing, os, queue, re, subprocess, time
 from email.utils import format_datetime
@@ -1068,7 +1069,7 @@ def in_gaza(t):
 
 def direct_arabic(x):
     """The source's own headline, trimmed by fixed rules, or None when it needs an editor. No model call."""
-    raw = x['title'].strip()
+    raw = ownlines.clean(x['title'].strip()) or x['title'].strip()      # owner 2027-01-01: «تفاصيل أكثر مع مراسلنا …» is the source's line, not ours
     if raw.endswith(':'):   # «name, title:» on one line and the statement on the next
         rest = [l.strip() for l in (x.get('text') or '').split('\n') if l.strip() and l.strip() != raw]
         raw += ' ' + (rest[0] if rest else '')
@@ -3090,6 +3091,9 @@ async def flush_groups(st, labels, md, client, force=False):
             ok, note = check(x, ar)
         if not ok:
             log('hold group', sp, note[:100]); continue
+        ar, why = ownlines.settle(ar, g['imp'] >= 4)
+        if why:
+            log('hold group', sp, why); continue
         text = to_html(ar, g['imp'], 'politics')
         tt = tokens(items[0]['title'])
         rec = {'t': time.time(), 'key': g['key'], 'tok': sorted(tt), 'src': items[0]['src'], 'link': items[0]['link'], 'text': text}
@@ -3696,6 +3700,14 @@ async def process(raw_items, st, labels, md, client):
         x, c, tt, ar, note = await job
         if not ar:
             log('hold', x['src'], str(note)[:120], '|', x['title'][:70])
+            if c['key'] in keys: keys.remove(c['key'])
+            continue
+        said, (ar, why) = ar, ownlines.settle(ar, c['importance'] >= 4)
+        if ar != said:
+            log("source's own line removed", x['src'], '|', said.split('\n')[0][:140])
+        if why:
+            log('dropped:', why, '|', x['src'], '|', ar.split('\n')[0][:80])
+            st['dropped'] = st.get('dropped', [])[-299:] + [{'t': time.time(), 'why': why, 'src': x['src'], 'link': x['link'], 'text': ar[:300]}]
             if c['key'] in keys: keys.remove(c['key'])
             continue
         # owner 2026-12-27 «مكرررر»: the final text (after any rewrite) is checked again, also against posts sent
