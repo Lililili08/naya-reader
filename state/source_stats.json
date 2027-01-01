@@ -2304,13 +2304,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 682,
-   "first": 678,
+   "items": 683,
+   "first": 679,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 32,
    "delays_s": [
-    4,
     0,
     0,
     1,
@@ -2409,6 +2408,7 @@
     1,
     1,
     3,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -6026,11 +6026,11 @@
    "average_delay_s": 417
   },
   "2026-12-31": {
-   "items": 49,
-   "first": 49,
+   "items": 52,
+   "first": 52,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 12,
+   "posted": 13,
    "delays_s": [
     1401,
     1417,
@@ -6080,10 +6080,13 @@
     11,
     10,
     1,
-    2
+    2,
+    4,
+    4,
+    5
    ],
    "median_delay_s": 4,
-   "average_delay_s": 180
+   "average_delay_s": 170
   }
  },
  "farsna": {
@@ -7518,17 +7521,18 @@
    "average_delay_s": 392
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     34,
-    10
+    10,
+    20
    ],
-   "median_delay_s": 34,
-   "average_delay_s": 22
+   "median_delay_s": 20,
+   "average_delay_s": 21
   }
  },
  "Euronews": {
