@@ -2859,15 +2859,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 336,
-   "first": 326,
+   "items": 339,
+   "first": 329,
    "late_copies": 10,
    "late_min": 48.9,
-   "posted": 30,
+   "posted": 31,
    "delays_s": [
-    46,
-    49,
-    0,
     0,
     3,
     6,
@@ -2964,10 +2961,13 @@
     0,
     0,
     1,
-    2
+    2,
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 15
+   "average_delay_s": 14
   }
  },
  "OSINTtechnical": {
@@ -8080,8 +8080,8 @@
    "average_delay_s": 1317
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8092,10 +8092,13 @@
     1251,
     1314,
     1467,
-    1482
+    1482,
+    1581,
+    1601,
+    2497
    ],
-   "median_delay_s": 1467,
-   "average_delay_s": 1566
+   "median_delay_s": 1498,
+   "average_delay_s": 1664
   }
  },
  "NYT": {
@@ -8642,8 +8645,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 50,
-   "first": 50,
+   "items": 51,
+   "first": 51,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8697,10 +8700,11 @@
     157,
     440,
     662,
-    451
+    451,
+    320
    ],
-   "median_delay_s": 419,
-   "average_delay_s": 558
+   "median_delay_s": 411,
+   "average_delay_s": 553
   }
  },
  "Bloomberg Politics": {
