@@ -1,10 +1,22 @@
 {
- "updated": "2027-01-01T14:25:52.415003+00:00",
+ "updated": "2027-01-01T14:26:54.804975+00:00",
  "channels": {
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 4,
+   "member": true
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
+   "member": true
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "lebanondebate": {
@@ -19,15 +31,9 @@
    "items": 2,
    "member": true
   },
-  "SafaPs": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 4,
-   "member": true
-  },
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
+   "title": "المملكة",
    "items": 0,
    "member": true
   },
@@ -37,22 +43,10 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 2,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
@@ -61,9 +55,9 @@
    "items": 6,
    "member": true
   },
-  "tass_agency": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "ТАСС",
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": true
   },
@@ -73,9 +67,15 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
+  "tass_agency": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "ТАСС",
+   "items": 6,
+   "member": true
+  },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -85,9 +85,9 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "tass_world": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
@@ -103,16 +103,16 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
   "WhiteHouse": {
    "ok": true,
    "title": "The White House",
    "items": 5,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "petranews": {
@@ -127,16 +127,16 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
+   "member": true
+  },
+  "N12_news_Israel": {
+   "ok": true,
+   "title": "חדשות N12",
+   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -169,12 +169,6 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -186,6 +180,12 @@
    "title": "",
    "items": 6,
    "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
   },
   "liveuamap": {
    "ok": true,
