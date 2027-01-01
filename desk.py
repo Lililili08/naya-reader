@@ -1041,7 +1041,7 @@ SWAPS = [(re.compile(a), b) for a, b in [
 LOADED = re.compile(r'\b(?:و|ب|ل|لل|ال|وال|بال)?(?:عدو|عدوان|إرهابي|إرهابية|إرهابيين|مليشيا|ميليشيا|مرتزقة|مجرم|جريمة|جرائم|مجزرة|معتدي|صهيوني|صهيونية|كيان|احتلال|مجاهدين)\b')
 SLUR = re.compile(r'إرهابي|ارهابي|مليشيا|ميليشيا|مرتزقة|صهيوني|شهيد|شهداء|مجرم|\bالعدو\b|\bالعدوان (?:السعودي|الأمريكي|الأميركي)')
 PADDING = re.compile(r'\s*[،,.]?\s*(?<!\w)و?(?:وذلك|في ظل|في وقت|في خطوة|يأتي ذلك|يأتي هذا|ويأتي|جاء ذلك|حيث|علماً|علما|يذكر أن|يُذكر أن|وسط أجواء|في انتهاك (?:صارخ|فاضح|واضح))\s.*$')
-CREDIT = re.compile(r'^\W*(?:متابعة صفا|مراسل(?:نا|تنا)?(?: صفا| المسيرة| الميادين| المنار| الجديد)?|مصادر للمسيرة|خاص|بالفيديو|بالصور|شاهد|فيديو|صور|متابعات?|عاجل|هام|خبر عاجل)\s*(?=[:|/–-]|في \w+\s*:)\s*[:|/–-]?\s*')
+CREDIT = re.compile(r'^\W*(?:متابعة صفا|مراسل(?:نا|تنا)?(?: صفا| المسيرة| الميادين| المنار| الجديد)?|مصادر للمسيرة|خاص|بالفيديو|بالصور|شاهد|فيديو|صور|متابعات?|عاجل|هام|خبر عاجل|خبر حصري|حصري)\s*(?=[:|/–-]|في \w+\s*:)\s*[:|/–-]?\s*')
 PLACES = ['لبنان', 'بيروت', 'غزة', 'الضفة_الغربية', 'القدس', 'إسرائيل', 'فلسطين', 'سوريا', 'دمشق', 'العراق', 'اليمن', 'صنعاء', 'تعز', 'الحديدة', 'السعودية', 'إيران', 'مضيق_هرمز', 'مصر', 'الأردن', 'تركيا', 'قطر', 'الإمارات', 'الكويت',
           'كوبا', 'روسيا', 'أوكرانيا', 'الصين', 'أمريكا', 'فرنسا', 'بريطانيا', 'ألمانيا', 'السودان', 'ليبيا', 'ترامب', 'آيزنكوت', 'نتنياهو', 'حزب_الله', 'حماس', 'الحوثيون', 'مجلس_الأمن', 'الأمم_المتحدة', 'النفط', 'الذهب']
 
@@ -1086,6 +1086,9 @@ except Exception:
 NO_NEWS = re.compile(r'(?:^|:\s*)(?:و?[تي]أتي|و?جاء(?:ت)?)\s+(?:هذه|هذا|ذلك|تلك)\b')      # «these reports come…»: points at news told elsewhere
 
 
+EDITED_ARABIC = set()   # Arabic sources whose wording the paid editor redoes. Empty until the owner says yes to the cost (asked 2027-01-01)
+
+
 def own_arabic(x):
     """True for an item that is Arabic at the source (Persian has its own letters; machine-made Arabic is translated again)."""
     t = x['title']
@@ -1121,6 +1124,9 @@ SPELL = [(re.compile(a), b) for a, b in [
     (r'(\d00) ?شخصا(?!\w)', r'\1 شخص'), (r'(\d) ?شخصا(?!\w)', r'\1 شخصاً')]]
 # a place the reader cannot know, or a sentence translated by machine: these need the editor, not a copy
 VAGUE = re.compile(r'(?<!\w)(?:في|من|إلى|على) (?:هذه |هذا )?(?:المدينة|البلدة|القرية|المحافظة|الحي)(?: نفسها)?$|(?<!\w)(?:مدينة|بلدة|قرية|محافظة) (?:سودانية|سورية|عراقية|يمنية|لبنانية|إيرانية|أوكرانية|روسية|كوبية)(?!\w)')
+# owner 2027-01-01 «بدي صيغة تحريرية محترفة»: teasers and digest titles that say no news by themselves
+TEASER = re.compile(r'^(?:قريب[\u064b]?ا[\u064b]?|ترقبوا|تابعونا|بالتفاصيل|تفاصيل)\s*:|وأخبار أخرى|(?<!\w)اللحظة التي (?:س|سوف)|إليكم (?:ما|أبرز|أهم)|(?:ما|كل ما) (?:تحتاج|يجب أن تعرف)')
+MEANWHILE = re.compile(r'\s+في هذه ال[أا]ثناء$')
 # owner 2027-01-01 «هاد خبرك والصيغة الأفضل»: a claim that the same sentence puts in doubt is written by the editor, disagreement first
 DISPUTED = re.compile(r'(?:يقول|قال|يؤكد|أكد|يزعم|زعم|يعلن|أعلن|يصر|يدعي|ادعى)(?!\w).{10,}(?:لكن|بينما|فيما|في حين|غير أن|إلا أن)(?!\w).{0,60}?(?:ليس[ت]? متأكد|غير متأكد|غير مؤكد|[تي]?شكك|شكوك|تحفظ|[تي]نفي|نفت|نفى|[تي]ناقض|[تي]خالف|لا (?:دليل|أدلة|[تي]دعم)|لم [تي](?:جد|ثبت|ؤكد))')
 ROUGH = re.compile(r'«هنا \d+»|تنطلق على عجل|الهجوم المفاجئ الذي')
@@ -1178,6 +1184,7 @@ def direct_arabic(x):
         t = re.sub(r'(إسرائيلية?) معادية?(?!\w)', r'\1', t)
     for rx, new in SPELL:
         t = rx.sub(new, t)
+    t = MEANWHILE.sub('', t)
     if SAUDI.search(t):      # both sides in Yemen call themselves this; the one that counts Saudi raids is the Houthis
         t = YEMEN_ARMY.sub(lambda m: (m[1] or '') + ('الحوثيين' if m[1] else 'الحوثيون'), t)
     if in_gaza(t):
@@ -1187,6 +1194,7 @@ def direct_arabic(x):
     why = (CUT_TEXT if CUT_OFF.search(t) else
            NO_PLACE if VAGUE.search(t) else
            'machine translation' if ROUGH.search(t) else
+           'question, teaser or slogan' if TEASER.search(t) else
            'two sides disagree' if DISPUTED.search(t) else
            NO_PLACE if x.get('region') in LOCAL and ':' not in t[:60] and not home and not named else
            'fragment or too long' if not 4 <= len(t.split()) <= 24 else
@@ -1236,7 +1244,7 @@ def earlier_note(x):
 
 
 def write(x, fix=None, model=None):
-    if own_arabic(x) and (not fix or x.get('day')):
+    if own_arabic(x) and x['src'] not in EDITED_ARABIC and (not fix or x.get('day')):
         ar = direct_arabic(x)
         if ar:
             log('arabic as it is, no AI', x['src'], '|', ar[9:90])
