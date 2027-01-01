@@ -34,6 +34,7 @@ FRESH_S = 2 * 3600          # older news is not offered any more
 LOOKS = (180, 420, 960)      # seconds until the 1st, 2nd and 3rd look at a post's fate: each look is one request, for all cards at once
 LOOKS_24H = 18                # Buffer Free: 2,000 requests in 30 days for two accounts, about 66 a day. 15 TikTok + 30 X posts + 18 looks = 63
 RETRY_S = 600
+HAND_NOW = ('t40', 't41', 't42')      # waiting cards she asked for as videos in her bot (2026-12-31 «send them to dephne»). Each is handed over once
 W, H = 1080, 1920
 # Clear of TikTok's own buttons on the right and its caption below. The profile grid shows only y 240 to 1680, with its photo icon over
 # x 920 to 1030, y 290 to 400 and the view count from y 1530 (measured on the owner's first post, 2026-12-31).
@@ -424,6 +425,9 @@ def tick(st, api, tok, chat, may_send, log):
     box = st['tiktok'] = {k: r for k, r in st.get('tiktok', {}).items() if r['t'] > now - 7 * 86400}
     follow(st, api, chat, log)
     refresh(st, api, chat, log)
+    mid = next((m for m in HAND_NOW if m in box and box[m]['status'] == 'draft'), None)
+    if mid and OWN['ok']:
+        give(box[mid], through(box[mid], api), chat, num(mid), log)
     q = st['tiktok_queue'] = [i for i in st.get('tiktok_queue', []) if now - i['t'] < FRESH_S]
     own = bool(own_token()) and OWN['ok'] is not False
     if not may_send or not q or now < st.get('tiktok_wait', 0) or (own and not OWN['ok']):      # its own bot is still being checked
@@ -463,7 +467,7 @@ def hand_over(r, api, chat, mid, log):
             return False
         clip = video(blob, r['kind'], log)
         ok = api('sendMessage', chat_id=chat, reply_to_message_id=mid, parse_mode='HTML', disable_web_page_preview='true', text=(
-            f'📲 The {LIMIT} automatic TikTok posts of the last 24 hours are used. Post this one by hand, it will not go out by itself.\n\n'
+            '📲 Post this one by hand: it will not go out by itself.\n\n'
             f'Description (tap to copy):\n<pre>{html.escape(whole(r["text"], r["kind"]), quote=False)}</pre>'))[1].get('ok')
         if ok and clip:
             return bool(api('sendVideo', _files={'video': ('GWN.mp4', clip, 'video/mp4')}, chat_id=chat, reply_to_message_id=mid, width=W, height=H, duration=10,
@@ -473,6 +477,18 @@ def hand_over(r, api, chat, mid, log):
     except Exception as e:
         log('tiktok by hand', type(e).__name__)
         return False
+
+
+def give(r, api, chat, mid, log):
+    r['status'] = 'by_hand'      # for good, and before anything is sent: a card she may have posted herself never goes out through Buffer
+    try:
+        api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=HAND_KEYS)
+    except requests.RequestException as e:
+        log('tiktok button', type(e).__name__)
+    done = hand_over(r, api, chat, mid, log)
+    log('tiktok by hand', mid, done)
+    if not done:
+        api('sendMessage', chat_id=chat, reply_to_message_id=mid, text='The card or its text did not arrive. Tap the button under the card to get them again.')
 
 
 def click(q, st, api, sure, log, own=False):
@@ -494,14 +510,8 @@ def click(q, st, api, sure, log, own=False):
     if what != 'tt_ok' and not by_hand:
         return say('')
     if by_hand or next_place(st['tiktok'].values(), LIMIT):
-        r['status'] = 'by_hand'      # for good, and before anything is sent: a card she may have posted herself never goes out through Buffer
         say('Sending you the card and its text')
-        keys(HAND_KEYS)
-        done = hand_over(r, api, chat, mid, log)
-        log('tiktok by hand', mid, done)
-        if not done:
-            sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text='The card or its text did not arrive. Tap the button under the card to get them again.')
-        return
+        return give(r, api, chat, mid, log)
     say('Sending to TikTok. It shows there in a few minutes')
     keys(one('⏳ Sending…'))      # at once: the upload takes some seconds
     r['status'], r['posted'] = 'sending', time.time()
