@@ -234,11 +234,11 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     1067,
     5,
@@ -246,10 +246,11 @@
     24,
     4,
     100,
-    613
+    613,
+    6
    ],
    "median_delay_s": 24,
-   "average_delay_s": 259
+   "average_delay_s": 228
   }
  },
  "SafaPs": {
@@ -4919,8 +4920,8 @@
    "average_delay_s": 207
   },
   "2027-01-01": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4933,10 +4934,11 @@
     892,
     1002,
     1751,
-    3592
+    3592,
+    33
    ],
    "median_delay_s": 44,
-   "average_delay_s": 820
+   "average_delay_s": 741
   }
  },
  "ABC News": {
@@ -6754,6 +6756,18 @@
    ],
    "median_delay_s": 461,
    "average_delay_s": 423
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    239
+   ],
+   "median_delay_s": 239,
+   "average_delay_s": 239
   }
  },
  "Axios": {
