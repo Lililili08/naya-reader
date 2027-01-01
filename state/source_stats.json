@@ -2762,14 +2762,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 168,
-   "first": 163,
+   "items": 170,
+   "first": 165,
    "late_copies": 5,
    "late_min": 36.5,
-   "posted": 13,
+   "posted": 14,
    "delays_s": [
-    0,
-    0,
     0,
     1,
     0,
@@ -2867,10 +2865,12 @@
     1,
     0,
     1,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 16
+   "average_delay_s": 17
   }
  },
  "OSINTtechnical": {
@@ -8864,8 +8864,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 26,
-   "first": 26,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -8895,10 +8895,11 @@
     77,
     45,
     1,
+    1,
     1
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 483
+   "median_delay_s": 1,
+   "average_delay_s": 465
   }
  },
  "Folha Mundo": {
@@ -13603,17 +13604,18 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     729,
-    1
+    1,
+    3
    ],
-   "median_delay_s": 729,
-   "average_delay_s": 365
+   "median_delay_s": 3,
+   "average_delay_s": 244
   }
  },
  "UN Press": {
