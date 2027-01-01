@@ -2316,14 +2316,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 722,
-   "first": 718,
+   "items": 724,
+   "first": 720,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 35,
    "delays_s": [
-    1,
-    2,
     0,
     1,
     1,
@@ -2421,7 +2419,9 @@
     0,
     1,
     1,
-    1
+    1,
+    2,
+    4
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -3620,8 +3620,8 @@
    "average_delay_s": 377
   },
   "2026-12-31": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3650,10 +3650,11 @@
     45,
     43,
     56,
-    44
+    44,
+    42
    ],
    "median_delay_s": 67,
-   "average_delay_s": 382
+   "average_delay_s": 369
   }
  },
  "Clarin": {
@@ -6070,8 +6071,8 @@
    "average_delay_s": 417
   },
   "2026-12-31": {
-   "items": 55,
-   "first": 55,
+   "items": 57,
+   "first": 57,
    "late_copies": 0,
    "late_min": 0,
    "posted": 15,
@@ -6130,10 +6131,12 @@
     5,
     2,
     2,
-    2
+    2,
+    8,
+    5
    ],
    "median_delay_s": 4,
-   "average_delay_s": 161
+   "average_delay_s": 155
   }
  },
  "farsna": {
@@ -7399,8 +7402,8 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 71,
-   "first": 70,
+   "items": 72,
+   "first": 71,
    "late_copies": 1,
    "late_min": 14.8,
    "posted": 8,
@@ -7475,10 +7478,11 @@
     3,
     1,
     1,
-    1
+    1,
+    6
    ],
    "median_delay_s": 1,
-   "average_delay_s": 32
+   "average_delay_s": 31
   }
  },
  "Folha Mundo": {
