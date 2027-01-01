@@ -3915,6 +3915,8 @@ async def main():
     x_task = asyncio.create_task(x_listener(st, start + RUN_MIN * 60))
     import tiktok      # the TikTok cards have a bot of their own (owner 2026-12-31)
     tt_task = asyncio.create_task(tiktok.listener(st, start + RUN_MIN * 60, bot_api, sure_api, os.environ['TELEGRAM_CHAT_ID'].strip(), log))
+    import ytbot       # and so do the YouTube cards (owner 2027-01-01)
+    yt_task = asyncio.create_task(ytbot.listener(st, start + RUN_MIN * 60, bot_api, sure_api, os.environ['TELEGRAM_CHAT_ID'].strip(), log))
     client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
     await leave_removed(client, names, st)
     joiner = asyncio.create_task(ensure_joined(client, names, st))
@@ -3989,6 +3991,11 @@ async def main():
                 await asyncio.to_thread(x_follow, st)
         except Exception as e:
             log('tiktok failed:', type(e).__name__)
+        try:      # the same cards for YouTube, in their own bot; nothing runs without YOUTUBE_BOT_TOKEN
+            import ytbot
+            await asyncio.to_thread(ytbot.tick, st, bot_api, post_chat(), md == 'ON' and (in_window() or cards_only()) and BUTTONS, log)
+        except Exception as e:
+            log('youtube failed:', type(e).__name__)
         try:      # owner 2026-12-31 «وفقرة حدث في مثل هذا اليوم»: one draft a day, no AI
             import onthisday
             now_ny = dt.datetime.now(NY)
@@ -4032,7 +4039,7 @@ async def main():
     if LATE['task']:
         await asyncio.wait({LATE['task']}, timeout=60)
         LATE['task'].cancel()
-    listener.cancel(); x_task.cancel(); tt_task.cancel()
+    listener.cancel(); x_task.cancel(); tt_task.cancel(); yt_task.cancel()
     poller.terminate()
     save_json(STATE, st)
     save_json(SPEND_FILE, _spend())
