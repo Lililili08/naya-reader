@@ -2927,13 +2927,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 413,
-   "first": 402,
+   "items": 414,
+   "first": 403,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    1,
     1,
     13,
     1,
@@ -3032,7 +3031,8 @@
     1,
     1,
     4,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 10
@@ -5889,8 +5889,8 @@
    "average_delay_s": 1048
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5900,10 +5900,12 @@
     125,
     660,
     94,
-    502
+    502,
+    60,
+    1635
    ],
    "median_delay_s": 502,
-   "average_delay_s": 350
+   "average_delay_s": 474
   }
  },
  "Times of India": {
@@ -7226,8 +7228,8 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 34,
-   "first": 34,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -7265,10 +7267,11 @@
     1,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 195
+   "average_delay_s": 189
   }
  },
  "Haaretz": {
