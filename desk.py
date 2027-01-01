@@ -2185,9 +2185,9 @@ def redraw_card(chat, mid, new, markup, ch=None):
 TL = threading.local()   # the bot whose button/reply is being handled in this thread
 
 
-def bot_api(method, _tok=None, **data):
+def bot_api(method, _tok=None, _files=None, **data):
     tok = _tok or getattr(TL, 'tok', None) or bot_token()
-    r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=data, timeout=40)
+    r = requests.post(f'https://api.telegram.org/bot{tok}/{method}', data=data, files=_files, timeout=40)
     try:
         return r.status_code, r.json()
     except Exception:
