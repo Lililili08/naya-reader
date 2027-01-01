@@ -234,16 +234,17 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1067
+    1067,
+    5
    ],
    "median_delay_s": 1067,
-   "average_delay_s": 1067
+   "average_delay_s": 536
   }
  },
  "SafaPs": {
@@ -2618,8 +2619,8 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 28,
-   "first": 26,
+   "items": 30,
+   "first": 28,
    "late_copies": 2,
    "late_min": 0.0,
    "posted": 1,
@@ -2651,10 +2652,12 @@
     0,
     0,
     0,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 64
+   "average_delay_s": 59
   }
  },
  "OSINTtechnical": {
@@ -5343,17 +5346,18 @@
    "average_delay_s": 773
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1679,
-    665
+    665,
+    619
    ],
-   "median_delay_s": 1679,
-   "average_delay_s": 1172
+   "median_delay_s": 665,
+   "average_delay_s": 988
   }
  },
  "IRNA": {
@@ -10358,6 +10362,18 @@
    ],
    "median_delay_s": 326,
    "average_delay_s": 184
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    148
+   ],
+   "median_delay_s": 148,
+   "average_delay_s": 148
   }
  },
  "Guardian Ukraine": {
