@@ -435,8 +435,10 @@ def tick(st, api, tok, chat, may_send, log):
         log('tiktok card not drawn: the headline is too long', item['src'])
         return
     shown = shown_text({**item, 'own': own})
-    r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/sendPhoto', files={'photo': ('card.jpg', blob, 'image/jpeg')}, timeout=60,
-                      data={'chat_id': chat, 'caption': shown, 'reply_markup': DRAFT_KEYS})
+    clip = video(blob, item['kind'], log)      # she hears it before she approves it (owner 2027-01-01 «where is the music??»)
+    r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/' + ('sendVideo' if clip else 'sendPhoto'), timeout=60,
+                      files={'video': ('GWN.mp4', clip, 'video/mp4')} if clip else {'photo': ('card.jpg', blob, 'image/jpeg')},
+                      data={'chat_id': chat, 'caption': shown, 'reply_markup': DRAFT_KEYS, **({'width': W, 'height': H, 'duration': 10, 'supports_streaming': 'true'} if clip else {})})
     try:
         j = r.json()
     except ValueError:
