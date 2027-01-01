@@ -2320,13 +2320,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 735,
-   "first": 731,
+   "items": 736,
+   "first": 732,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 36,
    "delays_s": [
-    1,
     0,
     0,
     6,
@@ -2425,7 +2424,8 @@
     0,
     1,
     1,
-    14
+    14,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -7195,8 +7195,8 @@
    "average_delay_s": 544
   },
   "2026-12-31": {
-   "items": 26,
-   "first": 26,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7226,10 +7226,12 @@
     49,
     395,
     1658,
-    382
+    382,
+    516,
+    592
    ],
-   "median_delay_s": 397,
-   "average_delay_s": 584
+   "median_delay_s": 403,
+   "average_delay_s": 582
   }
  },
  "almasirahnews": {
@@ -8569,8 +8571,8 @@
    "average_delay_s": 365
   },
   "2026-12-31": {
-   "items": 65,
-   "first": 65,
+   "items": 66,
+   "first": 66,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8639,10 +8641,11 @@
     206,
     244,
     322,
-    139
+    139,
+    205
    ],
    "median_delay_s": 223,
-   "average_delay_s": 405
+   "average_delay_s": 402
   }
  },
  "Washington Post": {
