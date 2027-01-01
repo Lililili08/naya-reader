@@ -9197,7 +9197,13 @@
   "4f722df5aa27e5d71f983564bfe022c1": 1798847618.8258975,
   "9fc19d591cd44f130cec53e98d484b5a": 1798847618.8261635,
   "5b4bf27f414bdf2b38350c6e8dfc856b": 1798847618.8269098,
-  "cc0ebbd3b6a8a844560c98328f8a6f85": 1798847618.8269546
+  "cc0ebbd3b6a8a844560c98328f8a6f85": 1798847618.8269546,
+  "e8e782ffb62935adf57639be10f61b25": 1798847636.120923,
+  "8162f1897cd30c6fd0ae9cc995ef7bdd": 1798847636.120994,
+  "2fee78b0376ff2b7fffe3bcf5e99b3ce": 1798847648.7931147,
+  "5818094a3044a308895611935c47bf74": 1798847648.793677,
+  "178e5d5f969db871787f01b16a513527": 1798847648.7940588,
+  "780e0c0d37fda5c8f4df0ac274aa8e20": 1798847648.794223
  },
  "published": [
   {
@@ -50589,6 +50595,30 @@
    "text": "<b>🔴 إسرائيل تعلن عملية «التحالف الحقيقي» ضد إيران وتتوعد حزب الله</b>\n\n@GlobeWireNews\n#إسرائيل #إيران #حزب_الله",
    "sp": "",
    "message_id": 7766
+  },
+  {
+   "t": 1798847653.6939228,
+   "key": "iran oil ministry unverified attack reports",
+   "tok": [
+    "احتمالی",
+    "اخبار",
+    "انتشار",
+    "ایران",
+    "تاسیسات",
+    "تاییدنشده",
+    "حملات",
+    "خواستار",
+    "خودداری",
+    "درباره",
+    "نفت",
+    "نفتی",
+    "وزارت"
+   ],
+   "src": "BBCPersian",
+   "link": "https://t.me/BBCPersian/299284",
+   "text": "<b>🌐 وزارة النفط الإيرانية تطالب بعدم نشر أخبار غير مؤكدة عن هجمات محتملة على المنشآت النفطية</b>\n\n@GlobeWireNews\n#إيران #وزارة_النفط",
+   "sp": "",
+   "message_id": 7767
   }
  ],
  "events": {
@@ -52440,7 +52470,9 @@
   "military analyst us israel targets iran cities": 1798847618.8254116,
   "israel declares real alliance operation iran": 1798847618.8254144,
   "iran missiles sirens north central israel": 1798847618.825416,
-  "trump confirms us attack iran new year": 1798847618.825418
+  "trump confirms us attack iran new year": 1798847618.825418,
+  "israel prepares long battle iran hezbollah warning": 1798847648.79318,
+  "iran oil ministry unverified attack reports": 1798847648.7931817
  },
  "approved": {
   "5877": 1798249007.2867787,
@@ -53972,6 +54004,11 @@
    1798847621.9106138,
    "israel_palestine",
    "Zeteobot"
+  ],
+  [
+   1798847656.7910223,
+   "iran",
+   "BBCPersian"
   ]
  ],
  "chan_ids": {
@@ -61855,13 +61892,28 @@
   "670": {
    "t": 1798847587.2753084,
    "text": "🔴 رئيس هيئة الطيران السوري: إغلاق المجال الجوي وتعليق الرحلات من مطار دمشق لمدة 24 ساعة\n\n#عاجل",
-   "status": "waiting",
+   "status": "sending",
    "pick": 1,
-   "tag": "#عاجل"
+   "tag": "#عاجل",
+   "posted": 1798847624.2450478,
+   "post": "6b383c8885d68a419c7b92bf",
+   "look": 1798847805.5375977,
+   "looks": 0
+  },
+  "671": {
+   "t": 1798847622.5169852,
+   "text": "🔴 إسرائيل تعلن عملية «التحالف الحقيقي» ضد إيران وتتوعد حزب الله\n\n#عاجل",
+   "status": "sending",
+   "pick": 1,
+   "tag": "#عاجل",
+   "posted": 1798847630.2275834,
+   "post": "6b383c8e85d68a419c7b931c",
+   "look": 1798847811.4503338,
+   "looks": 0
   }
  },
  "x_edit": null,
- "tg_offset_x": 95104152,
+ "tg_offset_x": 95104155,
  "waves": [
   {
    "mid": 7672,
@@ -62551,6 +62603,16 @@
    "html": "<b>🔴 إسرائيل تعلن عملية «التحالف الحقيقي» ضد إيران وتتوعد حزب الله</b>\n\n@GlobeWireNews\n#إسرائيل #إيران #حزب_الله",
    "lines": 0,
    "imp": 5.0,
+   "video": false
+  },
+  {
+   "mid": 7767,
+   "chat": "7120232222",
+   "t": 1798847656.7910182,
+   "first": 1798847656.7910185,
+   "html": "<b>🌐 وزارة النفط الإيرانية تطالب بعدم نشر أخبار غير مؤكدة عن هجمات محتملة على المنشآت النفطية</b>\n\n@GlobeWireNews\n#إيران #وزارة_النفط",
+   "lines": 0,
+   "imp": 3.0,
    "video": false
   }
  ],
@@ -64716,16 +64778,26 @@
    "shown": "صفارات إنذار في المنطقة الخضراء ببغداد\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #العراق #الشرق_الأوسط #أخبار_العالم #أخبار",
    "key": "baghdad green zone sirens jan 1",
    "own": true
+  },
+  "t244": {
+   "status": "draft",
+   "t": 1798847622.0275502,
+   "src": "7766",
+   "kind": "urgent",
+   "text": "🔴 إسرائيل تعلن عملية «التحالف الحقيقي» ضد إيران وتتوعد حزب الله\n\n@GlobeWireNews\n#إسرائيل #إيران #حزب_الله",
+   "when": 1798847621.910494,
+   "shown": "إسرائيل تعلن عملية «التحالف الحقيقي» ضد إيران وتتوعد حزب الله\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#عاجل #إسرائيل #إيران #لبنان #الشرق_الأوسط",
+   "key": "israel declares real alliance operation iran",
+   "own": true
   }
  },
  "tiktok_queue": [
   {
-   "src": "7766",
-   "t": 1798847621.910494,
-   "text": "🔴 إسرائيل تعلن عملية «التحالف الحقيقي» ضد إيران وتتوعد حزب الله\n\n@GlobeWireNews\n#إسرائيل #إيران #حزب_الله",
-   "kind": "urgent",
-   "red": true,
-   "key": "israel declares real alliance operation iran"
+   "src": "7767",
+   "t": 1798847656.7908957,
+   "text": "🌐 وزارة النفط الإيرانية تطالب بعدم نشر أخبار غير مؤكدة عن هجمات محتملة على المنشآت النفطية\n\n@GlobeWireNews\n#إيران #وزارة_النفط",
+   "kind": "statement",
+   "key": "iran oil ministry unverified attack reports"
   }
  ],
  "tg_offset_tt": 215887071,
