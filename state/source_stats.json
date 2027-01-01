@@ -2708,13 +2708,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 102,
-   "first": 98,
+   "items": 103,
+   "first": 99,
    "late_copies": 4,
    "late_min": 36.5,
-   "posted": 5,
+   "posted": 6,
    "delays_s": [
-    232,
     347,
     349,
     403,
@@ -2813,10 +2812,11 @@
     0,
     0,
     1,
-    0
+    0,
+    2
    ],
    "median_delay_s": 1,
-   "average_delay_s": 26
+   "average_delay_s": 24
   }
  },
  "OSINTtechnical": {
@@ -5415,6 +5415,18 @@
    ],
    "median_delay_s": 922,
    "average_delay_s": 1048
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    541
+   ],
+   "median_delay_s": 541,
+   "average_delay_s": 541
   }
  },
  "Times of India": {
@@ -12449,8 +12461,8 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 42,
-   "first": 42,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -12496,10 +12508,11 @@
     1474,
     1474,
     6,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 187
+   "average_delay_s": 183
   }
  },
  "V_Zelenskiy_official": {
