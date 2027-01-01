@@ -3499,6 +3499,8 @@ async def process(raw_items, st, labels, md, client):
             continue   # owner 2026-12-27: @Zeteobot (midnight-11 AM) posts the efficient political news only, nothing extra
         if not fill and c['importance'] < 3 or (not fill and c['importance'] < 3 and (c.get('category') == 'other' or x.get('access') == 'headline')):   # owner 2026-12-18: no filler, no minor headline-only items   # owner 2026-12-18: no filler
             st['seen'][x['h']] = time.time(); continue
+        if md == 'CARDS' and c['importance'] < MIN_IMPORTANCE:      # it could not become a card, so no AI is spent on writing it
+            st['seen'][x['h']] = time.time(); continue
         if stale_sorted(x, c):
             log('too old for its importance', int(c['importance']), x['src'], f'{age_min(x):.0f} min |', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
@@ -3716,7 +3718,7 @@ async def process(raw_items, st, labels, md, client):
                 queue_x(x, text, st)
             try:      # owner 2026-12-31 «شو خص نايا»: the TikTok card goes out with the draft and does not wait for Approve here; no AI
                 import tiktok
-                tiktok.offer(st, mid, text, sp, FOOTAGE, c['key'])
+                tiktok.offer(st, mid, text, sp, FOOTAGE, c['key'], c['importance'], log)
             except Exception as e:
                 log('tiktok offer failed:', type(e).__name__)
             x.pop('sent_media', None)
@@ -3730,7 +3732,7 @@ async def process(raw_items, st, labels, md, client):
         elif md == 'CARDS':      # after midnight: nothing goes to NAYA's chat or to the X bot
             try:
                 import tiktok
-                tiktok.offer(st, 'n' + x['h'][:12], text, sp, FOOTAGE, c['key'])
+                tiktok.offer(st, 'n' + x['h'][:12], text, sp, FOOTAGE, c['key'], c['importance'], log)
             except Exception as e:
                 log('tiktok offer failed:', type(e).__name__)
         else:

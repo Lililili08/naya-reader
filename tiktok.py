@@ -103,9 +103,9 @@ SWAP = {'الحوثيون': 'اليمن', 'الحوثيين': 'اليمن', 'ا�
 # general news tags. Only whole words count, and names with a second common meaning (قطر، عمان، مالي) are left out.
 TAGS_PER_POST = 5
 NAMED = {tag: set(names.split()) for tag, names in {
-    'إيران': 'إيران إيراني إيرانية إيرانيين إيرانيون طهران', 'إسرائيل': 'إسرائيل إسرائيلي إسرائيلية إسرائيليين إسرائيليون نتنياهو', 'لبنان': 'لبنان لبناني لبنانية بيروت',
-    'سوريا': 'سوريا سوري سورية دمشق', 'العراق': 'العراق عراقي عراقية بغداد', 'اليمن': 'اليمن يمني يمنية صنعاء عدن تعز الحديدة', 'السعودية': 'السعودية سعودي سعودية الرياض',
-    'فلسطين': 'فلسطين فلسطيني فلسطينية فلسطينيين فلسطينيون غزة', 'الأردن': 'الأردن أردني أردنية', 'مصر': 'مصر مصري مصرية القاهرة', 'السودان': 'السودان سوداني سودانية الخرطوم',
+    'إيران': 'إيران إيراني إيرانية إيرانيين إيرانيون طهران عراقجي', 'إسرائيل': 'إسرائيل إسرائيلي إسرائيلية إسرائيليين إسرائيليون نتنياهو أبيب غولاني', 'لبنان': 'لبنان لبناني لبنانية بيروت قماطي',
+    'سوريا': 'سوريا سوري سورية دمشق', 'العراق': 'العراق عراقي عراقية بغداد', 'اليمن': 'اليمن يمني يمنية صنعاء عدن تعز الحديدة العليمي', 'السعودية': 'السعودية سعودي سعودية الرياض',
+    'فلسطين': 'فلسطين فلسطيني فلسطينية فلسطينيين فلسطينيون غزة', 'الأردن': 'الأردن أردني أردنية', 'مصر': 'مصر مصري مصرية القاهرة', 'السودان': 'السودان سوداني سودانية الخرطوم دارفور',
     'الإمارات': 'الإمارات إماراتي إماراتية أبوظبي', 'الكويت': 'الكويت كويتي كويتية', 'البحرين': 'البحرين بحريني بحرينية المنامة', 'قطر': 'قطري قطرية الدوحة',
     'تركيا': 'تركيا تركية أنقرة أردوغان', 'ليبيا': 'ليبيا ليبي ليبية', 'تونس': 'تونس تونسي تونسية', 'الجزائر': 'الجزائر جزائري جزائرية', 'المغرب': 'المغرب مغربي مغربية الرباط',
     'الولايات_المتحدة': 'أمريكا أمريكي أمريكية أميركا أميركي أميركية أمريكيين أمريكيون واشنطن ترامب البنتاغون', 'روسيا': 'روسيا روسي روسية موسكو بوتين الكرملين',
@@ -113,6 +113,7 @@ NAMED = {tag: set(names.split()) for tag, names in {
     'ألمانيا': 'ألمانيا ألماني ألمانية برلين', 'كوبا': 'كوبا كوبي كوبية هافانا', 'فنزويلا': 'فنزويلا فنزويلي فنزويلية كاراكاس', 'كندا': 'كندا كندي كندية', 'الهند': 'الهند هندي هندية',
     'باكستان': 'باكستان باكستاني باكستانية', 'أفغانستان': 'أفغانستان أفغاني أفغانية كابول', 'اليابان': 'اليابان ياباني يابانية طوكيو', 'بولندا': 'بولندا بولندي بولندية وارسو',
     'إثيوبيا': 'إثيوبيا إثيوبي إثيوبية', 'فنلندا': 'فنلندا فنلندي فنلندية هلسنكي', 'الأمم_المتحدة': 'غوتيريش',
+    'القدس': 'الأقصى', 'كوريا_الجنوبية': 'كوريا_الجنوبية', 'كاليفورنيا': 'كاليفورنيا',
     'عمان': 'سلطنة_عمان', 'أمريكا_الجنوبية': 'أمريكا_الجنوبية', 'أمريكا_اللاتينية': 'أمريكا_اللاتينية', 'زلزال': 'زلزال زلزالا'}.items()}
 MIDEAST = {'إيران', 'إسرائيل', 'لبنان', 'سوريا', 'العراق', 'اليمن', 'السعودية', 'فلسطين', 'غزة', 'الأردن', 'مصر', 'الإمارات', 'الكويت', 'البحرين', 'قطر', 'عمان', 'مضيق_هرمز'}
 MONEY = set('اقتصاد اقتصادي اقتصادية نفط النفط رسوم أسهم بورصة تضخم فائدة تجارة تجاري تجارية أسعار ذهب دولار أسواق سوق'.split())
@@ -123,6 +124,7 @@ def fill(tags, news):
     """At least TAGS_PER_POST fitting tags, the story's own first."""
     found = []
     news = re.sub('سلطنة (?=عمان)', 'سلطنة_', re.sub('[\u064b-\u0652]', '', news))       # two words, one place: Oman, not Amman
+    news = re.sub('(?:ال)?كوري(?:ا|ة) (?:ال)?جنوبية', 'كوريا_الجنوبية', news)
     news, south = re.subn('أم[ري]{2}كا (?=الجنوبية|اللاتينية)', 'أمريكا_', news)            # and not the United States
     if south:
         tags = [t for t in tags if t not in ('أمريكا', 'أميركا')]
@@ -134,6 +136,29 @@ def fill(tags, news):
         more.append('الشرق_الأوسط')
     more += ['اقتصاد'] * has(MONEY) + ['سياسة'] * has(POWER) + ['أخبار_العالم', 'أخبار', 'أخبار_اليوم', 'نشرة_الأخبار']
     return list(dict.fromkeys(tags + more))[:TAGS_PER_POST]
+
+
+# Owner 2027-01-01 «Quality is more important», about «إنذار للسلطة: الشارع لن يهدأ»: a regular story becomes a card only when NAYA's own sorting
+# gave it 3 or more and its headline says who or where. No AI. Urgent stories are never held here.
+CARD_MIN = 3
+VAGUE = {'عاجل', 'خبر', 'أخبار_العالم', 'أخبار', 'أخبار_اليوم', 'نشرة_الأخبار', 'سياسة', 'اقتصاد', 'الشرق_الأوسط', 'زلزال'}
+TEASER = re.compile(r'[؟?…]|\.\.\.|^(قريبا|تفاصيل|لماذا|كيف|هل|ماذا|ما هي|ما هو|من هو|من هي|شاهد|شاهدوا|فيديو|بالفيديو|بالصور|إليك|إليكم|هذا ما|هذه هي|تحليل|رأي|مقال|كواليس)(?!\w)|'
+                    r'اللحظة التي|يقلب الطاولة|القصة الكاملة|كل ما نعرفه|ما نعرفه عن')
+
+
+def weak(text, score=None):
+    """Why a regular story is not good enough for a card, or ''."""
+    head, _, tags = parts(text)
+    plain = re.sub('[\u064b-\u0652]', '', head)
+    if score is not None and score < CARD_MIN:
+        return 'minor'
+    if TEASER.search(plain):
+        return 'teaser or opinion'
+    if len(plain.split()) < 6:
+        return 'says too little'
+    flat = re.sub(r'\W+', ' ', plain)
+    own = [t[1:] for t in tags if t[1:] not in VAGUE and all(w.removeprefix('ال') in flat for w in t[1:].split('_'))]
+    return '' if own or set(fill([], head)) - VAGUE or re.search('[A-Za-z]{4}', head) else 'names nobody and no place'
 
 
 def words(text, kind):
@@ -395,12 +420,15 @@ def next_place(records, limit):
 
 
 # ---------- drafts ----------
-def offer(st, mid, text, sp='', skip=None, key=''):
+def offer(st, mid, text, sp='', skip=None, key='', score=None, log=lambda *a: None):
     """A new draft in the NAYA chat: urgent 🔴 or regular 🌐 news (owner 2027-01-01 «All news to dephne not only urgent»). The card itself is sent by tick().
     A story that already has a card gets no second one; a real development of it does."""
     text = html.unescape(re.sub(r'<[^>]+>', '', text or ''))
     if not buffer_key() or not text.lstrip().startswith(('🔴', '🌐', '🔵')) or (skip and skip.search(card.clean_headline(text))):
         return
+    why = '' if text.lstrip().startswith('🔴') else weak(text, score)
+    if why:
+        return log('card held:', why, '|', card.clean_headline(text)[:80])
     q = [i for i in st.get('tiktok_queue', []) if i['src'] != str(mid)]
     red, head = text.lstrip().startswith('🔴'), card.clean_headline(text)
     alike = lambda o: (len(set(o.split()) & set(head.split())) >= .6 * max(1, min(len(set(o.split())), len(set(head.split())))))
