@@ -19,6 +19,7 @@ OWN = {'ok': None}          # None = not checked yet in this run, True = in use,
 KEYS = tiktok.key(('✅ Approve for YouTube', 'yt_ok'), ('❌ Reject', 'yt_no'))
 MISSED = ('t53', 't54')     # approved for YouTube in the TikTok bot, but the sign-in did not work then: offered here once
 STUCK_S = 900
+FULL_S = 1800              # after YouTube says the channel's limit is used up, one real try per half hour; verifying her identity can raise it any time
 SIGNED = {'looked': False}   # in this run: has the kept sign-in been read and tried?
 LOCKED = '🔒 YouTube connection. Please keep this message: it is locked, and only NAYA can read it.'
 HOW = ('▶️ <b>Connect YouTube</b>\n\n1. Tap the button below and choose the Google account and channel of GWN.\n'
@@ -160,6 +161,15 @@ def tick(st, api, chat, may_send, log):
     log('youtube draft', mid, '|', item['text'].split('\n')[0][:70])
 
 
+def full_until(st):
+    """'' or, while the channel's limit is used up, when a place should open: 24 hours after the last full day's first upload."""
+    if time.time() - st.get('youtube_full', 0) > FULL_S:
+        return ''
+    up = [v['posted'] for v in st.get('youtube', {}).values() if v['status'] == 'sent' and v.get('posted', 0) > time.time() - 86400]
+    when = tiktok.dt.datetime.fromtimestamp((min(up) if up else st['youtube_full']) + 86400, tiktok.ZoneInfo('America/New_York'))
+    return when.strftime('%A ') + tiktok.clock(when)
+
+
 def click(q, st, api, sure, log, own=True):
     """The owner's tap in this bot; the listener has already checked that it is her. A video never goes up twice:
     only a clear refusal, when nothing was uploaded, puts the card back to waiting."""
@@ -179,6 +189,9 @@ def click(q, st, api, sure, log, own=True):
         return say('Rejected')
     if what != 'yt_ok':
         return say('')
+    if full_until(st):
+        return sure('answerCallbackQuery', callback_query_id=q['id'], show_alert='true', text=(
+            f"Not posted: YouTube's daily limit for this channel is used up. It should open again about {full_until(st)}, New York time. The card stays here.")[:190])
     r['status'], r['posted'] = 'sending', time.time()
     say('Sending to YouTube')
     keys(tiktok.key(('⏳ Sending…', 'yt_done')))
@@ -197,6 +210,9 @@ def click(q, st, api, sure, log, own=True):
     if res == 'refused':
         r['status'] = 'draft'
         keys(KEYS)
+        if info == shorts.WHY['uploadLimitExceeded']:
+            st['youtube_full'] = time.time()
+            info = f"YouTube's daily limit for this channel is used up. It should open again about {full_until(st)}, New York time"
         sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text='Not posted to YouTube: ' + info + '.\n\nThe card is still waiting, so you can tap Approve again.')
         if info == shorts.RENEW and shorts.app():
             ask(api, chat)
