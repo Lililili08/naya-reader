@@ -3198,8 +3198,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3223,10 +3223,11 @@
     604,
     659,
     184,
-    268
+    268,
+    411
    ],
-   "median_delay_s": 604,
-   "average_delay_s": 838
+   "median_delay_s": 411,
+   "average_delay_s": 818
   }
  },
  "ProPublica": {
@@ -3576,8 +3577,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 49,
-   "first": 49,
+   "items": 50,
+   "first": 50,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3630,10 +3631,11 @@
     0,
     76,
     66,
-    27
+    27,
+    84
    ],
-   "median_delay_s": 74,
-   "average_delay_s": 236
+   "median_delay_s": 76,
+   "average_delay_s": 233
   }
  },
  "Daily Mail US": {
@@ -4795,17 +4797,19 @@
    "average_delay_s": 1109
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     782,
-    147
+    147,
+    136,
+    546
    ],
-   "median_delay_s": 782,
-   "average_delay_s": 464
+   "median_delay_s": 546,
+   "average_delay_s": 403
   }
  },
  "SANA": {
@@ -8273,8 +8277,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8305,10 +8309,11 @@
     279,
     231,
     432,
-    668
+    668,
+    265
    ],
    "median_delay_s": 447,
-   "average_delay_s": 698
+   "average_delay_s": 683
   }
  },
  "Bloomberg Politics": {
@@ -8838,8 +8843,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8863,10 +8868,12 @@
     1,
     1,
     1,
-    1
+    1,
+    0,
+    0
    ],
-   "median_delay_s": 20,
-   "average_delay_s": 622
+   "median_delay_s": 2,
+   "average_delay_s": 566
   }
  },
  "Folha Mundo": {
