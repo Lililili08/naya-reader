@@ -38,6 +38,7 @@ jobs:
           IFTTT_KEY: ${{ secrets.IFTTT_KEY }}
           X_BOT_TOKEN: ${{ secrets.X_BOT_TOKEN }}
           TIKTOK_BOT_TOKEN: ${{ secrets.TIKTOK_BOT_TOKEN }}      # the bot that brings her the TikTok cards; without it they come to the NAYA chat
+          YOUTUBE_BOT_TOKEN: ${{ secrets.YOUTUBE_BOT_TOKEN }}      # @YoutubeGWNBOT (ytbot.py), which brings her the YouTube cards; without it none are sent
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}      # YouTube Shorts (shorts.py); without all three they are off
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

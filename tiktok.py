@@ -26,7 +26,6 @@ import requests
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, features
 
 import card
-import shorts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HANDLE = 'gwnchannel'       # the only TikTok account this may post to
@@ -48,8 +47,6 @@ DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 key = lambda *row: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row]]})
 DRAFT_KEYS = key(('✅ Approve for TikTok', 'tt_ok'), ('❌ Reject', 'tt_no'))
-BOTH_KEYS = key(('✅ Approve for TikTok + YouTube', 'tt_ok'), ('❌ Reject', 'tt_no'))      # only these buttons ever send a card to YouTube
-keys_for = lambda r: BOTH_KEYS if r.get('both') else DRAFT_KEYS
 one = lambda label: key((label, 'tt_done'))
 HAND_KEYS = key(('📲 Post by hand (send files again)', 'tt_hand'))
 
@@ -338,7 +335,22 @@ def channel(service, handle):
     raise Refused(f'{name} account @{handle} is not connected in Buffer')
 
 
+CLIP = {'of': None, 'clip': None}      # the last video made: the YouTube bot sends the same one right after
+
+
 def video(blob, kind, log, r=None):
+    """The card's video, made once when both bots need it."""
+    of = (kind, r['text'], r['when']) if r else None
+    last = dict(CLIP)
+    if of and last['of'] == of and last['clip']:
+        return last['clip']
+    clip = make_video(blob, kind, log, r)
+    if of and clip:
+        CLIP.update(of=of, clip=clip)
+    return clip
+
+
+def make_video(blob, kind, log, r=None):
     """The card as a video with a glowing label and the music of its kind, or None when it cannot be made (the picture is used then)."""
     try:
         import imageio_ffmpeg
@@ -451,7 +463,10 @@ def offer(st, mid, text, sp='', skip=None, key='', score=None, log=lambda *a: No
     alike = lambda o: (len(set(o.split()) & set(head.split())) >= .6 * max(1, min(len(set(o.split())), len(set(head.split())))))
     if any(card.clean_headline(r.get('text')) == head or (key and r.get('key') == key and alike(card.clean_headline(r.get('text')))) for r in [*q, *st.get('tiktok', {}).values()] if r['src'] != str(mid)):
         return
-    st['tiktok_queue'] = q + [{'src': str(mid), 't': time.time(), 'text': text, 'kind': 'urgent' if red and not sp else 'statement', **({'red': True} if red else {}), **({'key': key} if key else {})}]
+    item = {'src': str(mid), 't': time.time(), 'text': text, 'kind': 'urgent' if red and not sp else 'statement', **({'red': True} if red else {}), **({'key': key} if key else {})}
+    st['tiktok_queue'] = q + [item]
+    import ytbot
+    ytbot.offer(st, item)      # the same card for YouTube, in its own bot
 
 
 def edited(st, mid, text, api, chat):
@@ -465,6 +480,8 @@ def edited(st, mid, text, api, chat):
             r['status'] = 'replaced'
             through(r, api)('editMessageReplyMarkup', chat_id=chat, message_id=num(card_mid), reply_markup=one('🔄 Corrected card below'))
             st.setdefault('tiktok_queue', []).append({'src': str(mid), 't': time.time(), 'text': new, 'kind': r['kind'], 'again': True})
+    import ytbot
+    ytbot.edited(st, mid, new, api, chat)
 
 
 def fates(st, log):
@@ -523,9 +540,10 @@ def shown_text(r):
 def refresh(st, api, chat, log):
     """A waiting card made before a change of the caption rules gets the new text, so she always approves what is posted."""
     for mid, r in list(st.get('tiktok', {}).items()):
-        if r['status'] != 'draft' or r.get('shown') == (new := shown_text(r)):
+        if r['status'] != 'draft' or (r.get('shown') == (new := shown_text(r)) and not r.get('both')):
             continue
-        if not through(r, api)('editMessageCaption', chat_id=chat, message_id=num(mid), caption=new, reply_markup=keys_for(r))[1].get('ok'):
+        r.pop('both', None)      # its button still named YouTube, which has a bot of its own since 2027-01-01
+        if not through(r, api)('editMessageCaption', chat_id=chat, message_id=num(mid), caption=new, reply_markup=DRAFT_KEYS)[1].get('ok'):
             log('tiktok text not refreshed', mid)
         r['shown'] = new         # one try only
         return
@@ -553,11 +571,10 @@ def tick(st, api, tok, chat, may_send, log):
         log('tiktok card not drawn: the headline is too long', item['src'])
         return
     shown = shown_text({**item, 'own': own})
-    both = {'both': True} if own and shorts.on() else {}
     clip = video(blob, item['kind'], log, {**item, 'when': item['t']})      # she hears it before she approves it (owner 2027-01-01 «where is the music??»)
     r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/' + ('sendVideo' if clip else 'sendPhoto'), timeout=60,
                       files={'video': ('GWN.mp4', clip, 'video/mp4')} if clip else {'photo': ('card.jpg', blob, 'image/jpeg')},
-                      data={'chat_id': chat, 'caption': shown, 'reply_markup': keys_for(both), **({'width': W, 'height': H, 'duration': 10, 'supports_streaming': 'true'} if clip else {})})
+                      data={'chat_id': chat, 'caption': shown, 'reply_markup': DRAFT_KEYS, **({'width': W, 'height': H, 'duration': 10, 'supports_streaming': 'true'} if clip else {})})
     try:
         j = r.json()
     except ValueError:
@@ -569,7 +586,7 @@ def tick(st, api, tok, chat, may_send, log):
     q.remove(item)
     mid = j['result']['message_id']
     box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'], 'shown': shown, **({'key': item['key']} if item.get('key') else {}),
-                     **({'again': True} if item.get('again') else {}), **({'own': True} if own else {}), **both}
+                     **({'again': True} if item.get('again') else {}), **({'own': True} if own else {})}
     log('tiktok draft', mid, '|', item['text'].split('\n')[0][:70])
 
 
@@ -606,28 +623,6 @@ def give(r, api, chat, mid, log):
         api('sendMessage', chat_id=chat, reply_to_message_id=mid, text='The card or its text did not arrive. Tap the button under the card to get them again.')
 
 
-def to_youtube(r, mid, api, chat, log, clip=None):
-    """The same video as a Short, after her Approve on a card whose button names YouTube. Never twice: only a clear refusal can be tried again."""
-    if not r.get('both') or not shorts.on() or (r.get('yt') or {}).get('status') in ('sending', 'sent', 'uncertain'):
-        return
-    r['yt'] = {'status': 'sending', 't': time.time()}
-    try:
-        if not clip:
-            blob = render(r['kind'], r['text'], r['when'])
-            clip = video(blob, r['kind'], log, r) if blob else None
-        head, tags = parts(r['text'])[0], re.findall(r'#\S+', whole(r['text'], r['kind']).split('\n')[-1])
-        res, info = shorts.upload(clip, head, whole(r['text'], r['kind']), tags) if clip else ('refused', 'the video could not be made')
-    except Exception as e:
-        res, info = 'uncertain', ''
-        log('youtube', type(e).__name__)
-    log('youtube', mid, res, info)
-    r['yt'].update(status=res, **({'id': info} if res == 'sent' else {}))
-    text, extra = {'sent': (f'✅ On YouTube: https://www.youtube.com/shorts/{info}', {}),
-                   'refused': ('Not posted to YouTube: ' + info, {'reply_markup': key(('🔁 Try YouTube again', f'tt_yt:{mid}'))}),
-                   'uncertain': ('⚠️ YouTube did not confirm this one. Check your channel before posting it by hand.', {})}[res]
-    api('sendMessage', chat_id=chat, reply_to_message_id=mid, text=text, disable_web_page_preview='true', **extra)
-
-
 def click(q, st, api, sure, log, own=False):
     """The owner's tap under a card. desk.handle_click, or listener() for the cards' own bot, has already checked that it is her, in her chat."""
     api, sure = through({'own': own}, api), through({'own': own}, sure)
@@ -635,14 +630,8 @@ def click(q, st, api, sure, log, own=False):
     chat, mid = m['chat']['id'], m['message_id']
     say = lambda t: sure('answerCallbackQuery', callback_query_id=q['id'], text=t[:190])
     keys = lambda k: sure('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=k)
-    if what.startswith('tt_yt:'):        # under a message that said YouTube refused the video
-        card_mid = what.split(':')[1]
-        r = st.get('tiktok', {}).get(('t' if own else '') + card_mid)
-        if not r or (r.get('yt') or {}).get('status') != 'refused':
-            return say('Already done')
-        say('Sending to YouTube')
-        keys(one('🔁 Trying again'))
-        return to_youtube(r, int(card_mid), sure, chat, log)
+    if what.startswith('tt_yt:'):        # an old button: YouTube was approved here until 2027-01-01
+        return say('YouTube has its own bot now: @YoutubeGWNBOT')
     r = st.get('tiktok', {}).get(('t' if own else '') + str(mid))
     if what == 'tt_done' or not r:
         return say('' if what == 'tt_done' else 'This card is too old')
@@ -656,9 +645,8 @@ def click(q, st, api, sure, log, own=False):
         return say('')
     if by_hand or next_place(st['tiktok'].values(), LIMIT):
         say('Sending you the card and its text')
-        give(r, api, chat, mid, log)
-        return None if by_hand else to_youtube(r, mid, sure, chat, log)      # a second tap only brings the files again
-    say('Sending to TikTok' + (' and YouTube' if r.get('both') else '') + '. It shows there in a few minutes')
+        return give(r, api, chat, mid, log)
+    say('Sending to TikTok. It shows there in a few minutes')
     keys(one('⏳ Sending…'))      # at once: the upload takes some seconds
     r['status'], r['posted'] = 'sending', time.time()
     clip = None
@@ -673,7 +661,7 @@ def click(q, st, api, sure, log, own=False):
     log('tiktok post', mid, res)
     if res == 'refused':         # the buttons stay, so she can try again
         r['status'] = 'draft'
-        keys(keys_for(r))
+        keys(DRAFT_KEYS)
         sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text='Not posted to TikTok: ' + info)
     elif res == 'uncertain':
         r['status'] = 'uncertain'
@@ -681,28 +669,30 @@ def click(q, st, api, sure, log, own=False):
     else:
         r['post'], r['look'] = info, time.time() + LOOKS[0]
         keys(one('⏳ TikTok is publishing it: up to 5 minutes'))
-    if res != 'refused':         # a card that goes back to waiting can still be rejected, so YouTube waits with it
-        to_youtube(r, mid, sure, chat, log, clip)
 
 
-async def listener(st, stop_at, api, sure, owner, log):
+async def listener(st, stop_at, api, sure, owner, log, bot=None):
     """Long-polls the cards' own bot for the owner's taps, apart from NAYA's and X's listeners. A bot that another program
     already reads is never taken over: the cards then stay in the NAYA chat."""
-    if not own_token() or not buffer_key():
+    bot = bot or {'token': own_token, 'through': lambda a: through({'own': True}, a), 'state': OWN, 'offset': 'tg_offset_tt', 'prefix': 'tt_', 'click': click,
+                  'label': 'tiktok', 'secret': 'TIKTOK_BOT_TOKEN', 'without': 'cards go to the NAYA chat', 'name': ''}
+    if not bot['token']() or not buffer_key():
         return
-    mine = through({'own': True}, api)
+    mine, state = bot['through'](api), bot['state']
     clashes = 0
 
     def unusable(why):
-        OWN['ok'] = False
-        log('tiktok bot not used, cards go to the NAYA chat:', why)
+        state['ok'] = False
+        log(bot['label'], 'bot not used,', bot['without'] + ':', why)
 
     while time.time() < stop_at:
         try:
-            if not OWN['ok']:
+            if not state['ok']:
                 code, me = await asyncio.to_thread(mine, 'getMe')
                 if code in (401, 404):
-                    return unusable('Telegram refused TIKTOK_BOT_TOKEN')
+                    return unusable('Telegram refused ' + bot['secret'])
+                if me.get('ok') and bot['name'] and str(me['result'].get('username')).lower() != bot['name'].lower():
+                    return unusable(bot['secret'] + ' belongs to another bot, not @' + bot['name'])
                 code, wh = await asyncio.to_thread(mine, 'getWebhookInfo')
                 if (wh.get('result') or {}).get('url'):
                     return unusable('another program has a webhook on it')
@@ -711,7 +701,7 @@ async def listener(st, stop_at, api, sure, owner, log):
                     return unusable('the owner has not pressed Start in it')
                 if not (me.get('ok') and wh.get('ok') and c.get('ok')):
                     await asyncio.sleep(5); continue
-            code, j = await asyncio.to_thread(mine, 'getUpdates', offset=st.get('tg_offset_tt', 0), timeout=25 if OWN['ok'] else 0,
+            code, j = await asyncio.to_thread(mine, 'getUpdates', offset=st.get(bot['offset'], 0), timeout=25 if state['ok'] else 0,
                                               allowed_updates=json.dumps(['callback_query']))
             if code == 409:      # the previous job may still be reading for a moment; a lasting clash is another program
                 clashes += 1
@@ -721,15 +711,15 @@ async def listener(st, stop_at, api, sure, owner, log):
             if not j.get('ok'):
                 await asyncio.sleep(5); continue
             clashes = 0
-            if not OWN['ok']:
-                OWN['ok'] = True
-                log('tiktok bot ready', me['result'].get('username'))
+            if not state['ok']:
+                state['ok'] = True
+                log(bot['label'], 'bot ready', me['result'].get('username'))
             for u in j.get('result', []):
-                st['tg_offset_tt'] = u['update_id'] + 1
+                st[bot['offset']] = u['update_id'] + 1
                 q = u.get('callback_query') or {}
                 chat = str(((q.get('message') or {}).get('chat') or {}).get('id'))
-                if q and str((q.get('from') or {}).get('id')) == owner == chat and str(q.get('data')).startswith('tt_'):
-                    await asyncio.to_thread(click, q, st, api, sure, log, True)
+                if q and str((q.get('from') or {}).get('id')) == owner == chat and str(q.get('data')).startswith(bot['prefix']):
+                    await asyncio.to_thread(bot['click'], q, st, api, sure, log, True)
         except Exception as e:
-            log('tiktok listener', type(e).__name__)
+            log(bot['label'], 'listener', type(e).__name__)
             await asyncio.sleep(5)
