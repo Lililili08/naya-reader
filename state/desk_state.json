@@ -8731,7 +8731,9 @@
   "1b0339ba84e926805c16c4b30330c48c": 1798841445.3533409,
   "ab2204ea254e6d1bc8f9cb79147836cc": 1798841445.3537674,
   "dbd92fb2b0ae1003a5e3d9a8c5c6d834": 1798841450.646453,
-  "c20d2a3e9144b82bd9dc6786ed209958": 1798841466.4155645
+  "c20d2a3e9144b82bd9dc6786ed209958": 1798841466.4155645,
+  "185f1386c7770b076d3a53a375f209d2": 1798841516.1897943,
+  "638b5bef8d80dd91c6dd9fef0d5cbfd5": 1798841516.1900063
  },
  "published": [
   {
@@ -48812,6 +48814,43 @@
    "text": "<b>🔴 ترامب يقرر تجديد الضربات الجوية على إيران بدعم من روبيو وميلر</b>\n\n@GlobeWireNews\n#إيران #ترامب",
    "sp": "trump",
    "message_id": 7693
+  },
+  {
+   "t": 1798841520.2536333,
+   "key": "mashhad explosions heard jan 1",
+   "tok": [
+    "انفجار",
+    "شدن",
+    "شنیده",
+    "صدای",
+    "مشهد"
+   ],
+   "src": "farsna",
+   "link": "https://t.me/farsna/483467",
+   "text": "<b>🔴 سماع دوي ثلاثة انفجارات في مدينة مشهد الإيرانية</b>\n\nلم تتضح بعد طبيعة الانفجارات ولا مواقعها الدقيقة.\n\n@GlobeWireNews\n#إيران #مشهد",
+   "sp": "",
+   "message_id": 7694
+  },
+  {
+   "t": 1798841521.5946536,
+   "key": "lebanon army warns riots firm response",
+   "tok": [
+    "اعتداء",
+    "الأمن",
+    "الجيش",
+    "الشغب",
+    "المدن",
+    "بحزم",
+    "على",
+    "نتهاون",
+    "وسنرد",
+    "وقوى"
+   ],
+   "src": "Zeteobot",
+   "link": "https://t.me/Zeteobot/1101706",
+   "text": "<b>🌐 الجيش وقوى الأمن:لن نتهاون مع الشغب وسنرد بحزم على أي اعتداء</b>\n\n@GlobeWireNews",
+   "sp": "",
+   "message_id": 7695
   }
  ],
  "events": {
@@ -50441,7 +50480,9 @@
   "iran airspace status jan 1": 1798841303.666168,
   "israeli jets downed drone daraa nawa": 1798841303.6661694,
   "iran threat devastating blow enemy 51st state": 1798841429.2837522,
-  "unifil withdrawal israel intensifies strikes south lebanon": 1798841445.3533967
+  "unifil withdrawal israel intensifies strikes south lebanon": 1798841445.3533967,
+  "lebanon army warns riots firm response": 1798841516.1894338,
+  "mashhad explosions heard jan 1": 1798841516.1894352
  },
  "approved": {
   "5842": 1798236613.1811962,
@@ -51626,11 +51667,6 @@
  "tg_offset": 999937138,
  "mix": [
   [
-   1798834146.1165316,
-   "europe",
-   "Zeteobot"
-  ],
-  [
    1798834586.7433705,
    "europe",
    "OSINTLive"
@@ -51798,6 +51834,16 @@
   [
    1798841185.6509364,
    "iran",
+   "Zeteobot"
+  ],
+  [
+   1798841521.568876,
+   "iran",
+   "farsna"
+  ],
+  [
+   1798841522.8354454,
+   "lebanon",
    "Zeteobot"
   ]
  ],
@@ -59819,6 +59865,26 @@
    "lines": 0,
    "imp": 5.0,
    "video": false
+  },
+  {
+   "mid": 7694,
+   "chat": "7120232222",
+   "t": 1798841521.5688717,
+   "first": 1798841521.568872,
+   "html": "<b>🔴 سماع دوي ثلاثة انفجارات في مدينة مشهد الإيرانية</b>\n\nلم تتضح بعد طبيعة الانفجارات ولا مواقعها الدقيقة.\n\n@GlobeWireNews\n#إيران #مشهد",
+   "lines": 0,
+   "imp": 4.0,
+   "video": false
+  },
+  {
+   "mid": 7695,
+   "chat": "7120232222",
+   "t": 1798841522.835441,
+   "first": 1798841522.8354414,
+   "html": "<b>🌐 الجيش وقوى الأمن:لن نتهاون مع الشغب وسنرد بحزم على أي اعتداء</b>\n\n@GlobeWireNews",
+   "lines": 0,
+   "imp": 3.0,
+   "video": false
   }
  ],
  "essays": [
@@ -61407,7 +61473,16 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7694",
+   "t": 1798841521.5687628,
+   "text": "🔴 سماع دوي ثلاثة انفجارات في مدينة مشهد الإيرانية\n\nلم تتضح بعد طبيعة الانفجارات ولا مواقعها الدقيقة.\n\n@GlobeWireNews\n#إيران #مشهد",
+   "kind": "urgent",
+   "red": true,
+   "key": "mashhad explosions heard jan 1"
+  }
+ ],
  "tg_offset_tt": 215887052,
  "merge": {
   "7522": {
