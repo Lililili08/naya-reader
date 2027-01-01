@@ -234,8 +234,8 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -251,10 +251,12 @@
     10,
     4,
     3,
-    1
+    1,
+    290,
+    294
    ],
-   "median_delay_s": 6,
-   "average_delay_s": 153
+   "median_delay_s": 10,
+   "average_delay_s": 173
   }
  },
  "SafaPs": {
@@ -2795,18 +2797,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 207,
-   "first": 202,
+   "items": 213,
+   "first": 208,
    "late_copies": 5,
    "late_min": 36.5,
-   "posted": 17,
+   "posted": 18,
    "delays_s": [
-    122,
-    4,
-    0,
-    1,
-    1,
-    0,
     1,
     0,
     17,
@@ -2900,10 +2896,16 @@
     0,
     1,
     51,
-    12
+    12,
+    12,
+    133,
+    139,
+    189,
+    191,
+    194
    ],
    "median_delay_s": 1,
-   "average_delay_s": 7
+   "average_delay_s": 15
   }
  },
  "OSINTtechnical": {
@@ -5445,8 +5447,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5461,10 +5463,11 @@
     56,
     20,
     1,
-    1
+    1,
+    242
    ],
-   "median_delay_s": 56,
-   "average_delay_s": 781
+   "median_delay_s": 242,
+   "average_delay_s": 736
   }
  },
  "NYT World": {
@@ -7721,8 +7724,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 30,
-   "first": 30,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7756,10 +7759,11 @@
     24,
     9,
     5,
-    5
+    5,
+    127
    ],
    "median_delay_s": 9,
-   "average_delay_s": 166
+   "average_delay_s": 164
   }
  },
  "Jerusalem Post": {
@@ -12937,8 +12941,8 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 56,
-   "first": 54,
+   "items": 57,
+   "first": 55,
    "late_copies": 2,
    "late_min": 15.3,
    "posted": 3,
@@ -12998,10 +13002,11 @@
     9,
     2,
     1,
-    1
+    1,
+    263
    ],
    "median_delay_s": 1,
-   "average_delay_s": 143
+   "average_delay_s": 146
   }
  },
  "V_Zelenskiy_official": {
@@ -13183,8 +13188,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -13192,10 +13197,11 @@
     863,
     1200,
     1200,
-    3
+    3,
+    303
    ],
-   "median_delay_s": 1200,
-   "average_delay_s": 816
+   "median_delay_s": 863,
+   "average_delay_s": 714
   }
  },
  "Maariv Opinions": {
