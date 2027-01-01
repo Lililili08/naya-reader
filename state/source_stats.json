@@ -4140,14 +4140,12 @@
    "average_delay_s": 321
   },
   "2027-01-01": {
-   "items": 120,
-   "first": 120,
+   "items": 122,
+   "first": 122,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    48,
-    86,
     45,
     87,
     91,
@@ -4245,10 +4243,12 @@
     95,
     124,
     80,
-    104
+    104,
+    74,
+    108
    ],
    "median_delay_s": 92,
-   "average_delay_s": 220
+   "average_delay_s": 221
   }
  },
  "The Atlantic": {
@@ -9357,11 +9357,11 @@
    "average_delay_s": 230
   },
   "2027-01-01": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1085,
     125,
@@ -9373,10 +9373,11 @@
     94,
     65,
     134,
-    116
+    116,
+    95
    ],
    "median_delay_s": 125,
-   "average_delay_s": 395
+   "average_delay_s": 370
   }
  },
  "BBCPersian": {
