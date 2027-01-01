@@ -1,0 +1,30 @@
+name: send-flash
+on:
+  push:
+    branches: [claude/send-flash-sample]
+permissions:
+  contents: read
+jobs:
+  send-flash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          TOK: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'P'
+          import os, json, requests
+          t = next(p['text'] for p in json.load(open('state/desk_state.json'))['published'] if p.get('message_id') == 7549)
+          try:
+              with open('tmp_samples/header.mp4', 'rb') as v:
+                  j = requests.post('https://api.telegram.org/bot' + os.environ['TOK'].strip() + '/sendAnimation', timeout=60, files={'animation': ('header.mp4', v, 'video/mp4')},
+                                    data={'chat_id': os.environ['CHAT'].strip(), 'caption': t + '\n\n(عيّنة للمشاهدة بس، ما بتنتشر)', 'parse_mode': 'HTML', 'width': 1200, 'height': 400, 'duration': 2}).json()
+              r = j.get('result') or {}
+              print('::notice::flash', j.get('ok'), r.get('chat', {}).get('type'), 'animation' if r.get('animation') else 'other', j.get('description', ''))
+          except Exception as e:
+              print('::notice::flash not confirmed', type(e).__name__)
+          P
