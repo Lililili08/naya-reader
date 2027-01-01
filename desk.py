@@ -869,6 +869,9 @@ WRITE_SYSTEM = '\n'.join([
     'LENGTH (owner 2026-12-29 «المشكلة بطول الخبر» and «الشرح الزايد مو ضروري، بدي القارئ يقرأ الخبر ويعرف شو صاير بس»; this overrides every other rule on detail): the reader reads the headline and knows what happened, nothing more. Headline 7-12 words, one idea, complete by itself: who, what, where, and the toll or the key figure when there is one. '
     'Body: EMPTY by default. Write one only when the headline alone would mislead or leave the news itself unclear: the other side denies it, a toll or decisive figure that does not fit in the headline, what a warning asks people to do, or the day of an event that is not from today. Then ONE complete sentence of at most 14 words. '
     'NEVER a body that explains or fills: background, context («يأتي ذلك في ظل…», «جاء التصريح بعد…»), reasons and aims, who else commented, what may happen next, biography, a description of the place, or the same statement in other words. In doubt, EMPTY. Short never means a missing attribution or a missing place.',
+    'DEAD OR INJURED (owner 2027-01-01, the Beirut post «مقتل شخص وإصابة العشرات في بيروت خلال ليلة رأس السنة» did not say what happened; this goes before the LENGTH rule): news of people killed or hurt says HOW it happened, in the headline, whenever the SOURCE says it: '
+    'a strike, clashes and between whom, a shooting, a bomb, a crash, a fire. Take the cause from the SUMMARY when the TITLE leaves it out; the headline may then run to 16 words. A date or a holiday is not a cause. Keep the SOURCE\'s caution («على الأقل»), who gave the toll when it says so (وزارة الصحة، الإعلام الرسمي، «وسائل إعلام») and its attribution of blame. '
+    'If the SOURCE gives no cause, never guess one: write what is known and make the body exactly «لم تتوفر تفاصيل فورية عن السبب.» (not for a headline-only source, a tally over a long period, or a cause that is plain from the headline itself).',
     'Tags: 1-3 short Arabic hashtag words for the main country and the main person or body, no # sign, single words or joined with _ (e.g. كوبا، ترامب، حزب_الله).',
     'Return ONLY JSON: {"headline":"Arabic news headline, 7-12 words","body":"empty in most cases; otherwise one essential Arabic sentence of at most 14 words, from the source only","tags":["كوبا","ترامب"],"country":"CU"}  — country: ISO 3166 alpha-2 code of the one country the news is mainly about (PS for Gaza/West Bank/Palestinians, IL for Israel, LB Lebanon, IQ Iraq...), or "" if global/several.',
     'or {"hold":true,"why":"the reason in 3-8 English words"} if the source is too thin to write a correct alert or a rule above says hold. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
@@ -883,6 +886,8 @@ CHECK_SYSTEM = '\n'.join([
     'A headline without a body is the normal format: leaving out details, background or reasons is not a fault unless the headline alone gives a false picture. '
     'Naming Flightradar24 (فلايت رادار 24) as the origin of flight-tracking data is allowed. '
     'A claim by a government, army, armed group or official must carry the actor (e.g. "الجيش الإيراني: ..."); verified events may be stated directly.',
+    'DEAD OR INJURED: FAIL if the alert gives a cause or a culprit that the SOURCE itself does not give, even if our earlier headlines do. «لم تتوفر تفاصيل فورية عن السبب» is allowed when the SOURCE gives no cause, and a FAIL when it does give one. '
+    'Naming an event from our earlier headlines is allowed only when the SOURCE clearly speaks of the same event.',
     'FAIL if the alert says a collective body (UN Security Council, EU, NATO, Arab League) condemned, decided or demanded something and the source mentions no adopted resolution, vote or agreed statement, even if the source words it that way. '
     'Return ONLY JSON: {"verdict":"PASS|FAIL","issues":"max 25 words, English"}'])
 
@@ -1131,6 +1136,33 @@ def direct_arabic(x):
     return drop_labels('🔴 عاجل | ' + t)
 
 
+HURT = re.compile(r'شهيد|شهداء|استشه|قتيل|قتلى|مقتل|ضحي[ةه]|ضحايا|جريح|جرحى|[إا]صاب|مصاب|\b(?:kill\w*|dead|deaths?|died|injur\w*|wound\w*|casualt\w*)\b|הרוג|נהרג|פצוע|נפצע|کشته|زخمی|مجروح', re.I)
+
+
+def earlier_posts(st, key, now=None):
+    """Our latest headlines on the same event in the last 24 h (at most 3, oldest first), for a story about dead or injured."""
+    now = now or time.time()
+    out = []
+    for p in reversed(st.get('published') or []):
+        if key and p.get('key') == key and now - p['t'] < 24 * 3600:
+            h = re.sub(r'<[^>]+>', '', p['text']).split('\n')[0].strip('🔴🌐 ')[:160]
+            if h and h not in out:
+                out.append(h)
+        if len(out) == 3:
+            break
+    return out[::-1]
+
+
+def earlier_note(x):
+    """Owner 2027-01-01: the writer and the checker both see what we already said about the event. It names the event, it never supplies a cause."""
+    if not x.get('earlier'):
+        return ''
+    return ('\n\nOUR EARLIER HEADLINES, filed under the same event (background, NOT part of the source): ' + ' / '.join('«' + h + '»' for h in x['earlier'])
+            + '\nThey may be used only to name the event this news belongs to, and only when the SOURCE clearly speaks of the same event (same place, same time, same people). '
+            'Never take from them a cause, a culprit, a number or a link that the SOURCE does not give: «during the protests» is not «because of the protests». '
+            'If the link is uncertain, leave it out.')
+
+
 def write(x, fix=None, model=None):
     if own_arabic(x) and (not fix or x.get('day')):
         ar = direct_arabic(x)
@@ -1163,6 +1195,7 @@ def write(x, fix=None, model=None):
     if x.get('update_of'):
         user += ('\n\nUPDATE: we already published: «' + x['update_of'] + '». Lead the headline with what is NEW in this source '
                  '(e.g. who the victims were, a new toll, who is blamed); do not repeat the old facts except as brief context.')
+    user += earlier_note(x)
     if fix:
         user += '\n\nA FACT-CHECKER REJECTED YOUR PREVIOUS DRAFT. Write it again and fix exactly this: ' + fix
     user = 'NOW (UTC): ' + time.strftime('%Y-%m-%d %H:%M %A', time.gmtime()) + '\n' + user
@@ -1350,7 +1383,7 @@ def validate(x, ar, label):
 
 def check(x, ar):
     ar = ar.replace('🔴 عاجل | ', '', 1)   # internal marker, never published: the checker must not judge it (it was holding good stories as «adds urgency»)
-    user = f'SOURCE ({x["src"]}):\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}\n\nARABIC ALERT:\n{ar}'
+    user = f'SOURCE ({x["src"]}):\nTITLE: {x["title"]}\nSUMMARY: {x["text"] or "(none)"}{earlier_note(x)}\n\nARABIC ALERT:\n{ar}'
     j = parse_json(claude(CHECK_SYSTEM, user, 1200, tag='check'))
     if not j or not j.get('verdict'):
         return False, 'no verdict'
@@ -3605,6 +3638,7 @@ async def process(raw_items, st, labels, md, client):
                 return None, 'duplicate, seen before writing'
             x['region'] = c.get('region')
             x['category'] = c.get('category')
+            x['earlier'] = earlier_posts(st, c.get('key')) if HURT.search(x['title'] + ' ' + (x.get('text') or '')) else []
             ar = write(x, model=wm)
             if not ar:
                 return None, 'writer declined'
