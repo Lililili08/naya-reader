@@ -72,6 +72,15 @@ HOT_REGIONS = {'lebanon', 'israel_palestine'}   # owner 2026-12-27 «لبنان 
 TOP_REGIONS = {'israel_palestine', 'lebanon', 'syria_iraq', 'iran', 'yemen', 'sudan'}   # owner 2026-12-26 (channel views): Palestine/Israel first, then Lebanon, Iraq, Iran, Sudan
 LOW_REGIONS = {}   # 2026-12-29: Latin America is in her fourth tier, one routine post an hour. Before:   # owner 2026-12-26 22:10: USA is a priority again (Middle East, USA, then major world news)   # owner 2026-12-26: the most important US domestic/foreign affairs (3/5+); Latin America only 4/5+
 ARAB_REGIONS = {'sudan', 'israel_palestine', 'lebanon', 'syria_iraq', 'yemen', 'gulf', 'egypt_northafrica'}   # owner 2026-12-21: Palestine, Lebanon and the Arab world must all come through (2/5 and up there)
+# owner 2027-01-01, 5:37 PM «هلأ ركز على ايران بسرعة»: until midnight New York, important Iran news goes first and no hourly limit holds it. Repeat and source checks stay.
+FOCUS_UNTIL = dt.datetime(2027, 1, 2, 0, 5, tzinfo=ZoneInfo('America/New_York')).timestamp()
+FOCUS_WORDS = re.compile(r'إيران|ايران|طهران|الحرس الثوري|(?<!\w)[بف]?ي? ?مشهد(?! (?:سياسي|أمني|عام))(?!\w)|أصفهان|بندر عباس|نطنز|فوردو|بوشهر|\bIran|T[eé]h[eé]?ran|Mashhad|Isfahan|Natanz|Fordow|Bushehr|IRGC|איראן|טהרן|משהד|تهران|سپاه|ایران', re.I)
+
+
+def focus(x, c):
+    return time.time() < FOCUS_UNTIL and c.get('importance', 0) >= 3 and (c.get('region') == 'iran' or bool(FOCUS_WORDS.search(x['title'])))
+
+
 MIN_IMPORTANCE = 3   # owner 2026-12-20: pure, hot, important news only
 RECENT_H = 12           # duplicate window
 MODEL = 'claude-haiku-5-5'
@@ -3606,7 +3615,7 @@ async def process(raw_items, st, labels, md, client):
         if c['key']:
             KEY_SOURCES.setdefault(c['key'], {})[fresh[i].get('outlet') or fresh[i]['src']] = time.time()
             st['events'].setdefault(c['key'], time.time())
-    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (-p[1]['importance'], tier(p[1].get('region')), p[1].get('region') not in HOT_REGIONS, p[0]['src'] in RELAYS, p[0]['src'] not in PRIORITY_SOURCES))
+    ranked = sorted([(fresh[i], c) for i, c in cls.items()], key=lambda p: (not focus(*p), -p[1]['importance'], tier(p[1].get('region')), p[1].get('region') not in HOT_REGIONS, p[0]['src'] in RELAYS, p[0]['src'] not in PRIORITY_SOURCES))
     # 1) choose what to write (dedupe in order of importance)
     chosen = []
     lvl = budget_level()
@@ -3684,7 +3693,7 @@ async def process(raw_items, st, labels, md, client):
         if full and c['importance'] >= 3 and c['bucket'] == 'usa' and HOT_WORDS.search(x['title']) and in_mix('usa_hot') < 4:
             c['bucket'], full = 'usa_hot', False   # owner 2026-12-29: a US story about Israel, Lebanon or Palestine never waits behind US news
         moves = c['importance'] >= 3 and movement(x)
-        if x['src'] in MOVES_ONLY and not moves:
+        if x['src'] in MOVES_ONLY and not moves and not (focus(x, c) and c['importance'] >= 4):
             log('skipped: only tracking news from this account', x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
         if c['importance'] < 4 and not is_live and CUBA.search(x['title']):
@@ -3693,6 +3702,8 @@ async def process(raw_items, st, labels, md, client):
         src_full = x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAPS.get(x['src'], SOURCE_CAP)
         if (full or src_full) and moves and in_mix('movement') < MOVEMENT_CAP:
             c['bucket'], full, src_full = 'movement', False, False
+        if focus(x, c):
+            full = src_full = False
         slow = c['importance'] >= 3 and not c.get('hostile') and trickle(st, len(chosen))
         if full and slow and not is_live:
             log('limits open, few drafts in ten minutes', x['src'], '|', x['title'][:70])
@@ -3708,7 +3719,7 @@ async def process(raw_items, st, labels, md, client):
         elif is_live and not any(jaccard(tt, t) >= 0.7 for t in titles):
             pass   # same official, new line: added to the existing post (repeats are dropped in append_line)
         elif c.get('update') and c['importance'] >= 3 and x['src'] != 'Zeteobot' and c['key'] not in [k for k, *_ in [(y.get('upd_key'),) for y, d, *_ in chosen]] \
-                and sum(1 for p in st['published'] if p.get('key') == c['key'] and p['t'] > time.time() - 6 * 3600) < 3 \
+                and sum(1 for p in st['published'] if p.get('key') == c['key'] and p['t'] > time.time() - 6 * 3600) < (10 if focus(x, c) else 3) \
                 and not any(jaccard(tt, t) >= 0.6 for t in titles):
             # owner 2026-12-20: hot developing story, important new facts get their own post (max 2 updates in 6 h since 2026-12-30)
             prev = [p for p in st['published'] if p.get('key') == c['key']]
@@ -3754,7 +3765,7 @@ async def process(raw_items, st, labels, md, client):
         # owner 2026-12-27 trial: routine 🌐 posts are written by Haiku (about 1/20 of the price); 🔴 urgent posts keep Sonnet
         wm = WRITER_MODEL if c['importance'] >= 4 else ROUTINE_WRITER   # owner 2026-12-27 «بدون التضحية بنوعية الخبر»: urgent posts keep Sonnet
         try:
-            if c['importance'] < 4 and same_event(c, st):
+            if c['importance'] < 4 and same_event(c, st) and not (x.get('upd_key') and focus(x, c)):   # the next check still drops what was told
                 return None, 'duplicate event, nothing urgent new'
             if told_already(x, st, c):
                 return None, 'duplicate, seen before writing'
