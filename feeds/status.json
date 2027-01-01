@@ -1,10 +1,22 @@
 {
- "updated": "2027-01-01T20:50:33.118626+00:00",
+ "updated": "2027-01-01T20:51:34.158796+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "ynetalerts": {
@@ -13,9 +25,9 @@
    "items": 6,
    "member": true
   },
-  "SafaPs": {
+  "lebanondebate": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -25,28 +37,10 @@
    "items": 2,
    "member": true
   },
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "i24news_AR": {
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 6,
    "member": true
   },
   "idfofficial": {
@@ -61,15 +55,15 @@
    "items": 6,
    "member": true
   },
-  "tass_agency": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "ТАСС",
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "tass_agency": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
@@ -79,16 +73,10 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 3,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
    "member": true
   },
   "UkraineNow": {
@@ -103,16 +91,28 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
+  "tass_world": {
    "ok": true,
-   "title": "The White House",
-   "items": 5,
+   "title": "ТАСС / Мир",
+   "items": 3,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "almanarnews": {
@@ -127,16 +127,16 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
+   "member": true
+  },
+  "iraqipmo": {
+   "ok": true,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "alakhbar_news": {
@@ -163,15 +163,9 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "OSINTLive": {
    "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "OSINT",
    "items": 6,
    "member": true
   },
@@ -181,11 +175,17 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
+  "almasirahnews": {
    "ok": true,
-   "title": "OSINT",
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "liveuamap": {
    "ok": true,
