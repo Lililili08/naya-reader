@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01T19:40:52.357060+00:00",
+ "updated": "2027-01-01T19:41:53.896031+00:00",
  "channels": {
-  "ynetalerts": {
+  "lebanondebate": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
@@ -11,24 +11,6 @@
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
-   "items": 3,
    "member": true
   },
   "i24news_AR": {
@@ -43,9 +25,33 @@
    "items": 6,
    "member": true
   },
-  "lebanondebate": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
+   "member": true
+  },
+  "idfofficial": {
+   "ok": true,
+   "title": "Israel Defense Forces",
+   "items": 3,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
@@ -55,9 +61,9 @@
    "items": 6,
    "member": true
   },
-  "KyivIndependent_official": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "The Kyiv Independent",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -67,21 +73,9 @@
    "items": 5,
    "member": true
   },
-  "ukrinform_news": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": true
   },
@@ -91,10 +85,10 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
+  "UkraineNow": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
+   "title": "Ukraine NOW",
+   "items": 4,
    "member": true
   },
   "rian_ru": {
@@ -115,6 +109,12 @@
    "items": 0,
    "member": true
   },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
   "almanarnews": {
    "ok": true,
    "title": "قناة المنار - Al Manar TV",
@@ -127,28 +127,16 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
+  "iraqipmo": {
    "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -163,11 +151,17 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "France24_en": {
    "ok": true,
-   "title": "",
+   "title": "FRANCE 24 English",
    "items": 6,
-   "member": false
+   "member": true
+  },
+  "BBCPersian": {
+   "ok": true,
+   "title": "BBCPersian",
+   "items": 6,
+   "member": true
   },
   "OSINTLive": {
    "ok": true,
@@ -175,11 +169,11 @@
    "items": 6,
    "member": true
   },
-  "liveuamap": {
+  "Zeteobot": {
    "ok": true,
-   "title": "Liveuamap",
-   "items": 4,
-   "member": true
+   "title": "",
+   "items": 6,
+   "member": false
   },
   "osint613": {
    "ok": true,
@@ -191,6 +185,12 @@
    "ok": true,
    "title": "قناة المسيرة الفضائية",
    "items": 6,
+   "member": true
+  },
+  "liveuamap": {
+   "ok": true,
+   "title": "Liveuamap",
+   "items": 4,
    "member": true
   },
   "MenchOsint": {

@@ -8331,8 +8331,8 @@
    "average_delay_s": 203
   },
   "2027-01-01": {
-   "items": 14,
-   "first": 14,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -8350,10 +8350,12 @@
     50,
     19,
     121,
-    24
+    24,
+    68,
+    82
    ],
-   "median_delay_s": 121,
-   "average_delay_s": 251
+   "median_delay_s": 92,
+   "average_delay_s": 229
   }
  },
  "Haberturk": {
@@ -11197,6 +11199,18 @@
    ],
    "median_delay_s": 1047,
    "average_delay_s": 972
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    671
+   ],
+   "median_delay_s": 671,
+   "average_delay_s": 671
   }
  },
  "Japan Times": {
@@ -13203,8 +13217,8 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 66,
-   "first": 63,
+   "items": 67,
+   "first": 64,
    "late_copies": 3,
    "late_min": 16.7,
    "posted": 6,
@@ -13274,10 +13288,11 @@
     1,
     99,
     5,
-    55
+    55,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 129
+   "average_delay_s": 127
   }
  },
  "V_Zelenskiy_official": {
