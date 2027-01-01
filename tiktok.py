@@ -188,8 +188,8 @@ def glow(blob, kind):
     return (x, y, w, h), b''.join(out)
 
 
-def render(kind, text, when):
-    """JPEG bytes, or None when the headline does not fit whole."""
+def render(kind, text, when, layer=False):
+    """JPEG bytes, or None when the headline does not fit whole. With layer, only the words, as a transparent PNG to lay over the moving background."""
     if not features.check('raqm'):
         return None
     head, body, _ = parts(text)
@@ -197,6 +197,9 @@ def render(kind, text, when):
     if not head:
         return None
     img = Image.open(os.path.join(HERE, 'cards', 'tiktok', colour + '.jpg')).convert('RGB').resize((W, H), Image.LANCZOS)
+    back = img.getpixel((W - 60, 300))
+    if layer:
+        img = Image.new('RGBA', (W, H), (255, 255, 255, 0))
     d = ImageDraw.Draw(img)
     white, soft = (255, 255, 255), (225, 230, 240)
     d.text((LEFT, 312), 'GWN', font=font(76), fill=white, anchor='lm')
@@ -229,7 +232,12 @@ def render(kind, text, when):
     if end > GLOBE:       # a soft shade keeps text that reaches the globe easy to read
         mask = Image.new('L', (W, H), 0)
         ImageDraw.Draw(mask).rectangle((0, GLOBE - 40, W, end + 30), fill=205)
-        img.paste(Image.new('RGB', (W, H), img.getpixel((W - 60, 300))), mask=mask.filter(ImageFilter.GaussianBlur(45)))
+        mask, shade = mask.filter(ImageFilter.GaussianBlur(45)), Image.new('RGB', (W, H), back)
+        if layer:
+            shade.putalpha(mask)
+            img.paste(Image.alpha_composite(shade, img))
+        else:
+            img.paste(shade, mask=mask)
         soft = white
     y = TOP
     for line in big:
@@ -240,7 +248,7 @@ def render(kind, text, when):
         d.text((RIGHT, y + step2 // 2), line, font=f2, fill=soft, anchor='rm', direction='rtl')
         y += step2
     out = io.BytesIO()
-    img.save(out, 'JPEG', quality=94)
+    img.save(out, *(['PNG'] if layer else ['JPEG']), **({'compress_level': 1} if layer else {'quality': 94}))
     return out.getvalue()
 
 
@@ -288,7 +296,7 @@ def channel(service, handle):
     raise Refused(f'{name} account @{handle} is not connected in Buffer')
 
 
-def video(blob, kind, log):
+def video(blob, kind, log, r=None):
     """The card as a video with a glowing label and the music of its kind, or None when it cannot be made (the picture is used then)."""
     try:
         import imageio_ffmpeg
@@ -300,10 +308,27 @@ def video(blob, kind, log):
             raw = os.path.join(d, 'glow.rgb')
             with open(raw, 'wb') as f:
                 f.write(pulse)
-            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-loop', '1', '-framerate', '30', '-i', pic,
-                            '-stream_loop', '-1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', '30', '-i', raw, '-i', os.path.join(HERE, 'cards', 'tiktok', kind + '.m4a'),
-                            '-filter_complex', f'[0]scale=out_range=tv,format=yuv420p[a];[1]scale=out_range=tv,format=yuv420p[b];[a][b]overlay={x}:{y}[v]', '-map', '[v]', '-map', '2:a',
-                            '-t', '10', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-c:a', 'copy', '-movflags', '+faststart', out], check=True, timeout=120, capture_output=True)
+            inputs = lambda back: [imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', *back, '-stream_loop', '-1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', '30', '-i', raw,
+                                   '-i', os.path.join(HERE, 'cards', 'tiktok', kind + '.m4a')]
+            save = ['-map', '[v]', '-map', '2:a', '-t', '10', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-color_range', 'tv', '-c:a', 'copy', '-movflags', '+faststart', '-y', out]
+            tv = 'scale=out_range=tv,format=yuv420p'
+            still = lambda: subprocess.run(inputs(['-loop', '1', '-framerate', '30', '-i', pic]) + ['-filter_complex', f'[0]{tv}[a];[1]{tv}[b];[a][b]overlay={x}:{y}[v]'] + save,
+                                           check=True, timeout=120, capture_output=True)
+            loop = os.path.join(HERE, 'cards', 'tiktok', KINDS[kind][1] + '.mp4')
+            if not r or not os.path.exists(loop):       # a background that has no approved motion yet
+                still()
+                with open(out, 'rb') as f:
+                    return f.read()
+            try:                 # the light runs along the threads around the globe (owner 2026-12-31 «حرك الخيوط عند الكرة الأرضية»)
+                words_png = os.path.join(d, 'words.png')
+                with open(words_png, 'wb') as f:
+                    f.write(render(r['kind'], r['text'], r['when'], layer=True))
+                subprocess.run(inputs(['-stream_loop', '-1', '-i', loop]) + [
+                    '-loop', '1', '-framerate', '30', '-i', words_png, '-filter_complex',
+                    f'[3]format=rgba[w];[1]{tv}[b];[0][w]overlay=format=auto[a];[a][b]overlay={x}:{y},format=yuv420p[v]'] + save, check=True, timeout=120, capture_output=True)
+            except Exception as e:
+                log('tiktok background not moving', type(e).__name__)
+                still()
             with open(out, 'rb') as f:
                 return f.read()
     except Exception as e:
@@ -479,7 +504,7 @@ def tick(st, api, tok, chat, may_send, log):
         return
     shown = shown_text({**item, 'own': own})
     both = {'both': True} if own and shorts.on() else {}
-    clip = video(blob, item['kind'], log)      # she hears it before she approves it (owner 2027-01-01 «where is the music??»)
+    clip = video(blob, item['kind'], log, {**item, 'when': item['t']})      # she hears it before she approves it (owner 2027-01-01 «where is the music??»)
     r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/' + ('sendVideo' if clip else 'sendPhoto'), timeout=60,
                       files={'video': ('GWN.mp4', clip, 'video/mp4')} if clip else {'photo': ('card.jpg', blob, 'image/jpeg')},
                       data={'chat_id': chat, 'caption': shown, 'reply_markup': keys_for(both), **({'width': W, 'height': H, 'duration': 10, 'supports_streaming': 'true'} if clip else {})})
@@ -505,7 +530,7 @@ def hand_over(r, api, chat, mid, log):
         blob = render(r['kind'], r['text'], r['when'])
         if not blob:
             return False
-        clip = video(blob, r['kind'], log)
+        clip = video(blob, r['kind'], log, r)
         ok = api('sendMessage', chat_id=chat, reply_to_message_id=mid, parse_mode='HTML', disable_web_page_preview='true', text=(
             '📲 Post this one by hand: it will not go out by itself.\n\n'
             f'Description (tap to copy):\n<pre>{html.escape(whole(r["text"], r["kind"]), quote=False)}</pre>'))[1].get('ok')
@@ -539,7 +564,7 @@ def to_youtube(r, mid, api, chat, log, clip=None):
     try:
         if not clip:
             blob = render(r['kind'], r['text'], r['when'])
-            clip = video(blob, r['kind'], log) if blob else None
+            clip = video(blob, r['kind'], log, r) if blob else None
         head, tags = parts(r['text'])[0], re.findall(r'#\S+', whole(r['text'], r['kind']).split('\n')[-1])
         res, info = shorts.upload(clip, head, whole(r['text'], r['kind']), tags) if clip else ('refused', 'the video could not be made')
     except Exception as e:
@@ -589,7 +614,7 @@ def click(q, st, api, sure, log, own=False):
     clip = None
     try:
         blob = render(r['kind'], r['text'], r['when'])
-        clip = video(blob, r['kind'], log) if blob else None
+        clip = video(blob, r['kind'], log, r) if blob else None
         res, info = (post_video(st, clip, whole(r['text'], r['kind'])) if clip else post(st, blob, *words(r['text'], r['kind'])) if blob
                      else ('refused', 'the card could not be drawn'))
     except Exception as e:       # never left on «sending» without a word
