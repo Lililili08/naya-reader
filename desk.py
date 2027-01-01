@@ -31,9 +31,11 @@ MAX_AGE_MIN = 60        # fresh news only
 # owner 2026-12-29 «ولا تحليل اجا»: these outlets publish essays in the early morning, so the one-hour rule dropped nearly all of them.
 # Their items stay eligible for analysis posts for 14 hours; anything of theirs over an hour old can never become news.
 # owner 2026-12-30 «مافي مقالات عربية إلا من النهار»: Arabic outlets whose articles are free to read; used for articles only, never for news
-ARTICLE_ONLY = {'Almodon', '180Post', 'Majalla'}
+# owner 2027-01-01 «بدي مقالات منوعة… رأي ورأي معاكس»: Al-Ahed (Hezbollah's own site), As-Safir Al-Arabi and Middle East Eye's opinion pages joined them
+ARTICLE_ONLY = {'Almodon', '180Post', 'Majalla', 'AlAhed', 'AssafirArabi', 'MEE'}
+ARTICLE_CAMP = {'AlAhed': 'with', 'Annahar': 'against', 'Almodon': 'against', 'Majalla': 'against'}   # where the outlet's opinion pages stand on Hezbollah; the others count as neither
 ANALYSIS_SOURCES = {'Foreign Policy', 'ProPublica', 'The Atlantic', 'National Review', 'The Nation'} | ARTICLE_ONLY
-ARTICLE_PATHS = {'Almodon': '/politics/|/opinion/|/arabworld/', 'Majalla': '/node/'}   # sport, culture, videos and the like never reach the paid sorter
+ARTICLE_PATHS = {'Almodon': '/politics/|/opinion/|/arabworld/', 'Majalla': '/node/', 'MEE': '/opinion/'}   # sport, culture, videos and the like never reach the paid sorter
 ANALYSIS_AGE_MIN = 14 * 60
 
 
@@ -428,6 +430,8 @@ def read_rss(sources, emit=None):
             return read_gkg(src, rec)
         if src.get('format') == 'sitemap':
             return read_sitemap(src, rec)
+        if src.get('format') == 'ahed':
+            return read_ahed(src, rec)
         if src.get('format') == 'youtube':
             return read_youtube(src, rec)
         try:
@@ -569,6 +573,52 @@ FEED_VALIDATORS = {}   # ETag / Last-Modified per feed: polite conditional reque
 
 
 SITEMAP_MAX = {}
+
+
+AHED_AGO = re.compile(r'منذ\s+(?:(\d+)\s+)?(دقيقتين|دقيقة|دقائق|ساعتين|ساعة|ساعات|يومين|يوم|أيام|ثانية|ثوان)')
+
+
+def ahed_cards(page, now):
+    """The article cards of Al-Ahed's «مقالات» page: number, title, line under it, age («منذ 7 ساعات»)."""
+    found = {}
+    marks = [(m.start(), m[1]) for m in re.finditer(r'href="[^"]*?/post/(\d+)/', page)]
+    for n, (at, num) in enumerate(marks):
+        end = next((a for a, k in marks[n + 1:] if k != num), len(page))
+        chunk = page[at:end]
+        c = found.setdefault(num, {'title': '', 'text': '', 'date': None})
+        pick = lambda tag: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', (re.search(rf'(?is)<({tag})\b[^>]*>(.*?)</\1>', chunk) or ['', '', ''])[2]))).strip()
+        c['title'] = c['title'] or pick('h[1-6]')
+        c['text'] = c['text'] or pick('p')
+        ago = AHED_AGO.search(chunk)
+        if ago and not c['date']:
+            unit = ago[2]
+            k = int(ago[1] or (2 if unit.endswith('تين') or unit == 'يومين' else 1))
+            secs = 86400 if unit in ('يوم', 'يومين', 'أيام') else 3600 if unit.startswith('ساع') else 60
+            c['date'] = now - dt.timedelta(seconds=k * secs)
+    return {k: c for k, c in found.items() if c['title'] and c['date']}
+
+
+def read_ahed(src, rec):
+    """Al-Ahed has no feed; its opinion page is open to readers' programs (robots.txt sets no limits). Cards only, the one article picked is opened later."""
+    out = []
+    try:
+        r = requests.get(src['url'], timeout=15, headers={'User-Agent': 'NAYA-news-monitor/1.0 (github.com/Lililili08/naya-reader)'})
+        rec['http'] = r.status_code
+        if r.status_code != 200:
+            rec['status'] = 'blocked' if r.status_code in (401, 403, 451) else 'broken'
+            return out, rec
+        r.encoding = 'utf-8'
+        now = dt.datetime.now(dt.timezone.utc)
+        for num, c in ahed_cards(r.text, now).items():
+            out.append({'src': src['short'], 'kind': 'rss', 'title': c['title'][:300], 'text': '' if c['text'].startswith('كانت البداية') else c['text'][:900], 'full': '', 'author': '',
+                        'link': f'https://alahednews.news/post/{num}/', 'date': c['date'], 'access': 'summary', 'outlet': src['short']})
+        rec['items'] = len(out)
+        rec['status'] = 'ok' if out else 'broken'
+        if out:
+            rec['newest_age_min'] = round((now - max(x['date'] for x in out)).total_seconds() / 60)
+    except Exception as e:
+        rec['status'], rec['error'] = 'broken', type(e).__name__
+    return out, rec
 
 
 def read_sitemap(src, rec):
@@ -791,7 +841,7 @@ def classify(items, recent_keys, recent_heads=()):
         'PROTOCOL MESSAGES (owner 2026-12-26, «هاي الأخبار مش ضرورية» about Angola\'s president sending solidarity to DR Congo over floods): messages, cables or calls of solidarity, condolence, congratulation, greeting or thanks between leaders or governments are 1, unless the message itself carries a major political move (recognition, a break in relations, a mediation offer in an active war, a public warning).',
         'ROUTINE ADMINISTRATION (owner 2026-12-23, «هذا مش مهم» about an Iranian veterinary official on chicken sizes): domestic administrative or consumer measures — food rules, local prices, licences, traffic, utility schedules, ministry programmes — announced by mid-level officials or agencies are 1, in any country, unless they mark a national crisis (shortage, unrest, sanctions shock).',
         'claim (owner 2026-12-28 «هيك اخبار تحريضية ما بدي», «صدرت من اكثر من مصدر»): true when the item is an accusation against a country, community, party or armed group, whichever side it is on (secret cells or networks, smuggling arms or money, plots, treason, a cover-up), that rests ONLY on unnamed sources: no named official or institution, no document, no evidence. NOT a claim: news of diplomacy, decisions, talks or military plans, field reports of raids, strikes and casualties, denials, and statements by named people or institutions.',
-        'article: 0 unless the item is an opinion, analysis, column, in-depth or investigative report, or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles.',
+        'article: 0 unless the item is an opinion, analysis, column, in-depth or investigative report, or long-form feature. If it is, rate 1-5 how worth reading it is for an Arab audience following world politics: 5 = a major, original analysis of a war, big-power diplomacy, Iran/Israel/Lebanon/Palestine/US policy by a serious outlet or expert; 3 = decent but routine; 1 = trivia, lifestyle, culture-war or partisan point-scoring. Islamophobic or dehumanizing pieces are hostile, not articles. Rate supporters and critics of Hezbollah, Iran or any government by the same standard: the strength of the argument, not its side.',
         'IRANIAN AGENCIES (owner 2026-12-24, a Cyprus alert relayed hours late by ISNA): items from IRNA, ISNA, Mehr or Fars that only relay what foreign media or other countries reported (Cypriot, Western, Israeli or Arab media, «according to…») are 1 — they arrive late. Use these sources only for Iran itself: Iranian officials, the Iranian army and IRGC, events inside Iran. Owner 2026-12-26: any non-Iranian story from them (US, Lebanon, Israel, world) is 1 even when they do not say «according to» — world news comes from the main outlets.',
         'SAFA (owner 2026-12-26, src SafaPs): only important field news from Gaza and the West Bank (killings, strikes, major raids and arrests, demolitions, settler attacks, crossings and aid). Statements, condemnations and calls by factions, officials, groups or activists are 1 unless the statement itself is a major development (ceasefire, deal, leadership decision). Items about other places are 1.',
         'MINOR ACCIDENTS (owner 2026-12-26): carbon-monoxide poisoning, household fires, gas leaks, drownings, ordinary road accidents and similar local incidents are 1, unless they are mass-casualty disasters.',
@@ -1234,7 +1284,7 @@ def write(x, fix=None, model=None):
 ARTICLE_SYSTEM = '\n'.join([
     'You write Arabic summaries of analysis and opinion articles for a news channel (owner 2026-12-23: separate article posts).',
     'Headline: a clear Arabic title that states the article\'s main argument or finding (max 14 words). Do not translate the original title literally.',
-    'Body (owner 2026-12-27 «اطول مش لدرجة الملل لكن بكل ما هو مهم»): two short paragraphs, 5-7 sentences in all, 90-140 words, in professional Modern Standard Arabic, entirely in your own words: the main argument; the key facts, figures and evidence the writer gives; the important names; and the conclusion or what the writer expects next. Every sentence carries something important — no filler, no repetition, no generic background. Use only what the SOURCE says; never invent. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact. The whole post must stay under 900 characters.',
+    'Body (owner 2026-12-27 «اطول مش لدرجة الملل لكن بكل ما هو مهم»): two short paragraphs, 5-7 sentences in all, 90-140 words, in professional Modern Standard Arabic, entirely in your own words: the main argument; the key facts, figures and evidence the writer gives; the important names; and the conclusion or what the writer expects next. Opinion stays the writer\'s: give contested claims and judgements as the writer\'s view (يرى الكاتب، برأيه), never as fact, and do not soften or sharpen them, whichever side the writer is on. Every sentence carries something important — no filler, no repetition, no generic background. Use only what the SOURCE says; never invent. Attribute the view to the writer or outlet («يرى الكاتب»، «تقول المجلة»). Never present opinion as fact. The whole post must stay under 900 characters.',
     'No quotations longer than 10 words; at most one. No URLs. No Persian words. Never start with و.',
     'Owner 2026-12-30 «خليه مقال بجد لا قصير ولا كتير طويل»: never a one-sentence post. When the source is too thin for at least 70 words of facts and argument, return {"hold":true}.',
     'Return ONLY JSON: {"headline":"...","body":"...","writer":"name of the author if given, else empty"}'])
@@ -1272,9 +1322,14 @@ def page_article(link):
         if not re.search(r'charset', r.headers.get('content-type', ''), re.I):
             r.encoding = 'utf-8'
         page = re.sub(r'(?is)<(script|style|nav|footer|aside|form|figure|header)\b.*?</\1>', ' ', r.text)
+        by = ''
+        if u.netloc == 'alahednews.news' and 'blog-description' in page:   # the writer stands above the text, other cards and the site's own blurb around it
+            w = re.search(r'(?is)/author/.*?<h5[^>]*>\s*(.*?)\s*-\s*كاتبة?\s*</h5>', page)
+            by = 'بقلم: ' + html.unescape(w[1]).strip() + '\n' if w and 2 < len(w[1]) < 60 else ''
+            page = page[page.index('blog-description'):]
         body = max(re.findall(r'(?is)<article\b.*?</article>', page) or [page], key=len)
         paras = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip() for t in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', body)]
-        return '\n'.join(t for t in paras if len(t) >= 60)[:5000]
+        return (by + '\n'.join(t for t in paras if len(t) >= 60 and not t.startswith('كانت البداية في 18 حزيران')))[:5000]
     except Exception as e:
         log('article page not read', type(e).__name__)
         return ''
@@ -3045,9 +3100,13 @@ async def post_essay(st, labels, md):
     x = None
     # 2026-12-30: an outlet that already had an article today goes behind the others, and every second article is an Arabic one when there is one
     used = [o for t, o in st.get('article_srcs', []) if t > time.time() - 86400]
-    arabic = lambda e: bool(re.search('[ء-ي]', e['title'])) and e['src'] not in RELAYS
     turn = not st.get('article_ar')
-    for e in sorted(wait, key=lambda e: (turn and arabic(e), e['score'] - used.count(e['src']), e['src'] in ANALYSIS_SOURCES, e['t']), reverse=True)[:3]:
+    # owner 2027-01-01 «رأي ورأي معاكس»: An-Nahar once a day at most; after an article from one camp, the other camp goes first
+    wait_now = [e for e in wait if not (e['src'] == 'Annahar' and 'Annahar' in used)]
+    last = next((ARTICLE_CAMP[o] for t, o in sorted(st.get('article_srcs', []), reverse=True) if o in ARTICLE_CAMP), '')
+    answers = lambda e: 0 if not turn or not last or e['src'] not in ARTICLE_CAMP else 1 if ARTICLE_CAMP[e['src']] != last else -1
+    arabic = lambda e: bool(re.search('[ء-ي]', e['title'])) and e['src'] not in RELAYS
+    for e in sorted(wait_now, key=lambda e: (turn and arabic(e), answers(e), e['score'] - used.count(e['src']), e['src'] in ANALYSIS_SOURCES, e['t']), reverse=True)[:3]:
         wait.remove(e)
         if ARABIYA_ONLY.search(e['title'] + ' ' + (e.get('text') or '')):   # owner 2026-12-28: no Al Arabiya or Al Hadath exclusives, relayed ones included
             log('article skipped: rests on Al Arabiya or Al Hadath', e['src'], e['title'][:60]); continue
@@ -3559,7 +3618,7 @@ async def process(raw_items, st, labels, md, client):
         if re.search(r'writers|opinion|/views?/|columnists?|/analysis/', x.get('link') or '', re.I):
             x['is_opinion'] = True
         if (c.get('article', 0) >= 4 or (c.get('article', 0) >= 3 and c.get('region') in TOP_REGIONS)) and not c.get('hostile') \
-                and len(x.get('text') or '') >= (30 if x['src'] in ANALYSIS_SOURCES else 100):
+                and len(x.get('text') or '') >= (0 if x['src'] == 'AlAhed' else 30 if x['src'] in ANALYSIS_SOURCES else 100):
             st['seen'][x['h']] = time.time()
             st.setdefault('essays', []).append({**{k: x[k] for k in ('src', 'title', 'text', 'full', 'author', 'link', 'h') if x.get(k)}, 'score': c['article'], 't': x['date'].timestamp()})     # the best one is written once an hour, not the first to arrive
             continue
