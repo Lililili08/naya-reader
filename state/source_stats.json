@@ -2748,13 +2748,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 126,
-   "first": 122,
+   "items": 127,
+   "first": 123,
    "late_copies": 4,
    "late_min": 36.5,
-   "posted": 9,
+   "posted": 10,
    "delays_s": [
-    0,
     1,
     1,
     0,
@@ -2853,6 +2852,7 @@
     0,
     0,
     16,
+    1,
     1
    ],
    "median_delay_s": 1,
@@ -3569,8 +3569,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 45,
-   "first": 45,
+   "items": 47,
+   "first": 47,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3619,10 +3619,12 @@
     4,
     0,
     101,
-    74
+    74,
+    0,
+    76
    ],
-   "median_delay_s": 77,
-   "average_delay_s": 253
+   "median_delay_s": 76,
+   "average_delay_s": 244
   }
  },
  "Daily Mail US": {
@@ -6104,8 +6106,8 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 62,
-   "first": 62,
+   "items": 64,
+   "first": 64,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -6171,10 +6173,12 @@
     65,
     100,
     67,
-    60
+    60,
+    0,
+    49
    ],
    "median_delay_s": 60,
-   "average_delay_s": 167
+   "average_delay_s": 163
   }
  },
  "White House Briefings": {
@@ -6944,16 +6948,17 @@
    "average_delay_s": 206
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1600
+    1600,
+    78
    ],
    "median_delay_s": 1600,
-   "average_delay_s": 1600
+   "average_delay_s": 839
   }
  },
  "financialjuice": {
@@ -13718,8 +13723,8 @@
    "average_delay_s": 10963
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -13730,10 +13735,11 @@
     16639,
     33335,
     33894,
-    1093
+    1093,
+    1137
    ],
    "median_delay_s": 8262,
-   "average_delay_s": 14088
+   "average_delay_s": 12469
   }
  },
  "Majalla": {
