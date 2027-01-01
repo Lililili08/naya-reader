@@ -932,6 +932,9 @@ WRITE_SYSTEM = '\n'.join([
     'DEAD OR INJURED (owner 2027-01-01, the Beirut post «مقتل شخص وإصابة العشرات في بيروت خلال ليلة رأس السنة» did not say what happened; this goes before the LENGTH rule): news of people killed or hurt says HOW it happened, in the headline, whenever the SOURCE says it: '
     'a strike, clashes and between whom, a shooting, a bomb, a crash, a fire. Take the cause from the SUMMARY when the TITLE leaves it out; the headline may then run to 16 words. A date or a holiday is not a cause. Keep the SOURCE\'s caution («على الأقل»), who gave the toll when it says so (وزارة الصحة، الإعلام الرسمي، «وسائل إعلام») and its attribution of blame. '
     'If the SOURCE gives no cause, never guess one: write what is known and make the body exactly «لم تتوفر تفاصيل فورية عن السبب.» (not for a headline-only source, a tally over a long period, or a cause that is plain from the headline itself).',
+    'DISAGREEMENT (owner 2027-01-01, the owner\'s own model; goes before the LENGTH rule): when the SOURCE itself sets one party\'s claim against another\'s doubt or denial, lead with the disagreement and give both sides in one balanced headline of up to 25 words, body empty. '
+    'Model: «تضارب في التقديرات داخل واشنطن: الرئيس الأمريكي دونالد ترامب يؤكد أن كوبا كانت تشكل تهديداً مباشراً للأمن القومي، فيما تُبدي وكالات الاستخبارات الأمريكية تحفظات». '
+    'Choose the opening from the SOURCE (تضارب في التقديرات، تباين في الروايات، خلاف بين …), give each side only as strongly as the SOURCE does («not entirely sure» is تحفظ, not denial), and never create a disagreement the SOURCE does not show.',
     'Tags: 1-3 short Arabic hashtag words for the main country and the main person or body, no # sign, single words or joined with _ (e.g. كوبا، ترامب، حزب_الله).',
     'Return ONLY JSON: {"headline":"Arabic news headline, 7-12 words","body":"empty in most cases; otherwise one essential Arabic sentence of at most 14 words, from the source only","tags":["كوبا","ترامب"],"country":"CU"}  — country: ISO 3166 alpha-2 code of the one country the news is mainly about (PS for Gaza/West Bank/Palestinians, IL for Israel, LB Lebanon, IQ Iraq...), or "" if global/several.',
     'or {"hold":true,"why":"the reason in 3-8 English words"} if the source is too thin to write a correct alert or a rule above says hold. Names of people and places: standard Arabic spelling. No URLs, hashtags or emojis.'])
@@ -1118,6 +1121,8 @@ SPELL = [(re.compile(a), b) for a, b in [
     (r'(\d00) ?شخصا(?!\w)', r'\1 شخص'), (r'(\d) ?شخصا(?!\w)', r'\1 شخصاً')]]
 # a place the reader cannot know, or a sentence translated by machine: these need the editor, not a copy
 VAGUE = re.compile(r'(?<!\w)(?:في|من|إلى|على) (?:هذه |هذا )?(?:المدينة|البلدة|القرية|المحافظة|الحي)(?: نفسها)?$|(?<!\w)(?:مدينة|بلدة|قرية|محافظة) (?:سودانية|سورية|عراقية|يمنية|لبنانية|إيرانية|أوكرانية|روسية|كوبية)(?!\w)')
+# owner 2027-01-01 «هاد خبرك والصيغة الأفضل»: a claim that the same sentence puts in doubt is written by the editor, disagreement first
+DISPUTED = re.compile(r'(?:يقول|قال|يؤكد|أكد|يزعم|زعم|يعلن|أعلن|يصر|يدعي|ادعى)(?!\w).{10,}(?:لكن|بينما|فيما|في حين|غير أن|إلا أن)(?!\w).{0,60}?(?:ليس[ت]? متأكد|غير متأكد|غير مؤكد|[تي]?شكك|شكوك|تحفظ|[تي]نفي|نفت|نفى|[تي]ناقض|[تي]خالف|لا (?:دليل|أدلة|[تي]دعم)|لم [تي](?:جد|ثبت|ؤكد))')
 ROUGH = re.compile(r'«هنا \d+»|تنطلق على عجل|الهجوم المفاجئ الذي')
 
 
@@ -1182,6 +1187,7 @@ def direct_arabic(x):
     why = (CUT_TEXT if CUT_OFF.search(t) else
            NO_PLACE if VAGUE.search(t) else
            'machine translation' if ROUGH.search(t) else
+           'two sides disagree' if DISPUTED.search(t) else
            NO_PLACE if x.get('region') in LOCAL and ':' not in t[:60] and not home and not named else
            'fragment or too long' if not 4 <= len(t.split()) <= 24 else
            'lead-in, the news is further on' if NO_NEWS.search(t) else
