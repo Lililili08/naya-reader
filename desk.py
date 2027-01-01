@@ -99,13 +99,22 @@ def mode():
         return 'TEST'
 
 
-WINDOW_START_H = 11   # owner 2026-12-27: NAYA posts 11 AM - midnight New York; @Zeteobot keeps its own program and schedule
+WINDOW_START_H = 12   # owner 2027-01-01: NAYA posts 12 noon - midnight New York (before: from 11 AM); @Zeteobot keeps its own program and schedule
 NAYA_FROM_H = 11
 
 
 def in_window(now=None):
     now = now or dt.datetime.now(ZoneInfo('America/New_York'))
     return now.hour >= WINDOW_START_H
+
+
+CARDS_UNTIL_H = 2      # owner 2027-01-01 «post untill 2 am on Daphne and 12 am on naya», New York time
+
+
+def cards_only(now=None):
+    """From midnight, when NAYA's chat closes, new stories are still written, but only as cards for the TikTok bot."""
+    now = now or dt.datetime.now(ZoneInfo('America/New_York'))
+    return now.hour < CARDS_UNTIL_H
 
 
 def shift(now=None):
@@ -3707,7 +3716,7 @@ async def process(raw_items, st, labels, md, client):
                 queue_x(x, text, st)
             try:      # owner 2026-12-31 «شو خص نايا»: the TikTok card goes out with the draft and does not wait for Approve here; no AI
                 import tiktok
-                tiktok.offer(st, mid, text, sp, FOOTAGE)
+                tiktok.offer(st, mid, text, sp, FOOTAGE, c['key'])
             except Exception as e:
                 log('tiktok offer failed:', type(e).__name__)
             x.pop('sent_media', None)
@@ -3718,6 +3727,12 @@ async def process(raw_items, st, labels, md, client):
                 st.setdefault('groups', {})[topic] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'first': time.time(), 'html': text, 'lines': 0}
             if sp and isinstance(mid, int):
                 st['live'][sp] = {'mid': mid, 'chat': post_chat(), 't': time.time(), 'html': text, 'lines': 0}
+        elif md == 'CARDS':      # after midnight: nothing goes to NAYA's chat or to the X bot
+            try:
+                import tiktok
+                tiktok.offer(st, 'n' + x['h'][:12], text, sp, FOOTAGE, c['key'])
+            except Exception as e:
+                log('tiktok offer failed:', type(e).__name__)
         else:
             drafts = []
             try:
@@ -3733,7 +3748,7 @@ async def process(raw_items, st, labels, md, client):
         log_published(x, rec)
         source_day(x.get('outlet') or x['src'])['posted'] += 1
         sent += 1
-        log(('SENT' if md == 'ON' else 'DRAFT'), x['src'], '|', ar.split('\n')[0][:90])
+        log(('SENT' if md == 'ON' else 'CARD' if md == 'CARDS' else 'DRAFT'), x['src'], '|', ar.split('\n')[0][:90])
     return sent
 
 
@@ -3771,7 +3786,7 @@ def web_process(rss, q):
     sent = {}   # story -> when it was handed over
     while True:
         try:
-            if mode() != 'OFF' and in_window():
+            if mode() != 'OFF' and (in_window() or cards_only()):
                 read_rss(rss, emit=lambda items: only_new(items, sent, q.put))
         except Exception as e:
             print('website read failed', type(e).__name__, flush=True)
@@ -3887,7 +3902,8 @@ async def main():
             reader = asyncio.create_task(full_round(client, names, st))
         t1 = time.time(); t2 = t1
         n = 0
-        if md != 'OFF' and in_window():
+        late = md == 'ON' and not in_window() and cards_only()
+        if md != 'OFF' and (in_window() or late):
             web = await asyncio.to_thread(drain, webq)   # owner 2026-12-21: websites are read in a separate process, so a slow site never holds up Telegram
             skip = src.get('telegram_skip', [])
             held = keep_web(web + [i for i in pushed if i['src'] not in skip], st)
@@ -3895,15 +3911,17 @@ async def main():
             items = [i for i in items if i['src'] not in skip and i['link'] not in links] + held
             t2 = time.time()
             try:
-                n = await process(items, st, labels, md, client)
+                n = await process(items, st, labels, 'CARDS' if late else md, client)
             except Exception as e:      # owner 2026-12-22: one network hiccup must never stop the desk (a reset on sendMessage killed it for 2 h)
                 log('loop error, carrying on:', type(e).__name__, str(e)[:120])
                 n = 0
-            n += await flush_groups(st, labels, md, client)
-            if md == 'ON':
+            if not late:
+                n += await flush_groups(st, labels, md, client)
+            if md == 'ON' and not late:
                 start_late_video(client, st)
             try:
-                await post_essay(st, labels, md)
+                if not late:
+                    await post_essay(st, labels, md)
             except Exception as e:
                 log('analysis post failed:', type(e).__name__, str(e)[:100])
         save_json(STATE, st)
@@ -3921,7 +3939,7 @@ async def main():
             log('polls failed:', type(e).__name__, str(e)[:80])
         try:      # owner 2026-12-31: TikTok cards, as drafts in her chat; nothing runs without BUFFER_KEY
             import tiktok
-            await asyncio.to_thread(tiktok.tick, st, bot_api, bot_token(), post_chat(), md == 'ON' and in_window() and BUTTONS, log)
+            await asyncio.to_thread(tiktok.tick, st, bot_api, bot_token(), post_chat(), md == 'ON' and (in_window() or cards_only()) and BUTTONS, log)
             if X_HANDLE:
                 await asyncio.to_thread(x_follow, st)
         except Exception as e:
@@ -3952,7 +3970,7 @@ async def main():
         if USAGE['calls'] and USAGE['calls'] % 50 == 0:
             log('api use', USAGE)
         if saved or time.time() - t0 >= 2:   # quiet rounds: one line a minute is enough
-            log(f'loop done | mode {md} | window {in_window()} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
+            log(f'loop done | mode {md} | window {in_window() or ("cards" if late else False)} | items {len(items)} | new alerts {n} | {int(time.time() - t0)}s (tg {t1 - t0:.0f} web {t2 - t1:.0f} edit {time.time() - t2:.0f})')
         try:   # wait for the next round, or less if Telegram pushes something
             await asyncio.wait_for(WAKE.wait(), max(1, (3 if waiting() else LOOP_S) - (time.time() - t0)))
         except asyncio.TimeoutError:

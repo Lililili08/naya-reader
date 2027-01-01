@@ -395,13 +395,18 @@ def next_place(records, limit):
 
 
 # ---------- drafts ----------
-def offer(st, mid, text, sp='', skip=None):
-    """A new draft in the NAYA chat. The card itself is sent by tick()."""
+def offer(st, mid, text, sp='', skip=None, key=''):
+    """A new draft in the NAYA chat: urgent 🔴 or regular 🌐 news (owner 2027-01-01 «All news to dephne not only urgent»). The card itself is sent by tick().
+    A story that already has a card gets no second one; a real development of it does."""
     text = html.unescape(re.sub(r'<[^>]+>', '', text or ''))
-    if not buffer_key() or not text.lstrip().startswith('🔴') or (skip and skip.search(card.clean_headline(text))):
+    if not buffer_key() or not text.lstrip().startswith(('🔴', '🌐', '🔵')) or (skip and skip.search(card.clean_headline(text))):
         return
     q = [i for i in st.get('tiktok_queue', []) if i['src'] != str(mid)]
-    st['tiktok_queue'] = q + [{'src': str(mid), 't': time.time(), 'text': text, 'kind': 'statement' if sp else 'urgent'}]
+    red, head = text.lstrip().startswith('🔴'), card.clean_headline(text)
+    alike = lambda o: (len(set(o.split()) & set(head.split())) >= .6 * max(1, min(len(set(o.split())), len(set(head.split())))))
+    if any(card.clean_headline(r.get('text')) == head or (key and r.get('key') == key and alike(card.clean_headline(r.get('text')))) for r in [*q, *st.get('tiktok', {}).values()] if r['src'] != str(mid)):
+        return
+    st['tiktok_queue'] = q + [{'src': str(mid), 't': time.time(), 'text': text, 'kind': 'urgent' if red and not sp else 'statement', **({'red': True} if red else {}), **({'key': key} if key else {})}]
 
 
 def edited(st, mid, text, api, chat):
@@ -486,7 +491,7 @@ def tick(st, api, tok, chat, may_send, log):
     now = time.time()
     if not buffer_key():
         return
-    box = st['tiktok'] = {k: r for k, r in st.get('tiktok', {}).items() if r['t'] > now - 7 * 86400}
+    box = st['tiktok'] = {k: r for k, r in st.get('tiktok', {}).items() if r['t'] > now - (2 if r['status'] in ('draft', 'rejected', 'replaced') else 7) * 86400}      # about 300 cards a day
     follow(st, api, chat, log)
     refresh(st, api, chat, log)
     mid = next((m for m in HAND_NOW if m in box and box[m]['status'] == 'draft'), None)
@@ -496,7 +501,7 @@ def tick(st, api, tok, chat, may_send, log):
     own = bool(own_token()) and OWN['ok'] is not False
     if not may_send or not q or now < st.get('tiktok_wait', 0) or (own and not OWN['ok']):      # its own bot is still being checked
         return
-    item = next((i for i in q if i.get('again')), None) or min(q, key=lambda i: i['t'])
+    item = next((i for i in q if i.get('again')), None) or min(q, key=lambda i: (not i.get('red'), i['t']))      # urgent news first, then the oldest
     blob = render(item['kind'], item['text'], item['t'])
     if not blob:
         q.remove(item)
@@ -518,7 +523,7 @@ def tick(st, api, tok, chat, may_send, log):
         return
     q.remove(item)
     mid = j['result']['message_id']
-    box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'], 'shown': shown,
+    box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'], 'shown': shown, **({'key': item['key']} if item.get('key') else {}),
                      **({'again': True} if item.get('again') else {}), **({'own': True} if own else {}), **both}
     log('tiktok draft', mid, '|', item['text'].split('\n')[0][:70])
 
