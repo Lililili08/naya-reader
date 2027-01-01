@@ -1,9 +1,15 @@
 {
- "updated": "2027-01-01T01:11:38.581412+00:00",
+ "updated": "2027-01-01T01:12:41.220441+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -28,12 +34,6 @@
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -79,16 +79,16 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 3,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
+   "items": 6,
    "member": true
   },
   "IsraelMFA": {
@@ -97,9 +97,9 @@
    "items": 0,
    "member": true
   },
-  "petranews": {
+  "elysee": {
    "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "title": "Élysée – Présidence de la République",
    "items": 0,
    "member": true
   },
@@ -109,9 +109,9 @@
    "items": 6,
    "member": true
   },
-  "elysee": {
+  "petranews": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -163,6 +163,12 @@
    "items": 0,
    "member": true
   },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
@@ -175,10 +181,10 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
+  "liveuamap": {
    "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
+   "title": "Liveuamap",
+   "items": 1,
    "member": true
   },
   "Zeteobot": {
@@ -186,12 +192,6 @@
    "title": "",
    "items": 6,
    "member": false
-  },
-  "liveuamap": {
-   "ok": true,
-   "title": "Liveuamap",
-   "items": 1,
-   "member": true
   },
   "MenchOsint": {
    "ok": true,
