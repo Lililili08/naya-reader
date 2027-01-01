@@ -2998,13 +2998,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 653,
-   "first": 639,
+   "items": 654,
+   "first": 640,
    "late_copies": 14,
    "late_min": 74.7,
    "posted": 54,
    "delays_s": [
-    10,
     56,
     59,
     62,
@@ -3103,7 +3102,8 @@
     1,
     0,
     1,
-    1
+    1,
+    10
    ],
    "median_delay_s": 5,
    "average_delay_s": 10
@@ -3880,14 +3880,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 123,
-   "first": 121,
+   "items": 125,
+   "first": 123,
    "late_copies": 2,
    "late_min": 6.9,
    "posted": 1,
    "delays_s": [
-    114,
-    79,
     54,
     37,
     78,
@@ -3985,10 +3983,12 @@
     48,
     37,
     77,
-    49
+    49,
+    84,
+    37
    ],
    "median_delay_s": 71,
-   "average_delay_s": 165
+   "average_delay_s": 164
   }
  },
  "Daily Mail US": {
@@ -5959,8 +5959,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5979,10 +5979,11 @@
     250,
     131,
     131,
-    74
+    74,
+    101
    ],
    "median_delay_s": 190,
-   "average_delay_s": 479
+   "average_delay_s": 455
   }
  },
  "France 24 ES": {
@@ -6693,13 +6694,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 140,
-   "first": 139,
+   "items": 141,
+   "first": 140,
    "late_copies": 1,
    "late_min": 4.6,
    "posted": 1,
    "delays_s": [
-    90,
     54,
     48,
     51,
@@ -6798,10 +6798,11 @@
     95,
     130,
     98,
-    40
+    40,
+    50
    ],
-   "median_delay_s": 65,
-   "average_delay_s": 175
+   "median_delay_s": 64,
+   "average_delay_s": 174
   }
  },
  "White House Briefings": {
@@ -9393,8 +9394,8 @@
    "average_delay_s": 577
   },
   "2027-01-01": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9420,10 +9421,11 @@
     572,
     587,
     222,
-    624
+    624,
+    30
    ],
-   "median_delay_s": 557,
-   "average_delay_s": 656
+   "median_delay_s": 543,
+   "average_delay_s": 628
   }
  },
  "almasirahnews": {
@@ -12111,8 +12113,8 @@
    "average_delay_s": 686
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12128,10 +12130,11 @@
     121,
     249,
     549,
-    849
+    849,
+    65
    ],
-   "median_delay_s": 561,
-   "average_delay_s": 607
+   "median_delay_s": 549,
+   "average_delay_s": 565
   }
  },
  "France24_en": {
