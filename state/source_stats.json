@@ -2625,10 +2625,10 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 48,
-   "first": 46,
-   "late_copies": 2,
-   "late_min": 0.0,
+   "items": 50,
+   "first": 47,
+   "late_copies": 3,
+   "late_min": 3.7,
    "posted": 1,
    "delays_s": [
     167,
@@ -2678,10 +2678,12 @@
     0,
     1,
     1,
-    1
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 37
+   "average_delay_s": 36
   }
  },
  "OSINTtechnical": {
@@ -10421,16 +10423,17 @@
    "average_delay_s": 295
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    475
+    475,
+    15
    ],
    "median_delay_s": 475,
-   "average_delay_s": 475
+   "average_delay_s": 245
   }
  },
  "ABC International": {
@@ -11856,8 +11859,8 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -11883,10 +11886,11 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 126
+   "average_delay_s": 120
   }
  },
  "V_Zelenskiy_official": {
