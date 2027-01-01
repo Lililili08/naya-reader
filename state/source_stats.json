@@ -2342,13 +2342,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 777,
-   "first": 773,
+   "items": 778,
+   "first": 774,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 42,
    "delays_s": [
-    2,
     1,
     1,
     3,
@@ -2447,7 +2446,8 @@
     1,
     1,
     1,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -5696,8 +5696,8 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 99,
-   "first": 99,
+   "items": 100,
+   "first": 100,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5800,10 +5800,11 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 139
+   "average_delay_s": 138
   }
  },
  "Haaretz": {
@@ -8654,8 +8655,8 @@
    "average_delay_s": 365
   },
   "2026-12-31": {
-   "items": 69,
-   "first": 69,
+   "items": 71,
+   "first": 71,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8728,10 +8729,12 @@
     205,
     103,
     303,
-    81
+    81,
+    265,
+    299
    ],
-   "median_delay_s": 220,
-   "average_delay_s": 392
+   "median_delay_s": 223,
+   "average_delay_s": 389
   }
  },
  "Washington Post": {
