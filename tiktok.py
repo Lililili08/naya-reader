@@ -549,6 +549,9 @@ def refresh(st, api, chat, log):
         return
 
 
+WITHDRAWN = ('t68',)      # owner 2027-01-01 «في غلطة قاتلة»: Darfur, with another channel's reporter; she posts the corrected video by hand
+
+
 def tick(st, api, tok, chat, may_send, log):
     """Called every loop: follows cards on their way to TikTok, then sends the card of the next urgent draft, oldest first."""
     now = time.time()
@@ -556,6 +559,11 @@ def tick(st, api, tok, chat, may_send, log):
         return
     box = st['tiktok'] = {k: r for k, r in st.get('tiktok', {}).items() if r['t'] > now - (2 if r['status'] in ('draft', 'rejected', 'replaced') else 7) * 86400}      # about 300 cards a day
     follow(st, api, chat, log)
+    for m in WITHDRAWN:
+        if box.get(m, {}).get('status') == 'draft':
+            box[m]['status'] = 'replaced'
+            through(box[m], api)('editMessageReplyMarkup', chat_id=chat, message_id=num(m), reply_markup=one('❌ Withdrawn, wrong text'))
+            log('tiktok card withdrawn', m)
     refresh(st, api, chat, log)
     mid = next((m for m in HAND_NOW if m in box and box[m]['status'] == 'draft'), None)
     if mid and OWN['ok']:
