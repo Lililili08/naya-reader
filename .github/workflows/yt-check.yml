@@ -1,0 +1,38 @@
+name: yt-check
+on:
+  push:
+    branches: [claude/youtube-sign-in-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install -q requests
+      - env:
+          A: ${{ secrets.YT_CLIENT_ID }}
+          B: ${{ secrets.YT_CLIENT_SECRET }}
+          C: ${{ secrets.YT_REFRESH_TOKEN }}
+          D: ${{ secrets.YOUTUBE_BOT_TOKEN }}
+          E: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'P'
+          import os, requests
+          a, b, c, d, e = (os.environ.get(k, '').strip() for k in 'ABCDE')
+          r = requests.post('https://oauth2.googleapis.com/token', data={'client_id': a, 'client_secret': b, 'refresh_token': c, 'grant_type': 'refresh_token'}, timeout=30)
+          j = r.json(); s = j.get('scope', '').split()
+          print('::notice::google:', r.status_code, j.get('error'), j.get('error_description'), '| signed in', 'access_token' in j, '| refresh shape', c.startswith('1//'), '| upload', any(x.endswith('youtube.upload') or x.endswith('auth/youtube') for x in s), '| runs out', j.get('refresh_token_expires_in'))
+          if 'access_token' in j:
+              q = requests.get('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', headers={'Authorization': 'Bearer ' + j['access_token']}, timeout=30).json()
+              print('::notice::channel is GWN:', [x['id'] == 'UC9AzGadn2PNECwTU57SxT9w' for x in q.get('items', [])], (q.get('error') or {}).get('message'))
+          if not d:
+              print('::notice::bot token: not saved')
+          else:
+              try:
+                  t = lambda m, **k: requests.post(f'https://api.telegram.org/bot{d}/{m}', data=k, timeout=30).json()
+                  me = t('getMe'); w = t('getWebhookInfo'); g = t('getChat', chat_id=e)
+                  print('::notice::bot token works', me.get('ok'), '| is YoutubeGWNBOT', (me.get('result') or {}).get('username', '').lower() == 'youtubegwnbot', '| webhook set', bool((w.get('result') or {}).get('url')), '| she pressed Start', g.get('ok'), g.get('description'))
+              except Exception as x:
+                  print('::notice::bot check failed', type(x).__name__)
+          P
