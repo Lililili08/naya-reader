@@ -2533,8 +2533,8 @@
    "average_delay_s": 871
   },
   "2027-01-01": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2556,10 +2556,11 @@
     912,
     249,
     1347,
-    431
+    431,
+    214
    ],
    "median_delay_s": 814,
-   "average_delay_s": 909
+   "average_delay_s": 872
   }
  },
  "Zeteobot": {
@@ -2897,14 +2898,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 391,
-   "first": 380,
+   "items": 393,
+   "first": 382,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    0,
-    45,
     27,
     84,
     0,
@@ -3002,7 +3001,9 @@
     2,
     0,
     0,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 7
@@ -6475,13 +6476,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 123,
-   "first": 123,
+   "items": 124,
+   "first": 124,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    54,
     41,
     67,
     59,
@@ -6580,9 +6580,10 @@
     1757,
     110,
     66,
-    68
+    68,
+    67
    ],
-   "median_delay_s": 64,
+   "median_delay_s": 65,
    "average_delay_s": 171
   }
  },
