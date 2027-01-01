@@ -2861,13 +2861,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 343,
-   "first": 333,
+   "items": 344,
+   "first": 334,
    "late_copies": 10,
    "late_min": 48.9,
    "posted": 32,
    "delays_s": [
-    13,
     0,
     1,
     16,
@@ -2966,7 +2965,8 @@
     12,
     1,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 14
@@ -6758,8 +6758,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -6787,10 +6787,11 @@
     146,
     12,
     48,
-    40
+    40,
+    17
    ],
-   "median_delay_s": 210,
-   "average_delay_s": 360
+   "median_delay_s": 146,
+   "average_delay_s": 346
   }
  },
  "N12_news_Israel": {
@@ -7941,8 +7942,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 44,
-   "first": 44,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7990,10 +7991,11 @@
     7,
     9,
     9,
-    7
+    7,
+    10
    ],
    "median_delay_s": 9,
-   "average_delay_s": 122
+   "average_delay_s": 120
   }
  },
  "Jerusalem Post": {
@@ -13343,8 +13345,8 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 70,
-   "first": 67,
+   "items": 72,
+   "first": 69,
    "late_copies": 3,
    "late_min": 16.7,
    "posted": 7,
@@ -13418,10 +13420,12 @@
     1,
     1,
     1,
-    2
+    2,
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 122
+   "average_delay_s": 118
   }
  },
  "V_Zelenskiy_official": {
