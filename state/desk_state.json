@@ -9230,7 +9230,11 @@
   "eb451590b46a62d2d873a46c1b62c09c": 1798829720.2778878,
   "09a1f8db06759ee20f738f2f79b0236f": 1798829740.7823045,
   "e0343b1e1f26162fb953892a0972885b": 1798829740.782308,
-  "24887a426ad0e4d4e80ea6a1a929b33b": 1798829740.7830005
+  "24887a426ad0e4d4e80ea6a1a929b33b": 1798829740.7830005,
+  "b9e4dac448c21c5766b723fc5ef90eec": 1798829755.5866072,
+  "cc75ed2558b821d24fce4b6deea39f2d": 1798829755.5869956,
+  "b81f42853b19aa0d22bfe331f70ab8a8": 1798829755.5872025,
+  "6a218b47285e828072c5f1abd39ec7ea": 1798829755.5872912
  },
  "published": [
   {
@@ -49162,6 +49166,27 @@
    "text": "<b>🌐 رصد طائرتي تزوّد بالوقود أمريكيتين قرب الدوحة وطائرة استطلاع قبالة الإمارات</b>\n\nأفادت حسابات رصد عسكري بأن طائرتين من طراز «كيه سي-46» تنشطان بين قطر وسواحل الدوحة، وطائرة «بي-8» في شرق الخليج.\n\n@GlobeWireNews\n#الخليج #الولايات_المتحدة #قطر",
    "sp": "",
    "message_id": 7627
+  },
+  {
+   "t": 1798829760.8345306,
+   "key": "us pressure muslim mediators iran summit",
+   "tok": [
+    "countries",
+    "diplomat",
+    "hold",
+    "iran",
+    "mediating",
+    "muslim",
+    "not",
+    "pressuring",
+    "summit",
+    "sunday"
+   ],
+   "src": "TheTimesOfIsrael2022",
+   "link": "https://t.me/TheTimesOfIsrael2022/10440",
+   "text": "<b>🌐 دبلوماسي: واشنطن تضغط على دول إسلامية وسيطة لعدم عقد قمة الأحد في إيران</b>\n\n@GlobeWireNews\n#إيران #الولايات_المتحدة",
+   "sp": "",
+   "message_id": 7628
   }
  ],
  "events": {
@@ -50543,7 +50568,10 @@
   "iran tehran defensive authority drill": 1798829437.1799898,
   "us kc46 tankers p8 persian gulf jan 1": 1798829552.4269674,
   "lebanon ring bridge road blocked stones jan 1": 1798829624.8973298,
-  "haaretz netanyahu loyalists jewish stability opinion": 1798829648.6108835
+  "haaretz netanyahu loyalists jewish stability opinion": 1798829648.6108835,
+  "projectile hits water near tanker sohar oman": 1798829755.5867088,
+  "israeli forces detonate booby-trapped drone building south lebanon": 1798829755.58671,
+  "us pressure muslim mediators iran summit": 1798829755.5867121
  },
  "approved": {
   "5788": 1798224047.005594,
@@ -51948,6 +51976,11 @@
    1798829567.8272982,
    "gulf",
    "MenchOsint"
+  ],
+  [
+   1798829767.9456928,
+   "iran",
+   "TheTimesOfIsrael2022"
   ]
  ],
  "chan_ids": {
@@ -59771,6 +59804,16 @@
    "lines": 0,
    "imp": 3.0,
    "video": false
+  },
+  {
+   "mid": 7628,
+   "chat": "7120232222",
+   "t": 1798829767.9456892,
+   "first": 1798829767.9456892,
+   "html": "<b>🌐 دبلوماسي: واشنطن تضغط على دول إسلامية وسيطة لعدم عقد قمة الأحد في إيران</b>\n\n@GlobeWireNews\n#إيران #الولايات_المتحدة",
+   "lines": 0,
+   "imp": 3.0,
+   "video": false
   }
  ],
  "essays": [
@@ -60871,7 +60914,15 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7628",
+   "t": 1798829767.9456637,
+   "text": "🌐 دبلوماسي: واشنطن تضغط على دول إسلامية وسيطة لعدم عقد قمة الأحد في إيران\n\n@GlobeWireNews\n#إيران #الولايات_المتحدة",
+   "kind": "statement",
+   "key": "us pressure muslim mediators iran summit"
+  }
+ ],
  "tg_offset_tt": 215887049,
  "merge": {
   "7522": {
@@ -61142,10 +61193,11 @@
    "src": "7591",
    "kind": "statement",
    "text": "🌐 واشنطن: أميركا تسعى جاهدة لاستبدال قوات اليونيفيل بشركات أمنية خاصة لكن الأولوية حالياً لسوريا\n\n@GlobeWireNews\n#سوريا",
-   "when": 1798825387.6733253
+   "when": 1798825387.6733253,
+   "posted": 1798829756.895361
   },
   "40": {
-   "status": "draft",
+   "status": "rejected",
    "t": 1798828784.61318,
    "src": "7594",
    "kind": "statement",
@@ -61158,7 +61210,8 @@
    "src": "7596",
    "kind": "statement",
    "text": "🌐 محامي سيف الإسلام القذافي: منفّذو الهجوم تلقوا إرشادات للوصول إلى منزله في الزنتان الليبية\n\n@GlobeWireNews\n#ليبيا #سيف_الإسلام_القذافي",
-   "when": 1798825621.2128885
+   "when": 1798825621.2128885,
+   "posted": 1798829744.6164436
   },
   "42": {
    "status": "draft",
@@ -61317,7 +61370,15 @@
    "id": "8akwsmpM8Qk"
   }
  },
- "youtube_queue": [],
+ "youtube_queue": [
+  {
+   "src": "7628",
+   "t": 1798829767.9456637,
+   "text": "🌐 دبلوماسي: واشنطن تضغط على دول إسلامية وسيطة لعدم عقد قمة الأحد في إيران\n\n@GlobeWireNews\n#إيران #الولايات_المتحدة",
+   "kind": "statement",
+   "key": "us pressure muslim mediators iran summit"
+  }
+ ],
  "otd_day": "2027-01-01",
  "dropped": [
   {
@@ -61330,5 +61391,5 @@
  ],
  "youtube_asked": 1798828198.0276072,
  "youtube_missed": true,
- "tg_offset_yt": 199553382
+ "tg_offset_yt": 199553385
 }
