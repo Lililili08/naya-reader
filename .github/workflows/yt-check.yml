@@ -1,0 +1,33 @@
+name: yt-check
+on:
+  push:
+    branches: [claude/youtube-shorts]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'P'
+          import os, requests, shorts as Y
+          say = lambda t: print('::notice::' + t)
+          say('saved: ' + ', '.join(f"{k}={'yes' if os.environ.get(k, '').strip() else 'NO'}" for k in Y.KEYS))
+          if Y.on():
+              try:
+                  t = Y.token()
+                  say('sign-in works')
+                  r = requests.post('https://oauth2.googleapis.com/tokeninfo', data={'access_token': t}, timeout=30).json()
+                  say('upload permission: ' + str('https://www.googleapis.com/auth/youtube.upload' in r.get('scope', '').split()))
+                  Y.check()
+                  say('channel is GWN')
+              except Y.Refused as e:
+                  say('refused: ' + str(e))
+          P
