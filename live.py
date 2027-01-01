@@ -16,6 +16,9 @@ for n,src,t,b,e in C:
     for name,M in (('BEFORE',O),('AFTER',N)):
         x={'src':src,'title':t,'text':b,'date':now,'h':n,'earlier':e if M is N else [],'update_of':e[-1] if e and src=='lebanondebate' else ''}
         try:
-            ar=M.write(x); ok=M.check(x,ar) if ar and M is N else ''
+            if M is O and n[0]=='1': continue
+            ar=M.write(x); ok=M.check(x,ar) if ar else ''
+            if ok and not ok[0]:
+                first=ar; ar=M.write(x,ok[1][7:]); ok=(M.check(x,ar) if ar else '', 'FIRST: '+first+' '+ok[1][:110])
         except Exception as ex: ar,ok='ERR '+type(ex).__name__+str(ex)[:150],''
         print('::notice::'+(n+' | '+name+' | '+str(ar)+' | '+str(ok)).replace('\n',' / '),flush=True)
