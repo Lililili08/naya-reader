@@ -9040,7 +9040,12 @@
   "60f92793a754b444746b397a5acf9ca7": 1798836632.791892,
   "2b9eab912a10d26c2b7a56d2aaed6075": 1798836651.1844866,
   "3fa1b77ef852da886f1195ae3bcd6133": 1798836655.335217,
-  "9b10eaecf3d07c895c18781574ea69e6": 1798836655.35507
+  "9b10eaecf3d07c895c18781574ea69e6": 1798836655.35507,
+  "6e4003eca712e328c7c9ac9e8d277e7f": 1798836728.2048683,
+  "205f9cdcd4514c9d1e0146ed17ad4765": 1798836753.749718,
+  "c81b385d604ecf8d96107104e0f0cca5": 1798836766.9954007,
+  "3c6422f5f70c896d048bf1d1e19da4c6": 1798836766.9958987,
+  "34a58499add81cadd15f8da3d0a6f9f0": 1798836766.995918
  },
  "published": [
   {
@@ -49182,6 +49187,25 @@
    "text": "<b>🌐 وسائل إعلام عراقية: نشاط مكثف لمقاتلات أمريكية في شمال العراق</b>\n\n@GlobeWireNews\n#العراق #الولايات_المتحدة",
    "sp": "",
    "message_id": 7670
+  },
+  {
+   "t": 1798836786.7807128,
+   "key": "trump expected authorize new iran strikes jan 1",
+   "tok": [
+    "expected",
+    "green",
+    "iran",
+    "light",
+    "more",
+    "source",
+    "strikes",
+    "trump"
+   ],
+   "src": "NY Post",
+   "link": "https://nypost.com/2027/01/01/world-news/trump-expected-to-green-light-more-strikes-on-iran-source/",
+   "text": "<b>🔴 نيويورك بوست عن مصادر: ترامب يُتوقع أن يجيز ضربات جوية جديدة مكثفة على إيران</b>\n\n@GlobeWireNews\n#إيران #ترامب",
+   "sp": "",
+   "message_id": 7671
   }
  ],
  "events": {
@@ -50716,7 +50740,10 @@
   "mysterious network fuels lebanon protests": 1798836457.95488,
   "trump qatar call iran punish": 1798836502.5721886,
   "us fighter jets intensive activity northern iraq jan 1": 1798836510.6223328,
-  "iran snsc warns unprecedented response aggression": 1798836543.867751
+  "iran snsc warns unprecedented response aggression": 1798836543.867751,
+  "projectiles hit tanker near sohar oman": 1798836728.2044368,
+  "us iran tensions rise again jan 1": 1798836766.995522,
+  "trump expected authorize new iran strikes jan 1": 1798836766.9955232
  },
  "approved": {
   "5808": 1798231639.9581773,
@@ -51908,16 +51935,6 @@
  "tg_offset": 999937120,
  "mix": [
   [
-   1798829327.0991316,
-   "iran",
-   "N12_news_Israel"
-  ],
-  [
-   1798829567.8272982,
-   "gulf",
-   "MenchOsint"
-  ],
-  [
    1798829767.9456928,
    "iran",
    "TheTimesOfIsrael2022"
@@ -52111,6 +52128,11 @@
    1798836517.1072676,
    "syria_iraq",
    "ynetalerts"
+  ],
+  [
+   1798836787.9019969,
+   "iran",
+   "NY Post"
   ]
  ],
  "chan_ids": {
@@ -59569,26 +59591,6 @@
  "tg_offset_x": 95104137,
  "waves": [
   {
-   "mid": 7597,
-   "chat": "7120232222",
-   "t": 1798825734.9335883,
-   "first": 1798825734.9335883,
-   "html": "<b>🌐 العاصفة «إريك» تتسبب في انقطاع التيار الكهربائي عن مئات الآلاف في فرنسا، وتؤدي إلى اضطراب حركة النقل</b>\n\n@GlobeWireNews\n#فرنسا",
-   "lines": 0,
-   "imp": 3.0,
-   "video": false
-  },
-  {
-   "mid": 7598,
-   "chat": "7120232222",
-   "t": 1798825982.6342728,
-   "first": 1798825982.6342728,
-   "html": "<b>🌐 يفاقمُ التصعيدُ العسكري على الحدودِ السودانيةِ الإثيوبية الأزمةَ الإنسانية في المناطقِ الحدودية، وسط موجات نزوح متزايدة وتحذيرات أممية من تفاقم الاحتياجات وتعثر وصول المساعدات</b>\n\n@GlobeWireNews",
-   "lines": 0,
-   "imp": 3.0,
-   "video": false
-  },
-  {
    "mid": 7602,
    "chat": "7120232222",
    "t": 1798826771.5698109,
@@ -60127,6 +60129,16 @@
    "lines": 0,
    "imp": 3.0,
    "video": false
+  },
+  {
+   "mid": 7671,
+   "chat": "7120232222",
+   "t": 1798836787.9019918,
+   "first": 1798836787.9019918,
+   "html": "<b>🔴 نيويورك بوست عن مصادر: ترامب يُتوقع أن يجيز ضربات جوية جديدة مكثفة على إيران</b>\n\n@GlobeWireNews\n#إيران #ترامب",
+   "lines": 0,
+   "imp": 4.0,
+   "video": false
   }
  ],
  "essays": [
@@ -60157,6 +60169,15 @@
    "h": "ae8e7f9c914f48df7e638eec09abd29e",
    "score": 3.0,
    "t": 1798834252.0
+  },
+  {
+   "src": "ABC International",
+   "title": "Here's where things stand as US-Iran tensions rise again",
+   "text": "Concerns about a return to all-out war between the U.S. and Iran are rising again, with both sides making threats and negotiations stalled",
+   "link": "https://abcnews.com/International/wireStory/things-stand-us-iran-tensions-rise-139301163",
+   "h": "34a58499add81cadd15f8da3d0a6f9f0",
+   "score": 3.0,
+   "t": 1798836680.0
   }
  ],
  "talks": {},
@@ -61521,7 +61542,16 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7671",
+   "t": 1798836787.9019637,
+   "text": "🔴 نيويورك بوست عن مصادر: ترامب يُتوقع أن يجيز ضربات جوية جديدة مكثفة على إيران\n\n@GlobeWireNews\n#إيران #ترامب",
+   "kind": "urgent",
+   "red": true,
+   "key": "trump expected authorize new iran strikes jan 1"
+  }
+ ],
  "tg_offset_tt": 215887051,
  "merge": {
   "7522": {
@@ -62204,7 +62234,16 @@
    "when": 1798836517.1072366
   }
  },
- "youtube_queue": [],
+ "youtube_queue": [
+  {
+   "src": "7671",
+   "t": 1798836787.9019637,
+   "text": "🔴 نيويورك بوست عن مصادر: ترامب يُتوقع أن يجيز ضربات جوية جديدة مكثفة على إيران\n\n@GlobeWireNews\n#إيران #ترامب",
+   "kind": "urgent",
+   "red": true,
+   "key": "trump expected authorize new iran strikes jan 1"
+  }
+ ],
  "otd_day": "2027-01-01",
  "dropped": [
   {
