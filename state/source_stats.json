@@ -896,8 +896,8 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -914,10 +914,18 @@
     2825,
     2825,
     1,
-    1
+    1,
+    58,
+    60,
+    62,
+    62,
+    63,
+    69,
+    70,
+    75
    ],
-   "median_delay_s": 3,
-   "average_delay_s": 592
+   "median_delay_s": 60,
+   "average_delay_s": 391
   }
  },
  "Guardian World": {
@@ -2754,13 +2762,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 162,
-   "first": 157,
+   "items": 163,
+   "first": 158,
    "late_copies": 5,
    "late_min": 36.5,
    "posted": 11,
    "delays_s": [
-    1,
     1,
     1,
     1,
@@ -2859,10 +2866,11 @@
     0,
     0,
     1,
-    1
+    1,
+    68
    ],
    "median_delay_s": 1,
-   "average_delay_s": 16
+   "average_delay_s": 17
   }
  },
  "OSINTtechnical": {
@@ -8843,11 +8851,11 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1,
     2,
@@ -8870,10 +8878,11 @@
     1,
     1,
     0,
-    0
+    0,
+    77
    ],
    "median_delay_s": 2,
-   "average_delay_s": 566
+   "average_delay_s": 544
   }
  },
  "Folha Mundo": {
@@ -8938,6 +8947,18 @@
    ],
    "median_delay_s": 281,
    "average_delay_s": 881
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    220
+   ],
+   "median_delay_s": 220,
+   "average_delay_s": 220
   }
  },
  "OilPrice": {
@@ -11585,8 +11606,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11596,10 +11617,12 @@
     2,
     1,
     3198,
-    3198
+    3198,
+    46,
+    50
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 1067
+   "median_delay_s": 46,
+   "average_delay_s": 812
   }
  },
  "liveuamap": {
@@ -11750,16 +11773,17 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1
+    1,
+    71
    ],
-   "median_delay_s": 1,
-   "average_delay_s": 1
+   "median_delay_s": 71,
+   "average_delay_s": 36
   }
  },
  "Ynet Opinions": {
@@ -12394,8 +12418,8 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 14,
-   "first": 13,
+   "items": 15,
+   "first": 14,
    "late_copies": 1,
    "late_min": 0.4,
    "posted": 5,
@@ -12413,10 +12437,11 @@
     126,
     79,
     91,
-    150
+    150,
+    188
    ],
-   "median_delay_s": 244,
-   "average_delay_s": 398
+   "median_delay_s": 188,
+   "average_delay_s": 384
   }
  },
  "Defense Arabia": {
