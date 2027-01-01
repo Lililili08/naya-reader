@@ -3702,6 +3702,15 @@ async def process(raw_items, st, labels, md, client):
                 sent += 1
                 continue
         text = with_source(to_html(ar, c['importance'], c.get('category', 'other'), x.get('tags')), x)   # owner 2026-12-18: red only for truly urgent items, statements included
+        try:      # owner 2027-01-01 «الأخبار غير متقنة», «Quality is more important»: a teaser or a bare headline is dropped, urgent news never
+            import tiktok
+            why = tiktok.empty(html.unescape(re.sub(r'<[^>]+>', '', text))) if c['importance'] < 4 else ''
+        except Exception as e:
+            why = log('headline check failed:', type(e).__name__)
+        if why:
+            log('dropped:', why, '|', x['src'], '|', ar.split('\n')[0][:80])
+            st['dropped'] = st.get('dropped', [])[-299:] + [{'t': time.time(), 'why': why, 'src': x['src'], 'link': x['link'], 'text': ar[:300]}]      # the list she can ask for
+            continue
         rec = {'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': text, 'sp': sp}
         if md == 'ON':
             mid = await send_with_media(client, x, text)
