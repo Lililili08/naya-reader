@@ -25,6 +25,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 import card
+import shorts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HANDLE = 'gwnchannel'       # the only TikTok account this may post to
@@ -45,6 +46,8 @@ DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 key = lambda *row: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row]]})
 DRAFT_KEYS = key(('✅ Approve for TikTok', 'tt_ok'), ('❌ Reject', 'tt_no'))
+BOTH_KEYS = key(('✅ Approve for TikTok + YouTube', 'tt_ok'), ('❌ Reject', 'tt_no'))      # only these buttons ever send a card to YouTube
+keys_for = lambda r: BOTH_KEYS if r.get('both') else DRAFT_KEYS
 one = lambda label: key((label, 'tt_done'))
 HAND_KEYS = key(('📲 Post by hand (send files again)', 'tt_hand'))
 
@@ -411,7 +414,7 @@ def refresh(st, api, chat, log):
     for mid, r in list(st.get('tiktok', {}).items()):
         if r['status'] != 'draft' or r.get('shown') == (new := shown_text(r)):
             continue
-        if not through(r, api)('editMessageCaption', chat_id=chat, message_id=num(mid), caption=new, reply_markup=DRAFT_KEYS)[1].get('ok'):
+        if not through(r, api)('editMessageCaption', chat_id=chat, message_id=num(mid), caption=new, reply_markup=keys_for(r))[1].get('ok'):
             log('tiktok text not refreshed', mid)
         r['shown'] = new         # one try only
         return
@@ -439,10 +442,11 @@ def tick(st, api, tok, chat, may_send, log):
         log('tiktok card not drawn: the headline is too long', item['src'])
         return
     shown = shown_text({**item, 'own': own})
+    both = {'both': True} if own and shorts.on() else {}
     clip = video(blob, item['kind'], log)      # she hears it before she approves it (owner 2027-01-01 «where is the music??»)
     r = requests.post(f'https://api.telegram.org/bot{own_token() if own else tok}/' + ('sendVideo' if clip else 'sendPhoto'), timeout=60,
                       files={'video': ('GWN.mp4', clip, 'video/mp4')} if clip else {'photo': ('card.jpg', blob, 'image/jpeg')},
-                      data={'chat_id': chat, 'caption': shown, 'reply_markup': DRAFT_KEYS, **({'width': W, 'height': H, 'duration': 10, 'supports_streaming': 'true'} if clip else {})})
+                      data={'chat_id': chat, 'caption': shown, 'reply_markup': keys_for(both), **({'width': W, 'height': H, 'duration': 10, 'supports_streaming': 'true'} if clip else {})})
     try:
         j = r.json()
     except ValueError:
@@ -454,7 +458,7 @@ def tick(st, api, tok, chat, may_send, log):
     q.remove(item)
     mid = j['result']['message_id']
     box[('t' if own else '') + str(mid)] = {'status': 'draft', 't': now, 'src': item['src'], 'kind': item['kind'], 'text': item['text'], 'when': item['t'], 'shown': shown,
-                     **({'again': True} if item.get('again') else {}), **({'own': True} if own else {})}
+                     **({'again': True} if item.get('again') else {}), **({'own': True} if own else {}), **both}
     log('tiktok draft', mid, '|', item['text'].split('\n')[0][:70])
 
 
@@ -491,6 +495,28 @@ def give(r, api, chat, mid, log):
         api('sendMessage', chat_id=chat, reply_to_message_id=mid, text='The card or its text did not arrive. Tap the button under the card to get them again.')
 
 
+def to_youtube(r, mid, api, chat, log, clip=None):
+    """The same video as a Short, after her Approve on a card whose button names YouTube. Never twice: only a clear refusal can be tried again."""
+    if not r.get('both') or not shorts.on() or (r.get('yt') or {}).get('status') in ('sending', 'sent', 'uncertain'):
+        return
+    r['yt'] = {'status': 'sending', 't': time.time()}
+    try:
+        if not clip:
+            blob = render(r['kind'], r['text'], r['when'])
+            clip = video(blob, r['kind'], log) if blob else None
+        head, tags = parts(r['text'])[0], re.findall(r'#\S+', whole(r['text'], r['kind']).split('\n')[-1])
+        res, info = shorts.upload(clip, head, whole(r['text'], r['kind']), tags) if clip else ('refused', 'the video could not be made')
+    except Exception as e:
+        res, info = 'uncertain', ''
+        log('youtube', type(e).__name__)
+    log('youtube', mid, res, info)
+    r['yt'].update(status=res, **({'id': info} if res == 'sent' else {}))
+    text, extra = {'sent': (f'✅ On YouTube: https://www.youtube.com/shorts/{info}', {}),
+                   'refused': ('Not posted to YouTube: ' + info, {'reply_markup': key(('🔁 Try YouTube again', f'tt_yt:{mid}'))}),
+                   'uncertain': ('⚠️ YouTube did not confirm this one. Check your channel before posting it by hand.', {})}[res]
+    api('sendMessage', chat_id=chat, reply_to_message_id=mid, text=text, disable_web_page_preview='true', **extra)
+
+
 def click(q, st, api, sure, log, own=False):
     """The owner's tap under a card. desk.handle_click, or listener() for the cards' own bot, has already checked that it is her, in her chat."""
     api, sure = through({'own': own}, api), through({'own': own}, sure)
@@ -498,6 +524,14 @@ def click(q, st, api, sure, log, own=False):
     chat, mid = m['chat']['id'], m['message_id']
     say = lambda t: sure('answerCallbackQuery', callback_query_id=q['id'], text=t[:190])
     keys = lambda k: sure('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=k)
+    if what.startswith('tt_yt:'):        # under a message that said YouTube refused the video
+        card_mid = what.split(':')[1]
+        r = st.get('tiktok', {}).get(('t' if own else '') + card_mid)
+        if not r or (r.get('yt') or {}).get('status') != 'refused':
+            return say('Already done')
+        say('Sending to YouTube')
+        keys(one('🔁 Trying again'))
+        return to_youtube(r, int(card_mid), sure, chat, log)
     r = st.get('tiktok', {}).get(('t' if own else '') + str(mid))
     if what == 'tt_done' or not r:
         return say('' if what == 'tt_done' else 'This card is too old')
@@ -511,10 +545,12 @@ def click(q, st, api, sure, log, own=False):
         return say('')
     if by_hand or next_place(st['tiktok'].values(), LIMIT):
         say('Sending you the card and its text')
-        return give(r, api, chat, mid, log)
-    say('Sending to TikTok. It shows there in a few minutes')
+        give(r, api, chat, mid, log)
+        return None if by_hand else to_youtube(r, mid, sure, chat, log)      # a second tap only brings the files again
+    say('Sending to TikTok' + (' and YouTube' if r.get('both') else '') + '. It shows there in a few minutes')
     keys(one('⏳ Sending…'))      # at once: the upload takes some seconds
     r['status'], r['posted'] = 'sending', time.time()
+    clip = None
     try:
         blob = render(r['kind'], r['text'], r['when'])
         clip = video(blob, r['kind'], log) if blob else None
@@ -526,7 +562,7 @@ def click(q, st, api, sure, log, own=False):
     log('tiktok post', mid, res)
     if res == 'refused':         # the buttons stay, so she can try again
         r['status'] = 'draft'
-        keys(DRAFT_KEYS)
+        keys(keys_for(r))
         sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text='Not posted to TikTok: ' + info)
     elif res == 'uncertain':
         r['status'] = 'uncertain'
@@ -534,6 +570,8 @@ def click(q, st, api, sure, log, own=False):
     else:
         r['post'], r['look'] = info, time.time() + LOOKS[0]
         keys(one('⏳ TikTok is publishing it: up to 5 minutes'))
+    if res != 'refused':         # a card that goes back to waiting can still be rejected, so YouTube waits with it
+        to_youtube(r, mid, sure, chat, log, clip)
 
 
 async def listener(st, stop_at, api, sure, owner, log):

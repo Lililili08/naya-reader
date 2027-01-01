@@ -38,6 +38,9 @@ jobs:
           IFTTT_KEY: ${{ secrets.IFTTT_KEY }}
           X_BOT_TOKEN: ${{ secrets.X_BOT_TOKEN }}
           TIKTOK_BOT_TOKEN: ${{ secrets.TIKTOK_BOT_TOKEN }}      # the bot that brings her the TikTok cards; without it they come to the NAYA chat
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}      # YouTube Shorts (shorts.py); without all three they are off
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}      # TikTok cards (tiktok.py); without it they are off
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}      # silent YouTube test: speed records only
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
