@@ -2328,13 +2328,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 767,
-   "first": 763,
+   "items": 768,
+   "first": 764,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 40,
    "delays_s": [
-    1,
     1,
     3,
     6,
@@ -2433,7 +2432,8 @@
     1,
     1,
     1,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 4
@@ -2650,8 +2650,8 @@
    "average_delay_s": 378
   },
   "2026-12-31": {
-   "items": 91,
-   "first": 91,
+   "items": 92,
+   "first": 92,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2746,10 +2746,11 @@
     247,
     146,
     157,
-    94
+    94,
+    82
    ],
    "median_delay_s": 198,
-   "average_delay_s": 244
+   "average_delay_s": 242
   }
  },
  "ProPublica": {
@@ -3647,8 +3648,8 @@
    "average_delay_s": 377
   },
   "2026-12-31": {
-   "items": 30,
-   "first": 30,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3682,10 +3683,11 @@
     1,
     18,
     0,
+    0,
     0
    ],
-   "median_delay_s": 45,
-   "average_delay_s": 321
+   "median_delay_s": 44,
+   "average_delay_s": 310
   }
  },
  "Clarin": {
@@ -7489,11 +7491,11 @@
    "average_delay_s": 79
   },
   "2026-12-31": {
-   "items": 72,
-   "first": 71,
+   "items": 73,
+   "first": 72,
    "late_copies": 1,
    "late_min": 14.8,
-   "posted": 8,
+   "posted": 9,
    "delays_s": [
     689,
     693,
@@ -7566,7 +7568,8 @@
     1,
     1,
     1,
-    6
+    6,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 31
