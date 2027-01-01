@@ -539,8 +539,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 40,
-   "first": 39,
+   "items": 41,
+   "first": 40,
    "late_copies": 1,
    "late_min": 1.2,
    "posted": 1,
@@ -584,10 +584,11 @@
     35,
     19,
     2,
-    24
+    24,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 417
+   "average_delay_s": 407
   }
  },
  "OSINTLive": {
@@ -2849,14 +2850,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 326,
-   "first": 316,
+   "items": 328,
+   "first": 318,
    "late_copies": 10,
    "late_min": 48.9,
    "posted": 29,
    "delays_s": [
-    28,
-    3,
     10,
     4,
     27,
@@ -2954,7 +2953,9 @@
     1,
     1,
     39,
-    1
+    1,
+    1,
+    6
    ],
    "median_delay_s": 1,
    "average_delay_s": 17
@@ -4194,13 +4195,12 @@
    "average_delay_s": 321
   },
   "2027-01-01": {
-   "items": 160,
-   "first": 160,
+   "items": 161,
+   "first": 161,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    98,
     66,
     41,
     114,
@@ -4299,7 +4299,8 @@
     78,
     89,
     108,
-    61
+    61,
+    117
    ],
    "median_delay_s": 97,
    "average_delay_s": 239
@@ -4664,8 +4665,8 @@
    "average_delay_s": 2525
   },
   "2027-01-01": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4674,10 +4675,11 @@
     1384,
     1624,
     1778,
-    2066
+    2066,
+    3302
    ],
-   "median_delay_s": 1624,
-   "average_delay_s": 1565
+   "median_delay_s": 1778,
+   "average_delay_s": 1854
   }
  },
  "ynetalerts": {
@@ -8617,8 +8619,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 48,
-   "first": 48,
+   "items": 49,
+   "first": 49,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8670,10 +8672,11 @@
     409,
     538,
     157,
-    440
+    440,
+    662
    ],
    "median_delay_s": 411,
-   "average_delay_s": 558
+   "average_delay_s": 560
   }
  },
  "Bloomberg Politics": {
@@ -10616,8 +10619,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 42,
-   "first": 42,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10663,10 +10666,13 @@
     175,
     107,
     217,
-    215
+    215,
+    272,
+    300,
+    403
    ],
-   "median_delay_s": 256,
-   "average_delay_s": 418
+   "median_delay_s": 272,
+   "average_delay_s": 412
   }
  },
  "Washington Post": {
