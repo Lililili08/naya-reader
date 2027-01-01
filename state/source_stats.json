@@ -544,8 +544,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 56,
-   "first": 54,
+   "items": 57,
+   "first": 55,
    "late_copies": 2,
    "late_min": 2.5,
    "posted": 1,
@@ -605,10 +605,11 @@
     26,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 301
+   "average_delay_s": 296
   }
  },
  "OSINTLive": {
@@ -2952,15 +2953,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 439,
-   "first": 428,
+   "items": 442,
+   "first": 431,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    12,
-    1,
-    0,
     1,
     0,
     0,
@@ -3057,7 +3055,10 @@
     7,
     9,
     12,
-    0
+    0,
+    0,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 11
@@ -10277,8 +10278,8 @@
    "average_delay_s": 509
   },
   "2027-01-01": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -10291,10 +10292,11 @@
     729,
     286,
     435,
-    1049
+    1049,
+    120
    ],
    "median_delay_s": 443,
-   "average_delay_s": 588
+   "average_delay_s": 541
   }
  },
  "MarketWatch": {
@@ -12606,8 +12608,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -12618,10 +12620,11 @@
     2,
     28,
     1,
-    1
+    1,
+    4
    ],
    "median_delay_s": 2,
-   "average_delay_s": 15
+   "average_delay_s": 14
   }
  },
  "Ynet Opinions": {
