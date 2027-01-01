@@ -7,7 +7,7 @@ The cards go to her chat with a bot of their own (owner 2026-12-31: @Tayyoun_bot
 or the bot cannot be used, they come to the NAYA chat instead.
 Backgrounds: cards/tiktok/<colour>.jpg, 1080 x 1920. To change one, replace the file.
 It is posted as a 10-second still video with music (owner 2027-01-01 «بدنا موسيقى للعاجل وشي تاني لغير العاجل»), because Buffer has no music
-setting for pictures. Music: cards/tiktok/urgent.m4a and statement.m4a, made for GWN, no rights of others. To change one, replace the file."""
+setting for pictures. Music: cards/tiktok/urgent.m4a and statement.m4a, written for GWN (the owner picked them 2026-12-31), played with MIT-licensed samples. To change one, replace the file."""
 import asyncio
 import base64
 import datetime as dt
