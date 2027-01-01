@@ -2722,14 +2722,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 116,
-   "first": 112,
+   "items": 118,
+   "first": 114,
    "late_copies": 4,
    "late_min": 36.5,
    "posted": 8,
    "delays_s": [
-    1,
-    1,
     1,
     0,
     0,
@@ -2827,7 +2825,9 @@
     0,
     1,
     0,
-    17
+    17,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 15
@@ -11094,17 +11094,20 @@
    "average_delay_s": 184
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     148,
-    174
+    174,
+    177,
+    247,
+    267
    ],
-   "median_delay_s": 174,
-   "average_delay_s": 161
+   "median_delay_s": 177,
+   "average_delay_s": 203
   }
  },
  "Guardian Ukraine": {
@@ -13615,8 +13618,8 @@
    "average_delay_s": 10963
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -13626,10 +13629,11 @@
     8262,
     16639,
     33335,
-    33894
+    33894,
+    1093
    ],
-   "median_delay_s": 16639,
-   "average_delay_s": 16254
+   "median_delay_s": 8262,
+   "average_delay_s": 14088
   }
  },
  "Majalla": {
@@ -13855,6 +13859,18 @@
    ],
    "median_delay_s": 259,
    "average_delay_s": 251
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    223
+   ],
+   "median_delay_s": 223,
+   "average_delay_s": 223
   }
  }
 }
