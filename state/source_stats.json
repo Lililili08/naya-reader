@@ -2368,14 +2368,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 820,
-   "first": 816,
+   "items": 822,
+   "first": 818,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 43,
    "delays_s": [
-    1,
-    1,
     2,
     4,
     1,
@@ -2473,7 +2471,9 @@
     0,
     0,
     0,
-    1
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -3405,15 +3405,12 @@
    "average_delay_s": 73
   },
   "2026-12-31": {
-   "items": 222,
-   "first": 219,
+   "items": 225,
+   "first": 222,
    "late_copies": 3,
    "late_min": 35.6,
    "posted": 2,
    "delays_s": [
-    113,
-    66,
-    71,
     76,
     70,
     118,
@@ -3510,10 +3507,13 @@
     333,
     417,
     103,
-    72
+    72,
+    649,
+    827,
+    1307
    ],
-   "median_delay_s": 100,
-   "average_delay_s": 296
+   "median_delay_s": 103,
+   "average_delay_s": 322
   }
  },
  "The Atlantic": {
@@ -4058,8 +4058,8 @@
    "average_delay_s": 958
   },
   "2026-12-31": {
-   "items": 49,
-   "first": 49,
+   "items": 50,
+   "first": 50,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -4112,10 +4112,11 @@
     1264,
     1400,
     933,
-    1156
+    1156,
+    683
    ],
    "median_delay_s": 1096,
-   "average_delay_s": 1117
+   "average_delay_s": 1109
   }
  },
  "SANA": {
@@ -5193,13 +5194,12 @@
    "average_delay_s": 106
   },
   "2026-12-31": {
-   "items": 161,
-   "first": 157,
+   "items": 162,
+   "first": 158,
    "late_copies": 4,
    "late_min": 50.7,
    "posted": 1,
    "delays_s": [
-    40,
     61,
     0,
     32,
@@ -5298,10 +5298,11 @@
     45,
     91,
     79,
-    79
+    79,
+    0
    ],
    "median_delay_s": 58,
-   "average_delay_s": 108
+   "average_delay_s": 107
   }
  },
  "White House Briefings": {
@@ -9707,8 +9708,8 @@
    "average_delay_s": 551
   },
   "2026-12-31": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9721,10 +9722,11 @@
     225,
     626,
     26,
-    340
+    340,
+    53
    ],
    "median_delay_s": 327,
-   "average_delay_s": 322
+   "average_delay_s": 295
   }
  },
  "ABC International": {
@@ -11210,8 +11212,8 @@
    "average_delay_s": 290
   },
   "2026-12-31": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -11223,7 +11225,8 @@
     3,
     3,
     3,
-    22
+    22,
+    8
    ],
    "median_delay_s": 3,
    "average_delay_s": 6
@@ -11565,8 +11568,8 @@
    "average_delay_s": 122
   },
   "2026-12-31": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -11583,10 +11586,11 @@
     60,
     61,
     70,
-    68
+    68,
+    15
    ],
    "median_delay_s": 60,
-   "average_delay_s": 54
+   "average_delay_s": 51
   }
  },
  "idfofficial": {
