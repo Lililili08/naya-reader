@@ -2926,14 +2926,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 403,
-   "first": 392,
+   "items": 405,
+   "first": 394,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    1,
-    0,
     0,
     1,
     1,
@@ -3031,7 +3029,9 @@
     4,
     7,
     27,
-    30
+    30,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 10
@@ -8953,18 +8953,19 @@
    "average_delay_s": 928
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     50,
     110,
-    935
+    935,
+    740
    ],
-   "median_delay_s": 110,
-   "average_delay_s": 365
+   "median_delay_s": 740,
+   "average_delay_s": 459
   }
  },
  "CBS News": {
@@ -9401,8 +9402,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 62,
-   "first": 62,
+   "items": 64,
+   "first": 64,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -9468,10 +9469,12 @@
     50,
     1,
     1,
-    12
+    12,
+    1,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 209
+   "average_delay_s": 203
   }
  },
  "Folha Mundo": {
