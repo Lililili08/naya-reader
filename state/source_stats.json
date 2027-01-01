@@ -2837,13 +2837,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 305,
-   "first": 297,
+   "items": 306,
+   "first": 298,
    "late_copies": 8,
    "late_min": 41.8,
    "posted": 26,
    "delays_s": [
-    51,
     12,
     12,
     133,
@@ -2942,10 +2941,11 @@
     89,
     1,
     1,
+    0,
     0
    ],
-   "median_delay_s": 5,
-   "average_delay_s": 31
+   "median_delay_s": 4,
+   "average_delay_s": 30
   }
  },
  "OSINTtechnical": {
@@ -5867,8 +5867,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 16,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5888,10 +5888,14 @@
     669,
     197,
     257,
-    1011
+    1011,
+    349,
+    556,
+    730,
+    796
    ],
-   "median_delay_s": 902,
-   "average_delay_s": 881
+   "median_delay_s": 796,
+   "average_delay_s": 826
   }
  },
  "Arutz Sheva": {
@@ -6332,13 +6336,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 105,
-   "first": 105,
+   "items": 106,
+   "first": 106,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    67,
     60,
     0,
     66,
@@ -6437,10 +6440,11 @@
     100,
     27,
     90,
-    25
+    25,
+    116
    ],
    "median_delay_s": 60,
-   "average_delay_s": 152
+   "average_delay_s": 153
   }
  },
  "White House Briefings": {
@@ -8570,8 +8574,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 41,
-   "first": 41,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8616,10 +8620,12 @@
     207,
     399,
     456,
-    487
+    487,
+    100,
+    186
    ],
-   "median_delay_s": 419,
-   "average_delay_s": 599
+   "median_delay_s": 411,
+   "average_delay_s": 578
   }
  },
  "Bloomberg Politics": {
@@ -12704,8 +12710,8 @@
    "average_delay_s": 299
   },
   "2027-01-01": {
-   "items": 26,
-   "first": 26,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -12735,10 +12741,11 @@
     80,
     79,
     43,
-    60
+    60,
+    74
    ],
    "median_delay_s": 60,
-   "average_delay_s": 382
+   "average_delay_s": 371
   }
  },
  "Al Jadeed": {
