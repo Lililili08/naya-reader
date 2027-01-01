@@ -1,22 +1,16 @@
 {
- "updated": "2027-01-01T23:16:12.135444+00:00",
+ "updated": "2027-01-01T23:17:13.495445+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "AlMamlakaTV": {
@@ -25,9 +19,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -35,6 +29,12 @@
    "ok": true,
    "title": "i24NEWS Arabic",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -49,15 +49,15 @@
    "items": 5,
    "member": true
   },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 6,
-   "member": true
-  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
+   "items": 6,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": true
   },
@@ -97,12 +97,6 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 5,
-   "member": true
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
@@ -113,6 +107,12 @@
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "almanarnews": {
@@ -157,21 +157,9 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 5,
-   "member": true
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
-   "items": 6,
-   "member": true
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -181,11 +169,23 @@
    "items": 6,
    "member": true
   },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 5,
+   "member": true
   },
   "liveuamap": {
    "ok": true,
@@ -196,7 +196,7 @@
   "MenchOsint": {
    "ok": true,
    "title": "MenchOsint 📡",
-   "items": 6,
+   "items": 3,
    "member": true
   }
  }
