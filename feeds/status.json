@@ -1,16 +1,22 @@
 {
- "updated": "2027-01-01T21:35:04.279962+00:00",
+ "updated": "2027-01-01T21:35:41.390430+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
-  "lebanondebate": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "idfarabic": {
@@ -19,10 +25,10 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "i24news_AR": {
    "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
+   "title": "i24NEWS Arabic",
+   "items": 0,
    "member": true
   },
   "farsna": {
@@ -37,16 +43,10 @@
    "items": 2,
    "member": true
   },
-  "AlMamlakaTV": {
+  "SafaPs": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
+   "title": "وكالة صفا",
+   "items": 6,
    "member": true
   },
   "V_Zelenskiy_official": {
@@ -61,10 +61,28 @@
    "items": 6,
    "member": true
   },
+  "ukrinform_news": {
+   "ok": true,
+   "title": "Укрінформ | Новини України",
+   "items": 6,
+   "member": true
+  },
   "tass_agency": {
    "ok": true,
    "title": "ТАСС",
    "items": 6,
+   "member": true
+  },
+  "rian_ru": {
+   "ok": true,
+   "title": "РИА Новости",
+   "items": 6,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "tass_world": {
@@ -79,22 +97,10 @@
    "items": 4,
    "member": true
   },
-  "rian_ru": {
+  "almanarnews": {
    "ok": true,
-   "title": "РИА Новости",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
-   "member": true
-  },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": true
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": true
   },
   "elysee": {
@@ -121,6 +127,12 @@
    "items": 6,
    "member": true
   },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
+   "items": 6,
+   "member": true
+  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
@@ -131,12 +143,6 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -163,12 +169,6 @@
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
-   "member": true
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
@@ -178,6 +178,12 @@
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
@@ -191,12 +197,6 @@
    "ok": true,
    "title": "MenchOsint 📡",
    "items": 5,
-   "member": true
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
    "member": true
   }
  }
