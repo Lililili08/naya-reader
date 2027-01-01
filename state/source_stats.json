@@ -2973,16 +2973,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 493,
-   "first": 481,
+   "items": 497,
+   "first": 485,
    "late_copies": 12,
    "late_min": 74.3,
    "posted": 45,
    "delays_s": [
-    1,
-    0,
-    77,
-    80,
     185,
     191,
     4,
@@ -3078,10 +3074,14 @@
     0,
     0,
     1,
-    2
+    2,
+    1,
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 9
+   "average_delay_s": 7
   }
  },
  "OSINTtechnical": {
@@ -7481,8 +7481,8 @@
    "average_delay_s": 423
   },
   "2027-01-01": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7491,10 +7491,11 @@
     494,
     515,
     409,
-    399
+    399,
+    1015
    ],
-   "median_delay_s": 409,
-   "average_delay_s": 411
+   "median_delay_s": 494,
+   "average_delay_s": 512
   }
  },
  "Axios": {
@@ -8926,8 +8927,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 61,
-   "first": 61,
+   "items": 62,
+   "first": 62,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8992,10 +8993,11 @@
     385,
     486,
     462,
-    285
+    285,
+    362
    ],
    "median_delay_s": 411,
-   "average_delay_s": 528
+   "average_delay_s": 526
   }
  },
  "Bloomberg Politics": {
@@ -12110,8 +12112,8 @@
    "average_delay_s": 295
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -12122,10 +12124,11 @@
     838,
     29,
     53,
-    59
+    59,
+    38
    ],
    "median_delay_s": 53,
-   "average_delay_s": 212
+   "average_delay_s": 191
   }
  },
  "ABC International": {
@@ -13394,11 +13397,11 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 40,
-   "first": 38,
+   "items": 41,
+   "first": 39,
    "late_copies": 2,
    "late_min": 2.3,
-   "posted": 6,
+   "posted": 7,
    "delays_s": [
     244,
     569,
@@ -13439,10 +13442,11 @@
     167,
     172,
     76,
-    144
+    144,
+    93
    ],
-   "median_delay_s": 172,
-   "average_delay_s": 346
+   "median_delay_s": 167,
+   "average_delay_s": 340
   }
  },
  "Defense Arabia": {
@@ -14652,8 +14656,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -14676,10 +14680,11 @@
     5,
     2,
     2,
-    18
+    18,
+    3
    ],
    "median_delay_s": 2,
-   "average_delay_s": 46
+   "average_delay_s": 44
   }
  },
  "UN Press": {
