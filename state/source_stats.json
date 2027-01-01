@@ -515,16 +515,17 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1
+    1,
+    2
    ],
-   "median_delay_s": 1,
-   "average_delay_s": 1
+   "median_delay_s": 2,
+   "average_delay_s": 2
   }
  },
  "OSINTLive": {
@@ -2571,8 +2572,8 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 11,
+   "items": 15,
+   "first": 13,
    "late_copies": 2,
    "late_min": 0.0,
    "posted": 1,
@@ -2589,10 +2590,12 @@
     1,
     1,
     1,
+    1,
+    1,
     1
    ],
-   "median_delay_s": 21,
-   "average_delay_s": 136
+   "median_delay_s": 18,
+   "average_delay_s": 118
   }
  },
  "OSINTtechnical": {
@@ -6121,16 +6124,17 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    620
+    620,
+    1
    ],
    "median_delay_s": 620,
-   "average_delay_s": 620
+   "average_delay_s": 310
   }
  },
  "Haaretz": {
