@@ -2888,16 +2888,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 364,
-   "first": 353,
+   "items": 368,
+   "first": 357,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 35,
    "delays_s": [
-    1,
-    0,
-    1,
-    0,
     1,
     1,
     1,
@@ -2993,7 +2989,11 @@
     36,
     15,
     3,
-    1
+    1,
+    4,
+    6,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 14
@@ -3332,8 +3332,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 39,
-   "first": 39,
+   "items": 40,
+   "first": 40,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3376,10 +3376,11 @@
     240,
     306,
     287,
-    264
+    264,
+    392
    ],
-   "median_delay_s": 306,
-   "average_delay_s": 560
+   "median_delay_s": 313,
+   "average_delay_s": 556
   }
  },
  "ProPublica": {
@@ -7164,8 +7165,8 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 33,
-   "first": 33,
+   "items": 34,
+   "first": 34,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -7202,10 +7203,11 @@
     1,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 200
+   "average_delay_s": 195
   }
  },
  "Haaretz": {
