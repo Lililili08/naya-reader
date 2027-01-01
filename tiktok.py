@@ -42,7 +42,8 @@ W, H = 1080, 1920
 # x 920 to 1030, y 290 to 400 and the view count from y 1530 (measured on the owner's first post, 2026-12-31).
 LEFT, RIGHT, TOP, BOTTOM = 76, 890, 540, 1370
 GLOBE = 1150       # the bright edge of the globe on both backgrounds starts about here
-KINDS = {'urgent': ('عاجل', 'red', (190, 18, 40)), 'statement': ('خبر', 'green', (10, 110, 95))}
+# word, background, and the label's text, box and glow colours. عاجل is always on red (owner 2026-12-31 «كلمة عاجل لازم خلفيتها حمرا»)
+KINDS = {'urgent': ('عاجل', 'red', (255, 255, 255), (215, 15, 35), (255, 95, 95)), 'statement': ('خبر', 'green', (10, 110, 95), (255, 255, 255), (255, 255, 255))}
 DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 key = lambda *row: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row]]})
@@ -182,7 +183,7 @@ def glow(blob, kind):
     for i in range(GLOW[kind]):
         g = .5 + .5 * math.cos(2 * math.pi * i / GLOW[kind])
         f = base.copy()
-        f.paste((255, 255, 255), mask=halo.point(lambda v: int(v * .85 * g)))
+        f.paste(KINDS[kind][4], mask=halo.point(lambda v: int(v * .85 * g)))
         out.append(Image.composite(f.point(lambda v: int(v * (.62 + .38 * g))), f, label).tobytes())
     return (x, y, w, h), b''.join(out)
 
@@ -192,7 +193,7 @@ def render(kind, text, when):
     if not features.check('raqm'):
         return None
     head, body, _ = parts(text)
-    label, colour, ink = KINDS[kind]
+    label, colour, ink, fill, _ = KINDS[kind]
     if not head:
         return None
     img = Image.open(os.path.join(HERE, 'cards', 'tiktok', colour + '.jpg')).convert('RGB').resize((W, H), Image.LANCZOS)
@@ -202,7 +203,7 @@ def render(kind, text, when):
     d.text((LEFT, 396), '@GlobeWireNews', font=font(33, 'SemiBold'), fill=soft, anchor='lm')
     f = font(50)
     x = label_box(d, kind)[0]
-    d.rounded_rectangle(label_box(d, kind), 12, fill=white)
+    d.rounded_rectangle(label_box(d, kind), 12, fill=fill)
     d.text((RIGHT - (RIGHT - x) // 2, 347), label, font=f, fill=ink, anchor='mm', direction='rtl')
     day = dt.datetime.fromtimestamp(when, ZoneInfo('America/New_York'))
     d.text((RIGHT, 440), f'{DAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}', font=font(34, 'SemiBold'), fill=soft, anchor='rm', direction='rtl')
