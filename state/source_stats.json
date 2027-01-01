@@ -2365,13 +2365,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 818,
-   "first": 814,
+   "items": 819,
+   "first": 815,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 43,
    "delays_s": [
-    0,
     1,
     1,
     1,
@@ -2469,6 +2468,7 @@
     1,
     0,
     1,
+    0,
     0,
     0
    ],
@@ -5734,13 +5734,12 @@
    "average_delay_s": 220
   },
   "2026-12-31": {
-   "items": 100,
-   "first": 100,
+   "items": 101,
+   "first": 101,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
    "delays_s": [
-    163,
     164,
     764,
     1362,
@@ -5839,10 +5838,11 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 138
+   "average_delay_s": 136
   }
  },
  "Haaretz": {
@@ -10247,6 +10247,18 @@
    ],
    "median_delay_s": 312,
    "average_delay_s": 312
+  },
+  "2026-12-31": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    304
+   ],
+   "median_delay_s": 304,
+   "average_delay_s": 304
   }
  },
  "Cyprus Mail": {
