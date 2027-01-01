@@ -6402,13 +6402,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 113,
-   "first": 113,
+   "items": 114,
+   "first": 114,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    52,
     59,
     67,
     59,
@@ -6507,7 +6506,8 @@
     49,
     39,
     54,
-    66
+    66,
+    39
    ],
    "median_delay_s": 60,
    "average_delay_s": 153
@@ -6762,11 +6762,11 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     210,
     251,
@@ -6794,10 +6794,11 @@
     40,
     17,
     35,
-    47
+    47,
+    32
    ],
    "median_delay_s": 67,
-   "average_delay_s": 324
+   "average_delay_s": 313
   }
  },
  "N12_news_Israel": {
@@ -13353,8 +13354,8 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 72,
-   "first": 69,
+   "items": 73,
+   "first": 70,
    "late_copies": 3,
    "late_min": 16.7,
    "posted": 7,
@@ -13430,10 +13431,11 @@
     1,
     2,
     2,
+    1,
     1
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 118
+   "median_delay_s": 1,
+   "average_delay_s": 117
   }
  },
  "V_Zelenskiy_official": {
@@ -14743,6 +14745,18 @@
    ],
    "median_delay_s": 356,
    "average_delay_s": 668
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    158
+   ],
+   "median_delay_s": 158,
+   "average_delay_s": 158
   }
  },
  "ABC Politics": {
