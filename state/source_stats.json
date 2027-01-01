@@ -2374,17 +2374,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 824,
-   "first": 820,
+   "items": 829,
+   "first": 825,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 44,
    "delays_s": [
-    1,
-    1,
-    1,
-    1,
-    1,
     0,
     1,
     0,
@@ -2479,7 +2474,12 @@
     0,
     0,
     1,
-    1
+    1,
+    0,
+    0,
+    1,
+    1,
+    4
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -4591,8 +4591,8 @@
    "average_delay_s": 461
   },
   "2026-12-31": {
-   "items": 32,
-   "first": 32,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
@@ -4628,10 +4628,11 @@
     1,
     1,
     2,
-    3
+    3,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 151
+   "average_delay_s": 147
   }
  },
  "NYT World": {
@@ -6670,8 +6671,8 @@
    "average_delay_s": 1752
   },
   "2026-12-31": {
-   "items": 14,
-   "first": 14,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6689,10 +6690,13 @@
     914,
     1664,
     474,
-    1654
+    1654,
+    260,
+    279,
+    3404
    ],
-   "median_delay_s": 1191,
-   "average_delay_s": 1318
+   "median_delay_s": 1114,
+   "average_delay_s": 1317
   }
  },
  "NYT": {
