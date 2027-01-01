@@ -2866,14 +2866,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 352,
-   "first": 342,
+   "items": 354,
+   "first": 344,
    "late_copies": 10,
    "late_min": 48.9,
    "posted": 33,
    "delays_s": [
-    0,
-    0,
     3,
     4,
     6,
@@ -2971,7 +2969,9 @@
     1,
     1,
     9,
-    0
+    0,
+    3,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 13
@@ -6770,8 +6770,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 30,
-   "first": 30,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6805,10 +6805,11 @@
     47,
     32,
     26,
-    19
+    19,
+    15
    ],
-   "median_delay_s": 49,
-   "average_delay_s": 294
+   "median_delay_s": 48,
+   "average_delay_s": 285
   }
  },
  "N12_news_Israel": {
@@ -13047,8 +13048,8 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 28,
-   "first": 27,
+   "items": 29,
+   "first": 28,
    "late_copies": 1,
    "late_min": 0.4,
    "posted": 6,
@@ -13080,10 +13081,11 @@
     677,
     40,
     193,
-    559
+    559,
+    84
    ],
-   "median_delay_s": 351,
-   "average_delay_s": 433
+   "median_delay_s": 346,
+   "average_delay_s": 421
   }
  },
  "Defense Arabia": {
