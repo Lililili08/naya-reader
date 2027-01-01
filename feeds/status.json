@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:11:59.518002+00:00",
+ "updated": "2027-01-01T08:13:02.166420+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -7,22 +7,10 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
-   "member": true
-  },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -35,6 +23,24 @@
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 3,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "idfofficial": {
@@ -52,12 +58,6 @@
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
-   "items": 6,
-   "member": true
-  },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -79,10 +79,10 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
+  "IsraelMFA": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 5,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "tass_world": {
@@ -91,10 +91,22 @@
    "items": 6,
    "member": true
   },
-  "financialjuice": {
+  "UkraineNow": {
    "ok": true,
-   "title": "FinancialJuice",
-   "items": 6,
+   "title": "Ukraine NOW",
+   "items": 5,
+   "member": true
+  },
+  "elysee": {
+   "ok": true,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "petranews": {
@@ -109,22 +121,10 @@
    "items": 6,
    "member": true
   },
-  "IsraelMFA": {
+  "financialjuice": {
    "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 5,
-   "member": true
-  },
-  "elysee": {
-   "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "FinancialJuice",
+   "items": 6,
    "member": true
   },
   "iraqipmo": {
@@ -136,12 +136,6 @@
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -157,21 +151,27 @@
    "items": 6,
    "member": true
   },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 1,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
+   "items": 6,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
@@ -181,11 +181,11 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
+  "Zeteobot": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "",
    "items": 6,
-   "member": true
+   "member": false
   },
   "liveuamap": {
    "ok": true,
