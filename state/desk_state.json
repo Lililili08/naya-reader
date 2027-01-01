@@ -8886,7 +8886,16 @@
   "bc77012e3dc36a7ba7a2a065dadc7aa4": 1798845456.3403285,
   "9b5079af98d474ce17e4dc2373792a1c": 1798845456.3404667,
   "4a4f59f4579c7d11f7e98bfa79607a80": 1798845456.3405344,
-  "88d2ad6833bc8952aa17e35f99e7d377": 1798845457.7462008
+  "88d2ad6833bc8952aa17e35f99e7d377": 1798845457.7462008,
+  "0138c7abc9afae8cc72212d228a6efff": 1798845474.365198,
+  "ac006404a17f9ae03023952ef9a2ae1d": 1798845474.3654313,
+  "12cef53153ec757350cbc87de6dd9e77": 1798845482.1922472,
+  "da43140516ba7858044e002556c9afcd": 1798845482.192248,
+  "9516afc7c7c7c89dbbaef90da5600be0": 1798845482.1922486,
+  "70fc74cbd98c31e8ea54b5dbd489494a": 1798845482.1925945,
+  "6cac410ad2405d640e4df80b69a197d5": 1798845488.4927895,
+  "ad451503f70415d6be9b7000b26a3a36": 1798845488.4931328,
+  "56ca0ff9f544dd67b262ea5b5e710561": 1798845488.4932375
  },
  "published": [
   {
@@ -49464,6 +49473,25 @@
    "link": "https://t.me/ynetalerts/81994",
    "text": "🔴 عاجل | قيادة الجبهة الداخلية الإسرائيلية: وقف الأنشطة التعليمية ومنع التجمعات",
    "sp": ""
+  },
+  {
+   "t": 1798845501.6422534,
+   "key": "trump officials letter iran direct talks december",
+   "tok": [
+    "december",
+    "direct",
+    "iran",
+    "officials",
+    "seeking",
+    "talks",
+    "trump",
+    "wrote"
+   ],
+   "src": "NYT World",
+   "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/trump-officials-iran-letter-direct-talks",
+   "text": "<b>🌐 إدارة ترامب وجّهت رسالة إلى إيران في ديسمبر تطلب فيها محادثات مباشرة</b>\n\n@GlobeWireNews\n#إيران #ترامب",
+   "sp": "",
+   "message_id": 7731
   }
  ],
  "events": {
@@ -51197,7 +51225,12 @@
   "baghdad airspace closed jan 1": 1798845285.6132336,
   "warplanes over syria iraq unconfirmed jan 1": 1798845357.6961434,
   "iran hospitals standby jan 1": 1798845385.427779,
-  "iran hospitals nationwide standby": 1798845456.3398871
+  "iran hospitals nationwide standby": 1798845456.3398871,
+  "quds force hq tehran attacked jan 1": 1798845474.3643146,
+  "israel health system emergency iran strikes jan 1": 1798845482.1923432,
+  "salam lebanon neutrality wars appeal": 1798845488.4923933,
+  "trump officials letter iran direct talks december": 1798845488.4923952,
+  "salam calls reason lebanon south interest": 1798845488.4923964
  },
  "approved": {
   "5877": 1798249007.2867787,
@@ -52592,6 +52625,11 @@
    1798845362.5624666,
    "movement",
    "Zeteobot"
+  ],
+  [
+   1798845502.8771355,
+   "iran",
+   "NYT World"
   ]
  ],
  "chan_ids": {
@@ -60298,26 +60336,6 @@
  "tg_offset_x": 95104152,
  "waves": [
   {
-   "mid": 7653,
-   "chat": "7120232222",
-   "t": 1798834586.7433434,
-   "first": 1798834586.7433434,
-   "html": "<b>🔴 فنلندا تنضم إلى منظومة الدفاع الجوي المتكاملة لحلف شمال الأطلسي</b>\n\nأفادت حسابات رصد عسكري، نقلاً عن هيئة «يلي» الفنلندية، بأن الانضمام جاء بعد انتهاك صاروخ روسي من طراز «كيه إتش-101» المجال الجوي الفنلندي.\n\n@GlobeWireNews\n#فنلندا #الناتو #روسيا",
-   "lines": 0,
-   "imp": 4.0,
-   "video": false
-  },
-  {
-   "mid": 7654,
-   "chat": "7120232222",
-   "t": 1798834589.574728,
-   "first": 1798834589.574728,
-   "html": "<b>🌐 عائد سندات الخزانة الأمريكية لأجل 10 سنوات يغلق 2026 عند 5.2%، الأعلى في نهاية عام منذ 1999</b>\n\n@GlobeWireNews\n#الولايات_المتحدة #سندات_الخزانة",
-   "lines": 0,
-   "imp": 3.0,
-   "video": false
-  },
-  {
    "mid": 7655,
    "chat": "7120232222",
    "t": 1798834790.0123515,
@@ -60853,6 +60871,16 @@
    "t": 1798845362.5624633,
    "first": 1798845362.5624633,
    "html": "<b>🌐 تشير تقارير غير مؤكدة إلى تحليق طائرات حربية فوق سوريا والعراق</b>\n\n@GlobeWireNews\n#سوريا #العراق",
+   "lines": 0,
+   "imp": 3.0,
+   "video": false
+  },
+  {
+   "mid": 7731,
+   "chat": "7120232222",
+   "t": 1798845502.8771286,
+   "first": 1798845502.877129,
+   "html": "<b>🌐 إدارة ترامب وجّهت رسالة إلى إيران في ديسمبر تطلب فيها محادثات مباشرة</b>\n\n@GlobeWireNews\n#إيران #ترامب",
    "lines": 0,
    "imp": 3.0,
    "video": false
@@ -62698,7 +62726,15 @@
    "look": 1798845578.1894982
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7731",
+   "t": 1798845502.877009,
+   "text": "🌐 إدارة ترامب وجّهت رسالة إلى إيران في ديسمبر تطلب فيها محادثات مباشرة\n\n@GlobeWireNews\n#إيران #ترامب",
+   "kind": "statement",
+   "key": "trump officials letter iran direct talks december"
+  }
+ ],
  "tg_offset_tt": 215887066,
  "merge": {
   "7522": {

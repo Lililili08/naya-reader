@@ -2993,18 +2993,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 606,
-   "first": 592,
+   "items": 612,
+   "first": 598,
    "late_copies": 14,
    "late_min": 74.7,
    "posted": 53,
    "delays_s": [
-    1,
-    1,
-    45,
-    48,
-    50,
-    53,
     6,
     24,
     0,
@@ -3098,10 +3092,16 @@
     0,
     1,
     1,
-    0
+    0,
+    1,
+    1,
+    1,
+    1,
+    4,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 8
+   "average_delay_s": 6
   }
  },
  "OSINTtechnical": {
@@ -5014,8 +5014,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 34,
-   "first": 34,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5053,10 +5053,11 @@
     2,
     24,
     16,
-    2
+    2,
+    3
    ],
    "median_delay_s": 5,
-   "average_delay_s": 98
+   "average_delay_s": 95
   }
  },
  "The Hill": {
@@ -5938,11 +5939,11 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     1033,
     1239,
@@ -5955,10 +5956,11 @@
     79,
     192,
     190,
-    250
+    250,
+    131
    ],
-   "median_delay_s": 250,
-   "average_delay_s": 570
+   "median_delay_s": 192,
+   "average_delay_s": 537
   }
  },
  "France 24 ES": {
@@ -13577,8 +13579,8 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 56,
-   "first": 54,
+   "items": 58,
+   "first": 56,
    "late_copies": 2,
    "late_min": 2.3,
    "posted": 10,
@@ -13638,10 +13640,12 @@
     110,
     48,
     134,
-    165
+    165,
+    102,
+    250
    ],
    "median_delay_s": 144,
-   "average_delay_s": 329
+   "average_delay_s": 324
   }
  },
  "Defense Arabia": {
@@ -14862,8 +14866,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 43,
-   "first": 43,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -14910,10 +14914,12 @@
     6,
     1,
     1,
-    9
+    9,
+    1,
+    1
    ],
    "median_delay_s": 3,
-   "average_delay_s": 26
+   "average_delay_s": 25
   }
  },
  "UN Press": {
