@@ -1,9 +1,21 @@
 {
- "updated": "2027-01-01T05:58:36.137722+00:00",
+ "updated": "2027-01-01T05:59:40.232821+00:00",
  "channels": {
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 4,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
+  "i24news_AR": {
+   "ok": true,
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -13,22 +25,10 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 3,
-   "member": true
-  },
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
    "items": 6,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
    "member": true
   },
   "AlMamlakaTV": {
@@ -97,10 +97,10 @@
    "items": 0,
    "member": true
   },
-  "elysee": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "Élysée – Présidence de la République",
-   "items": 0,
+   "title": "The White House",
+   "items": 5,
    "member": true
   },
   "petranews": {
@@ -109,10 +109,10 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
+  "elysee": {
    "ok": true,
-   "title": "The White House",
-   "items": 5,
+   "title": "Élysée – Présidence de la République",
+   "items": 0,
    "member": true
   },
   "almanarnews": {
@@ -163,15 +163,15 @@
    "items": 5,
    "member": true
   },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 6,
-   "member": true
-  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
+   "items": 6,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
    "items": 6,
    "member": true
   },
