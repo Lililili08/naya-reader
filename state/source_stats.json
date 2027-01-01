@@ -2802,13 +2802,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 215,
-   "first": 210,
+   "items": 216,
+   "first": 211,
    "late_copies": 5,
    "late_min": 36.5,
    "posted": 19,
    "delays_s": [
-    17,
     0,
     0,
     1,
@@ -2907,7 +2906,8 @@
     191,
     194,
     110,
-    231
+    231,
+    41
    ],
    "median_delay_s": 1,
    "average_delay_s": 18
@@ -4103,14 +4103,12 @@
    "average_delay_s": 321
   },
   "2027-01-01": {
-   "items": 106,
-   "first": 106,
+   "items": 108,
+   "first": 108,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    718,
-    781,
     1097,
     1169,
     1349,
@@ -4208,10 +4206,12 @@
     289,
     458,
     603,
-    696
+    696,
+    91,
+    80
    ],
-   "median_delay_s": 94,
-   "average_delay_s": 297
+   "median_delay_s": 92,
+   "average_delay_s": 284
   }
  },
  "The Atlantic": {
@@ -5455,8 +5455,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5472,10 +5472,11 @@
     20,
     1,
     1,
-    242
+    242,
+    13
    ],
-   "median_delay_s": 242,
-   "average_delay_s": 736
+   "median_delay_s": 56,
+   "average_delay_s": 681
   }
  },
  "NYT World": {
@@ -5766,8 +5767,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5784,10 +5785,12 @@
     325,
     512,
     750,
-    669
+    669,
+    197,
+    257
    ],
-   "median_delay_s": 902,
-   "average_delay_s": 971
+   "median_delay_s": 808,
+   "average_delay_s": 872
   }
  },
  "Arutz Sheva": {
@@ -13818,8 +13821,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -13829,10 +13832,11 @@
     3,
     1,
     37,
-    1
+    1,
+    63
    ],
    "median_delay_s": 3,
-   "average_delay_s": 129
+   "average_delay_s": 119
   }
  },
  "UN Press": {
