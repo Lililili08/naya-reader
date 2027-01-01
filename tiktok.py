@@ -314,11 +314,16 @@ def video(blob, kind, log, r=None):
             tv = 'scale=out_range=tv,format=yuv420p'
             still = lambda: subprocess.run(inputs(['-loop', '1', '-framerate', '30', '-i', pic]) + ['-filter_complex', f'[0]{tv}[a];[1]{tv}[b];[a][b]overlay={x}:{y}[v]'] + save,
                                            check=True, timeout=120, capture_output=True)
+            loop = os.path.join(HERE, 'cards', 'tiktok', KINDS[kind][1] + '.mp4')
+            if not r or not os.path.exists(loop):       # a background that has no approved motion yet
+                still()
+                with open(out, 'rb') as f:
+                    return f.read()
             try:                 # the light runs along the threads around the globe (owner 2026-12-31 «حرك الخيوط عند الكرة الأرضية»)
                 words_png = os.path.join(d, 'words.png')
                 with open(words_png, 'wb') as f:
                     f.write(render(r['kind'], r['text'], r['when'], layer=True))
-                subprocess.run(inputs(['-stream_loop', '-1', '-i', os.path.join(HERE, 'cards', 'tiktok', KINDS[kind][1] + '.mp4')]) + [
+                subprocess.run(inputs(['-stream_loop', '-1', '-i', loop]) + [
                     '-loop', '1', '-framerate', '30', '-i', words_png, '-filter_complex',
                     f'[3]format=rgba[w];[1]{tv}[b];[0][w]overlay=format=auto[a];[a][b]overlay={x}:{y},format=yuv420p[v]'] + save, check=True, timeout=120, capture_output=True)
             except Exception as e:
