@@ -928,8 +928,8 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 40,
-   "first": 40,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -973,10 +973,13 @@
     1,
     2,
     1,
-    2
+    2,
+    24,
+    28,
+    30
    ],
-   "median_delay_s": 7,
-   "average_delay_s": 208
+   "median_delay_s": 8,
+   "average_delay_s": 196
   }
  },
  "Guardian World": {
@@ -2856,13 +2859,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 331,
-   "first": 321,
+   "items": 332,
+   "first": 322,
    "late_copies": 10,
    "late_min": 48.9,
    "posted": 30,
    "delays_s": [
-    5,
     7,
     1,
     47,
@@ -2961,7 +2963,8 @@
     6,
     1,
     1,
-    0
+    0,
+    5
    ],
    "median_delay_s": 1,
    "average_delay_s": 16
@@ -3695,8 +3698,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 93,
-   "first": 92,
+   "items": 94,
+   "first": 93,
    "late_copies": 1,
    "late_min": 5.7,
    "posted": 1,
@@ -3793,10 +3796,11 @@
     76,
     92,
     1590,
-    38
+    38,
+    68
    ],
    "median_delay_s": 76,
-   "average_delay_s": 211
+   "average_delay_s": 209
   }
  },
  "Daily Mail US": {
@@ -4205,13 +4209,12 @@
    "average_delay_s": 321
   },
   "2027-01-01": {
-   "items": 163,
-   "first": 163,
+   "items": 164,
+   "first": 164,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    114,
     26,
     316,
     398,
@@ -4310,9 +4313,10 @@
     61,
     117,
     104,
-    99
+    99,
+    88
    ],
-   "median_delay_s": 99,
+   "median_delay_s": 98,
    "average_delay_s": 240
   }
  },
@@ -10656,8 +10660,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 46,
-   "first": 46,
+   "items": 47,
+   "first": 47,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10707,10 +10711,11 @@
     272,
     300,
     403,
-    1125
+    1125,
+    271
    ],
-   "median_delay_s": 290,
-   "average_delay_s": 428
+   "median_delay_s": 272,
+   "average_delay_s": 424
   }
  },
  "Washington Post": {
