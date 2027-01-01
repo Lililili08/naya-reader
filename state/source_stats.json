@@ -2306,14 +2306,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 688,
-   "first": 684,
+   "items": 690,
+   "first": 686,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 32,
    "delays_s": [
-    0,
-    2,
     1,
     1,
     0,
@@ -2411,7 +2409,9 @@
     1,
     0,
     45,
-    48
+    48,
+    1,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 2
@@ -8956,17 +8956,18 @@
    "average_delay_s": 458
   },
   "2026-12-31": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     762,
-    794
+    794,
+    788
    ],
-   "median_delay_s": 794,
-   "average_delay_s": 778
+   "median_delay_s": 788,
+   "average_delay_s": 781
   }
  },
  "CBS World": {
