@@ -13,7 +13,8 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OPEN_S = 24 * 3600        # how long voting stays open
-GAP_S = 44 * 3600         # between two questions sent to the owner: three or four a week
+GAP_S = 35 * 3600         # between two questions sent to the owner; with the midnight hours below, one every second night
+HOURS = (0, 1)            # owner 2027-01-01 «خليه 12 نص ليل»: the question comes at midnight New York; 1 only if the desk was restarting at midnight
 RETRY_S = 600             # after a failure
 TITLE = 'سؤال الساعة'      # owner 2026-12-31 «يا بطاقة يا كتابة»: the question and its note stand on the card only
 FORM = 2                  # the look of a draft; one in an older look is offered again in the new one
