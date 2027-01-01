@@ -2837,14 +2837,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 303,
-   "first": 295,
+   "items": 305,
+   "first": 297,
    "late_copies": 8,
    "late_min": 41.8,
    "posted": 26,
    "delays_s": [
-    0,
-    1,
     51,
     12,
     12,
@@ -2942,7 +2940,9 @@
     1,
     87,
     89,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 5,
    "average_delay_s": 31
@@ -3673,8 +3673,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 78,
-   "first": 77,
+   "items": 79,
+   "first": 78,
    "late_copies": 1,
    "late_min": 5.7,
    "posted": 0,
@@ -3756,10 +3756,11 @@
     69,
     83,
     178,
-    158
+    158,
+    81
    ],
    "median_delay_s": 77,
-   "average_delay_s": 218
+   "average_delay_s": 216
   }
  },
  "Daily Mail US": {
@@ -12011,8 +12012,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -12032,10 +12033,11 @@
     1,
     52,
     58,
-    63
+    63,
+    1
    ],
-   "median_delay_s": 25,
-   "average_delay_s": 419
+   "median_delay_s": 8,
+   "average_delay_s": 395
   }
  },
  "liveuamap": {
