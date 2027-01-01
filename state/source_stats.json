@@ -2994,13 +2994,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 626,
-   "first": 612,
+   "items": 627,
+   "first": 613,
    "late_copies": 14,
    "late_min": 74.7,
    "posted": 54,
    "delays_s": [
-    1,
     1,
     6,
     1,
@@ -3099,7 +3098,8 @@
     7,
     0,
     1,
-    21
+    21,
+    5
    ],
    "median_delay_s": 1,
    "average_delay_s": 7
@@ -3157,11 +3157,11 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 2,
+   "posted": 3,
    "delays_s": [
     418,
     546,
@@ -3175,10 +3175,15 @@
     701,
     219,
     519,
-    699
+    699,
+    96,
+    156,
+    456,
+    636,
+    876
    ],
    "median_delay_s": 510,
-   "average_delay_s": 460
+   "average_delay_s": 456
   }
  },
  "Daily Mail": {
@@ -3871,13 +3876,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 121,
-   "first": 119,
+   "items": 122,
+   "first": 120,
    "late_copies": 2,
    "late_min": 6.9,
    "posted": 1,
    "delays_s": [
-    0,
     50,
     114,
     79,
@@ -3976,10 +3980,11 @@
     29,
     51,
     48,
-    37
+    37,
+    77
    ],
    "median_delay_s": 71,
-   "average_delay_s": 164
+   "average_delay_s": 165
   }
  },
  "Daily Mail US": {
@@ -9237,8 +9242,8 @@
    "average_delay_s": 928
   },
   "2027-01-01": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9246,10 +9251,11 @@
     50,
     110,
     935,
-    740
+    740,
+    817
    ],
    "median_delay_s": 740,
-   "average_delay_s": 459
+   "average_delay_s": 530
   }
  },
  "CBS News": {
@@ -14908,8 +14914,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 47,
-   "first": 47,
+   "items": 48,
+   "first": 48,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -14960,7 +14966,8 @@
     1,
     1,
     12,
-    16
+    16,
+    26
    ],
    "median_delay_s": 3,
    "average_delay_s": 24
