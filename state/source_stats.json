@@ -536,8 +536,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 36,
-   "first": 35,
+   "items": 37,
+   "first": 36,
    "late_copies": 1,
    "late_min": 1.2,
    "posted": 1,
@@ -577,10 +577,11 @@
     1,
     2,
     1,
-    2
+    2,
+    35
    ],
    "median_delay_s": 2,
-   "average_delay_s": 461
+   "average_delay_s": 449
   }
  },
  "OSINTLive": {
@@ -2834,14 +2835,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 293,
-   "first": 286,
-   "late_copies": 7,
+   "items": 295,
+   "first": 287,
+   "late_copies": 8,
    "late_min": 41.8,
    "posted": 26,
    "delays_s": [
-    1,
-    1,
     2,
     0,
     1,
@@ -2939,10 +2938,12 @@
     1,
     0,
     0,
-    45
+    45,
+    27,
+    84
    ],
-   "median_delay_s": 3,
-   "average_delay_s": 28
+   "median_delay_s": 4,
+   "average_delay_s": 29
   }
  },
  "OSINTtechnical": {
@@ -3670,8 +3671,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 77,
-   "first": 76,
+   "items": 78,
+   "first": 77,
    "late_copies": 1,
    "late_min": 5.7,
    "posted": 0,
@@ -3752,9 +3753,10 @@
     52,
     69,
     83,
-    178
+    178,
+    158
    ],
-   "median_delay_s": 76,
+   "median_delay_s": 77,
    "average_delay_s": 218
   }
  },
@@ -6325,13 +6327,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 101,
-   "first": 101,
+   "items": 102,
+   "first": 102,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    501,
     797,
     882,
     1051,
@@ -6430,10 +6431,11 @@
     68,
     72,
     144,
-    40
+    40,
+    100
    ],
    "median_delay_s": 64,
-   "average_delay_s": 182
+   "average_delay_s": 178
   }
  },
  "White House Briefings": {
@@ -13177,11 +13179,11 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 63,
-   "first": 60,
+   "items": 64,
+   "first": 61,
    "late_copies": 3,
    "late_min": 16.7,
-   "posted": 4,
+   "posted": 5,
    "delays_s": [
     64,
     291,
@@ -13245,10 +13247,11 @@
     15,
     1,
     1,
-    1
+    1,
+    99
    ],
-   "median_delay_s": 1,
-   "average_delay_s": 133
+   "median_delay_s": 2,
+   "average_delay_s": 132
   }
  },
  "V_Zelenskiy_official": {
