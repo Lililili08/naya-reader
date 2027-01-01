@@ -1,0 +1,29 @@
+name: send-samples
+on:
+  push:
+    branches: [claude/send-glow-samples]
+permissions:
+  contents: read
+jobs:
+  send-samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          TOK: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'P'
+          import os, requests
+          for f, t in (('glow-urgent', 'عيّنة 1: «عاجل» بتضوي مع الموسيقى. للمشاهدة بس، ما بتنتشر.'), ('glow-statement', 'عيّنة 2: «تصريح» بنبض أهدى. للمشاهدة بس، ما بتنتشر.')):
+              try:
+                  with open(f'tmp_samples/{f}.mp4', 'rb') as v:
+                      j = requests.post('https://api.telegram.org/bot' + os.environ['TOK'].strip() + '/sendVideo', timeout=90, files={'video': ('GWN.mp4', v, 'video/mp4')},
+                                        data={'chat_id': os.environ['CHAT'].strip(), 'caption': t, 'width': 1080, 'height': 1920, 'duration': 10, 'supports_streaming': 'true'}).json()
+                  print('::notice::' + f, j.get('ok'), (j.get('result') or {}).get('chat', {}).get('type'), j.get('description', ''))
+              except Exception as e:
+                  print('::notice::' + f, 'not confirmed', type(e).__name__)
+          P
