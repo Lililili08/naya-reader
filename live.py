@@ -1,5 +1,10 @@
 import sys,re,json,time,subprocess,datetime as dt
-import desk as N, desk_old as O
+import types
+sys.dont_write_bytecode=True
+def load(f,n):
+    src=open(f,encoding='utf-8').read(); cut=src.rindex('try:\n    asyncio.run(main())')   # never starts the desk
+    M=types.ModuleType(n); M.__file__=f; sys.modules[n]=M; exec(compile(src[:cut],f,'exec'),M.__dict__); return M
+O=load('desk_old.py','desk_old'); N=load('desk.py','desk')
 now=dt.datetime.now(dt.timezone.utc)
 E=['المنار: أكثر من 35 جريحًا في صفوف المحتجين جرّاء إطلاق القوى الأمنية القنابل الدخانية والرصاص المطاطي عليهم في بيروت','هجوم عنيف جداً على السراي الحكومي في بيروت']
 C=[('1 Beirut, title only','lebanondebate','ضحية وعشرات الجرحى... ليلة رأس السنة في بيروت','',E),
