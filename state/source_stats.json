@@ -946,11 +946,11 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 79,
-   "first": 79,
+   "items": 97,
+   "first": 97,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 6,
+   "posted": 7,
    "delays_s": [
     2,
     1,
@@ -1030,10 +1030,28 @@
     2,
     1,
     2,
-    2
+    2,
+    30,
+    31,
+    32,
+    32,
+    37,
+    37,
+    70,
+    72,
+    74,
+    77,
+    81,
+    82,
+    82,
+    83,
+    85,
+    86,
+    88,
+    90
    ],
-   "median_delay_s": 22,
-   "average_delay_s": 153
+   "median_delay_s": 37,
+   "average_delay_s": 137
   }
  },
  "Guardian World": {
@@ -2933,14 +2951,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 430,
-   "first": 419,
+   "items": 432,
+   "first": 421,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    0,
-    5,
     0,
     0,
     1,
@@ -3038,10 +3054,12 @@
     1,
     1,
     0,
-    1
+    1,
+    60,
+    64
    ],
    "median_delay_s": 1,
-   "average_delay_s": 9
+   "average_delay_s": 10
   }
  },
  "OSINTtechnical": {
@@ -3096,17 +3114,18 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     418,
-    546
+    546,
+    636
    ],
    "median_delay_s": 546,
-   "average_delay_s": 482
+   "average_delay_s": 533
   }
  },
  "Daily Mail": {
@@ -5105,8 +5124,8 @@
    "average_delay_s": 1109
   },
   "2027-01-01": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5121,10 +5140,11 @@
     531,
     970,
     595,
-    452
+    452,
+    1265
    ],
-   "median_delay_s": 531,
-   "average_delay_s": 570
+   "median_delay_s": 546,
+   "average_delay_s": 628
   }
  },
  "SANA": {
@@ -7236,8 +7256,8 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 36,
-   "first": 36,
+   "items": 38,
+   "first": 38,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -7277,10 +7297,12 @@
     1,
     2,
     1,
-    2
+    2,
+    93,
+    93
    ],
    "median_delay_s": 2,
-   "average_delay_s": 184
+   "average_delay_s": 179
   }
  },
  "Haaretz": {
@@ -9097,8 +9119,8 @@
    "average_delay_s": 577
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9114,10 +9136,11 @@
     145,
     179,
     67,
-    631
+    631,
+    670
    ],
    "median_delay_s": 209,
-   "average_delay_s": 786
+   "average_delay_s": 777
   }
  },
  "almasirahnews": {
@@ -13812,8 +13835,8 @@
    "average_delay_s": 25
   },
   "2027-01-01": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -13825,10 +13848,11 @@
     12,
     3,
     20,
-    49
+    49,
+    30
    ],
    "median_delay_s": 14,
-   "average_delay_s": 16
+   "average_delay_s": 18
   }
  },
  "TheTimesOfIsrael2022": {
