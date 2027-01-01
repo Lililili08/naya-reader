@@ -3932,7 +3932,7 @@ async def main():
             await asyncio.to_thread(morning_post, st)
         except Exception as e:
             log('morning post failed:', type(e).__name__)
-        try:      # owner 2026-12-31: anonymous polls, as drafts in her chat; no AI
+        try:      # owner 2026-12-31: anonymous polls, as drafts in her chat; no AI (a new question at midnight)
             import polls
             await asyncio.to_thread(polls.tick, st, bot_api, bot_token(), post_chat(), CHANNEL, md == 'ON' and dt.datetime.now(NY).hour in polls.HOURS and BUTTONS, log)
         except Exception as e:
