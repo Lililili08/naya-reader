@@ -34,9 +34,18 @@ def through(api):
     return lambda m, **d: api(m, _tok=token(), **d)
 
 
+def paused():
+    """youtube_mode.txt = ON | OFF. Owner 2027-01-01 «معناته وقف بوستات يوتيوب حاليا»: with OFF no new cards come here; the connection
+    and the cards already here stay, and her correction of one still redraws it. Read at NAYA's next restart."""
+    try:
+        return open('youtube_mode.txt').read().strip().upper() == 'OFF'
+    except OSError:
+        return False
+
+
 def offer(st, item):
     """The same card that was just queued for TikTok (tiktok.offer has already left out repeats and weak stories)."""
-    if token():
+    if token() and not paused():
         st['youtube_queue'] = [i for i in st.get('youtube_queue', []) if i['src'] != item['src']] + [dict(item)]
 
 
@@ -121,6 +130,8 @@ def tick(st, api, chat, may_send, log):
             r['status'] = 'uncertain'
             through(api)('editMessageReplyMarkup', chat_id=chat, message_id=int(n), reply_markup=tiktok.key(('⚠️ Check YouTube: not confirmed', 'yt_done')))
     q = st['youtube_queue'] = [i for i in st.get('youtube_queue', []) if i.get('missed') or now - i['t'] < tiktok.FRESH_S]
+    if paused():
+        q[:] = [i for i in q if i.get('again')]
     if not OWN['ok']:
         return
     look(st, api, chat, log)
