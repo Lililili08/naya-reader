@@ -2970,14 +2970,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 470,
-   "first": 459,
+   "items": 472,
+   "first": 461,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 42,
    "delays_s": [
-    24,
-    1,
     1,
     1,
     1,
@@ -3075,7 +3073,9 @@
     1,
     1,
     1,
-    1
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 10
@@ -8640,8 +8640,8 @@
    "average_delay_s": 203
   },
   "2027-01-01": {
-   "items": 31,
-   "first": 31,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -8676,10 +8676,11 @@
     117,
     21,
     30,
-    125
+    125,
+    117
    ],
-   "median_delay_s": 86,
-   "average_delay_s": 159
+   "median_delay_s": 92,
+   "average_delay_s": 158
   }
  },
  "Haberturk": {
@@ -9660,8 +9661,8 @@
    "average_delay_s": 881
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9672,10 +9673,11 @@
     145,
     193,
     1626,
-    131
+    131,
+    172
    ],
    "median_delay_s": 220,
-   "average_delay_s": 480
+   "average_delay_s": 442
   }
  },
  "OilPrice": {
