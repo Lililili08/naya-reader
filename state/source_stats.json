@@ -2867,13 +2867,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 355,
-   "first": 345,
+   "items": 356,
+   "first": 346,
    "late_copies": 10,
    "late_min": 48.9,
    "posted": 34,
    "delays_s": [
-    4,
     6,
     3,
     1,
@@ -2972,6 +2971,7 @@
     0,
     3,
     1,
+    0,
     0
    ],
    "median_delay_s": 1,
@@ -5259,8 +5259,8 @@
    "average_delay_s": 207
   },
   "2027-01-01": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5292,10 +5292,11 @@
     27,
     97,
     27,
-    38
+    38,
+    14
    ],
-   "median_delay_s": 33,
-   "average_delay_s": 300
+   "median_delay_s": 30,
+   "average_delay_s": 290
   }
  },
  "ABC News": {
@@ -10711,8 +10712,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 49,
-   "first": 49,
+   "items": 52,
+   "first": 52,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10765,10 +10766,13 @@
     1125,
     271,
     106,
-    119
+    119,
+    95,
+    307,
+    396
    ],
-   "median_delay_s": 271,
-   "average_delay_s": 411
+   "median_delay_s": 272,
+   "average_delay_s": 403
   }
  },
  "Washington Post": {
@@ -12196,11 +12200,11 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     1,
     1,
@@ -12221,10 +12225,11 @@
     1,
     1,
     60,
+    2,
     2
    ],
-   "median_delay_s": 8,
-   "average_delay_s": 339
+   "median_delay_s": 2,
+   "average_delay_s": 323
   }
  },
  "liveuamap": {
@@ -14288,8 +14293,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -14306,10 +14311,11 @@
     1,
     4,
     1,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 65
+   "average_delay_s": 61
   }
  },
  "UN Press": {
