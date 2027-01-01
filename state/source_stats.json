@@ -536,8 +536,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 35,
-   "first": 34,
+   "items": 36,
+   "first": 35,
    "late_copies": 1,
    "late_min": 1.2,
    "posted": 1,
@@ -576,10 +576,11 @@
     16,
     1,
     2,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
-   "average_delay_s": 474
+   "average_delay_s": 461
   }
  },
  "OSINTLive": {
@@ -2832,14 +2833,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 287,
-   "first": 280,
+   "items": 289,
+   "first": 282,
    "late_copies": 7,
    "late_min": 41.8,
    "posted": 25,
    "delays_s": [
-    0,
-    28,
     30,
     1,
     0,
@@ -2937,7 +2936,9 @@
     17,
     75,
     77,
-    35
+    35,
+    1,
+    1
    ],
    "median_delay_s": 3,
    "average_delay_s": 28
@@ -7858,8 +7859,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 38,
-   "first": 38,
+   "items": 39,
+   "first": 39,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7901,10 +7902,11 @@
     8,
     8,
     8,
-    169
+    169,
+    10
    ],
    "median_delay_s": 9,
-   "average_delay_s": 140
+   "average_delay_s": 137
   }
  },
  "Jerusalem Post": {
@@ -9276,18 +9278,19 @@
    "average_delay_s": 881
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     220,
     724,
-    321
+    321,
+    145
    ],
    "median_delay_s": 321,
-   "average_delay_s": 422
+   "average_delay_s": 352
   }
  },
  "OilPrice": {
@@ -10541,8 +10544,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 30,
-   "first": 30,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10576,10 +10579,11 @@
     395,
     241,
     256,
-    556
+    556,
+    331
    ],
    "median_delay_s": 325,
-   "average_delay_s": 517
+   "average_delay_s": 511
   }
  },
  "Washington Post": {
