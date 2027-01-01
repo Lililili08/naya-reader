@@ -2714,15 +2714,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 105,
-   "first": 101,
+   "items": 108,
+   "first": 104,
    "late_copies": 4,
    "late_min": 36.5,
-   "posted": 6,
+   "posted": 7,
    "delays_s": [
-    403,
-    18,
-    21,
     2,
     1,
     1,
@@ -2819,10 +2816,13 @@
     0,
     2,
     1,
-    19
+    19,
+    10,
+    64,
+    122
    ],
    "median_delay_s": 1,
-   "average_delay_s": 17
+   "average_delay_s": 14
   }
  },
  "OSINTtechnical": {
@@ -3146,8 +3146,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 16,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3167,10 +3167,12 @@
     1579,
     1786,
     3534,
-    263
+    263,
+    604,
+    659
    ],
-   "median_delay_s": 998,
-   "average_delay_s": 941
+   "median_delay_s": 659,
+   "average_delay_s": 906
   }
  },
  "ProPublica": {
@@ -3520,8 +3522,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 42,
-   "first": 42,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3567,10 +3569,11 @@
     1482,
     1569,
     1660,
-    4
+    4,
+    0
    ],
    "median_delay_s": 77,
-   "average_delay_s": 267
+   "average_delay_s": 261
   }
  },
  "Daily Mail US": {
@@ -4297,8 +4300,8 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4315,10 +4318,12 @@
     40,
     1627,
     1747,
-    2707
+    2707,
+    702,
+    3282
    ],
-   "median_delay_s": 124,
-   "average_delay_s": 625
+   "median_delay_s": 211,
+   "average_delay_s": 807
   }
  },
  "Clarin": {
@@ -4931,8 +4936,8 @@
    "average_delay_s": 207
   },
   "2027-01-01": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4946,10 +4951,11 @@
     1002,
     1751,
     3592,
-    33
+    33,
+    361
    ],
    "median_delay_s": 44,
-   "average_delay_s": 741
+   "average_delay_s": 706
   }
  },
  "ABC News": {
@@ -5250,8 +5256,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5262,10 +5268,11 @@
     1437,
     2397,
     1437,
-    2397
+    2397,
+    56
    ],
    "median_delay_s": 1437,
-   "average_delay_s": 1216
+   "average_delay_s": 1071
   }
  },
  "NYT World": {
@@ -6663,8 +6670,8 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6680,10 +6687,11 @@
     1377,
     1376,
     1377,
-    1
+    1,
+    99
    ],
-   "median_delay_s": 176,
-   "average_delay_s": 526
+   "median_delay_s": 99,
+   "average_delay_s": 493
   }
  },
  "Haaretz": {
@@ -8676,8 +8684,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8696,10 +8704,11 @@
     1487,
     2685,
     20,
-    1
+    1,
+    98
    ],
-   "median_delay_s": 85,
-   "average_delay_s": 823
+   "median_delay_s": 98,
+   "average_delay_s": 777
   }
  },
  "Folha Mundo": {
@@ -8895,8 +8904,8 @@
    "average_delay_s": 230
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8906,10 +8915,11 @@
     614,
     1766,
     109,
-    46
+    46,
+    186
    ],
-   "median_delay_s": 614,
-   "average_delay_s": 624
+   "median_delay_s": 186,
+   "average_delay_s": 562
   }
  },
  "BBCPersian": {
@@ -12033,8 +12043,8 @@
    "average_delay_s": 299
   },
   "2027-01-01": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -12052,10 +12062,11 @@
     36,
     1061,
     1254,
-    65
+    65,
+    1829
    ],
    "median_delay_s": 60,
-   "average_delay_s": 209
+   "average_delay_s": 317
   }
  },
  "Al Jadeed": {
