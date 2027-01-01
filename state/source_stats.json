@@ -5767,8 +5767,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5780,10 +5780,11 @@
     397,
     399,
     608,
-    742
+    742,
+    34
    ],
-   "median_delay_s": 397,
-   "average_delay_s": 404
+   "median_delay_s": 333,
+   "average_delay_s": 363
   }
  },
  "N12_news_Israel": {
@@ -9850,6 +9851,18 @@
    ],
    "median_delay_s": 416,
    "average_delay_s": 651
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    103
+   ],
+   "median_delay_s": 103,
+   "average_delay_s": 103
   }
  },
  "OSINTdefender": {
@@ -9930,6 +9943,18 @@
    ],
    "median_delay_s": 740,
    "average_delay_s": 686
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    857
+   ],
+   "median_delay_s": 857,
+   "average_delay_s": 857
   }
  },
  "France24_en": {
