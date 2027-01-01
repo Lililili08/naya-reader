@@ -2750,16 +2750,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 155,
-   "first": 150,
+   "items": 159,
+   "first": 154,
    "late_copies": 5,
    "late_min": 36.5,
    "posted": 11,
    "delays_s": [
-    1,
-    1,
-    0,
-    1,
     1,
     0,
     1,
@@ -2855,7 +2851,11 @@
     1,
     1,
     0,
-    1
+    1,
+    1,
+    2,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 16
@@ -5662,8 +5662,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 9,
-   "first": 9,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5676,10 +5676,13 @@
     1516,
     1607,
     1207,
-    1360
+    1360,
+    325,
+    512,
+    750
    ],
-   "median_delay_s": 1207,
-   "average_delay_s": 1153
+   "median_delay_s": 928,
+   "average_delay_s": 997
   }
  },
  "Arutz Sheva": {
