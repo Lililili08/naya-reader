@@ -2798,15 +2798,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 211,
-   "first": 206,
+   "items": 214,
+   "first": 209,
    "late_copies": 5,
    "late_min": 36.5,
    "posted": 18,
    "delays_s": [
-    1,
-    0,
-    1,
     0,
     17,
     0,
@@ -2903,7 +2900,10 @@
     1,
     1,
     1,
-    1
+    1,
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 6
@@ -3242,8 +3242,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3272,10 +3272,11 @@
     228,
     177,
     72,
-    326
+    326,
+    92
    ],
    "median_delay_s": 326,
-   "average_delay_s": 719
+   "average_delay_s": 695
   }
  },
  "ProPublica": {
