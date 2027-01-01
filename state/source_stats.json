@@ -2804,13 +2804,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 223,
-   "first": 218,
+   "items": 224,
+   "first": 219,
    "late_copies": 5,
    "late_min": 36.5,
    "posted": 19,
    "delays_s": [
-    0,
     16,
     1,
     1,
@@ -2909,7 +2908,8 @@
     35,
     23,
     25,
-    27
+    27,
+    2
    ],
    "median_delay_s": 1,
    "average_delay_s": 20
@@ -3248,8 +3248,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3280,10 +3280,11 @@
     72,
     326,
     230,
-    426
+    426,
+    337
    ],
-   "median_delay_s": 326,
-   "average_delay_s": 690
+   "median_delay_s": 337,
+   "average_delay_s": 678
   }
  },
  "ProPublica": {
@@ -3633,8 +3634,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 60,
-   "first": 60,
+   "items": 61,
+   "first": 61,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3698,10 +3699,11 @@
     60,
     603,
     21,
-    84
+    84,
+    73
    ],
-   "median_delay_s": 76,
-   "average_delay_s": 257
+   "median_delay_s": 74,
+   "average_delay_s": 254
   }
  },
  "Daily Mail US": {
@@ -9005,8 +9007,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 30,
-   "first": 30,
+   "items": 32,
+   "first": 32,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -9040,10 +9042,12 @@
     1,
     72,
     1,
-    2
+    2,
+    9,
+    7
    ],
    "median_delay_s": 2,
-   "average_delay_s": 421
+   "average_delay_s": 396
   }
  },
  "Folha Mundo": {
@@ -10688,16 +10692,18 @@
    "average_delay_s": 37
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1055
+    1055,
+    40,
+    40
    ],
-   "median_delay_s": 1055,
-   "average_delay_s": 1055
+   "median_delay_s": 40,
+   "average_delay_s": 378
   }
  },
  "NBC News": {
