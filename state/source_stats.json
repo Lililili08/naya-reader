@@ -544,10 +544,10 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 61,
+   "items": 62,
    "first": 59,
-   "late_copies": 2,
-   "late_min": 2.5,
+   "late_copies": 3,
+   "late_min": 4.2,
    "posted": 1,
    "delays_s": [
     1,
@@ -610,10 +610,11 @@
     6,
     2,
     1,
-    1
+    1,
+    4
    ],
    "median_delay_s": 2,
-   "average_delay_s": 276
+   "average_delay_s": 272
   }
  },
  "OSINTLive": {
@@ -2969,14 +2970,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 468,
-   "first": 457,
+   "items": 470,
+   "first": 459,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 42,
    "delays_s": [
-    18,
-    21,
     24,
     1,
     1,
@@ -3074,10 +3073,12 @@
     1,
     1,
     1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 11
+   "average_delay_s": 10
   }
  },
  "OSINTtechnical": {
@@ -9187,8 +9188,8 @@
    "average_delay_s": 577
   },
   "2027-01-01": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9209,10 +9210,11 @@
     30,
     725,
     543,
-    459
+    459,
+    557
    ],
-   "median_delay_s": 459,
-   "average_delay_s": 698
+   "median_delay_s": 543,
+   "average_delay_s": 690
   }
  },
  "almasirahnews": {
