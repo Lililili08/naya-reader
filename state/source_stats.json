@@ -3008,14 +3008,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 706,
-   "first": 692,
+   "items": 708,
+   "first": 694,
    "late_copies": 14,
    "late_min": 74.7,
    "posted": 55,
    "delays_s": [
-    1,
-    1,
     1,
     1,
     4,
@@ -3113,7 +3111,9 @@
     1,
     18,
     20,
-    23
+    23,
+    0,
+    1
    ],
    "median_delay_s": 4,
    "average_delay_s": 8
@@ -4757,8 +4757,8 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 26,
-   "first": 26,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4788,10 +4788,11 @@
     94,
     338,
     30,
-    44
+    44,
+    41
    ],
-   "median_delay_s": 213,
-   "average_delay_s": 545
+   "median_delay_s": 211,
+   "average_delay_s": 527
   }
  },
  "Clarin": {
@@ -12824,8 +12825,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 30,
-   "first": 30,
+   "items": 31,
+   "first": 31,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -12859,10 +12860,11 @@
     1,
     7,
     1,
-    4
+    4,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 227
+   "average_delay_s": 220
   }
  },
  "liveuamap": {
@@ -15023,8 +15025,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 61,
-   "first": 61,
+   "items": 62,
+   "first": 62,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -15089,7 +15091,8 @@
     16,
     1,
     10,
-    10
+    10,
+    27
    ],
    "median_delay_s": 5,
    "average_delay_s": 23
