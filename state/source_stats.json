@@ -234,8 +234,8 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -259,10 +259,11 @@
     37,
     2,
     4,
-    5
+    5,
+    2
    ],
-   "median_delay_s": 9,
-   "average_delay_s": 126
+   "median_delay_s": 6,
+   "average_delay_s": 120
   }
  },
  "SafaPs": {
@@ -10521,8 +10522,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 28,
-   "first": 28,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10554,10 +10555,12 @@
     225,
     338,
     395,
-    241
+    241,
+    256,
+    556
    ],
    "median_delay_s": 325,
-   "average_delay_s": 525
+   "average_delay_s": 517
   }
  },
  "Washington Post": {
@@ -11562,21 +11565,22 @@
    "average_delay_s": 295
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
     475,
     15,
     18,
     838,
     29,
-    53
+    53,
+    59
    ],
    "median_delay_s": 53,
-   "average_delay_s": 238
+   "average_delay_s": 212
   }
  },
  "ABC International": {
