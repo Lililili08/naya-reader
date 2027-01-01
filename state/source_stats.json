@@ -3010,14 +3010,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 716,
-   "first": 702,
+   "items": 718,
+   "first": 704,
    "late_copies": 14,
    "late_min": 74.7,
    "posted": 56,
    "delays_s": [
-    27,
-    29,
     2,
     7,
     3,
@@ -3115,10 +3113,12 @@
     0,
     0,
     1,
-    0
+    0,
+    18,
+    20
    ],
    "median_delay_s": 3,
-   "average_delay_s": 8
+   "average_delay_s": 7
   }
  },
  "OSINTtechnical": {
@@ -5864,8 +5864,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 42,
-   "first": 42,
+   "items": 43,
+   "first": 43,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5911,10 +5911,11 @@
     19,
     13,
     1,
-    3
+    3,
+    9
    ],
    "median_delay_s": 3,
-   "average_delay_s": 217
+   "average_delay_s": 212
   }
  },
  "NYT World": {
@@ -6231,8 +6232,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 33,
-   "first": 33,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6269,10 +6270,12 @@
     236,
     416,
     656,
-    715
+    715,
+    778,
+    898
    ],
-   "median_delay_s": 715,
-   "average_delay_s": 746
+   "median_delay_s": 730,
+   "average_delay_s": 751
   }
  },
  "Arutz Sheva": {
@@ -8385,8 +8388,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 77,
-   "first": 77,
+   "items": 78,
+   "first": 78,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -8467,10 +8470,11 @@
     31,
     3,
     7,
-    21
+    21,
+    7
    ],
    "median_delay_s": 8,
-   "average_delay_s": 75
+   "average_delay_s": 74
   }
  },
  "Jerusalem Post": {
@@ -9785,8 +9789,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 79,
-   "first": 78,
+   "items": 80,
+   "first": 79,
    "late_copies": 1,
    "late_min": 8.4,
    "posted": 5,
@@ -9869,10 +9873,11 @@
     18,
     1,
     5,
-    1
+    1,
+    12
    ],
    "median_delay_s": 2,
-   "average_delay_s": 166
+   "average_delay_s": 164
   }
  },
  "Folha Mundo": {
@@ -10310,8 +10315,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 35,
-   "first": 34,
+   "items": 36,
+   "first": 35,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 2,
@@ -10350,10 +10355,11 @@
     7,
     27,
     13,
-    8
+    8,
+    25
    ],
    "median_delay_s": 9,
-   "average_delay_s": 134
+   "average_delay_s": 131
   }
  },
  "The National": {
@@ -13720,11 +13726,11 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 67,
-   "first": 65,
+   "items": 68,
+   "first": 66,
    "late_copies": 2,
    "late_min": 2.3,
-   "posted": 10,
+   "posted": 11,
    "delays_s": [
     244,
     569,
@@ -13792,10 +13798,11 @@
     662,
     185,
     255,
-    484
+    484,
+    66
    ],
    "median_delay_s": 166,
-   "average_delay_s": 334
+   "average_delay_s": 330
   }
  },
  "Defense Arabia": {
@@ -15036,8 +15043,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 65,
-   "first": 65,
+   "items": 66,
+   "first": 66,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -15106,7 +15113,8 @@
     27,
     27,
     1,
-    4
+    4,
+    6
    ],
    "median_delay_s": 5,
    "average_delay_s": 22
