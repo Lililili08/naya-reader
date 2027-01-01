@@ -28,6 +28,7 @@ LINK = 't.me/GlobeWireNews'   # not @GlobeWireNews in the caption: on TikTok an 
 LIMIT = 15                  # TikTok posts Buffer takes in 24 hours. The drafts themselves have no gap and no cap (owner 2026-12-31: «بدي تنزل على البوت اول بأول»)
 FRESH_S = 2 * 3600          # older news is not offered any more
 LOOKS = (180, 420, 960)      # seconds until the 1st, 2nd and 3rd look at a post's fate: each look is one request, for all cards at once
+LOOKS_24H = 18                # Buffer Free: 2,000 requests in 30 days for two accounts, about 66 a day. 15 TikTok + 30 X posts + 18 looks = 63
 RETRY_S = 600
 W, H = 1080, 1920
 # Clear of TikTok's own buttons on the right and its caption below. The profile grid shows only y 240 to 1680, with its photo icon over
@@ -319,6 +320,10 @@ def fates(st, log):
     going = [(mid, r) for box in ('tiktok', 'x') for mid, r in list(st.get(box, {}).items()) if r['status'] == 'sending' and r.get('post')]
     if not any(now >= r.get('look', 0) for _, r in going):
         return
+    looked = st['buffer_looks'] = [t for t in st.get('buffer_looks', []) if t > now - 86400]
+    if looked and (len(looked) >= LOOKS_24H or (len(looked) >= LOOKS_24H // 2 and now - looked[-1] < 5400)):
+        return                   # a busy day: confirmations come later, posting itself is never held back
+    looked.append(now)
     going = going[:25]
     try:
         found = ask('query(' + ' '.join(f'$p{i}: PostId!' for i in range(len(going))) + ') { ' + ' '.join(
@@ -331,7 +336,7 @@ def fates(st, log):
         r['looks'] = r.get('looks', 0) + 1
         r['look'] = now + LOOKS[min(r['looks'], len(LOOKS) - 1)]
         p.setdefault('status', '')
-        if p['status'] not in ('sent', 'error') and now - r['posted'] > 1800:
+        if p['status'] not in ('sent', 'error') and now - r['posted'] > 1800 and r['looks'] > 1:
             p['status'] = 'unknown'
 
 

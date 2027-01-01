@@ -2524,7 +2524,7 @@ def queue_x(x, text, st):
 
 IFTTT_EVENT = 'naya_x'
 X_HANDLE = 'LilyZ008'      # X posts go to this account through Buffer Free once it is connected there (owner 2026-12-31 «خلينا على buffer»). Empty = always IFTTT
-X_LIMIT_24H = 15           # posts on X in 24 hours through Buffer (owner 2026-12-31 «وبرضه 15 على X»)
+X_LIMIT_24H = 30           # posts on X in 24 hours through Buffer (owner 2026-12-31 «بدي ارفع العدد عن 15»). The most Buffer Free can carry beside TikTok: see tiktok.LOOKS_24H
 
 
 def ifttt_key():
