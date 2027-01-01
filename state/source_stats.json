@@ -2863,13 +2863,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 347,
-   "first": 337,
+   "items": 348,
+   "first": 338,
    "late_copies": 10,
    "late_min": 48.9,
    "posted": 33,
    "delays_s": [
-    19,
     1,
     1,
     1,
@@ -2968,7 +2967,8 @@
     0,
     0,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 13
@@ -6104,8 +6104,8 @@
    "average_delay_s": 773
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6121,10 +6121,11 @@
     418,
     155,
     1205,
-    1788
+    1788,
+    16
    ],
-   "median_delay_s": 1161,
-   "average_delay_s": 1024
+   "median_delay_s": 687,
+   "average_delay_s": 946
   }
  },
  "IRNA": {
@@ -6763,8 +6764,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6796,10 +6797,11 @@
     17,
     35,
     47,
-    32
+    32,
+    26
    ],
-   "median_delay_s": 67,
-   "average_delay_s": 313
+   "median_delay_s": 49,
+   "average_delay_s": 303
   }
  },
  "N12_news_Israel": {
@@ -8416,8 +8418,8 @@
    "average_delay_s": 203
   },
   "2027-01-01": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -8438,10 +8440,11 @@
     24,
     68,
     82,
-    50
+    50,
+    44
    ],
    "median_delay_s": 82,
-   "average_delay_s": 218
+   "average_delay_s": 208
   }
  },
  "Haberturk": {
