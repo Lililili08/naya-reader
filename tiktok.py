@@ -729,7 +729,7 @@ async def listener(st, stop_at, api, sure, owner, log, bot=None):
                 if not (me.get('ok') and wh.get('ok') and c.get('ok')):
                     await asyncio.sleep(5); continue
             code, j = await asyncio.to_thread(mine, 'getUpdates', offset=st.get(bot['offset'], 0), timeout=25 if state['ok'] else 0,
-                                              allowed_updates=json.dumps(['callback_query']))
+                                              allowed_updates=json.dumps(['callback_query'] + (['message'] if bot.get('said') else [])))
             if code == 409:      # the previous job may still be reading for a moment; a lasting clash is another program
                 clashes += 1
                 if clashes >= 6:
@@ -747,6 +747,9 @@ async def listener(st, stop_at, api, sure, owner, log, bot=None):
                 chat = str(((q.get('message') or {}).get('chat') or {}).get('id'))
                 if q and str((q.get('from') or {}).get('id')) == owner == chat and str(q.get('data')).startswith(bot['prefix']):
                     await asyncio.to_thread(bot['click'], q, st, api, sure, log, True)
+                msg = u.get('message') or {}
+                if bot.get('said') and msg.get('text') and str((msg.get('from') or {}).get('id')) == owner == str((msg.get('chat') or {}).get('id')):
+                    await asyncio.to_thread(bot['said'], msg, st, api, log)
         except Exception as e:
             log(bot['label'], 'listener', type(e).__name__)
             await asyncio.sleep(5)
