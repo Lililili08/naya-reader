@@ -543,10 +543,10 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 53,
+   "items": 54,
    "first": 52,
-   "late_copies": 1,
-   "late_min": 1.2,
+   "late_copies": 2,
+   "late_min": 2.5,
    "posted": 1,
    "delays_s": [
     1,
@@ -601,10 +601,11 @@
     1,
     22,
     43,
-    26
+    26,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 318
+   "average_delay_s": 312
   }
  },
  "OSINTLive": {
@@ -1125,8 +1126,8 @@
    "average_delay_s": 1036
   },
   "2027-01-01": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -1152,10 +1153,11 @@
     1010,
     2902,
     599,
-    813
+    813,
+    663
    ],
-   "median_delay_s": 1084,
-   "average_delay_s": 1121
+   "median_delay_s": 1010,
+   "average_delay_s": 1101
   }
  },
  "Al-Masaa Press": {
@@ -8533,8 +8535,8 @@
    "average_delay_s": 203
   },
   "2027-01-01": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -8563,10 +8565,11 @@
     133,
     126,
     100,
-    217
+    217,
+    71
    ],
    "median_delay_s": 92,
-   "average_delay_s": 180
+   "average_delay_s": 175
   }
  },
  "Haberturk": {
