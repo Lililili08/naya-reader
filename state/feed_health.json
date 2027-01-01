@@ -5,7 +5,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 427,
+  "newest_age_min": 428,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -21,9 +21,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "01-01 12:07",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 187,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -85,7 +83,9 @@
   "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
   "checked": "01-01 12:07",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 19,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -95,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 82,
+  "newest_age_min": 83,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -121,7 +121,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 539,
+  "newest_age_min": 540,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -129,7 +129,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "01-01 12:07",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 21,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -179,7 +181,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "01-01 12:06",
+  "checked": "01-01 12:07",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -217,7 +219,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 82,
+  "newest_age_min": 83,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -253,9 +255,7 @@
   "url": "https://nypost.com/news/feed/",
   "checked": "01-01 12:07",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 15,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -298,7 +298,7 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
   "checked": "01-01 12:07",
   "access": "summary",
   "http": 304,
@@ -385,7 +385,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -423,7 +423,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 81,
+  "newest_age_min": 82,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -503,9 +503,7 @@
   "url": "https://arabic.euronews.com/rss",
   "checked": "01-01 12:07",
   "access": "summary",
-  "http": 200,
-  "items": 50,
-  "newest_age_min": 1,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -561,7 +559,7 @@
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 9,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -579,7 +577,9 @@
   "url": "https://www.cbsnews.com/latest/rss/main",
   "checked": "01-01 12:07",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -627,7 +627,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -655,13 +655,13 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "01-01 12:06",
+  "checked": "01-01 12:07",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -713,7 +713,7 @@
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "01-01 12:06",
+  "checked": "01-01 12:07",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -730,12 +730,12 @@
   "fails_in_row": 0
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
   "checked": "01-01 12:07",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 41,
+  "newest_age_min": 127,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -950,7 +950,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 33,
+  "newest_age_min": 34,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1014,7 +1014,7 @@
   "access": "summary",
   "http": 200,
   "items": 19,
-  "newest_age_min": 427,
+  "newest_age_min": 428,
   "status": "ok",
   "fails_in_row": 0
  }
