@@ -544,8 +544,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 60,
-   "first": 58,
+   "items": 61,
+   "first": 59,
    "late_copies": 2,
    "late_min": 2.5,
    "posted": 1,
@@ -609,10 +609,11 @@
     1,
     6,
     2,
+    1,
     1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 281
+   "average_delay_s": 276
   }
  },
  "OSINTLive": {
@@ -1624,17 +1625,18 @@
    "average_delay_s": 15287
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     12599,
-    25207
+    25207,
+    12568
    ],
-   "median_delay_s": 25207,
-   "average_delay_s": 18903
+   "median_delay_s": 12599,
+   "average_delay_s": 16791
   }
  },
  "Investing AR": {
@@ -2967,13 +2969,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 467,
-   "first": 456,
+   "items": 468,
+   "first": 457,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 42,
    "delays_s": [
-    0,
     18,
     21,
     24,
@@ -3072,10 +3073,11 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 10
+   "average_delay_s": 11
   }
  },
  "OSINTtechnical": {
@@ -3823,13 +3825,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 110,
-   "first": 109,
+   "items": 111,
+   "first": 110,
    "late_copies": 1,
    "late_min": 5.7,
    "posted": 1,
    "delays_s": [
-    60,
     41,
     64,
     77,
@@ -3928,7 +3929,8 @@
     0,
     0,
     0,
-    43
+    43,
+    64
    ],
    "median_delay_s": 71,
    "average_delay_s": 178
