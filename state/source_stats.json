@@ -544,8 +544,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 59,
-   "first": 57,
+   "items": 60,
+   "first": 58,
    "late_copies": 2,
    "late_min": 2.5,
    "posted": 1,
@@ -608,10 +608,11 @@
     2,
     1,
     6,
-    2
+    2,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 286
+   "average_delay_s": 281
   }
  },
  "OSINTLive": {
@@ -949,22 +950,12 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 105,
-   "first": 105,
+   "items": 115,
+   "first": 115,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
    "delays_s": [
-    1,
-    1,
-    1009,
-    1014,
-    2825,
-    2825,
-    1,
-    1,
-    58,
-    60,
     62,
     62,
     63,
@@ -1054,10 +1045,20 @@
     3,
     1,
     1,
-    1
+    1,
+    8,
+    9,
+    10,
+    11,
+    15,
+    17,
+    18,
+    19,
+    10,
+    16
    ],
-   "median_delay_s": 36,
-   "average_delay_s": 133
+   "median_delay_s": 28,
+   "average_delay_s": 56
   }
  },
  "Guardian World": {
@@ -3129,18 +3130,20 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     418,
     546,
-    636
+    636,
+    270,
+    510
    ],
-   "median_delay_s": 546,
-   "average_delay_s": 533
+   "median_delay_s": 510,
+   "average_delay_s": 476
   }
  },
  "Daily Mail": {
@@ -6091,8 +6094,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6124,10 +6127,11 @@
     976,
     188,
     428,
-    1098
+    1098,
+    477
    ],
-   "median_delay_s": 750,
-   "average_delay_s": 790
+   "median_delay_s": 736,
+   "average_delay_s": 779
   }
  },
  "Arutz Sheva": {
@@ -13349,8 +13353,8 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 36,
-   "first": 34,
+   "items": 37,
+   "first": 35,
    "late_copies": 2,
    "late_min": 2.3,
    "posted": 6,
@@ -13390,10 +13394,11 @@
     708,
     70,
     66,
-    60
+    60,
+    167
    ],
-   "median_delay_s": 193,
-   "average_delay_s": 369
+   "median_delay_s": 188,
+   "average_delay_s": 364
   }
  },
  "Defense Arabia": {
