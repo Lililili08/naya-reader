@@ -9041,7 +9041,11 @@
   "2196e77cf30060fbb923f4086d3f9f7e": 1798832298.591399,
   "d79e094f3a0985d05caba392beda09ff": 1798832298.5914001,
   "5f3897a0ff42b75592e14c7c0b343d83": 1798832298.5914006,
-  "c3019339b25292d454aea59afe1d2af7": 1798832298.5918105
+  "c3019339b25292d454aea59afe1d2af7": 1798832298.5918105,
+  "8d81460a86d3c72758d678ee299dd90c": 1798832337.2347407,
+  "4d5727608d892a7748af8ceca97db433": 1798832337.2347438,
+  "ec82794e7cc54fa59359311e8d0ca28c": 1798832337.2347448,
+  "b23059a18bb411388c9ddb1e1850fb27": 1798832337.235114
  },
  "published": [
   {
@@ -48865,6 +48869,29 @@
    "text": "<b>🌐 لبنان: قطع الطريق عند أوتوستراد زياد الرحباني</b>\n\n@GlobeWireNews\n#لبنان",
    "sp": "",
    "message_id": 7641
+  },
+  {
+   "t": 1798832346.7943997,
+   "key": "israel oil prices no obstacle iran strike",
+   "tok": [
+    "באיראן",
+    "במצב",
+    "היינו",
+    "הנפט",
+    "חזק",
+    "יהוו",
+    "יותר",
+    "כלכלי",
+    "לתקיפה",
+    "מחירי",
+    "מכשול",
+    "מעולם"
+   ],
+   "src": "Maariv",
+   "link": "https://www.maariv.co.il/breaking-news/article-1404708",
+   "text": "<b>🌐 إسرائيل: أسعار النفط لن تشكّل عائقاً أمام ضرب إيران</b>\n\n@GlobeWireNews\n#إيران #إسرائيل #النفط",
+   "sp": "",
+   "message_id": 7642
   }
  ],
  "events": {
@@ -50306,7 +50333,8 @@
   "lebanon ziad rahbani highway road closure jan 1": 1798831969.5415583,
   "ukraine russia two day truce holding": 1798832157.021677,
   "israeli official warns hezbollah iran confrontation": 1798832213.0001495,
-  "saudi strike cement factory sanaa homes": 1798832298.5914488
+  "saudi strike cement factory sanaa homes": 1798832298.5914488,
+  "israel oil prices no obstacle iran strike": 1798832337.2347982
  },
  "approved": {
   "5792": 1798226568.2095659,
@@ -51476,16 +51504,6 @@
  "tg_offset": 999937085,
  "mix": [
   [
-   1798824890.573989,
-   "usa",
-   "Al Jadeed"
-  ],
-  [
-   1798825132.0083067,
-   "israel_palestine",
-   "Zeteobot"
-  ],
-  [
    1798825387.673357,
    "lebanon",
    "Al Jadeed"
@@ -51679,6 +51697,11 @@
    1798831972.8489842,
    "lebanon",
    "lebanondebate"
+  ],
+  [
+   1798832349.3938255,
+   "israel_palestine",
+   "Maariv"
   ]
  ],
  "chan_ids": {
@@ -59645,6 +59668,16 @@
    "lines": 0,
    "imp": 3.0,
    "video": false
+  },
+  {
+   "mid": 7642,
+   "chat": "7120232222",
+   "t": 1798832349.3938212,
+   "first": 1798832349.3938212,
+   "html": "<b>🌐 إسرائيل: أسعار النفط لن تشكّل عائقاً أمام ضرب إيران</b>\n\n@GlobeWireNews\n#إيران #إسرائيل #النفط",
+   "lines": 0,
+   "imp": 3.0,
+   "video": false
   }
  ],
  "essays": [
@@ -60823,7 +60856,15 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7642",
+   "t": 1798832349.393794,
+   "text": "🌐 إسرائيل: أسعار النفط لن تشكّل عائقاً أمام ضرب إيران\n\n@GlobeWireNews\n#إيران #إسرائيل #النفط",
+   "kind": "statement",
+   "key": "israel oil prices no obstacle iran strike"
+  }
+ ],
  "tg_offset_tt": 215887049,
  "merge": {
   "7522": {
@@ -61351,7 +61392,15 @@
    "when": 1798831972.8489525
   }
  },
- "youtube_queue": [],
+ "youtube_queue": [
+  {
+   "src": "7642",
+   "t": 1798832349.393794,
+   "text": "🌐 إسرائيل: أسعار النفط لن تشكّل عائقاً أمام ضرب إيران\n\n@GlobeWireNews\n#إيران #إسرائيل #النفط",
+   "kind": "statement",
+   "key": "israel oil prices no obstacle iran strike"
+  }
+ ],
  "otd_day": "2027-01-01",
  "dropped": [
   {
