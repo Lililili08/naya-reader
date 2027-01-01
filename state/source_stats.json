@@ -2348,13 +2348,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 794,
-   "first": 790,
+   "items": 795,
+   "first": 791,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 43,
    "delays_s": [
-    0,
     1,
     8,
     0,
@@ -2453,7 +2452,8 @@
     0,
     0,
     0,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -6165,8 +6165,8 @@
    "average_delay_s": 417
   },
   "2026-12-31": {
-   "items": 73,
-   "first": 73,
+   "items": 74,
+   "first": 74,
    "late_copies": 0,
    "late_min": 0,
    "posted": 15,
@@ -6243,10 +6243,11 @@
     6,
     22,
     19,
-    14
+    14,
+    25
    ],
    "median_delay_s": 5,
-   "average_delay_s": 124
+   "average_delay_s": 122
   }
  },
  "farsna": {
