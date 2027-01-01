@@ -1,0 +1,29 @@
+name: yt-check
+on:
+  push:
+    branches: [claude/youtube-sign-in-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install -q requests
+      - env:
+          A: ${{ secrets.YT_CLIENT_ID }}
+          B: ${{ secrets.YT_CLIENT_SECRET }}
+          C: ${{ secrets.YT_REFRESH_TOKEN }}
+          D: ${{ secrets.YOUTUBE_BOT_TOKEN }}
+          E: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'P'
+          import os, requests
+          a, b = (os.environ.get(k, '').strip() for k in 'AB')
+          u = 'https://developers.google.com/oauthplayground'
+          j = requests.post('https://oauth2.googleapis.com/token', data={'client_id': a, 'client_secret': b, 'code': '4/0AbCdEf', 'grant_type': 'authorization_code', 'redirect_uri': u}, timeout=30).json()
+          print('::notice::exchange with a made-up code:', j.get('error'), '|', j.get('error_description'))
+          for r in (u, 'https://example.com/none'):
+              p = requests.get('https://accounts.google.com/o/oauth2/v2/auth', params={'client_id': a, 'redirect_uri': r, 'response_type': 'code', 'scope': 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly', 'access_type': 'offline', 'prompt': 'consent'}, timeout=30)
+              print('::notice::sign-in page for', r.split('/')[2], p.status_code, p.url.split('?')[0], '| mismatch', 'redirect_uri_mismatch' in p.text or 'authError' in p.url)
+          P
