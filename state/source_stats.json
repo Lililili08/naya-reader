@@ -2762,13 +2762,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 165,
-   "first": 160,
+   "items": 166,
+   "first": 161,
    "late_copies": 5,
    "late_min": 36.5,
-   "posted": 12,
+   "posted": 13,
    "delays_s": [
-    1,
     1,
     0,
     0,
@@ -2867,7 +2866,8 @@
     1,
     68,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 16
@@ -3206,8 +3206,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 21,
-   "first": 21,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3232,10 +3232,11 @@
     659,
     184,
     268,
-    411
+    411,
+    228
    ],
    "median_delay_s": 411,
-   "average_delay_s": 818
+   "average_delay_s": 791
   }
  },
  "ProPublica": {
@@ -6801,8 +6802,8 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6822,10 +6823,11 @@
     99,
     2,
     2,
-    1
+    1,
+    6
    ],
    "median_delay_s": 2,
-   "average_delay_s": 401
+   "average_delay_s": 378
   }
  },
  "Haaretz": {
@@ -7622,8 +7624,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7649,10 +7651,11 @@
     9,
     10,
     8,
-    8
+    8,
+    6
    ],
-   "median_delay_s": 10,
-   "average_delay_s": 223
+   "median_delay_s": 9,
+   "average_delay_s": 213
   }
  },
  "Jerusalem Post": {
@@ -8538,18 +8541,19 @@
    "average_delay_s": 577
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     901,
     39,
-    166
+    166,
+    41
    ],
    "median_delay_s": 166,
-   "average_delay_s": 369
+   "average_delay_s": 287
   }
  },
  "almasirahnews": {
@@ -9663,17 +9667,18 @@
    "average_delay_s": 307
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     215,
-    228
+    228,
+    205
    ],
-   "median_delay_s": 228,
-   "average_delay_s": 222
+   "median_delay_s": 215,
+   "average_delay_s": 216
   }
  },
  "Flightradar24 Bluesky": {
@@ -10179,8 +10184,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -10204,10 +10209,12 @@
     250,
     229,
     114,
-    236
+    236,
+    181,
+    290
    ],
-   "median_delay_s": 441,
-   "average_delay_s": 610
+   "median_delay_s": 325,
+   "average_delay_s": 576
   }
  },
  "Washington Post": {
@@ -12753,10 +12760,10 @@
    "average_delay_s": 213
   },
   "2027-01-01": {
-   "items": 48,
-   "first": 47,
-   "late_copies": 1,
-   "late_min": 2.7,
+   "items": 51,
+   "first": 49,
+   "late_copies": 2,
+   "late_min": 15.3,
    "posted": 3,
    "delays_s": [
     64,
@@ -12806,10 +12813,13 @@
     84,
     1,
     1,
+    1,
+    74,
+    8,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 165
+   "average_delay_s": 157
   }
  },
  "V_Zelenskiy_official": {
