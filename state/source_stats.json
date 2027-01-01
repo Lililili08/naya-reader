@@ -2951,14 +2951,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 432,
-   "first": 421,
+   "items": 434,
+   "first": 423,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    0,
-    0,
     1,
     2,
     0,
@@ -3056,7 +3054,9 @@
     0,
     1,
     60,
-    64
+    64,
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 10
@@ -6055,8 +6055,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6087,10 +6087,11 @@
     736,
     976,
     188,
-    428
+    428,
+    1098
    ],
-   "median_delay_s": 736,
-   "average_delay_s": 778
+   "median_delay_s": 750,
+   "average_delay_s": 790
   }
  },
  "Arutz Sheva": {
@@ -8106,11 +8107,11 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 52,
-   "first": 52,
+   "items": 53,
+   "first": 53,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     793,
     7,
@@ -8163,10 +8164,11 @@
     6,
     6,
     6,
+    8,
     8
    ],
-   "median_delay_s": 9,
-   "average_delay_s": 105
+   "median_delay_s": 8,
+   "average_delay_s": 103
   }
  },
  "Jerusalem Post": {
@@ -12402,8 +12404,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -12431,10 +12433,11 @@
     2,
     1,
     2,
-    1
+    1,
+    29
    ],
    "median_delay_s": 2,
-   "average_delay_s": 282
+   "average_delay_s": 272
   }
  },
  "liveuamap": {
