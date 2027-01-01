@@ -2985,15 +2985,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 568,
-   "first": 555,
+   "items": 571,
+   "first": 558,
    "late_copies": 13,
    "late_min": 74.7,
    "posted": 49,
    "delays_s": [
-    1,
-    1,
-    1,
     0,
     1,
     1,
@@ -3090,6 +3087,9 @@
     1,
     0,
     1,
+    1,
+    1,
+    8,
     1
    ],
    "median_delay_s": 1,
@@ -3438,8 +3438,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 60,
-   "first": 60,
+   "items": 62,
+   "first": 62,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3503,10 +3503,12 @@
     98,
     242,
     95,
-    329
+    329,
+    224,
+    230
    ],
-   "median_delay_s": 287,
-   "average_delay_s": 519
+   "median_delay_s": 268,
+   "average_delay_s": 510
   }
  },
  "ProPublica": {
@@ -3856,13 +3858,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 118,
-   "first": 117,
+   "items": 119,
+   "first": 118,
    "late_copies": 1,
    "late_min": 5.7,
    "posted": 1,
    "delays_s": [
-    63,
     115,
     1316,
     0,
@@ -3961,7 +3962,8 @@
     242,
     0,
     19,
-    29
+    29,
+    51
    ],
    "median_delay_s": 71,
    "average_delay_s": 178
@@ -4721,8 +4723,8 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4751,10 +4753,11 @@
     18,
     94,
     338,
-    30
+    30,
+    44
    ],
    "median_delay_s": 213,
-   "average_delay_s": 565
+   "average_delay_s": 545
   }
  },
  "Clarin": {
@@ -4996,8 +4999,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 29,
-   "first": 29,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5030,10 +5033,11 @@
     12,
     1,
     2,
-    60
+    60,
+    2
    ],
    "median_delay_s": 5,
-   "average_delay_s": 113
+   "average_delay_s": 109
   }
  },
  "The Hill": {
@@ -10135,8 +10139,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 26,
-   "first": 26,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -10166,10 +10170,11 @@
     5,
     5,
     27,
+    8,
     8
    ],
    "median_delay_s": 9,
-   "average_delay_s": 176
+   "average_delay_s": 169
   }
  },
  "The National": {
@@ -12810,8 +12815,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -12825,10 +12830,11 @@
     1,
     4,
     1,
-    40
+    40,
+    4
    ],
    "median_delay_s": 2,
-   "average_delay_s": 15
+   "average_delay_s": 14
   }
  },
  "Ynet Opinions": {
@@ -14272,8 +14278,8 @@
    "average_delay_s": 538
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 5,
+   "items": 10,
+   "first": 9,
    "late_copies": 1,
    "late_min": 2.1,
    "posted": 0,
@@ -14283,10 +14289,14 @@
     2794,
     811,
     931,
-    100
+    100,
+    83,
+    503,
+    743,
+    863
    ],
-   "median_delay_s": 811,
-   "average_delay_s": 938
+   "median_delay_s": 743,
+   "average_delay_s": 782
   }
  },
  "Italian Government": {
@@ -14621,8 +14631,8 @@
    "average_delay_s": 52
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -14639,10 +14649,11 @@
     30,
     61,
     16,
-    72
+    72,
+    23
    ],
    "median_delay_s": 61,
-   "average_delay_s": 398
+   "average_delay_s": 372
   }
  },
  "idfofficial": {
@@ -15382,17 +15393,18 @@
    "average_delay_s": 251
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     223,
-    214
+    214,
+    205
    ],
-   "median_delay_s": 223,
-   "average_delay_s": 218
+   "median_delay_s": 214,
+   "average_delay_s": 214
   }
  },
  "MEE": {
