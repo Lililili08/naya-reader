@@ -170,8 +170,17 @@ def load_state():
 
 def save_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(obj, f, ensure_ascii=False, indent=1)
+    for n in range(20):
+        try:
+            text = json.dumps(obj, ensure_ascii=False, indent=1)
+            break
+        except RuntimeError:      # her tap changed it in the middle; on 2027-01-01 13:18 this stopped the whole desk
+            if n == 19:
+                raise
+            time.sleep(.1)
+    with open(path + '.new', 'w', encoding='utf-8') as f:
+        f.write(text)
+    os.replace(path + '.new', path)
 
 
 def git_save(msg):
