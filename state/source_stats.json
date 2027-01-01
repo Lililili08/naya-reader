@@ -2355,13 +2355,12 @@
    "average_delay_s": 2
   },
   "2026-12-31": {
-   "items": 808,
-   "first": 804,
+   "items": 809,
+   "first": 805,
    "late_copies": 4,
    "late_min": 58.2,
    "posted": 43,
    "delays_s": [
-    1,
     1,
     1,
     2,
@@ -2460,7 +2459,8 @@
     0,
     1,
     0,
-    0
+    0,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 3
@@ -5378,8 +5378,8 @@
    "average_delay_s": 832
   },
   "2026-12-31": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5402,10 +5402,11 @@
     463,
     99,
     800,
-    1465
+    1465,
+    324
    ],
    "median_delay_s": 359,
-   "average_delay_s": 450
+   "average_delay_s": 443
   }
  },
  "Maariv": {
