@@ -2952,16 +2952,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 435,
-   "first": 424,
+   "items": 439,
+   "first": 428,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    2,
-    0,
-    1,
-    1,
     12,
     1,
     0,
@@ -3057,10 +3053,14 @@
     64,
     0,
     1,
-    1
+    1,
+    7,
+    9,
+    12,
+    0
    ],
    "median_delay_s": 1,
-   "average_delay_s": 10
+   "average_delay_s": 11
   }
  },
  "OSINTtechnical": {
@@ -3797,13 +3797,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 106,
-   "first": 105,
+   "items": 107,
+   "first": 106,
    "late_copies": 1,
    "late_min": 5.7,
    "posted": 1,
    "delays_s": [
-    0,
     57,
     46,
     117,
@@ -3902,6 +3901,7 @@
     66,
     0,
     86,
+    0,
     0
    ],
    "median_delay_s": 72,
@@ -4933,8 +4933,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4958,10 +4958,11 @@
     6,
     12,
     1,
-    2
+    2,
+    19
    ],
    "median_delay_s": 6,
-   "average_delay_s": 159
+   "average_delay_s": 152
   }
  },
  "The Hill": {
@@ -6905,8 +6906,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 32,
-   "first": 32,
+   "items": 39,
+   "first": 39,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6942,10 +6943,17 @@
     26,
     19,
     15,
-    37
+    37,
+    58,
+    444,
+    634,
+    706,
+    1045,
+    1289,
+    1610
    ],
-   "median_delay_s": 48,
-   "average_delay_s": 277
+   "median_delay_s": 67,
+   "average_delay_s": 376
   }
  },
  "N12_news_Israel": {
@@ -10268,8 +10276,8 @@
    "average_delay_s": 509
   },
   "2027-01-01": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -10281,10 +10289,11 @@
     139,
     729,
     286,
-    435
+    435,
+    1049
    ],
    "median_delay_s": 443,
-   "average_delay_s": 530
+   "average_delay_s": 588
   }
  },
  "MarketWatch": {
@@ -11012,16 +11021,17 @@
    "average_delay_s": 889
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    126
+    126,
+    1260
    ],
-   "median_delay_s": 126,
-   "average_delay_s": 126
+   "median_delay_s": 1260,
+   "average_delay_s": 693
   }
  },
  "CNA Asia": {
@@ -13938,16 +13948,17 @@
    "average_delay_s": 1308
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    20
+    20,
+    1040
    ],
-   "median_delay_s": 20,
-   "average_delay_s": 20
+   "median_delay_s": 1040,
+   "average_delay_s": 530
   }
  },
  "Investing X": {
@@ -14666,16 +14677,17 @@
    "average_delay_s": 587
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    571
+    571,
+    540
    ],
    "median_delay_s": 571,
-   "average_delay_s": 571
+   "average_delay_s": 556
   }
  },
  "NPR Politics": {
@@ -14708,17 +14720,18 @@
    "average_delay_s": 320
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     504,
-    85
+    85,
+    1253
    ],
    "median_delay_s": 504,
-   "average_delay_s": 294
+   "average_delay_s": 614
   }
  },
  "Almodon": {
@@ -14800,8 +14813,8 @@
    "average_delay_s": 10963
   },
   "2027-01-01": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -14819,10 +14832,11 @@
     1176,
     39271,
     826,
-    48551
+    48551,
+    873
    ],
-   "median_delay_s": 5152,
-   "average_delay_s": 13686
+   "median_delay_s": 1254,
+   "average_delay_s": 12832
   }
  },
  "Majalla": {
