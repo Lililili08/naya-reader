@@ -2736,15 +2736,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 121,
-   "first": 117,
+   "items": 124,
+   "first": 120,
    "late_copies": 4,
    "late_min": 36.5,
-   "posted": 8,
+   "posted": 9,
    "delays_s": [
-    1,
-    1,
-    0,
     0,
     0,
     0,
@@ -2841,7 +2838,10 @@
     0,
     1,
     9,
-    1
+    1,
+    1,
+    0,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 15
@@ -7741,8 +7741,8 @@
    "average_delay_s": 731
   },
   "2027-01-01": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7751,10 +7751,11 @@
     547,
     452,
     641,
-    1920
+    1920,
+    31
    ],
    "median_delay_s": 641,
-   "average_delay_s": 926
+   "average_delay_s": 777
   }
  },
  "NY Post": {
