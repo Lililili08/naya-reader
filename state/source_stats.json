@@ -2861,14 +2861,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 341,
-   "first": 331,
+   "items": 343,
+   "first": 333,
    "late_copies": 10,
    "late_min": 48.9,
-   "posted": 31,
+   "posted": 32,
    "delays_s": [
-    6,
-    53,
     13,
     0,
     1,
@@ -2966,6 +2964,8 @@
     1,
     1,
     12,
+    1,
+    0,
     1
    ],
    "median_delay_s": 1,
@@ -4212,13 +4212,12 @@
    "average_delay_s": 321
   },
   "2027-01-01": {
-   "items": 167,
-   "first": 167,
+   "items": 168,
+   "first": 168,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    549,
     961,
     1156,
     1732,
@@ -4317,10 +4316,11 @@
     88,
     88,
     53,
-    56
+    56,
+    61
    ],
-   "median_delay_s": 96,
-   "average_delay_s": 234
+   "median_delay_s": 95,
+   "average_delay_s": 230
   }
  },
  "The Atlantic": {
@@ -5350,18 +5350,19 @@
    "average_delay_s": 410
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     186,
     689,
-    1670
+    1670,
+    226
    ],
    "median_delay_s": 689,
-   "average_delay_s": 848
+   "average_delay_s": 693
   }
  },
  "tass_world": {
@@ -6757,8 +6758,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -6785,10 +6786,11 @@
     46,
     146,
     12,
-    48
+    48,
+    40
    ],
    "median_delay_s": 210,
-   "average_delay_s": 374
+   "average_delay_s": 360
   }
  },
  "N12_news_Israel": {
