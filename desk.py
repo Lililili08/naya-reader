@@ -2513,22 +2513,42 @@ def x_len(t):
     return sum(1 if ord(c) <= 4351 or 8192 <= ord(c) <= 8205 or 8208 <= ord(c) <= 8223 or 8242 <= ord(c) <= 8247 else 2 for c in t)
 
 
-def x_text(text):
-    """The Telegram post as an X post: plain text, no channel name and no hashtags (owner 2026-12-31 «بوستات X شيل منها الهاشتاج»), whole sentences only, at most 280 characters."""
+X_TAGS = ('#عاجل', '#خبر')
+
+
+def x_tag(text, sp=''):
+    """The one hashtag of an X post (owner 2027-01-01 «الأفضل بوستات X يحملو #خبر أما #عاجل»), by the same rule as the label on the video cards."""
+    return X_TAGS[0] if re.sub(r'<[^>]+>', '', text).lstrip().startswith('🔴') and not sp else X_TAGS[1]
+
+
+def x_tagged(text, rec, st):
+    """Her own wording, or a draft from before the hashtag rule, with its hashtag. Nothing is cut: without room for it the text stays as it is."""
+    if any(t in text.split() for t in X_TAGS):
+        return text
+    head = text.split('\n')[0].strip()
+    kind = next((r['kind'] for r in st.get('tiktok', {}).values() if r.get('text', '').split('\n')[0].strip() == head), '')
+    out = text + '\n\n' + (rec.get('tag') or (X_TAGS[1] if kind == 'statement' else x_tag(text)))
+    return out if x_len(out) <= X_LIMIT else text
+
+
+def x_text(text, sp=''):
+    """The Telegram post as an X post: plain text, no channel name, whole sentences only, then one hashtag (x_tag), at most 280 characters in all."""
+    tag = '\n\n' + x_tag(text, sp)
+    room = X_LIMIT - x_len(tag)
     lines = html.unescape(re.sub(r'<[^>]+>', '', text)).split('\n')
     lines = [l for l in lines if l.strip() != SIGN and not re.fullmatch(r'\s*(#\S+\s*)+', l)]
-    head, body = lines[0].strip(), '\n'.join(lines[1:]).strip()
-    if x_len(head) > X_LIMIT:
-        while x_len(head) > X_LIMIT - 1:
+    head, body = re.sub(r'^([^\w#]*)(?:خبر\s+)?عاجل\s*[|:：\-–—]+\s*', r'\1', lines[0].strip()), '\n'.join(lines[1:]).strip()
+    if x_len(head) > room:
+        while x_len(head) > room - x_len('…'):
             head = head.rsplit(None, 1)[0] if ' ' in head else head[:-1]
-        return head + '…'
+        return head + '…' + tag
     out = head
     for i, part in enumerate(re.split(r'(?<=[.؟!؛])\s+|\n+', body) if body else []):
         cand = out + ('\n\n' if i == 0 else ' ') + part
-        if x_len(cand) > X_LIMIT:
+        if x_len(cand) > room:
             break
         out = cand
-    return out.rstrip('؛ ')
+    return out.rstrip('؛ ') + tag
 
 
 def send_x(text, media):
@@ -2562,7 +2582,7 @@ def x_places(st):
     return X_PER_DAY - sum(1 for v in st['x'].values() if v.get('pick') and v['t'] >= day0)
 
 
-def queue_x(x, text, st):
+def queue_x(x, text, st, sp=''):
     """Runs beside the desk, so a slow or failing X bot never delays or stops the Telegram drafts."""
     media = x.pop('sent_media', None)
     if not x_token() or not X_BOT['ok']:
@@ -2573,12 +2593,12 @@ def queue_x(x, text, st):
     async def go():
         try:
             async with X_ORDER:
-                t = x_text(text)
+                t = x_text(text, sp)
                 if x_places(st) <= 0:
                     return
                 sent = await asyncio.to_thread(send_x, t, media)
             if sent:
-                st['x'][str(sent[0])] = {'t': time.time(), 'text': t, 'status': 'waiting', 'pick': 1}
+                st['x'][str(sent[0])] = {'t': time.time(), 'text': t, 'status': 'waiting', 'pick': 1, 'tag': x_tag(text, sp)}
                 log('X draft', sent[0], '|', t.split('\n')[0][:70])
         except Exception as e:
             log('x draft failed', type(e).__name__)
@@ -2666,6 +2686,8 @@ def handle_x_click(q, st):
         say = lambda t: api('answerCallbackQuery', callback_query_id=q['id'], show_alert='true', text=t)
         if (st['x'].get(str(mid)) or {}).get('status') in ('sending', 'sent', 'uncertain'):
             say('Already sent to X.'); return
+        if text:
+            text = x_tagged(text, st['x'].get(str(mid)) or {}, st)
         if not text or x_len(text) > X_LIMIT:
             say('Not posted: the text is empty or too long for X.'); return
         if FOOTAGE.search(text.split('\n')[0]):   # posts are text only for now, and a footage post needs its video
@@ -2738,6 +2760,7 @@ def handle_x_reply(msg, st):
     if x_len(raw) > X_LIMIT:
         api('sendMessage', chat_id=owner, text=f'Too long for X by {x_len(raw) - X_LIMIT} characters. Send a shorter version.')
         return
+    raw = x_tagged(raw, st['x'].get(str(ed['mid'])) or {}, st)
     method, field = ('editMessageCaption', 'caption') if ed['kind'] == 'caption' else ('editMessageText', 'text')
     code, j = api(method, chat_id=owner, message_id=ed['mid'], reply_markup=X_KEYBOARD, **{field: raw})
     if not j.get('ok'):
@@ -3792,7 +3815,7 @@ async def process(raw_items, st, labels, md, client):
                 continue
             rec['message_id'] = mid
             if c['importance'] >= X_MIN_IMPORTANCE:
-                queue_x(x, text, st)
+                queue_x(x, text, st, sp)
             try:      # owner 2026-12-31 «شو خص نايا»: the TikTok card goes out with the draft and does not wait for Approve here; no AI
                 import tiktok
                 tiktok.offer(st, mid, text, sp, FOOTAGE, c['key'], c['importance'], log)
