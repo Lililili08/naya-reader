@@ -2955,13 +2955,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 448,
-   "first": 437,
+   "items": 449,
+   "first": 438,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 39,
    "delays_s": [
-    1,
     1,
     9,
     0,
@@ -3059,6 +3058,7 @@
     0,
     0,
     1,
+    0,
     0,
     0
    ],
@@ -8283,8 +8283,8 @@
    "average_delay_s": 1317
   },
   "2027-01-01": {
-   "items": 11,
-   "first": 11,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8299,10 +8299,12 @@
     1581,
     1601,
     2497,
-    1789
+    1789,
+    1045,
+    2715
    ],
    "median_delay_s": 1498,
-   "average_delay_s": 1675
+   "average_delay_s": 1707
   }
  },
  "NYT": {
@@ -14413,8 +14415,8 @@
    "average_delay_s": 52
   },
   "2027-01-01": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -14429,10 +14431,11 @@
     24,
     53,
     30,
-    61
+    61,
+    16
    ],
    "median_delay_s": 61,
-   "average_delay_s": 463
+   "average_delay_s": 426
   }
  },
  "idfofficial": {
