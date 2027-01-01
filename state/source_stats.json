@@ -1209,17 +1209,18 @@
    "average_delay_s": 431
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     763,
-    497
+    497,
+    393
    ],
-   "median_delay_s": 763,
-   "average_delay_s": 630
+   "median_delay_s": 497,
+   "average_delay_s": 551
   }
  },
  "Foreign Policy": {
@@ -5750,8 +5751,8 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 31,
-   "first": 31,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5786,10 +5787,12 @@
     66,
     32,
     31,
-    68
+    68,
+    40,
+    70
    ],
    "median_delay_s": 60,
-   "average_delay_s": 151
+   "average_delay_s": 146
   }
  },
  "White House Briefings": {
@@ -6375,8 +6378,8 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6384,10 +6387,11 @@
     620,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 156
+   "average_delay_s": 125
   }
  },
  "Haaretz": {
@@ -7775,8 +7779,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7785,10 +7789,11 @@
     540,
     400,
     349,
-    538
+    538,
+    269
    ],
    "median_delay_s": 538,
-   "average_delay_s": 609
+   "average_delay_s": 552
   }
  },
  "Bloomberg Politics": {
@@ -12286,6 +12291,19 @@
    ],
    "median_delay_s": 483,
    "average_delay_s": 538
+  },
+  "2027-01-01": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    437,
+    557
+   ],
+   "median_delay_s": 557,
+   "average_delay_s": 497
   }
  },
  "Italian Government": {
