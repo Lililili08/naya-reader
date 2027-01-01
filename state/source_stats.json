@@ -2996,16 +2996,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 644,
-   "first": 630,
+   "items": 648,
+   "first": 634,
    "late_copies": 14,
    "late_min": 74.7,
    "posted": 54,
    "delays_s": [
-    1,
-    1,
-    1,
-    0,
     0,
     2,
     1,
@@ -3101,10 +3097,14 @@
     30,
     31,
     35,
-    6
+    6,
+    28,
+    30,
+    0,
+    0
    ],
    "median_delay_s": 5,
-   "average_delay_s": 9
+   "average_delay_s": 10
   }
  },
  "OSINTtechnical": {
@@ -5837,8 +5837,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 40,
-   "first": 40,
+   "items": 41,
+   "first": 41,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -5882,10 +5882,11 @@
     1,
     33,
     19,
-    13
+    13,
+    1
    ],
-   "median_delay_s": 4,
-   "average_delay_s": 228
+   "median_delay_s": 2,
+   "average_delay_s": 222
   }
  },
  "NYT World": {
@@ -6689,13 +6690,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 139,
+   "items": 140,
    "first": 139,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 4.6,
    "posted": 1,
    "delays_s": [
-    34,
     90,
     54,
     48,
@@ -6794,7 +6794,8 @@
     68,
     95,
     130,
-    98
+    98,
+    40
    ],
    "median_delay_s": 65,
    "average_delay_s": 175
@@ -8330,8 +8331,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 68,
-   "first": 68,
+   "items": 69,
+   "first": 69,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -8403,10 +8404,11 @@
     4,
     24,
     18,
-    23
+    23,
+    8
    ],
-   "median_delay_s": 9,
-   "average_delay_s": 84
+   "median_delay_s": 8,
+   "average_delay_s": 82
   }
  },
  "Jerusalem Post": {
@@ -9716,8 +9718,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 75,
-   "first": 74,
+   "items": 76,
+   "first": 75,
    "late_copies": 1,
    "late_min": 8.4,
    "posted": 3,
@@ -9796,10 +9798,11 @@
     4,
     5,
     4,
-    12
+    12,
+    18
    ],
    "median_delay_s": 2,
-   "average_delay_s": 174
+   "average_delay_s": 172
   }
  },
  "Folha Mundo": {
@@ -11209,8 +11212,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 60,
-   "first": 60,
+   "items": 61,
+   "first": 61,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11274,7 +11277,8 @@
     1043,
     128,
     89,
-    193
+    193,
+    404
    ],
    "median_delay_s": 290,
    "average_delay_s": 395
