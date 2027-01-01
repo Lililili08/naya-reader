@@ -2927,13 +2927,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 412,
-   "first": 401,
+   "items": 413,
+   "first": 402,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 38,
    "delays_s": [
-    0,
     1,
     1,
     13,
@@ -3032,7 +3031,8 @@
     0,
     1,
     1,
-    4
+    4,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 10
@@ -10965,6 +10965,18 @@
    ],
    "median_delay_s": 326,
    "average_delay_s": 889
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    126
+   ],
+   "median_delay_s": 126,
+   "average_delay_s": 126
   }
  },
  "CNA Asia": {
