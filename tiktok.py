@@ -41,6 +41,7 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
 key = lambda *row: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row]]})
 DRAFT_KEYS = key(('✅ Approve for TikTok', 'tt_ok'), ('❌ Reject', 'tt_no'))
 one = lambda label: key((label, 'tt_done'))
+HAND_KEYS = key(('📲 Post by hand (send files again)', 'tt_hand'))
 
 
 def live(label, link, done):
@@ -415,6 +416,24 @@ def tick(st, api, tok, chat, may_send, log):
     log('tiktok draft', mid, '|', item['text'].split('\n')[0][:70])
 
 
+def hand_over(r, api, chat, mid, log):
+    """Past TikTok's limit she posts the card herself (owner 2027-01-01): the title and the text, each copied with a tap, then the picture in
+    full size, as a file because Telegram shrinks photos. True when all of it arrived."""
+    try:
+        blob = render(r['kind'], r['text'], r['when'])
+        if not blob:
+            return False
+        title, caption = (html.escape(t, quote=False) for t in words(r['text'], r['kind']))
+        ok = api('sendMessage', chat_id=chat, reply_to_message_id=mid, parse_mode='HTML', disable_web_page_preview='true', text=(
+            f'📲 The {LIMIT} automatic TikTok posts of the last 24 hours are used. Post this one by hand, it will not go out by itself.\n\n'
+            f'Title (tap to copy):\n<code>{title}</code>\n\nDescription (tap to copy):\n<pre>{caption}</pre>'))[1].get('ok')
+        return bool(ok and api('sendDocument', _files={'document': ('GWN.jpg', blob, 'image/jpeg')}, chat_id=chat, reply_to_message_id=mid,
+                               caption='Full-size card: open it, tap Share, then Save Image.')[1].get('ok'))
+    except Exception as e:
+        log('tiktok by hand', type(e).__name__)
+        return False
+
+
 def click(q, st, api, sure, log, own=False):
     """The owner's tap under a card. desk.handle_click, or listener() for the cards' own bot, has already checked that it is her, in her chat."""
     api, sure = through({'own': own}, api), through({'own': own}, sure)
@@ -425,18 +444,23 @@ def click(q, st, api, sure, log, own=False):
     r = st.get('tiktok', {}).get(('t' if own else '') + str(mid))
     if what == 'tt_done' or not r:
         return say('' if what == 'tt_done' else 'This card is too old')
-    if r['status'] != 'draft':
+    by_hand = r['status'] == 'by_hand' and what in ('tt_hand', 'tt_ok')
+    if r['status'] != 'draft' and not by_hand:
         return say({'rejected': 'Already rejected', 'replaced': 'A corrected card is below'}.get(r['status'], 'Already sent to TikTok'))
     if what == 'tt_no':
         r['status'] = 'rejected'
         keys(one('❌ Rejected')); return say('Rejected')
-    if what != 'tt_ok':
+    if what != 'tt_ok' and not by_hand:
         return say('')
-    free = next_place(st['tiktok'].values(), LIMIT)
-    if free:       # the card keeps its buttons
-        sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text=f'Not posted: TikTok takes {LIMIT} posts in 24 hours and all are used. '
-             f'The next place opens {free:%a} at {free:%I:%M %p} New York time. Approve this card again after that if the news is still current.')
-        return say('TikTok limit reached')
+    if by_hand or next_place(st['tiktok'].values(), LIMIT):
+        r['status'] = 'by_hand'      # for good, and before anything is sent: a card she may have posted herself never goes out through Buffer
+        say('Sending you the card and its text')
+        keys(HAND_KEYS)
+        done = hand_over(r, api, chat, mid, log)
+        log('tiktok by hand', mid, done)
+        if not done:
+            sure('sendMessage', chat_id=chat, reply_to_message_id=mid, text='The card or its text did not arrive. Tap the button under the card to get them again.')
+        return
     say('Sending to TikTok. It shows there in a few minutes')
     keys(one('⏳ Sending…'))      # at once: the upload takes some seconds
     r['status'], r['posted'] = 'sending', time.time()
