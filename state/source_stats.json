@@ -1143,8 +1143,8 @@
    "average_delay_s": 80
   },
   "2027-01-01": {
-   "items": 5,
-   "first": 4,
+   "items": 6,
+   "first": 5,
    "late_copies": 1,
    "late_min": 3.2,
    "posted": 0,
@@ -1153,10 +1153,11 @@
     8,
     11,
     18,
-    14
+    14,
+    45
    ],
-   "median_delay_s": 13,
-   "average_delay_s": 13
+   "median_delay_s": 14,
+   "average_delay_s": 18
   }
  },
  "Ynet": {
@@ -3245,8 +3246,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 25,
-   "first": 25,
+   "items": 27,
+   "first": 27,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3275,10 +3276,12 @@
     228,
     177,
     72,
-    326
+    326,
+    230,
+    426
    ],
    "median_delay_s": 326,
-   "average_delay_s": 719
+   "average_delay_s": 690
   }
  },
  "ProPublica": {
@@ -4100,18 +4103,12 @@
    "average_delay_s": 321
   },
   "2027-01-01": {
-   "items": 100,
-   "first": 100,
+   "items": 106,
+   "first": 106,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    254,
-    286,
-    317,
-    331,
-    546,
-    617,
     718,
     781,
     1097,
@@ -4205,10 +4202,16 @@
     834,
     910,
     1102,
-    1187
+    1187,
+    10,
+    267,
+    289,
+    458,
+    603,
+    696
    ],
-   "median_delay_s": 95,
-   "average_delay_s": 298
+   "median_delay_s": 94,
+   "average_delay_s": 297
   }
  },
  "The Atlantic": {
@@ -6223,8 +6226,8 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 82,
-   "first": 82,
+   "items": 86,
+   "first": 86,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -6310,10 +6313,14 @@
     53,
     53,
     1185,
-    85
+    85,
+    194,
+    325,
+    393,
+    493
    ],
    "median_delay_s": 60,
-   "average_delay_s": 190
+   "average_delay_s": 197
   }
  },
  "White House Briefings": {
@@ -6565,8 +6572,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6589,10 +6596,11 @@
     1169,
     1522,
     67,
-    29
+    29,
+    46
    ],
    "median_delay_s": 291,
-   "average_delay_s": 439
+   "average_delay_s": 420
   }
  },
  "N12_news_Israel": {
@@ -8412,8 +8420,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 32,
-   "first": 32,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8449,10 +8457,11 @@
     238,
     411,
     1090,
-    419
+    419,
+    501
    ],
    "median_delay_s": 432,
-   "average_delay_s": 665
+   "average_delay_s": 660
   }
  },
  "Bloomberg Politics": {
