@@ -2765,13 +2765,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 175,
-   "first": 170,
+   "items": 176,
+   "first": 171,
    "late_copies": 5,
    "late_min": 36.5,
-   "posted": 14,
+   "posted": 15,
    "delays_s": [
-    1,
     1,
     1,
     1,
@@ -2870,7 +2869,8 @@
     3,
     5,
     3,
-    5
+    5,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 17
@@ -7761,17 +7761,19 @@
    "average_delay_s": 1317
   },
   "2027-01-01": {
-   "items": 2,
-   "first": 2,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     3036,
-    1498
+    1498,
+    914,
+    1251
    ],
-   "median_delay_s": 3036,
-   "average_delay_s": 2267
+   "median_delay_s": 1498,
+   "average_delay_s": 1675
   }
  },
  "NYT": {
