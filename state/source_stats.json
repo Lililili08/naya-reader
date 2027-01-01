@@ -5349,16 +5349,18 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 1,
-   "first": 1,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1390
+    1390,
+    902,
+    928
    ],
-   "median_delay_s": 1390,
-   "average_delay_s": 1390
+   "median_delay_s": 928,
+   "average_delay_s": 1073
   }
  },
  "Arutz Sheva": {
@@ -7837,8 +7839,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7849,10 +7851,11 @@
     349,
     538,
     269,
-    447
+    447,
+    382
    ],
    "median_delay_s": 447,
-   "average_delay_s": 537
+   "average_delay_s": 518
   }
  },
  "Bloomberg Politics": {
@@ -9623,18 +9626,19 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     975,
     1132,
-    217
+    217,
+    441
    ],
    "median_delay_s": 975,
-   "average_delay_s": 775
+   "average_delay_s": 691
   }
  },
  "Washington Post": {
