@@ -2897,19 +2897,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 375,
-   "first": 364,
+   "items": 382,
+   "first": 371,
    "late_copies": 11,
    "late_min": 60.2,
    "posted": 37,
    "delays_s": [
-    1,
-    82,
-    84,
-    88,
-    95,
-    98,
-    155,
     15,
     17,
     75,
@@ -3002,10 +2995,17 @@
     1,
     1,
     1,
+    1,
+    23,
+    25,
+    27,
+    29,
+    1,
+    0,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 14
+   "average_delay_s": 10
   }
  },
  "OSINTtechnical": {
@@ -4727,8 +4727,8 @@
    "average_delay_s": 2525
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4738,10 +4738,13 @@
     1624,
     1778,
     2066,
-    3302
+    3302,
+    732,
+    1217,
+    1436
    ],
-   "median_delay_s": 1778,
-   "average_delay_s": 1854
+   "median_delay_s": 1436,
+   "average_delay_s": 1612
   }
  },
  "ynetalerts": {
@@ -8494,8 +8497,8 @@
    "average_delay_s": 203
   },
   "2027-01-01": {
-   "items": 22,
-   "first": 22,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -8521,10 +8524,12 @@
     107,
     36,
     17,
-    133
+    133,
+    126,
+    100
    ],
-   "median_delay_s": 82,
-   "average_delay_s": 184
+   "median_delay_s": 92,
+   "average_delay_s": 178
   }
  },
  "Haberturk": {
