@@ -19,6 +19,8 @@ RETRY_S = 600             # after a failure
 TITLE = 'سؤال الساعة'      # owner 2026-12-31 «يا بطاقة يا كتابة»: the question and its note stand on the card only
 FORM = 2                  # the look of a draft; one in an older look is offered again in the new one
 key = lambda *rows: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row] for row in rows]})
+# drafts sent by hand when the owner asked for one at once («ابعتلي استفتاء بليز», 2027-01-01): question id -> (message id in her chat, sent at)
+BY_HAND = {'2-surprise': (7566, 1798780514)}
 DRAFT_KEYS = key([('✅ Approve', 'poll_ok'), ('❌ Reject', 'poll_no')])
 LIVE_KEYS = key([('✅ Published', 'poll_done'), ('📌 Pin', 'poll_pin')])
 RESULT_KEYS = key([('✅ Publish result', 'poll_rok'), ('❌ Skip', 'poll_rno')])
@@ -72,6 +74,8 @@ def result_text(question, options, total):
 def tick(st, api, tok, owner_chat, channel, may_send, log):
     """Called every loop: closes a poll that has run its day, then offers the next question if none is waiting or open."""
     box, now = st.setdefault('polls', {}), time.time()
+    for pid, (mid, t) in BY_HAND.items():
+        box.setdefault(pid, {'status': 'draft', 't': t, 'mid': mid, 'media': True, 'form': FORM})
     if now < st.get('polls_wait', 0):
         return
     for pid, r in box.items():
