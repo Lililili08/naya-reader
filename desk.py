@@ -3668,7 +3668,8 @@ async def process(raw_items, st, labels, md, client):
         if stale_sorted(x, c):
             log('too old for its importance', int(c['importance']), x['src'], f'{age_min(x):.0f} min |', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
-        if c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
+        hot = focus(x, c) and c['importance'] >= 4   # 2027-01-01, 5:52 PM: one key held every new fact of the strikes; the headline comparison (told_already) decides instead
+        if not hot and c['key'] and not c.get('update') and time.time() - st['events'].get(c['key'], time.time()) > 2 * 3600:   # owner 2026-12-20: no story hours late, whatever its importance (keys carry the stage; real new facts come as updates)   # major news is never blocked as old (owner 2026-12-17: veto case)
             log('old event (first reported over 2 h ago)', x['src'], c['key'][:50])
             st['seen'][x['h']] = time.time(); continue
         if c.get('hostile'):   # owner 2026-12-17: no Islamophobic or anti-Iran / anti-resistance propaganda
@@ -3726,7 +3727,7 @@ async def process(raw_items, st, labels, md, client):
             x['upd_key'] = c['key']
             x['update_of'] = re.sub(r'<[^>]+>', '', prev[-1]['text']).split('\n')[0][:160] if prev else ''
             log('update allowed', x['src'], c['key'][:50])
-        elif (c['key'] and c['key'] in keys) or any(jaccard(tt, t) >= 0.5 for t in titles):
+        elif (c['key'] and c['key'] in keys and not (hot and c['key'] not in [d['key'] for y, d, *_ in chosen])) or any(jaccard(tt, t) >= 0.5 for t in titles):
             log('duplicate', x['src'], int(c['importance']), c['key'][:50])
             if c['key'] not in published_keys and not any(jaccard(tt, t) >= 0.5 for t in published_titles) \
                     and x.get('access') != 'headline' and x['src'] not in CORROBORATE:
