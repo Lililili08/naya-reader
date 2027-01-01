@@ -2979,13 +2979,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 538,
-   "first": 525,
+   "items": 539,
+   "first": 526,
    "late_copies": 13,
    "late_min": 74.7,
    "posted": 46,
    "delays_s": [
-    0,
     0,
     0,
     1,
@@ -3084,7 +3083,8 @@
     0,
     1,
     0,
-    1
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -9583,10 +9583,10 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 68,
+   "items": 69,
    "first": 68,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 8.4,
    "posted": 3,
    "delays_s": [
     1,
@@ -9656,10 +9656,11 @@
     1,
     1,
     1,
-    13
+    13,
+    2
    ],
    "median_delay_s": 1,
-   "average_delay_s": 191
+   "average_delay_s": 189
   }
  },
  "Folha Mundo": {
@@ -14710,8 +14711,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -14742,10 +14743,11 @@
     6,
     8,
     1,
-    6
+    6,
+    2
    ],
    "median_delay_s": 3,
-   "average_delay_s": 35
+   "average_delay_s": 34
   }
  },
  "UN Press": {
