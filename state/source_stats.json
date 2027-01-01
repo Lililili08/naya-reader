@@ -2779,17 +2779,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 191,
-   "first": 186,
+   "items": 196,
+   "first": 191,
    "late_copies": 5,
    "late_min": 36.5,
    "posted": 16,
    "delays_s": [
-    443,
-    445,
-    4,
-    6,
-    1,
     0,
     2,
     0,
@@ -2884,10 +2879,15 @@
     0,
     28,
     30,
-    1
+    1,
+    0,
+    2,
+    1,
+    1,
+    2
    ],
    "median_delay_s": 1,
-   "average_delay_s": 16
+   "average_delay_s": 8
   }
  },
  "OSINTtechnical": {
@@ -3604,8 +3604,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 56,
-   "first": 56,
+   "items": 57,
+   "first": 57,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3665,10 +3665,11 @@
     1090,
     1673,
     29,
-    55
+    55,
+    60
    ],
-   "median_delay_s": 76,
-   "average_delay_s": 261
+   "median_delay_s": 74,
+   "average_delay_s": 258
   }
  },
  "Daily Mail US": {
@@ -6508,8 +6509,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6530,10 +6531,11 @@
     1068,
     1118,
     1169,
-    1522
+    1522,
+    67
    ],
    "median_delay_s": 333,
-   "average_delay_s": 485
+   "average_delay_s": 462
   }
  },
  "N12_news_Israel": {
@@ -7670,8 +7672,8 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 27,
-   "first": 27,
+   "items": 28,
+   "first": 28,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -7702,10 +7704,11 @@
     3,
     3,
     13,
-    24
+    24,
+    9
    ],
    "median_delay_s": 9,
-   "average_delay_s": 183
+   "average_delay_s": 177
   }
  },
  "Jerusalem Post": {
