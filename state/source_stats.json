@@ -2985,16 +2985,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 571,
-   "first": 558,
+   "items": 575,
+   "first": 562,
    "late_copies": 13,
    "late_min": 74.7,
    "posted": 49,
    "delays_s": [
-    0,
-    1,
-    1,
-    1,
     1,
     1,
     0,
@@ -3090,7 +3086,11 @@
     1,
     1,
     8,
-    1
+    1,
+    9,
+    7,
+    9,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 6
@@ -3148,8 +3148,8 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 10,
-   "first": 10,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -3163,10 +3163,13 @@
     161,
     401,
     581,
-    701
+    701,
+    219,
+    519,
+    699
    ],
    "median_delay_s": 510,
-   "average_delay_s": 455
+   "average_delay_s": 460
   }
  },
  "Daily Mail": {
@@ -5914,8 +5917,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5928,10 +5931,11 @@
     260,
     167,
     1694,
-    79
+    79,
+    192
    ],
    "median_delay_s": 260,
-   "average_delay_s": 690
+   "average_delay_s": 641
   }
  },
  "France 24 ES": {
@@ -6639,13 +6643,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 133,
-   "first": 133,
+   "items": 134,
+   "first": 134,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    0,
     0,
     48,
     86,
@@ -6744,7 +6747,8 @@
     51,
     61,
     47,
-    96
+    96,
+    17
    ],
    "median_delay_s": 62,
    "average_delay_s": 173
@@ -9290,8 +9294,8 @@
    "average_delay_s": 577
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9315,10 +9319,11 @@
     459,
     557,
     572,
-    587
+    587,
+    222
    ],
-   "median_delay_s": 557,
-   "average_delay_s": 679
+   "median_delay_s": 543,
+   "average_delay_s": 657
   }
  },
  "almasirahnews": {
@@ -10140,10 +10145,10 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 27,
+   "items": 28,
    "first": 27,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 2.3,
    "posted": 1,
    "delays_s": [
     9,
@@ -10172,10 +10177,11 @@
     5,
     27,
     8,
-    8
+    8,
+    18
    ],
    "median_delay_s": 9,
-   "average_delay_s": 169
+   "average_delay_s": 164
   }
  },
  "The National": {
@@ -14785,8 +14791,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 35,
-   "first": 35,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -14825,10 +14831,11 @@
     7,
     47,
     3,
-    3
+    3,
+    2
    ],
    "median_delay_s": 3,
-   "average_delay_s": 29
+   "average_delay_s": 28
   }
  },
  "UN Press": {
