@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T06:32:26.129843+00:00",
+ "at": "2027-01-02T06:35:17.172542+00:00",
  "channel": {
   "members": 18015,
   "posts": 700,
@@ -8,31 +8,45 @@
   "senders": 1,
   "by_age": {
    "under 1 h": {
-    "posts": 25,
+    "posts": 26,
     "median_views": 26,
-    "min": 3,
+    "min": 1,
     "max": 36
    },
    "1-6 h": {
-    "posts": 206,
-    "median_views": 74,
+    "posts": 202,
+    "median_views": 73,
     "min": 33,
     "max": 193
    },
    "6-24 h": {
-    "posts": 304,
+    "posts": 308,
     "median_views": 102,
     "min": 61,
     "max": 354
    },
    "1-3 days": {
-    "posts": 165,
-    "median_views": 197,
-    "min": 61,
+    "posts": 164,
+    "median_views": 198,
+    "min": 62,
     "max": 388
    }
   },
   "latest": [
+   {
+    "id": 84934,
+    "at": "01-02 06:35",
+    "views": 1,
+    "from_post": null,
+    "topic": null
+   },
+   {
+    "id": 84933,
+    "at": "01-02 06:33",
+    "views": 1,
+    "from_post": null,
+    "topic": null
+   },
    {
     "id": 84932,
     "at": "01-02 06:24",
@@ -113,21 +127,21 @@
    {
     "id": 84921,
     "at": "01-02 06:10",
-    "views": 25,
+    "views": 26,
     "from_post": null,
     "topic": null
    },
    {
     "id": 84920,
     "at": "01-02 06:07",
-    "views": 25,
+    "views": 26,
     "from_post": null,
     "topic": null
    },
    {
     "id": 84919,
     "at": "01-02 06:05",
-    "views": 24,
+    "views": 25,
     "from_post": null,
     "topic": null
    },
@@ -193,20 +207,6 @@
     "views": 36,
     "from_post": null,
     "topic": null
-   },
-   {
-    "id": 84909,
-    "at": "01-02 05:35",
-    "views": 34,
-    "from_post": null,
-    "topic": null
-   },
-   {
-    "id": 84908,
-    "at": "01-02 05:35",
-    "views": 35,
-    "from_post": null,
-    "topic": null
    }
   ]
  },
@@ -217,38 +217,52 @@
    "forum": false,
    "public": true,
    "members": 1128,
-   "online": 8,
+   "online": 6,
    "posts": 699,
    "with_views": 647,
    "copies_of_channel_posts": 647,
    "senders": 5,
    "by_age": {
     "under 1 h": {
-     "posts": 25,
+     "posts": 27,
      "median_views": 26,
-     "min": 3,
+     "min": 1,
      "max": 36
     },
     "1-6 h": {
-     "posts": 206,
-     "median_views": 74,
+     "posts": 201,
+     "median_views": 73,
      "min": 33,
      "max": 193
     },
     "6-24 h": {
-     "posts": 304,
+     "posts": 308,
      "median_views": 102,
      "min": 61,
      "max": 354
     },
     "1-3 days": {
-     "posts": 112,
+     "posts": 111,
      "median_views": 207,
      "min": 145,
      "max": 388
     }
    },
    "latest": [
+    {
+     "id": 96238,
+     "at": "01-02 06:35",
+     "views": 1,
+     "from_post": 84934,
+     "topic": null
+    },
+    {
+     "id": 96237,
+     "at": "01-02 06:33",
+     "views": 1,
+     "from_post": 84933,
+     "topic": null
+    },
     {
      "id": 96236,
      "at": "01-02 06:24",
@@ -336,21 +350,21 @@
     {
      "id": 96224,
      "at": "01-02 06:10",
-     "views": 25,
+     "views": 26,
      "from_post": 84921,
      "topic": null
     },
     {
      "id": 96223,
      "at": "01-02 06:07",
-     "views": 25,
+     "views": 26,
      "from_post": 84920,
      "topic": null
     },
     {
      "id": 96222,
      "at": "01-02 06:06",
-     "views": 24,
+     "views": 25,
      "from_post": 84919,
      "topic": null
     },
@@ -409,20 +423,6 @@
      "views": 29,
      "from_post": 84911,
      "topic": null
-    },
-    {
-     "id": 96213,
-     "at": "01-02 05:36",
-     "views": 36,
-     "from_post": 84910,
-     "topic": null
-    },
-    {
-     "id": 96212,
-     "at": "01-02 05:35",
-     "views": 34,
-     "from_post": 84909,
-     "topic": null
     }
    ]
   },
@@ -431,7 +431,7 @@
    "forum": false,
    "public": false,
    "members": 3,
-   "online": 1,
+   "online": null,
    "posts": 0,
    "with_views": 0,
    "copies_of_channel_posts": 0,
