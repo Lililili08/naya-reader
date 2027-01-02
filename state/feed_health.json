@@ -13,7 +13,9 @@
   "url": "https://thehill.com/news/feed/",
   "checked": "01-01 21:43",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 15,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -44,7 +46,7 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
   "checked": "01-01 21:43",
   "access": "summary",
   "http": 304,
@@ -73,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 41,
-  "newest_age_min": 180,
+  "newest_age_min": 181,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -93,7 +95,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 34,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -141,7 +143,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 883,
+  "newest_age_min": 884,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -161,7 +163,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 34,
+  "newest_age_min": 35,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -271,7 +273,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 63,
+  "newest_age_min": 64,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -301,7 +303,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1003,
+  "newest_age_min": 1004,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -319,7 +321,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -383,7 +385,9 @@
   "url": "https://nypost.com/news/feed/",
   "checked": "01-01 21:43",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 19,
+  "newest_age_min": 5,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -419,7 +423,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 151,
+  "newest_age_min": 152,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -449,7 +453,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 42,
+  "newest_age_min": 43,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -489,9 +493,7 @@
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
   "checked": "01-01 21:43",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 82,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -527,7 +529,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 32,
+  "newest_age_min": 33,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -577,7 +579,7 @@
   "access": "summary",
   "http": 200,
   "items": 9,
-  "newest_age_min": 28,
+  "newest_age_min": 29,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -597,17 +599,17 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 9,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
   "checked": "01-01 21:43",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 23,
+  "newest_age_min": 10,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -671,7 +673,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-01 21:43",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -695,7 +699,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "01-01 21:43",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 9,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -715,7 +721,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 18,
+  "newest_age_min": 19,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -789,7 +795,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 3,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -880,7 +886,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 74,
+  "newest_age_min": 75,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -916,7 +922,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 38,
+  "newest_age_min": 39,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -944,7 +950,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1024,7 +1030,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 1003,
+  "newest_age_min": 1004,
   "status": "ok",
   "fails_in_row": 0
  },
