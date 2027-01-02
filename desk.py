@@ -265,8 +265,6 @@ async def read_telegram(client, names):
                     text = (m.message or '').strip()
                     if not text or m.date < cutoff or getattr(m, 'out', False):   # 'out': the owner's own messages in a bot chat
                         continue
-                    if name in VIDEO_ONLY:
-                        pool_clip(name, m, text); continue
                     if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
                         pool_media(m, text)
                     got.append({'title': headline_of(text, name), 'text': text[:3000],
@@ -307,7 +305,48 @@ PUSH = []            # owner 2026-12-27: news pushed by Telegram the moment a jo
 WAKE = None          # asyncio.Event set by the push handler, so the loop reacts at once
 
 
-LEAVE = ('ALYEMENnet', 'inainaiq')   # owner 2026-12-29 «امسح وسائط اليمن نت», «امسح واع»: the reading account leaves them; do not re-add
+LEAVE = ('ALYEMENnet', 'inainaiq', 'Alibk3')   # owner 2026-12-29 «امسح وسائط اليمن نت», «امسح واع»; 2027-01-02 «لا، بدي المصادر» (Alibk3): the reading account leaves them; do not re-add
+
+
+async def find_origins(client, st, name='Alibk3'):
+    """Once, owner 2027-01-02 «بدي المصادر»: where this channel's clips come from (forwards, credits, logos on the picture). Nothing is downloaded but a small still."""
+    path = f'state/origins_{name}.json'
+    if os.path.exists(path):
+        return
+    import base64, io
+    from PIL import Image
+    rows, stills = [], 0
+    try:
+        ent = await client.get_entity(name)
+        async for m in client.iter_messages(ent, limit=150):
+            fw, o = getattr(m, 'fwd_from', None), ''
+            if fw:
+                o = getattr(fw, 'from_name', '') or ''
+                if not o and getattr(fw, 'from_id', None):
+                    try:
+                        fe = await client.get_entity(fw.from_id)
+                        o = '@' + (getattr(fe, 'username', '') or '') + ' ' + (getattr(fe, 'title', '') or '')
+                    except Exception:
+                        o = 'private'
+            text, video = m.message or '', getattr(m, 'video', None) is not None
+            credit = sorted(set(re.findall(r'@\w{4,}|(?:https?://)?(?:t\.me|x\.com|twitter\.com)/\S+', text)) | {e.url for e in (m.entities or []) if getattr(e, 'url', None)})
+            logo = ''
+            if video and not o and stills < 45:
+                try:
+                    im = Image.open(io.BytesIO(await client.download_media(m, file=bytes, thumb=-1))).convert('RGB')
+                    im.thumbnail((1024, 1024)); buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85); stills += 1
+                    logo = await asyncio.to_thread(claude, 'One frame of a news clip. Name every TV channel, news agency, website or social media handle whose logo, watermark or name is '
+                                                   'visible in it, separated by commas. Only what you can read or recognise for certain. If there is none, answer NONE.',
+                                                   [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
+                                                    {'type': 'text', 'text': 'Which?'}], 40, None, None, 'check') or '?'
+                except Exception as e:
+                    logo = type(e).__name__
+            if video or o or credit:
+                rows.append({'id': m.id, 'at': m.date.isoformat(), 'video': video, 'from': o, 'credit': credit[:5], 'logo': logo, 'text': text[:120]})
+        save_json(path, rows)
+        log('origins read', name, len(rows), 'stills', stills)
+    except Exception as e:
+        log('origins failed', name, type(e).__name__, str(e)[:80])
 
 
 async def leave_removed(client, names, st):
@@ -385,11 +424,9 @@ def push_handler(names):
             text = (m.message or '').strip()
             if not text:
                 return
-            name = next(n for n in names if n.lower() == name.lower())
-            if name in VIDEO_ONLY:
-                return pool_clip(name, m, text)
             if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
                 pool_media(m, text)
+            name = next(n for n in names if n.lower() == name.lower())
             PUSH.append({'src': name, 'kind': 'telegram', 'title': headline_of(text, name), 'text': text[:3000],
                          'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
             if WAKE:
@@ -2099,41 +2136,6 @@ def pool_media(m, text):
         del MEDIA_POOL[k]
 
 
-# owner 2027-01-02 «هاد بجيب ڤيديوهات»: a personal channel that gathers clips. It never makes a draft of its own: its video only joins a story
-# that another source reported, and not when the picture carries a broadcaster's logo (no copyrighted footage without permission)
-VIDEO_ONLY = {'Alibk3'}
-
-
-def pool_clip(name, m, text):
-    age = (dt.datetime.now(dt.timezone.utc) - m.date).total_seconds()
-    if getattr(m, 'video', None) is None or age > LATE_VIDEO_S or f'{getattr(m, "chat_id", "")}/{m.id}' in MEDIA_POOL:
-        return
-    pool_media(m, text)
-    log('clip', name, m.id, '|', text[:110].replace('\n', ' '))
-
-
-def from_video_only(m):
-    return (getattr(getattr(m, 'chat', None), 'username', '') or '').lower() in {n.lower() for n in VIDEO_ONLY}
-
-
-def clip_allowed(frame, text):
-    """For clips of the channels above only. Any doubt or error refuses the clip."""
-    try:
-        import io, base64
-        from PIL import Image
-        im = Image.open(io.BytesIO(frame)).convert('RGB')
-        im.thumbnail((1024, 1024))
-        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85)
-        ans = claude('You see one frame of a clip that may be attached to a news story. Answer NO if it carries the logo, ticker, lower third or on-screen design of a TV channel '
-                     'or news agency, if it looks like a studio, a film, a video game or a computer-made scene, or if it does not fit the story. '
-                     'Otherwise YES. When unsure, NO. Answer one word: YES or NO.',
-                     [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
-                      {'type': 'text', 'text': 'STORY: ' + re.sub(r'<[^>]+>', '', text)[:500]}], 5, tag='check')
-        return (ans or '').strip().upper().startswith('YES')
-    except Exception:
-        return False
-
-
 def borrow_media(x, text):
     """Owner 2026-12-26 («الheader ما بيغني عن الصور»): a story from a text-only source takes the photo/video
     another channel published for the same story in the last hour; the header card is the last resort."""
@@ -2218,8 +2220,6 @@ async def late_video(client, st):
             frame = await client.download_media(m, file=bytes, thumb=-1)
         except Exception:
             frame = None
-        if from_video_only(m) and not (frame and await asyncio.to_thread(clip_allowed, frame, w['html'])):
-            log('clip refused (TV logo, or does not fit)', link, '|', plain(w['html'])[:60]); continue
         if frame and not await asyncio.to_thread(photo_fits, frame, w['html']):
             log('late video does not match the story', link, '|', plain(w['html'])[:60]); continue
         data = await client.download_media(m, file=bytes)
@@ -2294,14 +2294,6 @@ async def send_with_media(client, x, text):
         m = None   # its photos carry its logo: another channel's photo of the story, or the header card
     if m is None or m.media is None or (getattr(m, 'video', None) is None and getattr(m, 'photo', None) is None):
         b = borrow_media(x, text)
-        if b is not None and from_video_only(b):
-            try:
-                frame = await client.download_media(b, file=bytes, thumb=-1)
-            except Exception:
-                frame = None
-            if not (frame and await asyncio.to_thread(clip_allowed, frame, text)):
-                log('clip refused (TV logo, or does not fit)', b.id, 'for', x.get('src'))
-                b = None
         if b is not None:
             log('media borrowed', getattr(b, 'chat_id', ''), b.id, 'for', x.get('src'))
             m = b
@@ -4336,6 +4328,7 @@ async def main():
     client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
     await leave_removed(client, names, st)
     joiner = asyncio.create_task(ensure_joined(client, names, st))
+    origins_job = asyncio.create_task(find_origins(client, st))
     try:                      # owner 2026-12-30: views in the channel and its forum, read once a run, no AI
         import audience
         async def count():
