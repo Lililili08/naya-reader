@@ -3110,15 +3110,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1451,
-   "first": 1421,
+   "items": 1454,
+   "first": 1424,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 98,
    "delays_s": [
-    26,
-    1,
-    4,
     6,
     0,
     1,
@@ -3215,7 +3212,10 @@
     0,
     4,
     1,
-    0
+    0,
+    16,
+    2,
+    5
    ],
    "median_delay_s": 3,
    "average_delay_s": 9
@@ -4054,14 +4054,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 240,
-   "first": 234,
+   "items": 242,
+   "first": 236,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    0,
-    20,
     84,
     284,
     722,
@@ -4159,10 +4157,12 @@
     85,
     62,
     2,
-    34
+    34,
+    97,
+    0
    ],
-   "median_delay_s": 85,
-   "average_delay_s": 242
+   "median_delay_s": 88,
+   "average_delay_s": 243
   }
  },
  "Daily Mail US": {
@@ -7147,13 +7147,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 269,
-   "first": 265,
+   "items": 270,
+   "first": 266,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    114,
     62,
     62,
     75,
@@ -7252,9 +7251,10 @@
     69,
     63,
     60,
-    43
+    43,
+    57
    ],
-   "median_delay_s": 80,
+   "median_delay_s": 77,
    "average_delay_s": 254
   }
  },
@@ -8851,13 +8851,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 180,
-   "first": 180,
+   "items": 181,
+   "first": 181,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    7,
     10,
     13,
     8,
@@ -8956,9 +8955,10 @@
     7,
     30,
     2,
-    2
+    2,
+    9
    ],
-   "median_delay_s": 8,
+   "median_delay_s": 9,
    "average_delay_s": 12
   }
  },
@@ -9683,8 +9683,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 65,
-   "first": 65,
+   "items": 66,
+   "first": 66,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9753,10 +9753,11 @@
     362,
     331,
     381,
-    496
+    496,
+    246
    ],
    "median_delay_s": 409,
-   "average_delay_s": 520
+   "average_delay_s": 516
   }
  },
  "Bloomberg Politics": {
@@ -13153,8 +13154,8 @@
    "average_delay_s": 295
   },
   "2027-01-01": {
-   "items": 11,
-   "first": 11,
+   "items": 12,
+   "first": 12,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -13169,10 +13170,11 @@
     38,
     34,
     15,
-    57
+    57,
+    499
    ],
-   "median_delay_s": 38,
-   "average_delay_s": 148
+   "median_delay_s": 53,
+   "average_delay_s": 178
   }
  },
  "ABC International": {
