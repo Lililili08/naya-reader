@@ -225,7 +225,48 @@ def render(kind, headline='', keyline='', flag='', lit=True):
     return out.getvalue()
 
 
-def flash(kind, flag='', fps=20, beat=1.2, beats=2):
+# Owner 2027-01-01, 11:05 PM «فيها صواريخ متحركة متل خلفية خفيفة»: faint missiles cross behind the words on missile and siren posts.
+# (start x, start y, size, how far along at the first frame); each crosses once per loop, so the loop has no seam
+MISSILES = ((-.10, .98, 1.0, .00), (.12, 1.15, .7, .36), (.30, 1.02, .85, .68), (-.25, .70, .6, .52), (.50, 1.20, .75, .18), (-.02, 1.30, .9, .84))
+
+
+def _missile(size):
+    """One missile with its trail, pointing right, as a light mask."""
+    k = 3
+    w, h = int(330 * size), int(40 * size)
+    im = Image.new('L', (w * k, h * k), 0)
+    d, X, Y = ImageDraw.Draw(im), w * k, h * k / 2
+    body = 92 * size * k
+    tail = X - body
+    for i in range(60):                      # the trail fades out behind it
+        x = tail * i / 60
+        t = (i / 60) ** 2
+        d.rectangle((x, Y - (1 + 5 * t) * size * k, x + tail / 60 + 1, Y + (1 + 5 * t) * size * k), fill=int(150 * t))
+    r_ = 7.5 * size * k
+    d.rectangle((tail, Y - r_, X - 26 * size * k, Y + r_), fill=255)
+    d.polygon([(X - 26 * size * k, Y - r_), (X - 2, Y), (X - 26 * size * k, Y + r_)], fill=255)
+    for sgn in (-1, 1):
+        d.polygon([(tail, Y + sgn * r_), (tail - 8 * size * k, Y + sgn * 17 * size * k), (tail + 22 * size * k, Y + sgn * r_)], fill=255)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def _sky(shapes, t):
+    """Where the missiles are at moment t (0 to 1), as a light mask of the header's size."""
+    import math
+    m = Image.new('L', (W, H), 0)
+    for (x0, y0, size, lead), shape in zip(MISSILES, shapes):
+        q = (t + lead) % 1
+        x = (x0 + q * 1.15) * W
+        y = (y0 - q * 1.55 + q * q * .35) * H
+        slope = math.degrees(math.atan2((1.55 - .7 * q) * H, 1.15 * W))
+        im = shape.rotate(slope, expand=True, resample=Image.BICUBIC)
+        layer = Image.new('L', (W, H), 0)
+        layer.paste(im, (int(x - im.width / 2), int(y - im.height / 2)))
+        m = ImageChops.lighter(m, layer)
+    return m
+
+
+def flash(kind, flag='', fps=20, beat=1.2, beats=2, missiles=False):
     """Owner 2027-01-01 «make the 3ajel wl khabar flashing»: the same slim header with its label flashing, as a short silent MP4 that Telegram
     loops. Under one flash a second, so it is safe for people sensitive to flicker. None when it cannot be made (the still header is used)."""
     import subprocess
@@ -243,7 +284,18 @@ def flash(kind, flag='', fps=20, beat=1.2, beats=2):
     for i in range(n):
         t = i / n      # bright first, so a still preview shows the label; then a quick fall, a short dark and a quick rise
         level = 1 if t < .5 else 1 - (t - .5) / .14 if t < .64 else 0 if t < .82 else (t - .82) / .18
-        frames.append(Image.blend(off, on, max(0, min(1, level))).tobytes())
+        frames.append(Image.blend(off, on, max(0, min(1, level))))
+    if missiles:
+        beats = 3
+        plain = _neon(STYLES.get(kind, STYLES['news'])).convert('RGB')
+        words = ImageChops.difference(on, plain).convert('L').point(lambda v: 255 if v > 26 else 0).filter(ImageFilter.GaussianBlur(5)).point(lambda v: 255 - min(255, int(v * 1.6)))   # missiles pass behind the words, never over them
+        shapes, light = [_missile(m[2] * 1.15) for m in MISSILES], Image.new('RGB', (W, H), (255, 226, 214) if kind == 'urgent' else (214, 232, 255))
+        moving = []
+        for i in range(n * beats):
+            mask = ImageChops.multiply(_sky(shapes, i / (n * beats)), words).point(lambda v: int(v * .34))
+            moving.append(Image.composite(light, frames[i % n], mask))
+        frames, beats = moving, 1
+    frames = [f.tobytes() for f in frames]
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, 'h.mp4')

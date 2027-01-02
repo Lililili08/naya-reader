@@ -2365,6 +2365,11 @@ def sign_for(text, x):
 FLASH = True     # owner 2027-01-01 «make the 3ajel wl khabar flashing»: the label on the red and blue headers flashes; False = still headers
 
 
+# owner 2027-01-01 «البوستات اللي فيها صواريخ او صافرات انذار فيها صواريخ متحركة متل خلفية خفيفة»; not on talks or plans about missile programmes
+MISSILE_NEWS = re.compile(r'صاروخ|صواريخ|باليستي|صفارات|صافرات|رشقة|توماهوك')
+MISSILE_TALK = re.compile(r'برنامج\w* الصاروخي|الصواريخ الباليستية (?:ضمن|في) (?:المفاوضات|الاتفاق)|مفاوضات|صفقة|محادثات|معاهدة')
+
+
 def send_card(text, x):
     """Owner 2026-12-26: posts without their own photo/video go out under a slim coloured header with the
     category only (red عاجل, blue خبر, orange مقال), like DAPHNE's cards. Falls back to plain text."""
@@ -2386,7 +2391,7 @@ def send_card(text, x):
                 moving = None
                 if FLASH and not on_card and kind in ('urgent', 'news'):
                     try:
-                        moving = card.flash(kind, flag=flag)
+                        moving = card.flash(kind, flag=flag, missiles=bool(MISSILE_NEWS.search(head)) and not MISSILE_TALK.search(head))
                     except Exception as e:
                         log('flashing header failed', type(e).__name__)
                 r = requests.post(f'https://api.telegram.org/bot{tok}/sendAnimation', data={**payload, 'width': card.W, 'height': card.H, 'duration': 2},
