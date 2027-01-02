@@ -11,7 +11,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-01 21:29",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -175,7 +177,9 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "01-01 21:29",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 138,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -214,7 +218,7 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
   "checked": "01-01 21:29",
   "access": "summary",
   "http": 304,
@@ -745,7 +749,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 65,
+  "newest_age_min": 66,
   "status": "ok",
   "fails_in_row": 0
  },
