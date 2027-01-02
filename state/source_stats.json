@@ -3110,16 +3110,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1443,
-   "first": 1413,
+   "items": 1447,
+   "first": 1417,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 97,
    "delays_s": [
-    1,
-    1,
-    1,
-    1,
     27,
     29,
     20,
@@ -3215,10 +3211,14 @@
     12,
     1,
     10,
-    12
+    12,
+    31,
+    3,
+    7,
+    1
    ],
    "median_delay_s": 3,
-   "average_delay_s": 9
+   "average_delay_s": 10
   }
  },
  "OSINTtechnical": {
@@ -3610,8 +3610,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 84,
-   "first": 84,
+   "items": 85,
+   "first": 85,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3699,10 +3699,11 @@
     265,
     103,
     1515,
-    2339
+    2339,
+    157
    ],
-   "median_delay_s": 251,
-   "average_delay_s": 469
+   "median_delay_s": 242,
+   "average_delay_s": 465
   }
  },
  "ProPublica": {
@@ -4052,14 +4053,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 238,
-   "first": 232,
+   "items": 240,
+   "first": 234,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    17,
-    65,
     0,
     20,
     84,
@@ -4157,7 +4156,9 @@
     75,
     0,
     85,
-    62
+    62,
+    2,
+    34
    ],
    "median_delay_s": 85,
    "average_delay_s": 242
@@ -5250,13 +5251,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 119,
-   "first": 119,
+   "items": 120,
+   "first": 120,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
    "delays_s": [
-    2,
     19,
     2,
     2,
@@ -5355,10 +5355,11 @@
     57,
     8,
     8,
-    5
+    5,
+    30
    ],
    "median_delay_s": 4,
-   "average_delay_s": 8
+   "average_delay_s": 9
   }
  },
  "The Hill": {
@@ -7142,13 +7143,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 266,
-   "first": 262,
+   "items": 267,
+   "first": 263,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    2118,
     2839,
     47,
     114,
@@ -7247,10 +7247,11 @@
     42,
     85,
     46,
-    69
+    69,
+    63
    ],
    "median_delay_s": 82,
-   "average_delay_s": 303
+   "average_delay_s": 282
   }
  },
  "White House Briefings": {
@@ -8846,13 +8847,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 177,
-   "first": 177,
+   "items": 178,
+   "first": 178,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    7,
     12,
     23,
     7,
@@ -8951,10 +8951,11 @@
     21,
     21,
     26,
-    7
+    7,
+    30
    ],
    "median_delay_s": 9,
-   "average_delay_s": 12
+   "average_delay_s": 13
   }
  },
  "Jerusalem Post": {
@@ -10313,13 +10314,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 206,
-   "first": 203,
+   "items": 207,
+   "first": 204,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 9,
    "delays_s": [
-    30,
     12,
     1,
     10,
@@ -10418,7 +10418,8 @@
     1,
     51,
     59,
-    1
+    1,
+    26
    ],
    "median_delay_s": 2,
    "average_delay_s": 8
@@ -14370,8 +14371,8 @@
    "average_delay_s": 299
   },
   "2027-01-01": {
-   "items": 35,
-   "first": 35,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -14410,10 +14411,11 @@
     49,
     91,
     65,
-    821
+    821,
+    59
    ],
    "median_delay_s": 65,
-   "average_delay_s": 322
+   "average_delay_s": 315
   }
  },
  "Al Jadeed": {
