@@ -3105,15 +3105,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1403,
-   "first": 1373,
+   "items": 1406,
+   "first": 1376,
    "late_copies": 30,
    "late_min": 125.0,
-   "posted": 93,
+   "posted": 94,
    "delays_s": [
-    12,
-    14,
-    17,
     5,
     1,
     1,
@@ -3210,10 +3207,13 @@
     0,
     0,
     0,
+    1,
+    1,
+    1,
     1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 6
+   "average_delay_s": 5
   }
  },
  "OSINTtechnical": {
@@ -4043,14 +4043,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 223,
-   "first": 217,
+   "items": 225,
+   "first": 219,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    84,
-    37,
     52,
     74,
     0,
@@ -4148,10 +4146,12 @@
     60,
     27,
     0,
-    88
+    88,
+    0,
+    0
    ],
-   "median_delay_s": 83,
-   "average_delay_s": 254
+   "median_delay_s": 81,
+   "average_delay_s": 252
   }
  },
  "Daily Mail US": {
@@ -4908,10 +4908,10 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 73,
+   "items": 74,
    "first": 73,
-   "late_copies": 0,
-   "late_min": 0,
+   "late_copies": 1,
+   "late_min": 5.9,
    "posted": 2,
    "delays_s": [
     617,
@@ -4986,10 +4986,11 @@
     676,
     1576,
     31,
-    41
+    41,
+    7
    ],
    "median_delay_s": 120,
-   "average_delay_s": 421
+   "average_delay_s": 416
   }
  },
  "Clarin": {
@@ -7480,8 +7481,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 91,
-   "first": 91,
+   "items": 92,
+   "first": 92,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -7576,10 +7577,11 @@
     24,
     27,
     35,
-    30
+    30,
+    33
    ],
    "median_delay_s": 38,
-   "average_delay_s": 197
+   "average_delay_s": 196
   }
  },
  "N12_news_Israel": {
@@ -8819,13 +8821,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 167,
-   "first": 167,
+   "items": 168,
+   "first": 168,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    23,
     8,
     21,
     7,
@@ -8924,7 +8925,8 @@
     21,
     4,
     13,
-    14
+    14,
+    9
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
