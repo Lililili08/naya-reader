@@ -234,8 +234,8 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 56,
-   "first": 54,
+   "items": 57,
+   "first": 55,
    "late_copies": 2,
    "late_min": 4.2,
    "posted": 2,
@@ -295,10 +295,11 @@
     4,
     2,
     17,
-    42
+    42,
+    4
    ],
    "median_delay_s": 4,
-   "average_delay_s": 53
+   "average_delay_s": 52
   }
  },
  "SafaPs": {
@@ -3112,14 +3113,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1461,
-   "first": 1431,
+   "items": 1463,
+   "first": 1433,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 98,
    "delays_s": [
-    27,
-    32,
     0,
     0,
     7,
@@ -3217,10 +3216,12 @@
     0,
     1,
     0,
-    0
+    0,
+    0,
+    1
    ],
    "median_delay_s": 1,
-   "average_delay_s": 8
+   "average_delay_s": 7
   }
  },
  "OSINTtechnical": {
@@ -7927,14 +7928,12 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 268,
-   "first": 268,
+   "items": 270,
+   "first": 270,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    6,
-    1,
     2,
     2,
     2,
@@ -8032,7 +8031,9 @@
     56,
     57,
     57,
-    12
+    12,
+    1,
+    2
    ],
    "median_delay_s": 7,
    "average_delay_s": 12
@@ -8854,13 +8855,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 181,
-   "first": 181,
+   "items": 182,
+   "first": 182,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    10,
     13,
     8,
     6,
@@ -8959,9 +8959,10 @@
     30,
     2,
     2,
-    9
+    9,
+    7
    ],
-   "median_delay_s": 9,
+   "median_delay_s": 8,
    "average_delay_s": 12
   }
  },
@@ -9687,8 +9688,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 67,
-   "first": 67,
+   "items": 68,
+   "first": 68,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9759,10 +9760,11 @@
     381,
     496,
     246,
-    263
+    263,
+    342
    ],
    "median_delay_s": 409,
-   "average_delay_s": 512
+   "average_delay_s": 509
   }
  },
  "Bloomberg Politics": {
@@ -11928,14 +11930,12 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 112,
-   "first": 112,
+   "items": 114,
+   "first": 114,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 0,
+   "posted": 1,
    "delays_s": [
-    1011,
-    133,
     321,
     325,
     250,
@@ -12033,10 +12033,12 @@
     212,
     408,
     131,
-    158
+    158,
+    161,
+    276
    ],
    "median_delay_s": 250,
-   "average_delay_s": 354
+   "average_delay_s": 346
   }
  },
  "Washington Post": {
@@ -12419,8 +12421,8 @@
    "average_delay_s": 710
   },
   "2027-01-01": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12432,10 +12434,11 @@
     284,
     1700,
     694,
-    2490
+    2490,
+    418
    ],
-   "median_delay_s": 637,
-   "average_delay_s": 875
+   "median_delay_s": 540,
+   "average_delay_s": 824
   }
  },
  "UK Gov news": {
