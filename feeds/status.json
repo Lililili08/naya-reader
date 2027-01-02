@@ -1,28 +1,16 @@
 {
- "updated": "2027-01-02T04:17:06.337009+00:00",
+ "updated": "2027-01-02T04:18:39.302047+00:00",
  "channels": {
-  "idfarabic": {
-   "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "idfarabic": {
    "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -31,10 +19,22 @@
    "items": 0,
    "member": true
   },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 5,
+   "member": true
+  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -61,15 +61,15 @@
    "items": 6,
    "member": true
   },
-  "ukrinform_news": {
+  "tass_agency": {
    "ok": true,
-   "title": "Укрінформ | Новини України",
+   "title": "ТАСС",
    "items": 6,
    "member": true
   },
-  "tass_world": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -79,22 +79,22 @@
    "items": 6,
    "member": true
   },
-  "tass_agency": {
+  "tass_world": {
    "ok": true,
-   "title": "ТАСС",
+   "title": "ТАСС / Мир",
    "items": 6,
-   "member": true
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": true
   },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
    "items": 4,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "elysee": {
@@ -115,12 +115,6 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
@@ -136,6 +130,12 @@
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
+   "items": 6,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -160,7 +160,7 @@
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
-   "items": 2,
+   "items": 3,
    "member": true
   },
   "OSINTLive": {
