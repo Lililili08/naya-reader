@@ -833,6 +833,7 @@ def classify(items, recent_keys, recent_heads=()):
         'For statements, event_key names the TOPIC of what was said (e.g. "trump f35 turkey", "putin ukraine talks"), never just the speaker, so a new statement on a new topic is not mistaken for a repeat.',
         'speaker: if the item is mainly a statement/quote by ONE named official or leader (e.g. "trump", "putin", "netanyahu", "araghchi"), give that person as 1-2 lowercase English words; otherwise "".',
         'hostile: true ONLY if the item\'s own wording is Islamophobic (attacks Islam or Muslims as such), sectarian incitement, or dehumanizing language about any people (owner 2026-12-22), or is the outlet\'s own derogatory propaganda against Iran or the resistance (Hezbollah, Hamas, Ansarallah, Iraqi factions): insults, slurs, demonising labels used as the outlet\'s voice. Factual reports of events and attributed statements by officials of any side are NOT hostile. Otherwise false. Bias alone is not a reason (owner 2026-12-17).',
+        'SOFT FEATURES (owner 2027-01-01): human-interest stories about ordinary people in a war or crisis, from any side (newborn twins in a shelter, a wedding under fire, one family\'s night), are 1. Killed or wounded people are news.',
         'LOCAL ACHIEVEMENTS (owner 2026-12-23): «firsts» and milestones of hospitals, universities, factories or ministries (first surgery of its kind, a new clinic, an inauguration, an award) are 1, in any country.',
         'DISASTERS AND INCIDENTS (owner 2026-12-26: «زلازل، حوادث وقياسات خطيرة ومهمة نعم، أما المحلية لا»): serious ones anywhere in the world are news — strong earthquakes (magnitude 6+ anywhere, 5+ in the Middle East), tsunami or volcano warnings, plane crashes, major disasters with many dead, dangerous radiation/pollution readings. Small local incidents (a concert stampede with a few dead, a house fire, a local road crash, a minor flood) are 1, unless they have political consequences.',
         'YEMEN (owner 2026-12-26 «ركز على الطرفين»): cover both sides equally — Sanaa (Ansar Allah / Houthis) and the internationally recognised government, the Southern Transitional Council and the Saudi-led coalition. Each side\'s claims are attributed to it.',
@@ -1450,8 +1451,8 @@ ARTICLE_GAP_S = 60 * 60   # owner 2026-12-26: «لا تنسى المقالات �
 GROUP_SYSTEM_EXTRA = '\n'.join([
     'The SOURCE contains SEVERAL statements by the SAME official, posted within minutes (owner 2026-12-14: one post per speaker).',
     'Write ONE post: headline = the official, a colon, and the most important statement (max 12 words).',
-    'Body = the other important statements as short lines, each starting with "🔹 " (max 4 lines, each max 14 words), most important first; skip repeats and trivia.',
-    'Return ONLY JSON: {"headline":"...","body":"🔹 ...\\n🔹 ..."}'])
+    'Body = the other important statements as short lines, each starting with "📌 " (max 4 lines, each max 14 words), most important first; skip repeats and trivia.',
+    'Return ONLY JSON: {"headline":"...","body":"📌 ...\\n📌 ..."}'])
 
 
 def write_group(items):
@@ -1942,6 +1943,72 @@ def quiet_fill(x, c, st, waiting):
             and c.get('category') in ('politics', 'military', 'humanitarian', 'economy') and budget_level() == 0 and trickle(st, waiting))
 
 
+# Owner 2027-01-01, 10:25 PM «نمت؟؟ … نزل زوفار لنعرف ضربات في المنطقة», area «اسرائيل ومنطقة الخليج والأردن وإيران»: from about 6:30 PM every new missile wave was
+# dropped as a repeat of the first one. An alert (sirens, launches, interceptions, blasts) in a place with no alert post in ALERT_GAP_S is a new event; until then the rest of that wave is one post.
+ALERT_GAP_S = 20 * 60
+ALERT = re.compile(r'صفارات|صافرات|صفّارات|(?:رصد|إطلاق|اطلاق).{0,40}(?:صواريخ|صاروخ|رشقة|مسي)|(?:تتصدى|يتصدى|التصدي|تصدي|تصدّي|اعتراض|تعترض).{0,60}(?:صواريخ|صاروخ|هجم|تهديد|مسي|أهداف)|الدفاعات الجوية|تهديد صاروخي|'
+                   r'(?:دوي|سماع|أصوات|وقوع|صوت).{0,25}انفجار|انفجار(?:ات)? (?:جديدة |عنيفة |قوية )?(?:في|تهز)|\bsirens?\b|missile (?:alert|threat|warning|launch)|launch\w* .{0,30}missiles?|missiles? launch|intercept|air defen[cs]es?|'
+                   r'explosions?|אזעק|צבע אדום|שיגור|יירוט|آژیر|پدافند|صدای (?:چند |مهیب )?انفجار', re.I)
+NOT_ALERT = re.compile(r'(?:بعد|عقب|إثر) (?:دوي |إطلاق )?(?:صفارات|صافرات)|لا بلاغات|إصاب|جرح|قتل|قتيل|شهيد|شهداء|حصيلة|أمس|الماضي|انتهاء|إلغاء|رفع |يتوعد|تتوعد|سنرد|يهدد|تهدد|يحذر من|مناور|تدريب|تجريبي|مقطع|فيديو|مشاهد|لقطات|استهدفنا|لماذا|كيف|[?؟]|'
+                       r'\b(?:drill|exercise|killed|wounded|injur\w+|yesterday|video|footage|analysis|why|how|toll|cancel\w*|destroyers?|tomahawks?)\b|פצוע|הרוג|נהרג|אתמול|תיעוד|תרגיל|הסתיים|ניתן לצאת|کشته|شهید|ویدئو|فیلم', re.I)
+ALERT_AREAS = [(k, re.compile(v, re.I)) for k, v in {
+    'israel': r'إسرائيل(?!ي)|اسرائيل(?!ي)|تل أبيب|حيفا|القدس|الجليل|النقب|إيلات|عسقلان|أشدود|بيسان|بئر السبع|ديمونا|مستوطنات|(?:الأراضي|فلسطين)[^،.]{0,14}المحتلة|\bIsrael\b|Tel Aviv|Haifa|Jerusalem|Galilee|Negev|Eilat|Beersheba|[א-ת]{3}',
+    'jordan': r'الأردن|إربد|الزرقاء|الرمثا|العقبة|\bJordan\b|\bAmman\b|اردن', 'kuwait': r'الكويت|Kuwait|کویت', 'bahrain': r'البحرين|المنامة|Bahrain|Manama|بحرین',
+    'qatar': r'قطر(?!ة)|الدوحة|العديد الجوية|Qatar|Doha', 'uae': r'الإمارات|دبي|أبو ?ظبي|الشارقة|الفجيرة|\bUAE\b|Emirat|Dubai|Abu Dhabi|Fujairah|امارات',
+    'saudi': r'السعودية|الرياض|الخرج|الظهران|الدمام|ينبع|الجبيل|Saudi|Riyadh|Kharj|Dhahran|عربستان', 'oman': r'سلطنة عمان|مسقط|صلالة|\bOman\b|Muscat|Salalah',
+    'iran tehran': r'طهران|Teh?ran|تهران|טהרן', 'iran isfahan': r'أصفهان|Isfahan|اصفهان', 'iran mashhad': r'(?:مدينة |في )مشهد(?! (?:سياسي|أمني|عام))|Mashhad', 'iran tabriz': r'تبريز|Tabriz|تبریز', 'iran shiraz': r'شيراز|Shiraz|شیراز',
+    'iran bandar abbas': r'بندر ?عباس|Bandar Abbas', 'iran bushehr': r'بوشهر|Bushehr', 'iran karaj': r'كرج|Karaj|کرج', 'iran qom': r'(?:مدينة |في )قم\b|\bQom\b', 'iran natanz': r'نطنز|Natanz', 'iran fordow': r'فوردو|فردو|Fordow',
+    'iran ahvaz': r'الأهواز|Ahvaz|اهواز', 'iran kermanshah': r'كرمانشاه|Kermanshah|کرمانشاه', 'iran kharg': r'جزيرة خرج|خارك|Kharg', 'iran': r'إيران(?!ي)|\bin Iran\b'}.items()]
+FIRED_FROM = re.compile(r'(?:من|from) (?:إيران|ايران|Iran|اليمن|Yemen|لبنان|Lebanon|العراق|Iraq)|מאיראן', re.I)
+
+
+def alert_area(title):
+    """Where a live alert sounds («israel», «kuwait», «iran tehran» …), or ''. The place under attack comes before the side that fires."""
+    t = re.sub('[\u064b-\u0652\u200e\u200f]', '', title or '')
+    if not ALERT.search(t) or NOT_ALERT.search(t) or len(t.split()) > 26:
+        return ''
+    t = FIRED_FROM.sub('', t)
+    at = next((k for k, rx in ALERT_AREAS if rx.search(t)), '')
+    return 'israel' if not at and re.search(r'(?:الجيش|الجبهة الداخلية) الإسرائيلي', t) else at
+
+
+def mark_alerts(fresh, st, now=None):
+    """The first report of a new alert in each place gets x['alert'] and skips the repeat checks; no AI."""
+    now, last, got = now or time.time(), st.setdefault('alerts', {}), {}
+    for x in fresh:
+        x.pop('alert', None)
+        a = alert_area(x['title']) if x['src'] not in ARTICLE_ONLY and x['src'] not in ANALYSIS_SOURCES and now - x['date'].timestamp() < 12 * 60 else ''
+        if a and a not in got and now - last.get(a, 0) > ALERT_GAP_S:
+            got[a] = x
+            x['alert'] = a
+            log('new alert', a, x['src'], '|', x['title'][:80])
+    return list(got.values())
+
+
+def alert_time(ar, x, st):
+    """Later waves read like the first one, so the post says when this one was."""
+    if time.time() - st.get('alerts', {}).get(x['alert'], 0) > 6 * 3600:
+        return ar
+    t = x['date'].astimezone(ZoneInfo('Asia/Riyadh'))
+    h = t.hour
+    part = 'بعد منتصف الليل' if h < 3 else 'فجراً' if h < 6 else 'صباحاً' if h < 12 else 'ظهراً' if h < 15 else 'عصراً' if h < 18 else 'مساءً'
+    return ar.rstrip() + f'\n\nالتوقيت: {h % 12 or 12}:{t.minute:02d} {part} بتوقيت مكة المكرمة'
+
+
+MOURNS = re.compile(r'(?<!\w)(?:[تي]نعى|نعى|نعت|[تي]ؤكد (?:رسميا )?(?:مقتل|استشهاد|اغتيال)|[تي]علن (?:رسميا )?(?:مقتل|استشهاد))(?!\w)')
+
+
+def first_confirmation(title, st):
+    """2027-01-01: Iran's foreign minister mourning Jalili was held as told before, although the earlier post had no official source."""
+    t = re.sub('[\u064b-\u0652]', '', title or '')
+    if not MOURNS.search(t):
+        return False
+    name = {w for w in re.findall(r'\w{4,}', MOURNS.split(t)[-1])}
+    same = [h for h in (re.sub(r'<[^>]+>|[\u064b-\u0652]', '', p['text'].split('\n')[0]) for p in st.get('published', []) + st.get('channel_posts', []) if p.get('text') and p['t'] > time.time() - 86400)
+            if re.search('مقتل|اغتيال|استشهاد|نعى', h) and len(name & set(re.findall(r'\w{4,}', h))) >= 2]
+    return bool(same) and not any(MOURNS.search(h) for h in same)
+
+
 def told_already(x, st, c=None):
     """2026-12-28 (owner: keep the $5 cap): a third of the posts were written by the costly writer and then thrown away as
     repeats. The cheap model compares the source item with today's headlines first; anything it is not sure of is written."""
@@ -2244,6 +2311,35 @@ RISE = re.compile(r'(?<!\w)[وبل]?(?:ارتفا|[يت]?رتفع|ارتفع|ص�
 FALL = re.compile(r'(?<!\w)[وبل]?(?:تراجع|[يت]تراجع|انخفا|[يت]نخفض|انخفض|هبوط|[يت]هبط|هبط|خسائر|خسارة|[يت]خسر|خسر|انكماش|[يت]نكمش|[يت]هوي|هوى|انهيار|[يت]نهار|تباطؤ|[يت]تباطأ)')
 
 
+# Owner 2027-01-01, 10:31 PM «وين العلمان مع الخبر»: the country came only from the writer, so posts copied from Arabic sources had no flag. Read from the headline, no AI;
+# when it names exactly two countries, both stand on the header.
+NATIONS = [(cc, re.compile(r'(?<!\w)(?:و|ب|ل|ف|ك)?(?:' + w + r')(?!\w)')) for cc, w in {
+    'IR': r'إيران|ايران|لإيران|(?:ال|لل)?[إا]يراني(?:ة|ين|ون)?|طهران|(?:ال|لل)?حرس الثوري|عراقجي|خامنئي|أصفهان|تبريز|شيراز|بندر عباس|نطنز|فوردو|بوشهر|قاليباف|بزشكيان',
+    'US': r'(?:ال|لل)?ولايات المتحدة|(?:ال|لل)?[أا]م[ير]{2}كي(?:ة|ين|ون)?|[أا]م[ير]{2}كا|واشنطن|ترامب|ترمب|(?:ال|لل)?بيت الأبيض|(?:ال|لل)?بنتاغون|هيغسيث|فانس|روبيو|سنتكوم',
+    'IL': r'[إا]سرائيل|(?:ال|لل)?[إا]سرائيلي(?:ة|ين|ون)?|تل أبيب|آيزنكوت|نتنياهو', 'PS': r'(?:ال|لل)?فلسطيني(?:ة|ين|ون)?|فلسطين|غزة|(?:ال|لل)?ضفة الغربية|حماس|رام الله|نابلس|جنين|الخليل|خان يونس|رفح',
+    'LB': r'لبنان|(?:ال|لل)?لبناني(?:ة|ين|ون)?|بيروت|حزب الله', 'SY': r'سوريا|سورية|(?:ال|لل)?سوري(?:ة|ين|ون)?|دمشق', 'IQ': r'(?:ال|لل)?عراق|(?:ال|لل)?عراقي(?:ة|ين|ون)?|بغداد',
+    'YE': r'(?:ال|لل)?يمن|(?:ال|لل)?يمني(?:ة|ين|ون)?|صنعاء|(?:ال|لل)?حوثي(?:ون|ين|ة)?', 'JO': r'(?:ال|لل)?أردن|(?:ال|لل)?أردني(?:ة|ين|ون)?', 'KW': r'(?:ال|لل)?كويت|(?:ال|لل)?كويتي(?:ة|ين|ون)?',
+    'BH': r'(?:ال|لل)?بحرين|(?:ال|لل)?بحريني(?:ة|ين|ون)?', 'QA': r'قطر|(?:ال|لل)?قطري(?:ة|ين|ون)?|الدوحة', 'AE': r'(?:ال|لل)?إمارات|(?:ال|لل)?إماراتي(?:ة|ين|ون)?|دبي|أبو ?ظبي',
+    'SA': r'(?:ال|لل)?سعودية|(?:ال|لل)?سعودي(?:ة|ين|ون|تان|تين)?|الرياض', 'OM': r'سلطنة عمان|مسقط|(?:ال|لل)?عماني(?:ة|ين|ون)?', 'EG': r'مصر|(?:ال|لل)?مصري(?:ة|ين|ون)?|القاهرة', 'TR': r'تركيا|(?:ال|لل)?تركي(?:ة|ين)?|أنقرة|أردوغان',
+    'RU': r'روسيا|(?:ال|لل)?روسي(?:ة|ين|ون)?|موسكو|(?:ال|لل)?كرملين|بوتين', 'UA': r'أوكرانيا|(?:ال|لل)?أوكراني(?:ة|ين|ون)?|كييف|زيلينسكي', 'CN': r'(?:ال|لل)?صين|(?:ال|لل)?صيني(?:ة|ين|ون)?|بكين',
+    'CU': r'كوبا|(?:ال|لل)?كوبي(?:ة|ين|ون)?|هافانا', 'VE': r'فنزويلا|(?:ال|لل)?فنزويلي(?:ة|ين|ون)?', 'SD': r'(?:ال|لل)?سودان|(?:ال|لل)?سوداني(?:ة|ين|ون)?', 'LY': r'ليبيا|(?:ال|لل)?ليبي(?:ة|ين|ون)?', 'FR': r'فرنسا|(?:ال|لل)?فرنسي(?:ة|ين|ون)?|باريس|ماكرون',
+    'GB': r'بريطانيا|(?:ال|لل)?بريطاني(?:ة|ين|ون)?|لندن', 'DE': r'ألمانيا|(?:ال|لل)?ألماني(?:ة|ين|ون)?|برلين', 'PK': r'باكستان|(?:ال|لل)?باكستاني(?:ة|ين|ون)?', 'IN': r'(?:ال|لل)?هند|(?:ال|لل)?هندي(?:ة|ين|ون)?', 'TW': r'تايوان|(?:ال|لل)?تايواني(?:ة|ين|ون)?'}.items()]
+
+
+def nations_in(head):
+    """Country codes named in a headline, in order of appearance."""
+    t = re.sub('[\u064b-\u0652]', '', head)
+    return [cc for _, cc in sorted((m.start(), cc) for cc, rx in NATIONS for m in [rx.search(t)] if m)]
+
+
+def flags_for(head, x):
+    """«IR», «US+IR» or ''. The writer's country stays first choice when the headline names none, or more than two."""
+    got, one = nations_in(head), x.get('country', '')
+    if len(got) == 2 and (not one or one in got):
+        return '+'.join(got)
+    return one or (got[0] if got else '')
+
+
 def sign_for(text, x):
     """What stands on the header. Owner 2026-12-30: the UN flag on UN news («الأمم المتحدة 🇺🇳 حط علمها»), and on economy news a modern chart
     that points up, down («وازا نازل؟») or neither, beside the country's flag. Local rules, no AI."""
@@ -2253,7 +2349,7 @@ def sign_for(text, x):
     if UN_NEWS.match(head):
         return 'UN'
     if x.get('category') != 'economy':
-        return x.get('country', '')
+        return flags_for(head, x)
     main = re.split(r'\s(?:مع|بعد|رغم|وسط|عقب|بسبب|بفعل|نتيجة|قبيل)\s', head)[0]     # «تراجع النفط مع ارتفاع المخزونات» is a fall
     up, down = bool(RISE.search(main)), bool(FALL.search(main))
     way = 'UP' if up and not down else 'DOWN' if down and not up else 'FLAT'
@@ -2263,7 +2359,7 @@ def sign_for(text, x):
     if money:                            # currency news: a coin with that currency's sign
         sign = MONEY.get(money.group(1)) or MONEY['ال' + money.group(1)]
         return sign if way == 'FLAT' else way + ':' + sign
-    return way + ':' + x.get('country', '')
+    return way + ':' + flags_for(head, x).split('+')[0]
 
 
 FLASH = True     # owner 2027-01-01 «make the 3ajel wl khabar flashing»: the label on the red and blue headers flashes; False = still headers
@@ -3074,13 +3170,18 @@ def with_line(live, ar, wave=False):
         line = head.split(':', 1)[1].strip() if same else head
     elif not wave and _stems(spoken(ar)) & _stems(re.sub(r'<[^>]+>', '', live['html']).split('\n')[0]):   # the post opens with the same person; any other name stays
         line = said_by(ar)[1]
+    if line != head and ':' in head[:60] and not re.match(r'(?!نتنياهو)[«"]?(?:س?[نأ]\w{2,}نا?\b|سن\w+|سأ\w+|(?:لن|لم|قد) [نأ]\w+|نحن|(?:ليس )?لدينا|ن[ؤرطدحعقت]\w{2,})', line):      # 2027-01-01: «إيران تخطط لهجمات…» stood as a fact under Hegseth's post. A claim keeps its speaker, by the last name where there is one
+        who = head.split(':', 1)[0].strip()
+        last = who.split()[-1]
+        line = (who if last.startswith('ال') or last.endswith(('ي', 'ية')) else last) + ': ' + line
     if not line or line in live['html'] or live['lines'] >= 8:
         return None
     esc = lambda t: html.escape(t, quote=False)
     k = live['html'].find('\n\n' + FOOT_MARK)
     base, sig = (live['html'][:k], live['html'][k:]) if k >= 0 else (live['html'], '\n\n' + SIGN)
     sep = '\n' if live['lines'] else '\n\n'
-    new = base + sep + '🔹 ' + esc(line) + sig
+    mark = '🔹' if '🔹' in base else '📌'      # owner 2027-01-01 «خلي ال 🔹 هول 📌», for new posts; a post that began with 🔹 keeps one sign
+    new = base + sep + mark + ' ' + esc(line) + sig
     return new if len(new) <= 1000 else None
 
 
@@ -3458,6 +3559,15 @@ def us_home(x, c):
     return c.get('region') == 'usa' and bool(US_HOME.search(t)) and not (HOT_WORDS.search(t) or CUBA.search(t))
 
 
+# owner 2027-01-01 «الله لا يردهم» on «التوأمان الإسرائيليان … يقضيان ليلتهما الأولى تحت وابل الصواريخ»: a soft feature is not news, whichever side it is on
+SOFT = re.compile(r'توأم|ليلته(?:م|ما|ا)? الأولى|قصة (?:حب|إنسانية|مؤثرة)|حفل زفاف|عروس(?:ان|ين)|أصغر (?:طفل|متطوع)|\b(?:newborn|twins?|wedding|heartwarming|love story)\b|תאומים|חתונה', re.I)
+HARMED = re.compile(r'مقتل|قتل|استشهاد|شهيد|شهداء|إصابة|جرح|خطف|kill|dead|died|wound|injur|נהרג|הרוג|פצוע', re.I)
+
+
+def soft_feature(x):
+    return bool(SOFT.search(x['title'])) and not HARMED.search(x['title'])
+
+
 def us_local(x, c=None):
     t = x['title'] + ' ' + (c or {}).get('key', '')
     return (x['src'] in US_OUTLETS or bool(c and c.get('region') == 'usa' and c['importance'] < 4)) and bool(US_LOCAL.search(t)) and not US_BIG.search(t)
@@ -3593,8 +3703,8 @@ async def process(raw_items, st, labels, md, client):
         if barred_outlet(x['title'], x.get('text'), x.get('link')):
             log('skipped: Al Arabiya / Al Hadath report', x['src'], '|', x['title'][:70])
             st['seen'][k] = time.time(); continue
-        if routine_raid(x) or local_roads(x) or us_local(x):
-            log('skipped: routine raid, local roads or US local matter', x['src'], '|', x['title'][:70])
+        if routine_raid(x) or local_roads(x) or us_local(x) or soft_feature(x):
+            log('skipped: routine raid, local roads, US local matter or soft feature', x['src'], '|', x['title'][:70])
             st['seen'][k] = time.time(); continue
         if SKIP_SECTIONS.search(x.get('link') or ''):   # owner 2026-12-26 «cheaper»: sport/lifestyle/etc. sections never reach the AI
             st['seen'][k] = time.time()
@@ -3605,8 +3715,9 @@ async def process(raw_items, st, labels, md, client):
             st['seen'][k] = time.time(); continue
         fresh.append(x)
     note_heard(fresh)
+    alerts = mark_alerts(fresh, st)
     told = posted_marks(st) if fresh else []
-    for x in [x for x in fresh if told_copy(x, told)]:
+    for x in [x for x in fresh if not x.get('alert') and told_copy(x, told)]:
         log('already posted, before AI:', x['src'], '|', x['title'][:70])
         st['seen'][x['h']] = time.time(); fresh.remove(x)
     fresh = one_per_talk(fresh, st)
@@ -3616,6 +3727,8 @@ async def process(raw_items, st, labels, md, client):
     CLASSIFIED[:] = [(t, tt) for t, tt in CLASSIFIED if t > cut]
     kept = []
     for x in fresh:
+        if x.get('alert'):
+            continue
         tt = tokens(x['title'])
         if len(tt) >= 4 and any(jaccard(tt, o) >= 0.7 for _, o in CLASSIFIED):
             st['seen'][x['h']] = time.time()
@@ -3623,10 +3736,10 @@ async def process(raw_items, st, labels, md, client):
         kept.append(x)
     fresh, copies = drop_copies(kept, st)   # copies in other words, from other outlets: no AI call for them
     fresh.sort(key=lambda x: x['src'] in ARTICLE_ONLY)   # news is sorted first, articles can wait a round
-    fresh = fresh[:25]
+    fresh = (alerts + fresh)[:25]
     # owner 2026-12-27 «full flow, cut cost elsewhere»: a small handful of new items waits up to 15 s so they are sorted
     # together in one call instead of one call each; priority sources are never held back
-    if fresh and len(fresh) < 4 and not any(x['src'] in PRIORITY_SOURCES for x in fresh) \
+    if fresh and not alerts and len(fresh) < 4 and not any(x['src'] in PRIORITY_SOURCES for x in fresh) \
             and max(time.time() - x['detected'] for x in fresh) < BATCH_WAIT_S:
         return 0
     if not fresh:
@@ -3651,6 +3764,11 @@ async def process(raw_items, st, labels, md, client):
     CLASSIFIED.extend((time.time(), tokens(x['title'])) for x in fresh)   # only once sorted, or a failed call would drop them
     for x in fresh:
         x['sorted'] = True
+    for i, x in enumerate(fresh):
+        if x.get('alert'):      # an alert is urgent by rule, also when the sorter calls it a repeat and leaves it out
+            c = cls.setdefault(i, {'key': '', 'category': 'military'})
+            c.update(key=f"alert {x['alert']} {int(time.time() // 600)}", importance=max(4, c.get('importance') or 0), speaker='', update=False, claim=False, article=0,
+                     region={'israel': 'israel_palestine', 'jordan': 'israel_palestine'}.get(x['alert'], 'iran' if x['alert'].startswith('iran') else 'gulf'))
     log(f'classified {len(cls)}/{len(fresh)} | importance: ' + ','.join(str(int(c["importance"])) for c in cls.values()))
     for i, x in enumerate(fresh):   # items the classifier left out were rated 1: never sent to it again
         if i not in cls:
@@ -3751,7 +3869,7 @@ async def process(raw_items, st, labels, md, client):
         src_full = x['src'] not in PRIORITY_SOURCES and sum(1 for r in recent if r[2] == x['src']) + sum(1 for y, d, *_ in chosen if y['src'] == x['src']) >= SOURCE_CAPS.get(x['src'], SOURCE_CAP)
         if (full or src_full) and moves and in_mix('movement') < MOVEMENT_CAP:
             c['bucket'], full, src_full = 'movement', False, False
-        if focus(x, c):
+        if focus(x, c) or x.get('alert'):
             full = src_full = False
         slow = c['importance'] >= 3 and not c.get('hostile') and trickle(st, len(chosen))
         if full and slow and not is_live:
@@ -3763,7 +3881,9 @@ async def process(raw_items, st, labels, md, client):
         if not slow and not is_live and c['importance'] < 5 and src_full:
             log('variety: source full this hour', x['src'], '|', x['title'][:70])
             st['seen'][x['h']] = time.time(); continue
-        if GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
+        if x.get('alert'):
+            pass   # a new wave, not a repeat of the last one
+        elif GROUP_STATEMENTS and c.get('speaker') and c['speaker'] in PENDING:
             pass   # same official still talking: goes into the pending group below
         elif is_live and not any(jaccard(tt, t) >= 0.7 for t in titles):
             pass   # same official, new line: added to the existing post (repeats are dropped in append_line)
@@ -3814,9 +3934,10 @@ async def process(raw_items, st, labels, md, client):
         # owner 2026-12-27 trial: routine 🌐 posts are written by Haiku (about 1/20 of the price); 🔴 urgent posts keep Sonnet
         wm = WRITER_MODEL if c['importance'] >= 4 else ROUTINE_WRITER   # owner 2026-12-27 «بدون التضحية بنوعية الخبر»: urgent posts keep Sonnet
         try:
-            if c['importance'] < 4 and same_event(c, st) and not (x.get('upd_key') and focus(x, c)):   # the next check still drops what was told
+            new = x.get('alert') or first_confirmation(x['title'], st)
+            if not new and c['importance'] < 4 and same_event(c, st) and not (x.get('upd_key') and focus(x, c)):   # the next check still drops what was told
                 return None, 'duplicate event, nothing urgent new'
-            if told_already(x, st, c):
+            if not new and told_already(x, st, c):
                 return None, 'duplicate, seen before writing'
             x['region'] = c.get('region')
             x['category'] = c.get('category')
@@ -3827,7 +3948,7 @@ async def process(raw_items, st, labels, md, client):
             head = {'title': re.sub(r'<[^>]+>', '', ar).split('\n')[0]}
             if c['importance'] < 4 and routine_raid(head):   # the source worded it in a way the first filter missed
                 return None, 'routine raid'
-            verdict, old = story_verdict(ar, st, x['src'])   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
+            verdict, old = ('NEW', None) if new else story_verdict(ar, st, x['src'])   # owner 2026-12-26: updates too — an «update» that repeats the post is a duplicate
             if verdict == 'SAME':
                 return None, 'duplicate of a post in the last 3 h'
             if verdict == 'DATED' and old:
@@ -3840,7 +3961,7 @@ async def process(raw_items, st, labels, md, client):
                               f'the incident goes back to {day} (e.g. «غارة {day}»). If nothing is new, answer hold.', model=wm)
                 if not ar:
                     return None, 'old news without a development'
-            if said_before(ar, st, c.get('speaker')):
+            if not new and said_before(ar, st, c.get('speaker')):
                 return None, 'duplicate of an earlier statement by the same person'
             bad = validate(x, ar, label)
             if bad:
@@ -3891,12 +4012,13 @@ async def process(raw_items, st, labels, md, client):
         # owner 2026-12-27 «مكرررر»: the final text (after any rewrite) is checked again, also against posts sent
         # moments ago in this same round
         sp = speaker_id(c.get('speaker'))
-        live = live_post(st, sp, ar)
+        new = x.get('alert') or first_confirmation(x['title'], st)
+        live = None if new else live_post(st, sp, ar)
         joins = bool(live and md == 'ON' and await asyncio.to_thread(same_talk, live, ar))
         if joins and said_in(live, ar):
             log('hold', x['src'], 'the post already has these words', '|', ar.split('\n')[0][:70])
             continue
-        if not joins and await asyncio.to_thread(same_story, ar, st, x['src'], words_only=True):
+        if not joins and not new and await asyncio.to_thread(same_story, ar, st, x['src'], words_only=True):
             log('hold', x['src'], 'repeat found in the final text')
             continue
         if joins:
@@ -3907,7 +4029,9 @@ async def process(raw_items, st, labels, md, client):
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
                 continue
-        topic = group_topic(ar, c) if md == 'ON' else None
+        if x.get('alert'):
+            ar = alert_time(ar, x, st)
+        topic = group_topic(ar, c) if md == 'ON' and not new else None
         how = await asyncio.to_thread(group_join, st, topic, ar) if topic else None
         if how:
             log('one post for', topic, how, '|', ar.split('\n')[0][:80])
@@ -3917,7 +4041,7 @@ async def process(raw_items, st, labels, md, client):
             continue
         msg = x.get('msg')
         own_video = getattr(msg, 'video', None) is not None or FOOTAGE.search(ar.split('\n')[0])
-        if md == 'ON' and not own_video:
+        if md == 'ON' and not own_video and not new:
             wave = await asyncio.to_thread(wave_draft, st, ar, c)
             if wave and (await asyncio.to_thread(append_line, st, wave, line_source(ar, x), True) or (
                     str(wave['mid']) in st.get('approved', {}) and await asyncio.to_thread(add_to_public, st, wave, line_source(ar, x), True))):
@@ -3947,6 +4071,8 @@ async def process(raw_items, st, labels, md, client):
             if mid == 'no_video':
                 continue
             rec['message_id'] = mid
+            if x.get('alert'):
+                st.setdefault('alerts', {})[x['alert']] = time.time()
             if c['importance'] >= X_MIN_IMPORTANCE:
                 queue_x(x, text, st, sp)
             try:      # owner 2026-12-31 «شو خص نايا»: the TikTok card goes out with the draft and does not wait for Approve here; no AI
