@@ -115,9 +115,33 @@ WINDOW_START_H = 12   # owner 2027-01-01: NAYA posts 12 noon - midnight New York
 NAYA_FROM_H = 11
 
 
+NIGHT = {'t': 0.0, 'text': ''}
+
+
+def night_money(day):
+    """night_mode.txt: None when the night of this day (midnight to noon, New York) is off, or else the extra dollars allowed that day.
+    «2027-01-02 7» = that one night, and $7 more that day. «FROM 2027-01-03 3» = every night from then on. «OFF» = the normal hours.
+    Read from the newest main, so a change counts within a minute or two, without a restart."""
+    if time.time() - NIGHT['t'] > 30:
+        NIGHT['t'] = time.time()
+        try:
+            got = subprocess.run(['git', 'show', 'origin/main:night_mode.txt'], capture_output=True, text=True, timeout=10)
+            NIGHT['text'] = got.stdout if got.returncode == 0 else open('night_mode.txt').read()
+        except Exception:
+            pass      # the last answer stays
+    found = re.findall(r'^[ \t]*(FROM[ \t]+)?(\d{4}-\d\d-\d\d)(?:[ \t]+(\d+(?:\.\d+)?))?[ \t\r]*$', NIGHT['text'], re.M | re.I)
+    return max((float(usd or 0) for since, d, usd in found if day == d or (since and day > d)), default=None)
+
+
+def night(now=None):
+    """True from midnight to noon when the owner asked for the whole night."""
+    now = now or dt.datetime.now(ZoneInfo('America/New_York'))
+    return now.hour < WINDOW_START_H and night_money(now.strftime('%Y-%m-%d')) is not None
+
+
 def in_window(now=None):
     now = now or dt.datetime.now(ZoneInfo('America/New_York'))
-    return now.hour >= WINDOW_START_H
+    return now.hour >= WINDOW_START_H or night(now)
 
 
 CARDS_UNTIL_H = 2      # owner 2027-01-01 «post untill 2 am on Daphne and 12 am on naya», New York time
@@ -555,7 +579,8 @@ DAY_EXTRA = {'2026-12-27': 2.00, '2026-12-28': 5.00, '2027-01-01': 2.00}   # one
 
 
 def day_budget():
-    return DAILY_BUDGET + DAY_EXTRA.get(_spend().get('day', ''), 0)
+    day = _spend().get('day', '')
+    return DAILY_BUDGET + max(DAY_EXTRA.get(day, 0), night_money(day) or 0)
 
 
 def budget_level():
@@ -4175,6 +4200,30 @@ def waiting():
     return any(time.time() - i['detected'] < BATCH_WAIT_S + 5 for i in WEB_HOLD.values() if i.get('detected') and not i.get('sorted'))
 
 
+async def catch_up(st):
+    """When night work is switched on after midnight: the stories already written as cards only also go to NAYA's chat and the X bot, once. No AI."""
+    now = dt.datetime.now(NY)
+    if not night(now) or st.get('night_caught') == now.strftime('%Y-%m-%d'):
+        return
+    st['night_caught'] = now.strftime('%Y-%m-%d')
+    start = max(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp(), time.time() - 3 * 3600)
+    for rec in [p for p in st['published'] if p['t'] >= start and not p.get('message_id') and str(p.get('text')).startswith('<b>')]:
+        if FOOTAGE.search(re.sub(r'<[^>]+>', '', rec['text'].split('\n')[0])):
+            continue      # its video is no longer at hand
+        x = {'src': rec['src'], 'link': rec['link']}
+        mid = await asyncio.to_thread(send_card, rec['text'], x)
+        log('caught up', mid, '|', rec['text'].split('\n')[0][:80])
+        if not isinstance(mid, int):
+            continue
+        rec['message_id'] = mid
+        plain = html.unescape(re.sub(r'<[^>]+>', '', rec['text']))
+        for c in [*st.get('tiktok', {}).values(), *st.get('tiktok_queue', [])]:
+            if c.get('text') == plain:
+                c['src'] = str(mid)      # her correction in NAYA reaches the card as well
+        if plain.startswith('🔴'):
+            queue_x(x, rec['text'], st, rec.get('sp', ''))
+
+
 async def full_round(client, names, st):
     """Our own channel first (for the repeat check), then all source channels. Runs beside the desk: Telegram often makes this
     take 20 s, and nothing waits for it any more."""
@@ -4274,6 +4323,11 @@ async def main():
             links = {i['link'] for i in held if i['link']}
             items = [i for i in items if i['src'] not in skip and i['link'] not in links] + held
             t2 = time.time()
+            if md == 'ON':
+                try:
+                    await catch_up(st)
+                except Exception as e:
+                    log('not caught up:', type(e).__name__)
             try:
                 n = await process(items, st, labels, 'CARDS' if late else md, client)
             except Exception as e:      # owner 2026-12-22: one network hiccup must never stop the desk (a reset on sendMessage killed it for 2 h)
@@ -4284,7 +4338,7 @@ async def main():
             if md == 'ON' and not late:
                 start_late_video(client, st)
             try:
-                if not late:
+                if not late and not night():      # the night's money goes to news
                     await post_essay(st, labels, md)
             except Exception as e:
                 log('analysis post failed:', type(e).__name__, str(e)[:100])
