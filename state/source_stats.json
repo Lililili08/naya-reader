@@ -3084,16 +3084,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1227,
-   "first": 1203,
+   "items": 1231,
+   "first": 1207,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 82,
    "delays_s": [
-    9,
-    11,
-    1,
-    1,
     1,
     4,
     2,
@@ -3189,9 +3185,13 @@
     0,
     0,
     3,
-    6
+    6,
+    14,
+    16,
+    19,
+    0
    ],
-   "median_delay_s": 3,
+   "median_delay_s": 4,
    "average_delay_s": 6
   }
  },
@@ -3247,8 +3247,8 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 42,
-   "first": 42,
+   "items": 44,
+   "first": 44,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
@@ -3294,10 +3294,12 @@
     51,
     570,
     299,
-    479
+    479,
+    212,
+    512
    ],
    "median_delay_s": 489,
-   "average_delay_s": 508
+   "average_delay_s": 502
   }
  },
  "Daily Mail": {
@@ -5184,8 +5186,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 87,
-   "first": 87,
+   "items": 88,
+   "first": 88,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -5276,10 +5278,11 @@
     5,
     2,
     1,
-    7
+    7,
+    1
    ],
    "median_delay_s": 5,
-   "average_delay_s": 43
+   "average_delay_s": 42
   }
  },
  "The Hill": {
@@ -8697,13 +8700,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 130,
-   "first": 130,
+   "items": 131,
+   "first": 131,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    127,
     11,
     26,
     9,
@@ -8802,10 +8804,11 @@
     5,
     7,
     20,
+    8,
     8
    ],
    "median_delay_s": 8,
-   "average_delay_s": 15
+   "average_delay_s": 14
   }
  },
  "Jerusalem Post": {
@@ -10705,8 +10708,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 73,
-   "first": 72,
+   "items": 74,
+   "first": 73,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 5,
@@ -10783,10 +10786,11 @@
     5,
     25,
     13,
-    21
+    21,
+    9
    ],
    "median_delay_s": 9,
-   "average_delay_s": 71
+   "average_delay_s": 70
   }
  },
  "The National": {
