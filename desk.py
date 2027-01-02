@@ -265,6 +265,8 @@ async def read_telegram(client, names):
                     text = (m.message or '').strip()
                     if not text or m.date < cutoff or getattr(m, 'out', False):   # 'out': the owner's own messages in a bot chat
                         continue
+                    if name in VIDEO_ONLY:
+                        pool_clip(name, m, text); continue
                     if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
                         pool_media(m, text)
                     got.append({'title': headline_of(text, name), 'text': text[:3000],
@@ -383,9 +385,11 @@ def push_handler(names):
             text = (m.message or '').strip()
             if not text:
                 return
+            name = next(n for n in names if n.lower() == name.lower())
+            if name in VIDEO_ONLY:
+                return pool_clip(name, m, text)
             if getattr(m, 'photo', None) is not None or getattr(m, 'video', None) is not None:
                 pool_media(m, text)
-            name = next(n for n in names if n.lower() == name.lower())
             PUSH.append({'src': name, 'kind': 'telegram', 'title': headline_of(text, name), 'text': text[:3000],
                          'link': f'https://t.me/{name}/{m.id}', 'date': m.date, 'msg': m})
             if WAKE:
@@ -2095,6 +2099,41 @@ def pool_media(m, text):
         del MEDIA_POOL[k]
 
 
+# owner 2027-01-02 «هاد بجيب ڤيديوهات»: a personal channel that gathers clips. It never makes a draft of its own: its video only joins a story
+# that another source reported, and not when the picture carries a broadcaster's logo (no copyrighted footage without permission)
+VIDEO_ONLY = {'Alibk3'}
+
+
+def pool_clip(name, m, text):
+    age = (dt.datetime.now(dt.timezone.utc) - m.date).total_seconds()
+    if getattr(m, 'video', None) is None or age > LATE_VIDEO_S or f'{getattr(m, "chat_id", "")}/{m.id}' in MEDIA_POOL:
+        return
+    pool_media(m, text)
+    log('clip', name, m.id, '|', text[:110].replace('\n', ' '))
+
+
+def from_video_only(m):
+    return (getattr(getattr(m, 'chat', None), 'username', '') or '').lower() in {n.lower() for n in VIDEO_ONLY}
+
+
+def clip_allowed(frame, text):
+    """For clips of the channels above only. Any doubt or error refuses the clip."""
+    try:
+        import io, base64
+        from PIL import Image
+        im = Image.open(io.BytesIO(frame)).convert('RGB')
+        im.thumbnail((1024, 1024))
+        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85)
+        ans = claude('You see one frame of a clip that may be attached to a news story. Answer NO if it carries the logo, ticker, lower third or on-screen design of a TV channel '
+                     'or news agency, if it looks like a studio, a film, a video game or a computer-made scene, or if it does not fit the story. '
+                     'Otherwise YES. When unsure, NO. Answer one word: YES or NO.',
+                     [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
+                      {'type': 'text', 'text': 'STORY: ' + re.sub(r'<[^>]+>', '', text)[:500]}], 5, tag='check')
+        return (ans or '').strip().upper().startswith('YES')
+    except Exception:
+        return False
+
+
 def borrow_media(x, text):
     """Owner 2026-12-26 («الheader ما بيغني عن الصور»): a story from a text-only source takes the photo/video
     another channel published for the same story in the last hour; the header card is the last resort."""
@@ -2179,6 +2218,8 @@ async def late_video(client, st):
             frame = await client.download_media(m, file=bytes, thumb=-1)
         except Exception:
             frame = None
+        if from_video_only(m) and not (frame and await asyncio.to_thread(clip_allowed, frame, w['html'])):
+            log('clip refused (TV logo, or does not fit)', link, '|', plain(w['html'])[:60]); continue
         if frame and not await asyncio.to_thread(photo_fits, frame, w['html']):
             log('late video does not match the story', link, '|', plain(w['html'])[:60]); continue
         data = await client.download_media(m, file=bytes)
@@ -2253,6 +2294,14 @@ async def send_with_media(client, x, text):
         m = None   # its photos carry its logo: another channel's photo of the story, or the header card
     if m is None or m.media is None or (getattr(m, 'video', None) is None and getattr(m, 'photo', None) is None):
         b = borrow_media(x, text)
+        if b is not None and from_video_only(b):
+            try:
+                frame = await client.download_media(b, file=bytes, thumb=-1)
+            except Exception:
+                frame = None
+            if not (frame and await asyncio.to_thread(clip_allowed, frame, text)):
+                log('clip refused (TV logo, or does not fit)', b.id, 'for', x.get('src'))
+                b = None
         if b is not None:
             log('media borrowed', getattr(b, 'chat_id', ''), b.id, 'for', x.get('src'))
             m = b
