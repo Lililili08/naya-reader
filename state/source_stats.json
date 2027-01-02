@@ -1014,26 +1014,12 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 450,
-   "first": 450,
+   "items": 464,
+   "first": 464,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 23,
+   "posted": 24,
    "delays_s": [
-    13,
-    14,
-    15,
-    18,
-    19,
-    19,
-    21,
-    23,
-    23,
-    2,
-    2,
-    1,
-    11,
-    11,
     13,
     14,
     16,
@@ -1119,10 +1105,24 @@
     11,
     11,
     12,
-    13
+    13,
+    30,
+    31,
+    32,
+    35,
+    36,
+    36,
+    38,
+    40,
+    42,
+    44,
+    45,
+    47,
+    47,
+    48
    ],
-   "median_delay_s": 15,
-   "average_delay_s": 20
+   "median_delay_s": 19,
+   "average_delay_s": 23
   }
  },
  "Guardian World": {
@@ -3107,13 +3107,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1422,
-   "first": 1392,
+   "items": 1423,
+   "first": 1393,
    "late_copies": 30,
    "late_min": 125.0,
-   "posted": 96,
+   "posted": 97,
    "delays_s": [
-    1,
     1,
     1,
     0,
@@ -3212,9 +3211,10 @@
     7,
     9,
     66,
-    29
+    29,
+    14
    ],
-   "median_delay_s": 1,
+   "median_delay_s": 2,
    "average_delay_s": 7
   }
  },
@@ -10855,8 +10855,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 87,
-   "first": 86,
+   "items": 88,
+   "first": 87,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 8,
@@ -10947,7 +10947,8 @@
     12,
     8,
     15,
-    76
+    76,
+    24
    ],
    "median_delay_s": 9,
    "average_delay_s": 62
