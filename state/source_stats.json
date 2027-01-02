@@ -3080,15 +3080,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1148,
-   "first": 1124,
+   "items": 1151,
+   "first": 1127,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 79,
    "delays_s": [
-    17,
-    4,
-    1,
     8,
     1,
     0,
@@ -3185,9 +3182,12 @@
     1,
     0,
     1,
-    1
+    1,
+    0,
+    0,
+    9
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 1,
    "average_delay_s": 7
   }
  },
@@ -5172,8 +5172,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 83,
-   "first": 83,
+   "items": 84,
+   "first": 84,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -5260,10 +5260,11 @@
     18,
     1,
     20,
-    1
+    1,
+    5
    ],
    "median_delay_s": 5,
-   "average_delay_s": 45
+   "average_delay_s": 44
   }
  },
  "The Hill": {
@@ -12156,8 +12157,8 @@
    "average_delay_s": 710
   },
   "2027-01-01": {
-   "items": 5,
-   "first": 5,
+   "items": 6,
+   "first": 6,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12166,10 +12167,11 @@
     540,
     207,
     447,
-    284
+    284,
+    1700
    ],
-   "median_delay_s": 447,
-   "average_delay_s": 423
+   "median_delay_s": 540,
+   "average_delay_s": 636
   }
  },
  "UK Gov news": {
@@ -15620,13 +15622,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 140,
-   "first": 140,
+   "items": 141,
+   "first": 141,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    1,
     1,
     9,
     1,
@@ -15725,7 +15726,8 @@
     2,
     9,
     2,
-    1
+    1,
+    2
    ],
    "median_delay_s": 5,
    "average_delay_s": 11
