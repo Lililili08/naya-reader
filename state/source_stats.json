@@ -571,13 +571,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 108,
-   "first": 103,
+   "items": 109,
+   "first": 104,
    "late_copies": 5,
    "late_min": 8.1,
    "posted": 3,
    "delays_s": [
-    4,
     1,
     1,
     1,
@@ -676,7 +675,8 @@
     1,
     4,
     1,
-    6
+    6,
+    3
    ],
    "median_delay_s": 2,
    "average_delay_s": 171
@@ -3117,13 +3117,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1492,
-   "first": 1462,
+   "items": 1493,
+   "first": 1463,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 102,
    "delays_s": [
-    2,
     1,
     0,
     3,
@@ -3222,9 +3221,10 @@
     1,
     0,
     1,
-    1
+    1,
+    14
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 3,
    "average_delay_s": 15
   }
  },
@@ -5260,14 +5260,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 126,
-   "first": 126,
+   "items": 128,
+   "first": 128,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    1,
-    2,
     60,
     2,
     2,
@@ -5365,10 +5363,12 @@
     2,
     40,
     55,
-    5
+    5,
+    7,
+    7
    ],
-   "median_delay_s": 4,
-   "average_delay_s": 9
+   "median_delay_s": 5,
+   "average_delay_s": 10
   }
  },
  "The Hill": {
@@ -7157,14 +7157,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 278,
-   "first": 274,
+   "items": 280,
+   "first": 276,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    88,
-    101,
     123,
     171,
     173,
@@ -7262,10 +7260,12 @@
     0,
     74,
     64,
+    86,
+    47,
     86
    ],
-   "median_delay_s": 82,
-   "average_delay_s": 255
+   "median_delay_s": 80,
+   "average_delay_s": 254
   }
  },
  "White House Briefings": {
@@ -8861,13 +8861,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 191,
-   "first": 191,
+   "items": 192,
+   "first": 192,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    15,
     7,
     56,
     23,
@@ -8966,7 +8965,8 @@
     40,
     8,
     7,
-    8
+    8,
+    14
    ],
    "median_delay_s": 9,
    "average_delay_s": 14
