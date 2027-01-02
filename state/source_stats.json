@@ -1017,27 +1017,12 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 465,
-   "first": 465,
+   "items": 480,
+   "first": 480,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 24,
+   "posted": 27,
    "delays_s": [
-    14,
-    16,
-    16,
-    19,
-    20,
-    20,
-    23,
-    24,
-    1,
-    2,
-    3,
-    1,
-    2,
-    5,
-    6,
     1,
     10,
     17,
@@ -1122,10 +1107,25 @@
     47,
     47,
     48,
-    34
+    34,
+    4,
+    6,
+    41,
+    45,
+    47,
+    47,
+    48,
+    52,
+    54,
+    56,
+    61,
+    63,
+    68,
+    68,
+    70
    ],
-   "median_delay_s": 19,
-   "average_delay_s": 24
+   "median_delay_s": 25,
+   "average_delay_s": 29
   }
  },
  "Guardian World": {
@@ -3113,18 +3113,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1466,
-   "first": 1436,
+   "items": 1472,
+   "first": 1442,
    "late_copies": 30,
    "late_min": 125.0,
-   "posted": 98,
+   "posted": 100,
    "delays_s": [
-    9,
-    1,
-    1,
-    3,
-    5,
-    7,
     3,
     0,
     1,
@@ -3218,10 +3212,16 @@
     1,
     60,
     62,
-    65
+    65,
+    23,
+    25,
+    28,
+    32,
+    86,
+    88
    ],
-   "median_delay_s": 1,
-   "average_delay_s": 9
+   "median_delay_s": 2,
+   "average_delay_s": 12
   }
  },
  "OSINTtechnical": {
@@ -8855,13 +8855,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 182,
-   "first": 182,
+   "items": 183,
+   "first": 183,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    13,
     8,
     6,
     10,
@@ -8960,7 +8959,8 @@
     2,
     2,
     9,
-    7
+    7,
+    11
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -13596,8 +13596,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 69,
-   "first": 69,
+   "items": 70,
+   "first": 70,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
@@ -13670,7 +13670,8 @@
     2,
     66,
     51,
-    60
+    60,
+    51
    ],
    "median_delay_s": 4,
    "average_delay_s": 107
@@ -14550,13 +14551,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 138,
-   "first": 126,
+   "items": 139,
+   "first": 127,
    "late_copies": 12,
    "late_min": 49.6,
    "posted": 27,
    "delays_s": [
-    76,
     144,
     93,
     2838,
@@ -14655,10 +14655,11 @@
     91,
     37,
     90,
-    62
+    62,
+    123
    ],
-   "median_delay_s": 112,
-   "average_delay_s": 200
+   "median_delay_s": 115,
+   "average_delay_s": 201
   }
  },
  "Defense Arabia": {
