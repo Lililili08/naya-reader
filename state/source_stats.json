@@ -234,8 +234,8 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 51,
-   "first": 49,
+   "items": 52,
+   "first": 50,
    "late_copies": 2,
    "late_min": 4.2,
    "posted": 2,
@@ -290,10 +290,11 @@
     2,
     3,
     9,
-    2
+    2,
+    6
    ],
    "median_delay_s": 4,
-   "average_delay_s": 57
+   "average_delay_s": 56
   }
  },
  "SafaPs": {
@@ -3090,15 +3091,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1265,
-   "first": 1240,
+   "items": 1268,
+   "first": 1243,
    "late_copies": 25,
    "late_min": 118.5,
    "posted": 86,
    "delays_s": [
-    1,
-    7,
-    2,
     4,
     2,
     1,
@@ -3195,7 +3193,10 @@
     0,
     13,
     16,
-    0
+    0,
+    5,
+    8,
+    10
    ],
    "median_delay_s": 4,
    "average_delay_s": 7
@@ -7813,19 +7814,12 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 231,
-   "first": 231,
+   "items": 238,
+   "first": 238,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 8,
+   "posted": 9,
    "delays_s": [
-    2,
-    6,
-    6,
-    7,
-    13,
-    14,
-    14,
     4,
     5,
     5,
@@ -7918,9 +7912,16 @@
     11,
     12,
     14,
-    14
+    14,
+    1,
+    2,
+    1,
+    1,
+    2,
+    6,
+    6
    ],
-   "median_delay_s": 8,
+   "median_delay_s": 7,
    "average_delay_s": 11
   }
  },
@@ -14337,13 +14338,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 109,
-   "first": 100,
+   "items": 110,
+   "first": 101,
    "late_copies": 9,
    "late_min": 41.4,
    "posted": 22,
    "delays_s": [
-    100,
     126,
     79,
     91,
@@ -14442,7 +14442,8 @@
     86,
     83,
     21,
-    112
+    112,
+    60
    ],
    "median_delay_s": 136,
    "average_delay_s": 257
@@ -15750,14 +15751,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 163,
-   "first": 163,
+   "items": 165,
+   "first": 165,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    1,
-    4,
     6,
     26,
     6,
@@ -15855,9 +15854,11 @@
     8,
     1,
     2,
-    2
+    2,
+    1,
+    1
    ],
-   "median_delay_s": 4,
+   "median_delay_s": 3,
    "average_delay_s": 9
   }
  },

@@ -10588,7 +10588,19 @@
   "3d7cffb042e14f12fc2418cc95fe6091": 1798856851.0935667,
   "a457c551339f2e07cce84361013b4690": 1798856851.093568,
   "71a7d374777a74715bf9e91cb647e7ac": 1798856856.155899,
-  "03cbb53779dbf7f3e7bf0207df363e01": 1798856856.1563864
+  "03cbb53779dbf7f3e7bf0207df363e01": 1798856856.1563864,
+  "938a0ffa2acf2345250e850e0c0245bb": 1798856880.3603547,
+  "1add1883ec7c9488abcda0aa0cf218a6": 1798856880.360356,
+  "573363498b7aaabaa119144db7dea5a5": 1798856880.3603573,
+  "5b49c6298140f8e02c448074fb0c765a": 1798856880.3606048,
+  "9381302a411298cf49c7afa79c4357d4": 1798856889.914141,
+  "fc75ab11df6dcf61e0c553b3a0fc357b": 1798856889.9143796,
+  "3646ff8853c2bcb5409c7a0b880c0178": 1798856889.9147213,
+  "c00d34e79caf70e45d637b3f36eada26": 1798856889.9149122,
+  "73701e93e04da3ff4b1cb1c75464f556": 1798856898.1305242,
+  "149d0d73bd62e72eae1ec5041472f66e": 1798856898.1314309,
+  "edbc1315ee44dd168578891bd92a9f31": 1798856898.131854,
+  "49c423de3544e147236215372a0bb360": 1798856898.132079
  },
  "published": [
   {
@@ -54603,6 +54615,19 @@
    "text": "<b>🌐 رئيس الوزراء العراقي: لن نقبل أن تكون أراضينا هدفا لأي اعتداء من أي جهة</b>\n\n@GlobeWireNews",
    "sp": "pm",
    "message_id": 7892
+  },
+  {
+   "t": 1798856907.9749157,
+   "key": "israel sirens no casualties mda",
+   "tok": [
+    "אור",
+    "רביד"
+   ],
+   "src": "N12_news_Israel",
+   "link": "https://t.me/N12_news_Israel/54391",
+   "text": "<b>🌐 نجمة داود الحمراء: لا بلاغات عن إصابات بعد صفارات الإنذار في إسرائيل سوى حالات قليلة</b>\n\nأُصيب عدد قليل من الأشخاص أثناء توجههم إلى المكان المحمي.\n\n@GlobeWireNews\n#إسرائيل #نجمة_داود_الحمراء",
+   "sp": "",
+   "message_id": 7893
   }
  ],
  "events": {
@@ -57047,7 +57072,13 @@
   "bandar abbas residential strike killed": 1798856801.6526113,
   "pmf sites attacked wasit anbar": 1798856801.6526122,
   "iran strikes 27 provinces red crescent": 1798856832.7668698,
-  "iraq pm land not target attacks": 1798856856.1559267
+  "iraq pm land not target attacks": 1798856856.1559267,
+  "israel hospital galilee maternity shelter": 1798856889.9141834,
+  "northern israel sirens jan 2": 1798856889.9141853,
+  "qatar airspace distress call civilian aircraft": 1798856889.9141862,
+  "mashhad strike scene photo": 1798856898.1305754,
+  "iran missile wave israel jan 2": 1798856898.1305768,
+  "israel sirens no casualties mda": 1798856898.1305773
  },
  "approved": {
   "5908": 1798261961.4967694,
@@ -58370,11 +58401,6 @@
  "tg_offset": 999937327,
  "mix": [
   [
-   1798849679.6171293,
-   "iran",
-   "BBCPersian"
-  ],
-  [
    1798849770.5824344,
    "cuba",
    "OSINTLive"
@@ -58728,6 +58754,11 @@
    1798856858.7593412,
    "syria_iraq",
    "Zeteobot"
+  ],
+  [
+   1798856909.1058123,
+   "israel_palestine",
+   "N12_news_Israel"
   ]
  ],
  "chan_ids": {
@@ -67754,6 +67785,16 @@
    "lines": 0,
    "imp": 3.0,
    "video": false
+  },
+  {
+   "mid": 7893,
+   "chat": "7120232222",
+   "t": 1798856909.1058087,
+   "first": 1798856909.1058087,
+   "html": "<b>🌐 نجمة داود الحمراء: لا بلاغات عن إصابات بعد صفارات الإنذار في إسرائيل سوى حالات قليلة</b>\n\nأُصيب عدد قليل من الأشخاص أثناء توجههم إلى المكان المحمي.\n\n@GlobeWireNews\n#إسرائيل #نجمة_داود_الحمراء",
+   "lines": 0,
+   "imp": 2.0,
+   "video": false
   }
  ],
  "essays": [
@@ -71019,17 +71060,20 @@
    "shown": "شركة السكك الحديدية الإيرانية: تعليق حركة القطارات بمحطات مدينة مشهد بسبب تضررها خلال الهجمات\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #إيران #الشرق_الأوسط #أخبار_العالم #أخبار",
    "key": "iran mashhad rail suspended attack damage jan 2",
    "own": true
+  },
+  "t334": {
+   "status": "draft",
+   "t": 1798856858.8114471,
+   "src": "7892",
+   "kind": "statement",
+   "text": "🌐 رئيس الوزراء العراقي: لن نقبل أن تكون أراضينا هدفا لأي اعتداء من أي جهة\n\n@GlobeWireNews",
+   "when": 1798856858.7592487,
+   "shown": "رئيس الوزراء العراقي: لن نقبل أن تكون أراضينا هدفا لأي اعتداء من أي جهة\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #العراق #الشرق_الأوسط #سياسة #أخبار_العالم",
+   "key": "iraq pm land not target attacks",
+   "own": true
   }
  },
- "tiktok_queue": [
-  {
-   "src": "7892",
-   "t": 1798856858.7592487,
-   "text": "🌐 رئيس الوزراء العراقي: لن نقبل أن تكون أراضينا هدفا لأي اعتداء من أي جهة\n\n@GlobeWireNews",
-   "kind": "statement",
-   "key": "iraq pm land not target attacks"
-  }
- ],
+ "tiktok_queue": [],
  "tg_offset_tt": 215887080,
  "merge": {
   "7522": {
