@@ -3096,17 +3096,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1316,
-   "first": 1289,
+   "items": 1321,
+   "first": 1294,
    "late_copies": 27,
    "late_min": 122.9,
    "posted": 90,
    "delays_s": [
-    8,
-    24,
-    0,
-    0,
-    1,
     1,
     0,
     0,
@@ -3201,7 +3196,12 @@
     1,
     1,
     1,
-    1
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
    ],
    "median_delay_s": 1,
    "average_delay_s": 6
@@ -5217,8 +5217,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 98,
-   "first": 98,
+   "items": 99,
+   "first": 99,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -5320,10 +5320,11 @@
     16,
     4,
     3,
-    2
+    2,
+    8
    ],
    "median_delay_s": 4,
-   "average_delay_s": 39
+   "average_delay_s": 38
   }
  },
  "The Hill": {
@@ -8764,13 +8765,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 147,
-   "first": 147,
+   "items": 148,
+   "first": 148,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
    "delays_s": [
-    5,
     6,
     6,
     6,
@@ -8869,7 +8869,8 @@
     13,
     8,
     25,
-    13
+    13,
+    9
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -10226,13 +10227,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 177,
-   "first": 174,
+   "items": 178,
+   "first": 175,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    5,
     1,
     12,
     4,
@@ -10331,6 +10331,7 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "median_delay_s": 3,
@@ -10401,8 +10402,8 @@
    "average_delay_s": 881
   },
   "2027-01-01": {
-   "items": 18,
-   "first": 18,
+   "items": 19,
+   "first": 19,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -10424,10 +10425,11 @@
     279,
     196,
     136,
-    258
+    258,
+    181
    ],
-   "median_delay_s": 220,
-   "average_delay_s": 319
+   "median_delay_s": 198,
+   "average_delay_s": 311
   }
  },
  "OilPrice": {
@@ -14401,13 +14403,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 115,
-   "first": 105,
+   "items": 116,
+   "first": 106,
    "late_copies": 10,
    "late_min": 44.0,
    "posted": 23,
    "delays_s": [
-    351,
     719,
     897,
     1179,
@@ -14506,10 +14507,11 @@
     115,
     123,
     110,
-    155
+    155,
+    61
    ],
-   "median_delay_s": 135,
-   "average_delay_s": 256
+   "median_delay_s": 134,
+   "average_delay_s": 253
   }
  },
  "Defense Arabia": {
