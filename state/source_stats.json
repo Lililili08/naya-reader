@@ -234,8 +234,8 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 58,
-   "first": 56,
+   "items": 59,
+   "first": 57,
    "late_copies": 2,
    "late_min": 4.2,
    "posted": 2,
@@ -297,7 +297,8 @@
     17,
     42,
     4,
-    7
+    7,
+    3
    ],
    "median_delay_s": 4,
    "average_delay_s": 51
@@ -3118,14 +3119,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1497,
-   "first": 1467,
+   "items": 1499,
+   "first": 1469,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 103,
    "delays_s": [
-    1,
-    0,
     0,
     0,
     0,
@@ -3223,6 +3222,8 @@
     1,
     0,
     2,
+    1,
+    0,
     1
    ],
    "median_delay_s": 2,
@@ -4063,13 +4064,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 246,
-   "first": 240,
+   "items": 247,
+   "first": 241,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    25,
     64,
     100,
     52,
@@ -4168,7 +4168,8 @@
     20,
     104,
     55,
-    0
+    0,
+    66
    ],
    "median_delay_s": 84,
    "average_delay_s": 220
@@ -6176,13 +6177,12 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 105,
-   "first": 105,
+   "items": 106,
+   "first": 106,
    "late_copies": 0,
    "late_min": 0,
    "posted": 11,
    "delays_s": [
-    1437,
     2397,
     56,
     20,
@@ -6281,10 +6281,11 @@
     1,
     70,
     10,
+    1,
     1
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 49
+   "median_delay_s": 1,
+   "average_delay_s": 35
   }
  },
  "NYT World": {
@@ -11098,8 +11099,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 24,
-   "first": 24,
+   "items": 25,
+   "first": 25,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -11127,10 +11128,11 @@
     282,
     110,
     235,
-    426
+    426,
+    94
    ],
-   "median_delay_s": 235,
-   "average_delay_s": 329
+   "median_delay_s": 120,
+   "average_delay_s": 320
   }
  },
  "WaPo Politics": {
@@ -15889,8 +15891,8 @@
    "average_delay_s": 11
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
@@ -15910,7 +15912,8 @@
     2,
     7,
     35,
-    2
+    2,
+    10
    ],
    "median_delay_s": 4,
    "average_delay_s": 11
