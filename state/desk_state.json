@@ -11762,7 +11762,15 @@
   "bd92e4fc21f938c3d48e7afcd638921a": 1798868891.211981,
   "f2bd891c2a77e4070ce351d429393fe2": 1798868909.2292345,
   "ab32b7f67b6ac7375550d3bb1a255775": 1798868909.2292364,
-  "8c17d35f75f0369704cc42b766465865": 1798868909.2292383
+  "8c17d35f75f0369704cc42b766465865": 1798868909.2292383,
+  "13dfc98c5153f43a92fd5f88e8d74326": 1798868932.873879,
+  "7c45ac45adeba9873f120c9d68978c57": 1798868936.4992986,
+  "b25bc8ceae81fa630770b41e9feadc51": 1798868936.4992998,
+  "1d516abbc455e562583ed962b0e37776": 1798868936.4995837,
+  "6de88e4bb97d865067d965a84893eb0f": 1798868958.2242935,
+  "e382c1bdb5547e280509d193f80bfe53": 1798868983.125789,
+  "3d1028acdf6b8be26f4d764bbbc199b1": 1798868983.1264462,
+  "354e8e4a540107627d82c0af12902ff1": 1798868983.1266475
  },
  "published": [
   {
@@ -58359,6 +58367,40 @@
    "link": "https://www.ynet.co.il/news/article/skxwkwufme",
    "text": "<b>🔴 إسرائيل: دوي صفارات الإنذار في مناطق واسعة من البلاد</b>\n\n@GlobeWireNews\n#إسرائيل #صفارات_الإنذار",
    "sp": ""
+  },
+  {
+   "t": 1798868983.3279138,
+   "key": "alert qatar 2998114",
+   "tok": [
+    "التصدي",
+    "تعلن",
+    "جوية",
+    "قطر",
+    "لهجمات",
+    "معادية"
+   ],
+   "src": "Zeteobot",
+   "link": "https://t.me/Zeteobot/1104813",
+   "text": "<b>🔴 قطر تعلن التصدي لهجمات جوية معادية</b>\n\n@GlobeWireNews\n#قطر",
+   "sp": ""
+  },
+  {
+   "t": 1798868986.714202,
+   "key": "erbil explosions reported jan 2",
+   "tok": [
+    "أربيل",
+    "التلفزيون",
+    "العراق",
+    "العربي",
+    "انفجارات",
+    "دوي",
+    "شمالي",
+    "مراسل"
+   ],
+   "src": "Zeteobot",
+   "link": "https://t.me/Zeteobot/1104811",
+   "text": "<b>🔴 مراسل التلفزيون العربي: دوي انفجارات في أربيل شمالي العراق</b>\n\n@GlobeWireNews\n#العراق",
+   "sp": ""
   }
  ],
  "events": {
@@ -60999,7 +61041,10 @@
   "iran fajr operation phase two minhad uae": 1798868783.1841369,
   "iran army drone attack al minhad uae": 1798868844.1296182,
   "shiraz ems workers injured second blast": 1798868844.1296196,
-  "urmia university dorms closed war": 1798868844.129622
+  "urmia university dorms closed war": 1798868844.129622,
+  "russia mod 91 ukrainian drones destroyed jan 2": 1798868936.499354,
+  "alert qatar 2998114": 1798868983.125471,
+  "erbil explosions reported jan 2": 1798868983.125473
  },
  "approved": {
   "5914": 1798263986.5393333,
@@ -62811,6 +62856,16 @@
    1798868867.5701394,
    "israel_palestine",
    "Ynet"
+  ],
+  [
+   1798868983.331477,
+   "gulf",
+   "Zeteobot"
+  ],
+  [
+   1798868986.7176673,
+   "syria_iraq",
+   "Zeteobot"
   ]
  ],
  "chan_ids": {
@@ -76152,7 +76207,24 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "ne382c1bdb554",
+   "t": 1798868983.3313358,
+   "text": "🔴 قطر تعلن التصدي لهجمات جوية معادية\n\n@GlobeWireNews\n#قطر",
+   "kind": "urgent",
+   "red": true,
+   "key": "alert qatar 2998114"
+  },
+  {
+   "src": "n3d1028acdf6b",
+   "t": 1798868986.7175772,
+   "text": "🔴 مراسل التلفزيون العربي: دوي انفجارات في أربيل شمالي العراق\n\n@GlobeWireNews\n#العراق",
+   "kind": "urgent",
+   "red": true,
+   "key": "erbil explosions reported jan 2"
+  }
+ ],
  "tg_offset_tt": 215887090,
  "merge": {
   "7522": {
