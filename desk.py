@@ -118,9 +118,10 @@ NAYA_FROM_H = 11
 NIGHT = {'t': 0.0, 'text': ''}
 
 
-def nights():
-    """night_mode.txt: {date or 'ON': extra dollars for that day}. «2027-01-02 7» = work through the night of January 2, midnight to noon New York,
-    and allow $7 more that day; it ends by itself. «ON 7» = every night. «OFF» = the normal hours. Read from the newest main, so a change counts within a minute or two, without a restart."""
+def night_money(day):
+    """night_mode.txt: None when the night of this day (midnight to noon, New York) is off, or else the extra dollars allowed that day.
+    «2027-01-02 7» = that one night, and $7 more that day. «FROM 2027-01-03 3» = every night from then on. «OFF» = the normal hours.
+    Read from the newest main, so a change counts within a minute or two, without a restart."""
     if time.time() - NIGHT['t'] > 30:
         NIGHT['t'] = time.time()
         try:
@@ -128,13 +129,14 @@ def nights():
             NIGHT['text'] = got.stdout if got.returncode == 0 else open('night_mode.txt').read()
         except Exception:
             pass      # the last answer stays
-    return {m[1].upper(): float(m[2] or 0) for m in re.finditer(r'^\s*(ON|\d{4}-\d\d-\d\d)(?:[ \t]+(\d+(?:\.\d+)?))?\s*$', NIGHT['text'], re.M | re.I)}
+    found = re.findall(r'^[ \t]*(FROM[ \t]+)?(\d{4}-\d\d-\d\d)(?:[ \t]+(\d+(?:\.\d+)?))?[ \t\r]*$', NIGHT['text'], re.M | re.I)
+    return max((float(usd or 0) for since, d, usd in found if day == d or (since and day > d)), default=None)
 
 
 def night(now=None):
     """True from midnight to noon when the owner asked for the whole night."""
     now = now or dt.datetime.now(ZoneInfo('America/New_York'))
-    return now.hour < WINDOW_START_H and bool({'ON', now.strftime('%Y-%m-%d')} & set(nights()))
+    return now.hour < WINDOW_START_H and night_money(now.strftime('%Y-%m-%d')) is not None
 
 
 def in_window(now=None):
@@ -577,8 +579,8 @@ DAY_EXTRA = {'2026-12-27': 2.00, '2026-12-28': 5.00, '2027-01-01': 2.00}   # one
 
 
 def day_budget():
-    day, extra = _spend().get('day', ''), nights()
-    return DAILY_BUDGET + max(DAY_EXTRA.get(day, 0), extra.get(day, extra.get('ON', 0)))
+    day = _spend().get('day', '')
+    return DAILY_BUDGET + max(DAY_EXTRA.get(day, 0), night_money(day) or 0)
 
 
 def budget_level():
