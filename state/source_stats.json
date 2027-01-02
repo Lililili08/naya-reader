@@ -3256,8 +3256,8 @@
    "average_delay_s": 12
   },
   "2027-01-02": {
-   "items": 8,
-   "first": 8,
+   "items": 9,
+   "first": 9,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3269,10 +3269,11 @@
     19,
     20,
     23,
-    25
+    25,
+    1
    ],
-   "median_delay_s": 19,
-   "average_delay_s": 13
+   "median_delay_s": 7,
+   "average_delay_s": 11
   }
  },
  "OSINTtechnical": {
@@ -5441,16 +5442,17 @@
    "average_delay_s": 11
   },
   "2027-01-02": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    1
+    1,
+    25
    ],
-   "median_delay_s": 1,
-   "average_delay_s": 1
+   "median_delay_s": 25,
+   "average_delay_s": 13
   }
  },
  "The Hill": {
@@ -7365,17 +7367,18 @@
    "average_delay_s": 239
   },
   "2027-01-02": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     0,
-    103
+    103,
+    106
    ],
    "median_delay_s": 103,
-   "average_delay_s": 52
+   "average_delay_s": 70
   }
  },
  "White House Briefings": {
@@ -9103,12 +9106,13 @@
    "average_delay_s": 14
   },
   "2027-01-02": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
+    8,
     8
    ],
    "median_delay_s": 8,
@@ -11333,6 +11337,18 @@
    ],
    "median_delay_s": 235,
    "average_delay_s": 379
+  },
+  "2027-01-02": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    358
+   ],
+   "median_delay_s": 358,
+   "average_delay_s": 358
   }
  },
  "WaPo Politics": {
@@ -13914,6 +13930,18 @@
    ],
    "median_delay_s": 4,
    "average_delay_s": 103
+  },
+  "2027-01-02": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    2
+   ],
+   "median_delay_s": 2,
+   "average_delay_s": 2
   }
  },
  "liveuamap": {
@@ -15335,6 +15363,19 @@
    ],
    "median_delay_s": 2,
    "average_delay_s": 111
+  },
+  "2027-01-02": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1,
+    1
+   ],
+   "median_delay_s": 1,
+   "average_delay_s": 1
   }
  },
  "V_Zelenskiy_official": {
