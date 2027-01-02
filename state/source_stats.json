@@ -3028,14 +3028,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 801,
-   "first": 787,
+   "items": 803,
+   "first": 789,
    "late_copies": 14,
    "late_min": 74.7,
    "posted": 60,
    "delays_s": [
-    1,
-    1,
     18,
     20,
     23,
@@ -3133,7 +3131,9 @@
     0,
     18,
     1,
-    0
+    0,
+    1,
+    6
    ],
    "median_delay_s": 3,
    "average_delay_s": 8
@@ -7530,24 +7530,12 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 116,
-   "first": 116,
+   "items": 128,
+   "first": 128,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
    "delays_s": [
-    6,
-    13,
-    19,
-    20,
-    21,
-    1,
-    81,
-    1,
-    1,
-    11,
-    11,
-    11,
     1,
     1,
     1,
@@ -7635,7 +7623,19 @@
     15,
     16,
     17,
-    17
+    17,
+    6,
+    6,
+    7,
+    8,
+    8,
+    12,
+    13,
+    14,
+    15,
+    15,
+    12,
+    11
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -8632,8 +8632,8 @@
    "average_delay_s": 1317
   },
   "2027-01-01": {
-   "items": 17,
-   "first": 17,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -8654,10 +8654,13 @@
     215,
     315,
     590,
-    679
+    679,
+    901,
+    1029,
+    1165
    ],
-   "median_delay_s": 1467,
-   "average_delay_s": 1411
+   "median_delay_s": 1314,
+   "average_delay_s": 1354
   }
  },
  "NYT": {
@@ -9526,8 +9529,8 @@
    "average_delay_s": 577
   },
   "2027-01-01": {
-   "items": 23,
-   "first": 23,
+   "items": 24,
+   "first": 24,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9554,10 +9557,11 @@
     587,
     222,
     624,
-    30
+    30,
+    23
    ],
    "median_delay_s": 543,
-   "average_delay_s": 628
+   "average_delay_s": 603
   }
  },
  "almasirahnews": {
@@ -15181,8 +15185,8 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 87,
-   "first": 87,
+   "items": 88,
+   "first": 88,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -15273,7 +15277,8 @@
     2,
     5,
     2,
-    8
+    8,
+    2
    ],
    "median_delay_s": 6,
    "average_delay_s": 21
