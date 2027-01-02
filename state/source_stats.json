@@ -3094,14 +3094,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1281,
-   "first": 1255,
+   "items": 1283,
+   "first": 1257,
    "late_copies": 26,
    "late_min": 120.1,
-   "posted": 87,
+   "posted": 88,
    "delays_s": [
-    3,
-    6,
     1,
     0,
     1,
@@ -3199,7 +3197,9 @@
     18,
     19,
     22,
-    9
+    9,
+    1,
+    1
    ],
    "median_delay_s": 4,
    "average_delay_s": 7
@@ -7060,14 +7060,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 225,
-   "first": 222,
+   "items": 227,
+   "first": 224,
    "late_copies": 3,
    "late_min": 21.8,
    "posted": 2,
    "delays_s": [
-    30,
-    42,
     56,
     45,
     51,
@@ -7165,10 +7163,12 @@
     33,
     747,
     1472,
-    56
+    56,
+    28,
+    43
    ],
    "median_delay_s": 78,
-   "average_delay_s": 310
+   "average_delay_s": 309
   }
  },
  "White House Briefings": {
@@ -7423,8 +7423,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 81,
-   "first": 81,
+   "items": 82,
+   "first": 82,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -7509,10 +7509,11 @@
     18,
     45,
     11,
-    29
+    29,
+    20
    ],
    "median_delay_s": 40,
-   "average_delay_s": 217
+   "average_delay_s": 215
   }
  },
  "N12_news_Israel": {
@@ -10761,11 +10762,11 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 78,
-   "first": 77,
+   "items": 79,
+   "first": 78,
    "late_copies": 1,
    "late_min": 2.3,
-   "posted": 6,
+   "posted": 7,
    "delays_s": [
     9,
     614,
@@ -10844,10 +10845,11 @@
     8,
     4,
     4,
-    9
+    9,
+    8
    ],
-   "median_delay_s": 9,
-   "average_delay_s": 67
+   "median_delay_s": 8,
+   "average_delay_s": 66
   }
  },
  "The National": {
