@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-02T09:16:08.771209+00:00",
+ "updated": "2027-01-02T09:17:13.873625+00:00",
  "channels": {
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 3,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
+   "items": 3,
    "member": true
   },
   "lebanondebate": {
@@ -25,12 +25,6 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
@@ -40,6 +34,12 @@
   "ynetalerts": {
    "ok": true,
    "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -67,9 +67,9 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
+  "ukrinform_news": {
    "ok": true,
-   "title": "ТАСС / Мир",
+   "title": "Укрінформ | Новини України",
    "items": 6,
    "member": true
   },
@@ -79,15 +79,15 @@
    "items": 3,
    "member": true
   },
-  "ukrinform_news": {
-   "ok": true,
-   "title": "Укрінформ | Новини України",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
@@ -109,16 +109,16 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
-   "member": true
-  },
   "petranews": {
    "ok": true,
    "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
+   "member": true
+  },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
    "member": true
   },
   "financialjuice": {
@@ -175,27 +175,21 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "almasirahnews": {
    "ok": true,
    "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
-   "items": 6,
-   "member": true
-  },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
    "items": 6,
    "member": true
   },
@@ -210,6 +204,12 @@
    "title": "خبرگزاری صداوسیما",
    "items": 6,
    "member": false
+  },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
+   "items": 6,
+   "member": true
   }
  }
 }
