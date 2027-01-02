@@ -3132,14 +3132,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1532,
-   "first": 1502,
+   "items": 1534,
+   "first": 1504,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 106,
    "delays_s": [
-    29,
-    30,
     32,
     34,
     36,
@@ -3237,10 +3235,12 @@
     1,
     1,
     8,
-    10
+    10,
+    0,
+    1
    ],
-   "median_delay_s": 3,
-   "average_delay_s": 14
+   "median_delay_s": 2,
+   "average_delay_s": 13
   }
  },
  "OSINTtechnical": {
@@ -3638,8 +3638,8 @@
    "average_delay_s": 240
   },
   "2027-01-01": {
-   "items": 86,
-   "first": 86,
+   "items": 87,
+   "first": 87,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3729,10 +3729,11 @@
     1515,
     2339,
     157,
-    47
+    47,
+    212
    ],
    "median_delay_s": 242,
-   "average_delay_s": 460
+   "average_delay_s": 458
   }
  },
  "ProPublica": {
@@ -4082,14 +4083,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 265,
-   "first": 259,
+   "items": 267,
+   "first": 261,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 2,
    "delays_s": [
-    160,
-    495,
     782,
     0,
     111,
@@ -4187,10 +4186,12 @@
     413,
     37,
     92,
-    48
+    48,
+    101,
+    108
    ],
    "median_delay_s": 83,
-   "average_delay_s": 357
+   "average_delay_s": 352
   }
  },
  "Daily Mail US": {
@@ -4947,8 +4948,8 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 76,
-   "first": 75,
+   "items": 77,
+   "first": 76,
    "late_copies": 1,
    "late_min": 5.9,
    "posted": 2,
@@ -5028,10 +5029,11 @@
     41,
     7,
     432,
-    57
+    57,
+    2816
    ],
    "median_delay_s": 120,
-   "average_delay_s": 411
+   "average_delay_s": 442
   }
  },
  "Clarin": {
@@ -8902,13 +8904,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 196,
-   "first": 196,
+   "items": 197,
+   "first": 197,
    "late_copies": 0,
    "late_min": 0,
    "posted": 12,
    "delays_s": [
-    9,
     7,
     7,
     5,
@@ -9007,7 +9008,8 @@
     40,
     35,
     2,
-    2
+    2,
+    7
    ],
    "median_delay_s": 9,
    "average_delay_s": 14
