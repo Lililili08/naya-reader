@@ -3132,13 +3132,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1541,
-   "first": 1511,
+   "items": 1542,
+   "first": 1512,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 106,
    "delays_s": [
-    10,
     12,
     31,
     3,
@@ -3237,9 +3236,10 @@
     0,
     1,
     0,
+    0,
     0
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 1,
    "average_delay_s": 12
   }
  },
@@ -4083,13 +4083,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 271,
-   "first": 265,
+   "items": 272,
+   "first": 266,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 2,
    "delays_s": [
-    69,
     76,
     57,
     53,
@@ -4188,10 +4187,11 @@
     73,
     63,
     60,
+    57,
     57
    ],
    "median_delay_s": 81,
-   "average_delay_s": 346
+   "average_delay_s": 345
   }
  },
  "Daily Mail US": {
@@ -7195,13 +7195,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 303,
-   "first": 299,
+   "items": 304,
+   "first": 300,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    62,
     82,
     60,
     41,
@@ -7300,7 +7299,8 @@
     59,
     60,
     69,
-    82
+    82,
+    60
    ],
    "median_delay_s": 69,
    "average_delay_s": 239
@@ -10387,13 +10387,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 224,
-   "first": 221,
+   "items": 225,
+   "first": 222,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 9,
    "delays_s": [
-    7,
     5,
     1,
     3,
@@ -10492,9 +10491,10 @@
     6,
     1,
     34,
+    1,
     1
    ],
-   "median_delay_s": 3,
+   "median_delay_s": 2,
    "average_delay_s": 11
   }
  },
@@ -14228,8 +14228,8 @@
    "average_delay_s": 389
   },
   "2027-01-01": {
-   "items": 11,
-   "first": 11,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -14244,10 +14244,12 @@
     1751,
     66,
     400,
-    417
+    417,
+    308,
+    506
    ],
    "median_delay_s": 417,
-   "average_delay_s": 976
+   "average_delay_s": 888
   }
  },
  "Elnashra": {
