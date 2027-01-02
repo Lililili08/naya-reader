@@ -3089,16 +3089,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1255,
-   "first": 1231,
-   "late_copies": 24,
-   "late_min": 116.0,
+   "items": 1259,
+   "first": 1234,
+   "late_copies": 25,
+   "late_min": 118.5,
    "posted": 85,
    "delays_s": [
-    29,
-    19,
-    1,
-    1,
     3,
     0,
     3,
@@ -3194,7 +3190,11 @@
     39,
     1,
     0,
-    0
+    0,
+    0,
+    1,
+    1,
+    1
    ],
    "median_delay_s": 4,
    "average_delay_s": 7
@@ -3252,8 +3252,8 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 44,
-   "first": 44,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
@@ -3301,10 +3301,11 @@
     299,
     479,
     212,
-    512
+    512,
+    439
    ],
-   "median_delay_s": 489,
-   "average_delay_s": 502
+   "median_delay_s": 484,
+   "average_delay_s": 500
   }
  },
  "Daily Mail": {
@@ -4013,13 +4014,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 194,
-   "first": 189,
+   "items": 195,
+   "first": 190,
    "late_copies": 5,
    "late_min": 25.2,
    "posted": 1,
    "delays_s": [
-    48,
     106,
     73,
     0,
@@ -4118,7 +4118,8 @@
     693,
     1116,
     1126,
-    3170
+    3170,
+    3
    ],
    "median_delay_s": 73,
    "average_delay_s": 200
@@ -6091,8 +6092,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 82,
-   "first": 82,
+   "items": 83,
+   "first": 83,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
@@ -6178,10 +6179,11 @@
     2,
     1,
     1,
-    9
+    9,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 114
+   "average_delay_s": 112
   }
  },
  "NYT World": {
@@ -15573,8 +15575,8 @@
    "average_delay_s": 52
   },
   "2027-01-01": {
-   "items": 25,
-   "first": 25,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -15603,10 +15605,11 @@
     70,
     70,
     60,
-    57
+    57,
+    19
    ],
    "median_delay_s": 62,
-   "average_delay_s": 236
+   "average_delay_s": 227
   }
  },
  "idfofficial": {
