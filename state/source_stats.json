@@ -3097,14 +3097,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1334,
-   "first": 1307,
+   "items": 1336,
+   "first": 1309,
    "late_copies": 27,
    "late_min": 122.9,
    "posted": 91,
    "delays_s": [
-    0,
-    0,
     7,
     1,
     22,
@@ -3202,7 +3200,9 @@
     15,
     18,
     21,
-    23
+    23,
+    3,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 6
@@ -4028,13 +4028,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 211,
-   "first": 205,
+   "items": 212,
+   "first": 206,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    0,
     82,
     43,
     242,
@@ -4133,10 +4132,11 @@
     75,
     48,
     60,
-    95
+    95,
+    84
    ],
-   "median_delay_s": 77,
-   "average_delay_s": 250
+   "median_delay_s": 78,
+   "average_delay_s": 251
   }
  },
  "Daily Mail US": {
@@ -7849,14 +7849,12 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 246,
-   "first": 246,
+   "items": 248,
+   "first": 248,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    24,
-    24,
     25,
     26,
     26,
@@ -7954,9 +7952,11 @@
     1,
     1,
     1,
-    1
+    1,
+    1,
+    2
    ],
-   "median_delay_s": 7,
+   "median_delay_s": 6,
    "average_delay_s": 10
   }
  },
@@ -8774,13 +8774,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 152,
-   "first": 152,
+   "items": 153,
+   "first": 153,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 7,
+   "posted": 8,
    "delays_s": [
-    8,
     8,
     9,
     9,
@@ -8879,7 +8878,8 @@
     8,
     8,
     14,
-    12
+    12,
+    9
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -10240,13 +10240,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 183,
-   "first": 180,
+   "items": 184,
+   "first": 181,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    17,
     1,
     18,
     8,
@@ -10345,7 +10344,8 @@
     1,
     1,
     1,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -13479,8 +13479,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 62,
-   "first": 62,
+   "items": 63,
+   "first": 63,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
@@ -13546,10 +13546,11 @@
     6,
     37,
     43,
-    9
+    9,
+    2
    ],
-   "median_delay_s": 4,
-   "average_delay_s": 116
+   "median_delay_s": 2,
+   "average_delay_s": 115
   }
  },
  "liveuamap": {
