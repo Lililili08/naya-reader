@@ -10,17 +10,31 @@ import os
 import time
 
 import requests
+from zoneinfo import ZoneInfo
+
+NY = ZoneInfo('America/New_York')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OPEN_S = 24 * 3600        # how long voting stays open
-GAP_S = 35 * 3600         # between two questions sent to the owner; with the midnight hours below, one every second night
-HOURS = (0, 1)            # owner 2027-01-01 «خليه 12 نص ليل»: the question comes at midnight New York; 1 only if the desk was restarting at midnight
+# owner 2027-01-02 «المفروض ليليا الساعة 11:55»: a new question every night at 11:55 PM New York; until 2 AM only if the desk was restarting then
 RETRY_S = 600             # after a failure
 TITLE = 'سؤال الساعة'      # owner 2026-12-31 «يا بطاقة يا كتابة»: the question and its note stand on the card only
 FORM = 2                  # the look of a draft; one in an older look is offered again in the new one
+
+
+def night_of(t):
+    """The night a moment belongs to: 11:55 PM and the two hours after midnight count as the evening's date."""
+    return (dt.datetime.fromtimestamp(t, NY) - dt.timedelta(hours=2)).date()
+
+
+def due(t=None):
+    now = dt.datetime.fromtimestamp(t or time.time(), NY)
+    return now.hour < 2 or (now.hour == 23 and now.minute >= 55)
+
+
 key = lambda *rows: json.dumps({'inline_keyboard': [[{'text': t, 'callback_data': d} for t, d in row] for row in rows]})
 # drafts sent by hand when the owner asked for one at once («ابعتلي استفتاء بليز», 2027-01-01): question id -> (message id in her chat, sent at)
-BY_HAND = {'2-surprise': (7566, 1798780514)}
+BY_HAND = {'2-surprise': (7566, 1798780514), '6-goal': (7987, 1798868003)}
 DRAFT_KEYS = key([('✅ Approve', 'poll_ok'), ('❌ Reject', 'poll_no')])
 LIVE_KEYS = key([('✅ Published', 'poll_done'), ('📌 Pin', 'poll_pin')])
 RESULT_KEYS = key([('✅ Publish result', 'poll_rok'), ('❌ Skip', 'poll_rno')])
@@ -72,7 +86,7 @@ def result_text(question, options, total):
 
 
 def tick(st, api, tok, owner_chat, channel, may_send, log):
-    """Called every loop: closes a poll that has run its day, then offers the next question if none is waiting or open."""
+    """Called every loop: closes a poll that has run its day, then offers the night's question."""
     box, now = st.setdefault('polls', {}), time.time()
     for pid, (mid, t) in BY_HAND.items():
         box.setdefault(pid, {'status': 'draft', 't': t, 'mid': mid, 'media': True, 'form': FORM})
@@ -113,9 +127,9 @@ def tick(st, api, tok, owner_chat, channel, may_send, log):
         r.update(mid=mid, media=media, form=FORM, t=now)
         log('poll draft renewed', pid)
         return
-    if not may_send or any(r['status'] in ('draft', 'live') for r in box.values()):
+    if not may_send:      # an undecided or open question does not hold back the next night's
         return
-    if now - max((r['t'] for r in box.values()), default=0) < GAP_S:
+    if box and night_of(max(r['t'] for r in box.values())) >= night_of(now):
         return
     today = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
     p = next((p for p in questions() if p['id'] not in box and p.get('until', today) >= today), None)

@@ -4352,7 +4352,7 @@ async def main():
             log('morning post failed:', type(e).__name__)
         try:      # owner 2026-12-31: anonymous polls, as drafts in her chat; no AI (a new question at midnight)
             import polls
-            await asyncio.to_thread(polls.tick, st, bot_api, bot_token(), post_chat(), CHANNEL, md == 'ON' and dt.datetime.now(NY).hour in polls.HOURS and BUTTONS, log)
+            await asyncio.to_thread(polls.tick, st, bot_api, bot_token(), post_chat(), CHANNEL, md == 'ON' and polls.due() and BUTTONS, log)
         except Exception as e:
             log('polls failed:', type(e).__name__, str(e)[:80])
         try:      # owner 2026-12-31: TikTok cards, as drafts in her chat; nothing runs without BUFFER_KEY
