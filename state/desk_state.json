@@ -11744,7 +11744,15 @@
   "7936fd0c6d57a1cc0db88185d2d6189c": 1798868783.1885755,
   "a1b343c44b9e68b5d616d31c61707d5b": 1798868783.1887376,
   "e408ea0248ae69b404d223f9a5d7f7bf": 1798868801.4414423,
-  "25fe7fb7ac8be65cae3c161107cad416": 1798868806.7336318
+  "25fe7fb7ac8be65cae3c161107cad416": 1798868806.7336318,
+  "2f7b90c0127bda10a612adda4aa28ff9": 1798868844.129516,
+  "b6ff22d79c1bd4ba84147d63c457ec4c": 1798868844.1295178,
+  "7c9d525704c145612400948a76f2691d": 1798868844.129519,
+  "67abd0bbb3626cf749c4b97ebdae5546": 1798868844.12952,
+  "d80bf8cc9429cbb4f834b52a7b4f6811": 1798868844.129521,
+  "e92b7ad2981cf8278f5cacd39456e77f": 1798868844.1295214,
+  "993405f6f3260caab518265051f2d58e": 1798868844.1305575,
+  "5dc8c331d54d3da01573af9915301aca": 1798868856.381142
  },
  "published": [
   {
@@ -58315,6 +58323,18 @@
    "link": "https://t.me/Zeteobot/1104803",
    "text": "<b>🔴 إسرائيل: الدفاعات الجوية تعمل الآن على اعتراض صواريخ إيرانية</b>\n\n@GlobeWireNews\n#إسرائيل",
    "sp": ""
+  },
+  {
+   "t": 1798868859.6204135,
+   "key": "alert israel 2998114",
+   "tok": [
+    "אזעקות",
+    "בצפון"
+   ],
+   "src": "ynetalerts",
+   "link": "https://t.me/ynetalerts/82110",
+   "text": "<b>🔴 إسرائيل: دوي صفارات الإنذار في الشمال</b>\n\n@GlobeWireNews\n#إسرائيل #الشمال",
+   "sp": ""
   }
  ],
  "events": {
@@ -60952,7 +60972,10 @@
   "chabahar meteorological building strike jan 2": 1798868761.1086464,
   "iraq pmf positions attacks casualties jan 2": 1798868761.1086478,
   "israel government convenes iran war jan 2": 1798868783.184135,
-  "iran fajr operation phase two minhad uae": 1798868783.1841369
+  "iran fajr operation phase two minhad uae": 1798868783.1841369,
+  "iran army drone attack al minhad uae": 1798868844.1296182,
+  "shiraz ems workers injured second blast": 1798868844.1296196,
+  "urmia university dorms closed war": 1798868844.129622
  },
  "approved": {
   "5914": 1798263986.5393333,
@@ -62754,6 +62777,11 @@
    1798868806.859477,
    "israel_palestine",
    "Zeteobot"
+  ],
+  [
+   1798868859.6239133,
+   "israel_palestine",
+   "ynetalerts"
   ]
  ],
  "chan_ids": {
@@ -76082,18 +76110,20 @@
    "shown": "إسرائيل: الحكومة تعقد اجتماعها الساعة 11:30\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #إسرائيل #الحكومة_الإسرائيلية #الشرق_الأوسط #سياسة",
    "key": "israel government convenes iran war jan 2",
    "own": true
+  },
+  "t437": {
+   "status": "draft",
+   "t": 1798868806.9536815,
+   "src": "n25fe7fb7ac8b",
+   "kind": "urgent",
+   "text": "🔴 إسرائيل: الدفاعات الجوية تعمل الآن على اعتراض صواريخ إيرانية\n\n@GlobeWireNews\n#إسرائيل",
+   "when": 1798868806.859382,
+   "shown": "إسرائيل: الدفاعات الجوية تعمل الآن على اعتراض صواريخ إيرانية\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#عاجل #إسرائيل #إيران #الشرق_الأوسط #أخبار_العالم",
+   "key": "alert israel 2998114",
+   "own": true
   }
  },
- "tiktok_queue": [
-  {
-   "src": "n25fe7fb7ac8b",
-   "t": 1798868806.859382,
-   "text": "🔴 إسرائيل: الدفاعات الجوية تعمل الآن على اعتراض صواريخ إيرانية\n\n@GlobeWireNews\n#إسرائيل",
-   "kind": "urgent",
-   "red": true,
-   "key": "alert israel 2998114"
-  }
- ],
+ "tiktok_queue": [],
  "tg_offset_tt": 215887090,
  "merge": {
   "7522": {
