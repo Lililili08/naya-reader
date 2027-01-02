@@ -1010,23 +1010,12 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 403,
-   "first": 403,
+   "items": 414,
+   "first": 414,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 20,
+   "posted": 21,
    "delays_s": [
-    8,
-    10,
-    12,
-    12,
-    15,
-    15,
-    16,
-    19,
-    19,
-    20,
-    13,
     26,
     28,
     29,
@@ -1115,10 +1104,21 @@
     22,
     22,
     24,
-    25
+    25,
+    35,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10
    ],
-   "median_delay_s": 15,
-   "average_delay_s": 17
+   "median_delay_s": 14,
+   "average_delay_s": 16
   }
  },
  "Guardian World": {
@@ -3094,13 +3094,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1286,
-   "first": 1260,
+   "items": 1287,
+   "first": 1261,
    "late_copies": 26,
    "late_min": 120.1,
    "posted": 88,
    "delays_s": [
-    1,
     5,
     4,
     6,
@@ -3199,7 +3198,8 @@
     1,
     2,
     1,
-    1
+    1,
+    14
    ],
    "median_delay_s": 4,
    "average_delay_s": 7
@@ -7061,13 +7061,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 227,
-   "first": 224,
+   "items": 228,
+   "first": 225,
    "late_copies": 3,
    "late_min": 21.8,
    "posted": 2,
    "delays_s": [
-    56,
     45,
     51,
     61,
@@ -7166,7 +7165,8 @@
     1472,
     56,
     28,
-    43
+    43,
+    47
    ],
    "median_delay_s": 78,
    "average_delay_s": 309
@@ -8752,13 +8752,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 141,
-   "first": 141,
+   "items": 142,
+   "first": 142,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    9,
     9,
     7,
     10,
@@ -8857,7 +8856,8 @@
     7,
     13,
     12,
-    10
+    10,
+    34
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -14371,13 +14371,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 112,
-   "first": 103,
+   "items": 113,
+   "first": 104,
    "late_copies": 9,
    "late_min": 41.4,
    "posted": 23,
    "delays_s": [
-    91,
     150,
     188,
     351,
@@ -14476,10 +14475,11 @@
     112,
     60,
     79,
-    115
+    115,
+    123
    ],
    "median_delay_s": 136,
-   "average_delay_s": 256
+   "average_delay_s": 257
   }
  },
  "Defense Arabia": {
