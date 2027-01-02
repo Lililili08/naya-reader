@@ -35,9 +35,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "01-02 00:10",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 10,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -71,7 +69,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-02 00:10",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -303,12 +303,12 @@
  },
  "AlAhed": {
   "url": "https://alahednews.news/section/206/",
-  "checked": "01-01 23:40",
+  "checked": "01-02 00:10",
   "access": "summary",
   "http": 200,
   "items": 19,
   "status": "ok",
-  "newest_age_min": 900,
+  "newest_age_min": 960,
   "fails_in_row": 0
  },
  "Defense Arabia": {
@@ -405,7 +405,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1030,
+  "newest_age_min": 1031,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -485,11 +485,11 @@
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "01-02 00:09",
+  "checked": "01-02 00:10",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 202,
+  "newest_age_min": 203,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -897,13 +897,13 @@
  },
  "AssafirArabi": {
   "url": "https://assafirarabi.com/ar/feed/",
-  "checked": "01-01 23:40",
+  "checked": "01-02 00:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1556,
+  "newest_age_min": 1586,
   "status": "stale",
-  "fails_in_row": 1
+  "fails_in_row": 2
  },
  "White House": {
   "url": "https://www.whitehouse.gov/news/feed/",
@@ -943,11 +943,13 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "01-02 00:00",
+  "checked": "01-02 00:10",
   "access": "summary",
-  "status": "broken",
-  "error": "ConnectionError",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 1361,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Sigmalive": {
   "url": "https://www.sigmalive.com/rss",
@@ -961,12 +963,12 @@
  },
  "India PIB": {
   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "checked": "01-01 23:50",
+  "checked": "01-02 00:10",
   "access": "summary",
   "http": 200,
   "items": 0,
   "status": "broken",
-  "fails_in_row": 2
+  "fails_in_row": 3
  },
  "Flightradar24": {
   "url": "https://www.flightradar24.com/blog/feed/",
@@ -1000,7 +1002,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 456,
+  "newest_age_min": 457,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1024,10 +1026,10 @@
  },
  "Mehr": {
   "url": "https://www.mehrnews.com/rss",
-  "checked": "01-01 23:50",
+  "checked": "01-02 00:10",
   "access": "summary",
   "status": "broken",
   "error": "ConnectTimeout",
-  "fails_in_row": 2
+  "fails_in_row": 3
  }
 }
