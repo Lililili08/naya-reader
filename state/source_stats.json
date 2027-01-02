@@ -3080,16 +3080,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1188,
-   "first": 1164,
+   "items": 1192,
+   "first": 1168,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 80,
    "delays_s": [
-    1,
-    1,
-    1,
-    0,
     1,
     1,
     0,
@@ -3185,9 +3181,13 @@
     0,
     1,
     1,
-    5
+    5,
+    4,
+    6,
+    8,
+    11
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 3,
    "average_delay_s": 7
   }
  },
@@ -5177,8 +5177,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 85,
-   "first": 85,
+   "items": 86,
+   "first": 86,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -5267,10 +5267,11 @@
     20,
     1,
     5,
-    2
+    2,
+    1
    ],
    "median_delay_s": 5,
-   "average_delay_s": 44
+   "average_delay_s": 43
   }
  },
  "The Hill": {
@@ -6055,11 +6056,11 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 75,
-   "first": 75,
+   "items": 76,
+   "first": 76,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 6,
+   "posted": 7,
    "delays_s": [
     844,
     1,
@@ -6135,10 +6136,11 @@
     5,
     2,
     1,
+    1,
     1
    ],
    "median_delay_s": 3,
-   "average_delay_s": 124
+   "average_delay_s": 122
   }
  },
  "NYT World": {
@@ -8683,13 +8685,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 127,
-   "first": 127,
+   "items": 128,
+   "first": 128,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    9,
     5,
     5,
     127,
@@ -8788,7 +8789,8 @@
     17,
     7,
     7,
-    5
+    5,
+    7
    ],
    "median_delay_s": 8,
    "average_delay_s": 15
@@ -10138,13 +10140,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 157,
-   "first": 154,
+   "items": 158,
+   "first": 155,
    "late_copies": 3,
    "late_min": 15.7,
-   "posted": 7,
+   "posted": 8,
    "delays_s": [
-    46,
     50,
     1,
     1,
@@ -10243,7 +10244,8 @@
     1,
     6,
     1,
-    9
+    9,
+    1
    ],
    "median_delay_s": 3,
    "average_delay_s": 7
@@ -10688,8 +10690,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 70,
-   "first": 69,
+   "items": 71,
+   "first": 70,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 5,
@@ -10763,10 +10765,11 @@
     11,
     7,
     7,
-    5
+    5,
+    25
    ],
    "median_delay_s": 8,
-   "average_delay_s": 73
+   "average_delay_s": 72
   }
  },
  "The National": {
