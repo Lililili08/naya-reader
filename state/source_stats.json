@@ -3128,17 +3128,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1514,
-   "first": 1484,
+   "items": 1519,
+   "first": 1489,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 105,
    "delays_s": [
-    33,
-    36,
-    41,
-    6,
-    7,
     9,
     66,
     29,
@@ -3233,10 +3228,15 @@
     0,
     3,
     6,
-    8
+    8,
+    2,
+    0,
+    4,
+    1,
+    0
    ],
-   "median_delay_s": 8,
-   "average_delay_s": 17
+   "median_delay_s": 5,
+   "average_delay_s": 15
   }
  },
  "OSINTtechnical": {
@@ -10921,13 +10921,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 103,
-   "first": 102,
+   "items": 104,
+   "first": 103,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 8,
    "delays_s": [
-    1435,
     1435,
     10,
     10,
@@ -11026,10 +11025,11 @@
     74,
     24,
     7,
-    8
+    8,
+    9
    ],
    "median_delay_s": 9,
-   "average_delay_s": 44
+   "average_delay_s": 30
   }
  },
  "The National": {
@@ -13649,8 +13649,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 71,
-   "first": 71,
+   "items": 73,
+   "first": 73,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
@@ -13725,10 +13725,12 @@
     51,
     60,
     51,
-    51
+    51,
+    1,
+    1
    ],
    "median_delay_s": 4,
-   "average_delay_s": 106
+   "average_delay_s": 103
   }
  },
  "liveuamap": {
