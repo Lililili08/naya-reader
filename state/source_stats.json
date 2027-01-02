@@ -234,8 +234,8 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 47,
-   "first": 45,
+   "items": 48,
+   "first": 46,
    "late_copies": 2,
    "late_min": 4.2,
    "posted": 2,
@@ -286,10 +286,11 @@
     2,
     1,
     5,
-    1
+    1,
+    2
    ],
    "median_delay_s": 4,
-   "average_delay_s": 61
+   "average_delay_s": 60
   }
  },
  "SafaPs": {
@@ -3071,22 +3072,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1081,
-   "first": 1059,
-   "late_copies": 22,
-   "late_min": 111.3,
+   "items": 1091,
+   "first": 1068,
+   "late_copies": 23,
+   "late_min": 112.4,
    "posted": 77,
    "delays_s": [
-    11,
-    5,
-    7,
-    13,
-    15,
-    18,
-    10,
-    13,
-    14,
-    17,
     20,
     2,
     27,
@@ -3176,9 +3167,19 @@
     28,
     0,
     1,
-    0
+    0,
+    4,
+    7,
+    9,
+    13,
+    8,
+    11,
+    13,
+    1,
+    1,
+    1
    ],
-   "median_delay_s": 4,
+   "median_delay_s": 2,
    "average_delay_s": 8
   }
  },
@@ -3987,13 +3988,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 163,
-   "first": 159,
+   "items": 164,
+   "first": 160,
    "late_copies": 4,
    "late_min": 17.6,
    "posted": 1,
    "delays_s": [
-    68,
     80,
     108,
     95,
@@ -4092,10 +4092,11 @@
     278,
     381,
     456,
-    103
+    103,
+    0
    ],
    "median_delay_s": 71,
-   "average_delay_s": 139
+   "average_delay_s": 138
   }
  },
  "Daily Mail US": {
@@ -5404,8 +5405,8 @@
    "average_delay_s": 1109
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -5429,10 +5430,11 @@
     1031,
     1188,
     2804,
-    1030
+    1030,
+    201
    ],
-   "median_delay_s": 782,
-   "average_delay_s": 895
+   "median_delay_s": 723,
+   "average_delay_s": 862
   }
  },
  "SANA": {
@@ -6167,8 +6169,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 51,
-   "first": 51,
+   "items": 53,
+   "first": 53,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -6223,10 +6225,12 @@
     168,
     128,
     210,
-    53
+    53,
+    169,
+    278
    ],
    "median_delay_s": 190,
-   "average_delay_s": 393
+   "average_delay_s": 386
   }
  },
  "France 24 ES": {
@@ -7700,20 +7704,12 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 191,
-   "first": 191,
+   "items": 199,
+   "first": 199,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
    "delays_s": [
-    1,
-    3,
-    4,
-    4,
-    2,
-    4,
-    5,
-    6,
     7,
     1,
     6,
@@ -7805,10 +7801,18 @@
     13,
     14,
     15,
-    15
+    15,
+    29,
+    30,
+    30,
+    7,
+    29,
+    30,
+    29,
+    30
    ],
-   "median_delay_s": 7,
-   "average_delay_s": 9
+   "median_delay_s": 9,
+   "average_delay_s": 11
   }
  },
  "Haaretz": {
@@ -10616,8 +10620,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 62,
-   "first": 61,
+   "items": 64,
+   "first": 63,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 5,
@@ -10683,10 +10687,12 @@
     7,
     6,
     6,
-    20
+    20,
+    32,
+    8
    ],
    "median_delay_s": 8,
-   "average_delay_s": 81
+   "average_delay_s": 79
   }
  },
  "The National": {
@@ -10979,8 +10985,8 @@
    "average_delay_s": 509
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 16,
+   "items": 17,
+   "first": 17,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -11000,10 +11006,11 @@
     395,
     298,
     739,
-    1620
+    1620,
+    498
    ],
    "median_delay_s": 435,
-   "average_delay_s": 568
+   "average_delay_s": 564
   }
  },
  "MarketWatch": {
@@ -15549,13 +15556,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 129,
-   "first": 129,
+   "items": 130,
+   "first": 130,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    6,
     2,
     7,
     47,
@@ -15654,9 +15660,10 @@
     18,
     1,
     8,
+    1,
     1
    ],
-   "median_delay_s": 6,
+   "median_delay_s": 5,
    "average_delay_s": 11
   }
  },
