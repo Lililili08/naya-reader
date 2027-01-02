@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:36:00.571475+00:00",
+ "updated": "2027-01-02T11:37:01.721969+00:00",
  "channels": {
   "idfarabic": {
    "ok": true,
@@ -19,9 +19,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -31,15 +31,15 @@
    "items": 0,
    "member": true
   },
-  "SafaPs": {
+  "ynetalerts": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
-  "farsna": {
+  "SafaPs": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
@@ -49,16 +49,22 @@
    "items": 6,
    "member": true
   },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
+   "items": 3,
+   "member": true
+  },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
-  "V_Zelenskiy_official": {
+  "tass_agency": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 3,
+   "title": "ТАСС",
+   "items": 6,
    "member": true
   },
   "ukrinform_news": {
@@ -79,22 +85,10 @@
    "items": 2,
    "member": true
   },
-  "tass_agency": {
-   "ok": true,
-   "title": "ТАСС",
-   "items": 6,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
-   "member": true
-  },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
    "member": true
   },
   "WhiteHouse": {
@@ -103,9 +97,21 @@
    "items": 1,
    "member": true
   },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
+   "member": true
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
+   "items": 0,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
    "items": 0,
    "member": true
   },
@@ -121,12 +127,6 @@
    "items": 6,
    "member": true
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": true
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
@@ -136,12 +136,6 @@
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
-  "alakhbar_news": {
-   "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -157,9 +151,9 @@
    "items": 6,
    "member": true
   },
-  "OSINTLive": {
+  "alakhbar_news": {
    "ok": true,
-   "title": "OSINT",
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -175,11 +169,11 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "OSINTLive": {
    "ok": true,
-   "title": "",
+   "title": "OSINT",
    "items": 6,
-   "member": false
+   "member": true
   },
   "almasirahnews": {
    "ok": true,
@@ -187,15 +181,21 @@
    "items": 6,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
    "items": 6,
    "member": true
   },
-  "Tasnimnews": {
+  "MenchOsint": {
    "ok": true,
-   "title": "خبرگزاری تسنیم",
+   "title": "MenchOsint 📡",
    "items": 6,
    "member": true
   },
@@ -205,9 +205,9 @@
    "items": 6,
    "member": true
   },
-  "MenchOsint": {
+  "Tasnimnews": {
    "ok": true,
-   "title": "MenchOsint 📡",
+   "title": "خبرگزاری تسنیم",
    "items": 6,
    "member": true
   }
