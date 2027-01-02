@@ -4076,14 +4076,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 257,
-   "first": 251,
+   "items": 259,
+   "first": 253,
    "late_copies": 6,
    "late_min": 39.4,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
-    94,
-    146,
     278,
     381,
     456,
@@ -4181,10 +4179,12 @@
     3253,
     67,
     33,
-    42
+    42,
+    67,
+    314
    ],
-   "median_delay_s": 88,
-   "average_delay_s": 361
+   "median_delay_s": 85,
+   "average_delay_s": 363
   }
  },
  "Daily Mail US": {
@@ -7179,13 +7179,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 293,
-   "first": 289,
+   "items": 294,
+   "first": 290,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    926,
     1930,
     75,
     94,
@@ -7284,10 +7283,11 @@
     44,
     106,
     48,
-    57
+    57,
+    47
    ],
-   "median_delay_s": 72,
-   "average_delay_s": 243
+   "median_delay_s": 71,
+   "average_delay_s": 234
   }
  },
  "White House Briefings": {
@@ -9723,8 +9723,8 @@
    "average_delay_s": 456
   },
   "2027-01-01": {
-   "items": 69,
-   "first": 69,
+   "items": 70,
+   "first": 70,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9797,9 +9797,10 @@
     246,
     263,
     342,
-    371
+    371,
+    449
    ],
-   "median_delay_s": 407,
+   "median_delay_s": 409,
    "average_delay_s": 507
   }
  },
@@ -10018,8 +10019,8 @@
    "average_delay_s": 577
   },
   "2027-01-01": {
-   "items": 32,
-   "first": 32,
+   "items": 33,
+   "first": 33,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -10055,10 +10056,11 @@
     825,
     503,
     358,
-    475
+    475,
+    125
    ],
-   "median_delay_s": 503,
-   "average_delay_s": 629
+   "median_delay_s": 476,
+   "average_delay_s": 613
   }
  },
  "almasirahnews": {
@@ -14297,8 +14299,8 @@
    "average_delay_s": 7
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 12,
+   "items": 16,
+   "first": 15,
    "late_copies": 1,
    "late_min": 18.8,
    "posted": 1,
@@ -14315,10 +14317,13 @@
     0,
     2,
     15,
-    17
+    17,
+    7,
+    18,
+    19
    ],
-   "median_delay_s": 5,
-   "average_delay_s": 6
+   "median_delay_s": 7,
+   "average_delay_s": 8
   }
  },
  "AeroTime": {
