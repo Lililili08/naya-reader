@@ -3079,14 +3079,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1134,
-   "first": 1110,
+   "items": 1136,
+   "first": 1112,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 79,
    "delays_s": [
-    19,
-    0,
     0,
     0,
     1,
@@ -3184,10 +3182,12 @@
     1,
     1,
     4,
-    2
+    2,
+    7,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 8
+   "average_delay_s": 7
   }
  },
  "OSINTtechnical": {
@@ -3997,14 +3997,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 170,
-   "first": 166,
-   "late_copies": 4,
-   "late_min": 17.6,
+   "items": 172,
+   "first": 167,
+   "late_copies": 5,
+   "late_min": 25.2,
    "posted": 1,
    "delays_s": [
-    0,
-    98,
     71,
     52,
     69,
@@ -4102,7 +4100,9 @@
     495,
     782,
     0,
-    111
+    111,
+    39,
+    69
    ],
    "median_delay_s": 71,
    "average_delay_s": 150
@@ -6045,8 +6045,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 72,
-   "first": 72,
+   "items": 73,
+   "first": 73,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -6122,10 +6122,11 @@
     1,
     1,
     1,
-    5
+    5,
+    2
    ],
-   "median_delay_s": 4,
-   "average_delay_s": 129
+   "median_delay_s": 3,
+   "average_delay_s": 127
   }
  },
  "NYT World": {
@@ -7345,8 +7346,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 73,
-   "first": 73,
+   "items": 74,
+   "first": 74,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -7423,10 +7424,11 @@
     24,
     30,
     32,
-    29
+    29,
+    58
    ],
-   "median_delay_s": 40,
-   "average_delay_s": 238
+   "median_delay_s": 41,
+   "average_delay_s": 235
   }
  },
  "N12_news_Israel": {
@@ -12406,18 +12408,19 @@
    "average_delay_s": 972
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     671,
     629,
-    1519
+    1519,
+    1212
    ],
-   "median_delay_s": 671,
-   "average_delay_s": 940
+   "median_delay_s": 1212,
+   "average_delay_s": 1008
   }
  },
  "Japan Times": {
@@ -15612,13 +15615,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 138,
-   "first": 138,
+   "items": 139,
+   "first": 139,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    38,
     6,
     1,
     1,
@@ -15717,7 +15719,8 @@
     1,
     2,
     2,
-    9
+    9,
+    2
    ],
    "median_delay_s": 5,
    "average_delay_s": 11
