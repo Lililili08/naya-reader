@@ -1986,16 +1986,7 @@ def mark_alerts(fresh, st, now=None):
     return list(got.values())
 
 
-def alert_time(ar, x, st):
-    """Later waves read like the first one, so the post says when this one was."""
-    if time.time() - st.get('alerts', {}).get(x['alert'], 0) > 6 * 3600:
-        return ar
-    t = x['date'].astimezone(ZoneInfo('Asia/Riyadh'))
-    h = t.hour
-    part = 'بعد منتصف الليل' if h < 3 else 'فجراً' if h < 6 else 'صباحاً' if h < 12 else 'ظهراً' if h < 15 else 'عصراً' if h < 18 else 'مساءً'
-    return ar.rstrip() + f'\n\nالتوقيت: {h % 12 or 12}:{t.minute:02d} {part} بتوقيت مكة المكرمة'
-
-
+# 2027-01-01, 11:38 PM: no time line on alert posts (owner «ليه بتضل تحطلي الساعة»)
 MOURNS = re.compile(r'(?<!\w)(?:[تي]نعى|نعى|نعت|[تي]ؤكد (?:رسميا )?(?:مقتل|استشهاد|اغتيال)|[تي]علن (?:رسميا )?(?:مقتل|استشهاد))(?!\w)')
 
 
@@ -4041,8 +4032,6 @@ async def process(raw_items, st, labels, md, client):
                 st['published'].append({'t': time.time(), 'key': c['key'], 'tok': sorted(tt), 'src': x['src'], 'link': x['link'], 'text': ar, 'sp': sp})
                 sent += 1
                 continue
-        if x.get('alert'):
-            ar = alert_time(ar, x, st)
         topic = group_topic(ar, c) if md == 'ON' and not new else None
         how = await asyncio.to_thread(group_join, st, topic, ar) if topic else None
         if how:
