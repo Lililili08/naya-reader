@@ -1,6 +1,12 @@
 {
- "updated": "2027-01-02T04:38:29.947948+00:00",
+ "updated": "2027-01-02T04:39:33.350112+00:00",
  "channels": {
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -13,9 +19,15 @@
    "items": 6,
    "member": true
   },
-  "lebanondebate": {
+  "i24news_AR": {
    "ok": true,
-   "title": "ليبانون ديبايت",
+   "title": "i24NEWS Arabic",
+   "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -25,10 +37,10 @@
    "items": 0,
    "member": true
   },
-  "i24news_AR": {
+  "idfofficial": {
    "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
+   "title": "Israel Defense Forces",
+   "items": 6,
    "member": true
   },
   "SafaPs": {
@@ -37,27 +49,15 @@
    "items": 6,
    "member": true
   },
-  "ynetalerts": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": true
   },
   "KyivIndependent_official": {
    "ok": true,
    "title": "The Kyiv Independent",
-   "items": 6,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
    "items": 6,
    "member": true
   },
@@ -139,15 +139,15 @@
    "items": 6,
    "member": true
   },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
-   "items": 6,
-   "member": true
-  },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
+   "items": 6,
+   "member": true
+  },
+  "France24_en": {
+   "ok": true,
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -157,21 +157,15 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
-   "ok": true,
-   "title": "BBCPersian",
-   "items": 6,
-   "member": true
-  },
   "OSINTLive": {
    "ok": true,
    "title": "OSINT",
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
+  "BBCPersian": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "BBCPersian",
    "items": 6,
    "member": true
   },
@@ -186,6 +180,12 @@
    "title": "",
    "items": 6,
    "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
   },
   "liveuamap": {
    "ok": true,
