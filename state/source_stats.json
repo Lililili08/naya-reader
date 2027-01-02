@@ -569,13 +569,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 107,
-   "first": 102,
+   "items": 108,
+   "first": 103,
    "late_copies": 5,
    "late_min": 8.1,
    "posted": 2,
    "delays_s": [
-    2,
     4,
     1,
     1,
@@ -674,7 +673,8 @@
     2,
     1,
     4,
-    1
+    1,
+    6
    ],
    "median_delay_s": 2,
    "average_delay_s": 171
@@ -3110,13 +3110,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1447,
-   "first": 1417,
+   "items": 1448,
+   "first": 1418,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 97,
    "delays_s": [
-    27,
     29,
     20,
     22,
@@ -3215,10 +3214,11 @@
     31,
     3,
     7,
-    1
+    1,
+    0
    ],
    "median_delay_s": 3,
-   "average_delay_s": 10
+   "average_delay_s": 9
   }
  },
  "OSINTtechnical": {
@@ -6163,13 +6163,12 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 100,
-   "first": 100,
+   "items": 101,
+   "first": 101,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    844,
     1,
     1,
     1437,
@@ -6268,10 +6267,11 @@
     2,
     59,
     1,
-    17
+    17,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 95
+   "average_delay_s": 87
   }
  },
  "NYT World": {
@@ -10314,13 +10314,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 208,
-   "first": 205,
+   "items": 209,
+   "first": 206,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 9,
    "delays_s": [
-    1,
     10,
     1,
     4,
@@ -10419,6 +10418,7 @@
     59,
     1,
     26,
+    1,
     1
    ],
    "median_delay_s": 2,
@@ -10872,8 +10872,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 91,
-   "first": 90,
+   "items": 92,
+   "first": 91,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 8,
@@ -10968,7 +10968,8 @@
     24,
     9,
     53,
-    7
+    7,
+    9
    ],
    "median_delay_s": 9,
    "average_delay_s": 60
@@ -12322,8 +12323,8 @@
    "average_delay_s": 37
   },
   "2027-01-01": {
-   "items": 12,
-   "first": 12,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12339,10 +12340,11 @@
     18,
     10,
     10,
-    26
+    26,
+    10
    ],
-   "median_delay_s": 18,
-   "average_delay_s": 104
+   "median_delay_s": 10,
+   "average_delay_s": 97
   }
  },
  "NBC News": {
