@@ -3109,13 +3109,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1427,
-   "first": 1397,
+   "items": 1428,
+   "first": 1398,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 97,
    "delays_s": [
-    13,
     1,
     1,
     15,
@@ -3214,9 +3213,10 @@
     8,
     1,
     1,
+    0,
     0
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 1,
    "average_delay_s": 7
   }
  },
@@ -6636,8 +6636,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 39,
-   "first": 39,
+   "items": 42,
+   "first": 42,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6680,10 +6680,13 @@
     208,
     448,
     886,
-    1420
+    1420,
+    813,
+    840,
+    904
    ],
-   "median_delay_s": 730,
-   "average_delay_s": 750
+   "median_delay_s": 750,
+   "average_delay_s": 757
   }
  },
  "Arutz Sheva": {
@@ -7134,13 +7137,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 261,
-   "first": 257,
+   "items": 262,
+   "first": 258,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    27,
     89,
     51,
     1523,
@@ -7239,7 +7241,8 @@
     783,
     32,
     54,
-    71
+    71,
+    52
    ],
    "median_delay_s": 82,
    "average_delay_s": 334
@@ -8837,14 +8840,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 173,
-   "first": 173,
+   "items": 175,
+   "first": 175,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    31,
-    3,
     7,
     21,
     7,
@@ -8942,9 +8943,11 @@
     11,
     28,
     3,
-    3
+    3,
+    21,
+    21
    ],
-   "median_delay_s": 8,
+   "median_delay_s": 9,
    "average_delay_s": 12
   }
  },
@@ -14507,13 +14510,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 136,
-   "first": 124,
+   "items": 137,
+   "first": 125,
    "late_copies": 12,
    "late_min": 49.6,
-   "posted": 26,
+   "posted": 27,
    "delays_s": [
-    167,
     172,
     76,
     144,
@@ -14612,9 +14614,10 @@
     106,
     132,
     91,
-    37
+    37,
+    90
    ],
-   "median_delay_s": 118,
+   "median_delay_s": 115,
    "average_delay_s": 202
   }
  },
