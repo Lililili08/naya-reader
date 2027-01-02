@@ -1,18 +1,6 @@
 {
- "updated": "2027-01-02T06:16:07.312441+00:00",
+ "updated": "2027-01-02T06:17:12.418937+00:00",
  "channels": {
-  "SafaPs": {
-   "ok": true,
-   "title": "وكالة صفا",
-   "items": 6,
-   "member": true
-  },
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -22,6 +10,12 @@
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
+   "items": 6,
+   "member": true
+  },
+  "farsna": {
+   "ok": true,
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -37,15 +31,27 @@
    "items": 0,
    "member": true
   },
-  "farsna": {
+  "ynetalerts": {
    "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
    "items": 6,
    "member": true
   },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 6,
+   "member": true
+  },
+  "V_Zelenskiy_official": {
+   "ok": true,
+   "title": "Zelenskiy / Official",
    "items": 6,
    "member": true
   },
@@ -73,22 +79,16 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4,
-   "member": true
-  },
-  "V_Zelenskiy_official": {
-   "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 6,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
+   "member": true
+  },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 4,
    "member": true
   },
   "WhiteHouse": {
@@ -109,16 +109,16 @@
    "items": 0,
    "member": true
   },
-  "petranews": {
-   "ok": true,
-   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
-   "items": 0,
-   "member": true
-  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 6,
+   "member": true
+  },
+  "petranews": {
+   "ok": true,
+   "title": "Jordan News Agency- #Petra وكالة الأنباء الأردنية- #بترا",
+   "items": 0,
    "member": true
   },
   "almanarnews": {
@@ -157,15 +157,9 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "BBCPersian": {
    "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "BBCPersian",
    "items": 6,
    "member": true
   },
@@ -175,10 +169,16 @@
    "items": 6,
    "member": true
   },
-  "BBCPersian": {
+  "osint613": {
    "ok": true,
-   "title": "BBCPersian",
+   "title": "Open Source Intel",
    "items": 6,
+   "member": true
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 5,
    "member": true
   },
   "liveuamap": {
@@ -193,11 +193,11 @@
    "items": 6,
    "member": true
   },
-  "osint613": {
+  "Zeteobot": {
    "ok": true,
-   "title": "Open Source Intel",
+   "title": "",
    "items": 6,
-   "member": true
+   "member": false
   }
  }
 }
