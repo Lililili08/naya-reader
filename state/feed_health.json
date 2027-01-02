@@ -75,7 +75,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -185,7 +185,9 @@
   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
   "checked": "01-02 00:22",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -249,7 +251,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 59,
+  "newest_age_min": 60,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -396,12 +398,12 @@
   "fails_in_row": 0
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssChadashot",
   "checked": "01-02 00:22",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 7,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -493,11 +495,11 @@
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "01-02 00:21",
+  "checked": "01-02 00:22",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 214,
+  "newest_age_min": 215,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -827,11 +829,11 @@
  },
  "Maariv News": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "01-02 00:21",
+  "checked": "01-02 00:22",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 41,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
