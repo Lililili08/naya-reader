@@ -308,47 +308,6 @@ WAKE = None          # asyncio.Event set by the push handler, so the loop reacts
 LEAVE = ('ALYEMENnet', 'inainaiq', 'Alibk3')   # owner 2026-12-29 «امسح وسائط اليمن نت», «امسح واع»; 2027-01-02 «لا، بدي المصادر» (Alibk3): the reading account leaves them; do not re-add
 
 
-async def find_origins(client, st, name='Alibk3'):
-    """Once, owner 2027-01-02 «بدي المصادر»: where this channel's clips come from (forwards, credits, logos on the picture). Nothing is downloaded but a small still."""
-    path = f'state/origins2_{name}.json'
-    if os.path.exists(path):
-        return
-    import base64, io
-    from PIL import Image
-    rows, stills = [], 0
-    try:
-        ent = await client.get_entity(name)
-        async for m in client.iter_messages(ent, limit=250):
-            fw, o = getattr(m, 'fwd_from', None), ''
-            if fw:
-                o = getattr(fw, 'from_name', '') or ''
-                if not o and getattr(fw, 'from_id', None):
-                    try:
-                        fe = await client.get_entity(fw.from_id)
-                        o = '@' + (getattr(fe, 'username', '') or '') + ' ' + (getattr(fe, 'title', '') or '')
-                    except Exception:
-                        o = 'private'
-            text, video = m.message or '', getattr(m, 'video', None) is not None
-            credit = sorted(set(re.findall(r'@\w{4,}|(?:https?://)?(?:t\.me|x\.com|twitter\.com)/\S+', text)) | {e.url for e in (m.entities or []) if getattr(e, 'url', None)})
-            logo = ''
-            if video and not o and stills < 90:
-                try:
-                    im = Image.open(io.BytesIO(await client.download_media(m, file=bytes, thumb=-1))).convert('RGB')
-                    im.thumbnail((1024, 1024)); buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85); stills += 1
-                    logo = await asyncio.to_thread(claude, 'One frame of a news clip. Name every TV channel, news agency, website or social media handle whose logo, watermark or name is '
-                                                   'visible in it, separated by commas. Only what you can read or recognise for certain. If there is none, answer NONE.',
-                                                   [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
-                                                    {'type': 'text', 'text': 'Which?'}], 10, tag='check')   # 10: the one-word form, which leaves room for its thinking or '?'
-                except Exception as e:
-                    logo = type(e).__name__
-            if video or o or credit:
-                rows.append({'id': m.id, 'at': m.date.isoformat(), 'video': video, 'from': o, 'credit': credit[:5], 'logo': logo, 'file': str(getattr(getattr(m, 'file', None), 'name', '') or '')[:60], 'text': text[:120]})
-        save_json(path, rows)
-        log('origins read', name, len(rows), 'stills', stills)
-    except Exception as e:
-        log('origins failed', name, type(e).__name__, str(e)[:80])
-
-
 async def leave_removed(client, names, st):
     for name in LEAVE:
         if name in names or name.lower() not in st.get('joined', []):
@@ -4328,7 +4287,6 @@ async def main():
     client.add_event_handler(push_handler(names), events.NewMessage(incoming=True))
     await leave_removed(client, names, st)
     joiner = asyncio.create_task(ensure_joined(client, names, st))
-    origins_job = asyncio.create_task(find_origins(client, st))
     try:                      # owner 2026-12-30: views in the channel and its forum, read once a run, no AI
         import audience
         async def count():
