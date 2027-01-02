@@ -135,7 +135,9 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-02 00:43",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -143,7 +145,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "01-02 00:43",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -238,12 +242,12 @@
   "fails_in_row": 0
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssChadashot",
   "checked": "01-02 00:43",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 0,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -344,11 +348,11 @@
  },
  "Maariv News": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "01-02 00:42",
+  "checked": "01-02 00:43",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 63,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -432,7 +436,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1063,
+  "newest_age_min": 1064,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -576,7 +580,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 235,
+  "newest_age_min": 236,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -782,9 +786,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "01-02 00:43",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 43,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1028,7 +1030,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 489,
+  "newest_age_min": 490,
   "status": "ok",
   "fails_in_row": 0
  },
