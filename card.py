@@ -72,6 +72,18 @@ def _flag(cc, height):
     return None
 
 
+def _place(d):
+    """The map pin and «إسرائيل» as one picture, for a header with two countries."""
+    pin, f = _flag('📍', 84), _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 56)
+    if pin is None or not f:
+        return None
+    tw = int(d.textlength('إسرائيل', font=f, direction='rtl'))
+    im = Image.new('RGBA', (pin.width + 10 + tw, 110), (255, 255, 255, 0))
+    im.paste(pin, (im.width - pin.width, 55 - pin.height // 2), pin)
+    ImageDraw.Draw(im).text((tw, 51), 'إسرائيل', font=f, fill=(255, 255, 255, 255), anchor='rm', direction='rtl')
+    return im
+
+
 MONEY = '$€£¥₪₽₺₹₩₿'
 
 
@@ -183,7 +195,15 @@ def render(kind, headline='', keyline='', flag='', lit=True):
         else:
             img.paste(chart, (CX - 30 - chart.width - (80 if flag == 'IL' else 0), 60), chart)
             CX += 90 if flag != 'IL' else 80
-    if flag == 'IL':   # owner 2026-12-27: a map pin and the country's name instead of the Israeli flag
+    if '+' in (flag or ''):            # owner 2027-01-01 «العلمان»: two countries in the headline, two flags
+        tiles = [t for t in (_place(d) if c == 'IL' else _flag(c, 100) for c in flag.split('+')) if t is not None]
+        x0 = CX + (sum(t.width for t in tiles) + 44 * (len(tiles) - 1)) // 2
+        for t in tiles:                # right to left, as the headline reads
+            x0 -= t.width
+            img.paste(t, (x0, 112 - t.height // 2), t)
+            x0 -= 44
+        top = top or bool(tiles)
+    elif flag == 'IL':   # owner 2026-12-27: a map pin and the country's name instead of the Israeli flag
         pin = _flag('📍', 84)
         f_place = _font(['NotoKufiArabic-Bold.ttf', 'NotoSansArabic-Bold.ttf'], 56)
         if pin is not None and f_place:
@@ -303,7 +323,7 @@ def square(kind, headline, flag='', body=''):
         return day(headline, body)
     flag = (flag or '').split(':')[-1]
     headline = clean_headline(headline)
-    rows = [(l.strip().startswith('🔹'), clean_headline(l)) for l in re.sub(r'<[^>]+>', '', body or '').split('\n')]
+    rows = [(l.strip().startswith(('🔹', '📌')), clean_headline(l)) for l in re.sub(r'<[^>]+>', '', body or '').split('\n')]
     rows = [(b, t) for b, t in rows if t]
     path = os.path.join(HERE, 'fonts', 'IBMPlexSansArabic-Bold.woff')
     if not headline or not features.check('raqm') or not os.path.exists(path):
