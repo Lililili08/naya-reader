@@ -3103,17 +3103,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1367,
-   "first": 1338,
+   "items": 1372,
+   "first": 1343,
    "late_copies": 29,
    "late_min": 123.9,
    "posted": 92,
    "delays_s": [
-    10,
-    4,
-    0,
-    0,
-    0,
     1,
     1,
     1,
@@ -3208,7 +3203,12 @@
     0,
     0,
     7,
-    9
+    9,
+    1,
+    1,
+    3,
+    5,
+    7
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -7463,8 +7463,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 86,
-   "first": 86,
+   "items": 87,
+   "first": 87,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -7554,10 +7554,11 @@
     28,
     57,
     33,
-    72
+    72,
+    47
    ],
    "median_delay_s": 40,
-   "average_delay_s": 207
+   "average_delay_s": 205
   }
  },
  "N12_news_Israel": {
@@ -10262,14 +10263,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 194,
-   "first": 191,
+   "items": 196,
+   "first": 193,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    11,
-    4,
     7,
     11,
     6,
@@ -10367,7 +10366,9 @@
     6,
     1,
     1,
-    1
+    1,
+    6,
+    9
    ],
    "median_delay_s": 3,
    "average_delay_s": 7
@@ -11851,13 +11852,12 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 104,
-   "first": 104,
+   "items": 105,
+   "first": 105,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    459,
     652,
     1310,
     1645,
@@ -11956,10 +11956,11 @@
     146,
     175,
     135,
-    366
+    366,
+    216
    ],
    "median_delay_s": 256,
-   "average_delay_s": 368
+   "average_delay_s": 365
   }
  },
  "Washington Post": {
@@ -14449,13 +14450,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 122,
-   "first": 112,
+   "items": 123,
+   "first": 113,
    "late_copies": 10,
    "late_min": 44.0,
    "posted": 23,
    "delays_s": [
-    429,
     472,
     677,
     40,
@@ -14554,10 +14554,11 @@
     73,
     55,
     59,
-    133
+    133,
+    44
    ],
-   "median_delay_s": 129,
-   "average_delay_s": 221
+   "median_delay_s": 124,
+   "average_delay_s": 217
   }
  },
  "Defense Arabia": {
