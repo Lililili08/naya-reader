@@ -3070,16 +3070,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1074,
-   "first": 1052,
+   "items": 1078,
+   "first": 1056,
    "late_copies": 22,
    "late_min": 111.3,
-   "posted": 76,
+   "posted": 77,
    "delays_s": [
-    2,
-    12,
-    0,
-    1,
     1,
     1,
     0,
@@ -3175,9 +3171,13 @@
     8,
     11,
     20,
-    22
+    22,
+    20,
+    22,
+    24,
+    28
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 4,
    "average_delay_s": 8
   }
  },
@@ -8613,13 +8613,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 115,
-   "first": 115,
+   "items": 116,
+   "first": 116,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    1440,
     84,
     8,
     9,
@@ -8718,10 +8717,11 @@
     31,
     7,
     7,
-    7
+    7,
+    45
    ],
    "median_delay_s": 8,
-   "average_delay_s": 29
+   "average_delay_s": 15
   }
  },
  "Jerusalem Post": {
