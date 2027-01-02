@@ -1,12 +1,6 @@
 {
- "updated": "2027-01-02T08:39:37.024376+00:00",
+ "updated": "2027-01-02T08:40:40.610191+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
@@ -25,16 +19,22 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
-   "ok": true,
-   "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
   "farsna": {
    "ok": true,
    "title": "خبرگزاری فارس",
    "items": 6,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "SafaPs": {
@@ -79,15 +79,15 @@
    "items": 3,
    "member": true
   },
-  "tass_world": {
-   "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
-   "member": true
-  },
   "UkraineNow": {
    "ok": true,
    "title": "Ukraine NOW",
+   "items": 6,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
@@ -109,9 +109,9 @@
    "items": 0,
    "member": true
   },
-  "almanarnews": {
+  "financialjuice": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
@@ -121,9 +121,9 @@
    "items": 0,
    "member": true
   },
-  "financialjuice": {
+  "almanarnews": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -169,11 +169,11 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
+  "Zeteobot": {
    "ok": true,
-   "title": "قناة المسيرة الفضائية",
+   "title": "",
    "items": 6,
-   "member": true
+   "member": false
   },
   "osint613": {
    "ok": true,
@@ -181,11 +181,11 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
+  "almasirahnews": {
    "ok": true,
-   "title": "",
+   "title": "قناة المسيرة الفضائية",
    "items": 6,
-   "member": false
+   "member": true
   },
   "liveuamap": {
    "ok": true,
