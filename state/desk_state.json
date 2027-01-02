@@ -11730,7 +11730,14 @@
   "8e446bde1390d92e7db991bb440e0498": 1798868740.7694464,
   "2c5f64d725e1d4aecc5c8bb3beb3e572": 1798868740.7694468,
   "31de0823ad19a33f2e2947a069e6130c": 1798868740.769447,
-  "a88f08b477c9cb5afce5e9e03a9bf3e1": 1798868740.7698014
+  "a88f08b477c9cb5afce5e9e03a9bf3e1": 1798868740.7698014,
+  "e904db8e2fb271cdb31ed136e2274beb": 1798868761.108558,
+  "d82b79463415dc983bcdbd50e3391fb2": 1798868761.1085596,
+  "f67ed6d6b69161577a07fbbeb63e0066": 1798868761.1096418,
+  "98e5dc7acd26c08ba4c7134b2181d90f": 1798868761.110315,
+  "9a71483dfa373f1764b054dc6cef4307": 1798868761.1110542,
+  "91396bd381a7b612001f9309c5d0b5cf": 1798868761.1122959,
+  "06ff07e7fdae39a833e3413b015a95bb": 1798868761.112969
  },
  "published": [
   {
@@ -58228,6 +58235,31 @@
    "link": "https://t.me/farsna/483653",
    "text": "<b>🔴 مصادر إخبارية: دوي صفارات الإنذار في الأردن</b>\n\n@GlobeWireNews\n#الأردن",
    "sp": ""
+  },
+  {
+   "t": 1798868765.6121976,
+   "key": "chabahar meteorological building strike jan 2",
+   "tok": [
+    "إيران",
+    "استهداف",
+    "التي",
+    "الجوية",
+    "المدينة",
+    "تعرضت",
+    "جابهار",
+    "جنوب",
+    "حاكم",
+    "شرقي",
+    "لعدة",
+    "للأرصاد",
+    "مبنى",
+    "مدينة",
+    "هجمات"
+   ],
+   "src": "Zeteobot",
+   "link": "https://t.me/Zeteobot/1104794",
+   "text": "<b>🌐 حاكم مدينة جابهار جنوب شرقي إيران: استهداف مبنى للأرصاد الجوية في المدينة التي تعرضت لعدة هجمات</b>\n\n@GlobeWireNews\n#إيران",
+   "sp": ""
   }
  ],
  "events": {
@@ -60859,7 +60891,11 @@
   "kerman khatunabad copper mine titanium strike": 1798868740.7695143,
   "zanjan no populated areas attacked": 1798868740.7695155,
   "iran army drone attack minhad base uae": 1798868740.769517,
-  "alert jordan 2998114": 1798868740.7695181
+  "alert jordan 2998114": 1798868740.7695181,
+  "dubai airport flights delayed cancelled jan 2": 1798868761.1086433,
+  "iran army attacks us israeli bases jan 2": 1798868761.1086452,
+  "chabahar meteorological building strike jan 2": 1798868761.1086464,
+  "iraq pmf positions attacks casualties jan 2": 1798868761.1086478
  },
  "approved": {
   "5914": 1798263986.5393333,
@@ -62243,11 +62279,6 @@
  "tg_offset": 999937422,
  "mix": [
   [
-   1798861553.4318643,
-   "gulf",
-   "Al Jadeed"
-  ],
-  [
    1798861833.9655375,
    "iran",
    "almasirahnews"
@@ -62646,6 +62677,11 @@
    1798868742.994481,
    "israel_palestine",
    "farsna"
+  ],
+  [
+   1798868765.615659,
+   "iran",
+   "Zeteobot"
   ]
  ],
  "chan_ids": {
@@ -75941,16 +75977,26 @@
    "shown": "دوي انفجارات ضخمة في فلسطين المحتلة عقب وصول دفعة من الصواريخ الإيرانية\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#عاجل #فلسطين #إيران #الشرق_الأوسط #أخبار_العالم",
    "key": "alert israel 2998114",
    "own": true
+  },
+  "t434": {
+   "status": "draft",
+   "t": 1798868743.0877964,
+   "src": "na88f08b477c9",
+   "kind": "urgent",
+   "text": "🔴 مصادر إخبارية: دوي صفارات الإنذار في الأردن\n\n@GlobeWireNews\n#الأردن",
+   "when": 1798868742.994389,
+   "shown": "مصادر إخبارية: دوي صفارات الإنذار في الأردن\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#عاجل #الأردن #الشرق_الأوسط #أخبار_العالم #أخبار",
+   "key": "alert jordan 2998114",
+   "own": true
   }
  },
  "tiktok_queue": [
   {
-   "src": "na88f08b477c9",
-   "t": 1798868742.994389,
-   "text": "🔴 مصادر إخبارية: دوي صفارات الإنذار في الأردن\n\n@GlobeWireNews\n#الأردن",
-   "kind": "urgent",
-   "red": true,
-   "key": "alert jordan 2998114"
+   "src": "n9a71483dfa37",
+   "t": 1798868765.6155527,
+   "text": "🌐 حاكم مدينة جابهار جنوب شرقي إيران: استهداف مبنى للأرصاد الجوية في المدينة التي تعرضت لعدة هجمات\n\n@GlobeWireNews\n#إيران",
+   "kind": "statement",
+   "key": "chabahar meteorological building strike jan 2"
   }
  ],
  "tg_offset_tt": 215887090,

@@ -11,9 +11,7 @@
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
   "checked": "01-02 00:45",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 15,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -36,7 +34,7 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
   "checked": "01-02 00:45",
   "access": "summary",
   "http": 304,
@@ -57,7 +55,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 26,
+  "newest_age_min": 27,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -119,7 +117,9 @@
   "url": "https://thehill.com/news/feed/",
   "checked": "01-02 00:45",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 15,
+  "newest_age_min": 111,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -185,7 +185,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -213,7 +213,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1185,
+  "newest_age_min": 1186,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -236,12 +236,12 @@
   "fails_in_row": 0
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
   "checked": "01-02 00:45",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -259,9 +259,7 @@
   "url": "https://www.ft.com/rss/home",
   "checked": "01-02 00:45",
   "access": "summary",
-  "http": 200,
-  "items": 9,
-  "newest_age_min": 45,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -271,7 +269,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 30,
+  "newest_age_min": 31,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -344,7 +342,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -442,7 +440,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -450,11 +448,11 @@
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 376,
+  "newest_age_min": 377,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -502,7 +500,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 22,
+  "newest_age_min": 23,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -570,11 +568,11 @@
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 237,
+  "newest_age_min": 238,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -618,7 +616,7 @@
  },
  "Italian Government": {
   "url": "https://www.governo.it/it/rss.xml",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -796,7 +794,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 7,
+  "newest_age_min": 8,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -812,7 +810,7 @@
  },
  "AeroTime": {
   "url": "https://www.aerotime.aero/feed",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -860,13 +858,13 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 41,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -932,7 +930,7 @@
  },
  "Nakilat": {
   "url": "https://www.nakilat.com/rss",
-  "checked": "01-02 00:44",
+  "checked": "01-02 00:45",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -960,7 +958,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1006,7 +1004,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 1185,
+  "newest_age_min": 1186,
   "status": "ok",
   "fails_in_row": 0
  },
