@@ -938,6 +938,7 @@ WRITE_SYSTEM = '\n'.join([
     'LENGTH (owner 2026-12-29 «المشكلة بطول الخبر» and «الشرح الزايد مو ضروري، بدي القارئ يقرأ الخبر ويعرف شو صاير بس»; this overrides every other rule on detail): the reader reads the headline and knows what happened, nothing more. Headline 7-12 words, one idea, complete by itself: who, what, where, and the toll or the key figure when there is one. '
     'Body: EMPTY by default. Write one only when the headline alone would mislead or leave the news itself unclear: the other side denies it, a toll or decisive figure that does not fit in the headline, what a warning asks people to do, or the day of an event that is not from today. Then ONE complete sentence of at most 14 words. '
     'NEVER a body that explains or fills: background, context («يأتي ذلك في ظل…», «جاء التصريح بعد…»), reasons and aims, who else commented, what may happen next, biography, a description of the place, or the same statement in other words. In doubt, EMPTY. Short never means a missing attribution or a missing place.',
+    'KILLED OFFICIALS: that a leader, commander or official was killed is a claim until the other side or an official body confirms it. Name who says so in the headline («إعلام إيراني: مقتل …»), and write «تأكد» or «تأكيد» only together with who confirmed it. Iran\'s Supreme Leader is Mojtaba Khamenei; Ali Khamenei is his late predecessor.',
     'DEAD OR INJURED (owner 2027-01-01, the Beirut post «مقتل شخص وإصابة العشرات في بيروت خلال ليلة رأس السنة» did not say what happened; this goes before the LENGTH rule): news of people killed or hurt says HOW it happened, in the headline, whenever the SOURCE says it: '
     'a strike, clashes and between whom, a shooting, a bomb, a crash, a fire. Take the cause from the SUMMARY when the TITLE leaves it out; the headline may then run to 16 words. A date or a holiday is not a cause. Keep the SOURCE\'s caution («على الأقل»), who gave the toll when it says so (وزارة الصحة، الإعلام الرسمي، «وسائل إعلام») and its attribution of blame. '
     'If the SOURCE gives no cause, never guess one: write what is known and make the body exactly «لم تتوفر تفاصيل فورية عن السبب.» (not for a headline-only source, a tally over a long period, or a cause that is plain from the headline itself).',
@@ -1150,6 +1151,20 @@ SAUDI = re.compile('سعودي')
 YEMEN_ARMY = re.compile(r'((?:المتحدث |متحدث |الناطق )(?:العسكري |الرسمي )?(?:باسم )?)?القوات المسلحة اليمنية')
 
 
+# 2027-01-01, 8:33 PM: «مراسلنا: تأكد مقتل سعيد جليلي …» lost its «مراسلنا» and went out as a confirmed fact; only some media had reported it.
+# The killing of an official with nobody named as saying so is «unconfirmed reports», by rule and without a model call.
+OFFICIAL = r'(?:ال)?(?:قائد|قادة|وزير|رئيس|مرشد|ممثل|نائب|مستشار|قيادي|قياديين|أمين|مسؤول|جنرال|لواء|عميد|سفير|متحدث)'
+BARE_DEATH = re.compile(r'^(تأك[يّ]?دت?|مؤكد|رسمي[\u064b]?ا[\u064b]?)?\s*[:،]?\s*(?:نبأ |خبر |أنباء )?((?:مقتل|اغتيال|استشهاد|تصفية)\s.+)$')
+SAID_BY = re.compile(r'[:：]|مصادر|مصدر|وسائل إعلام|إعلام|وكالة|تلفزيون|التلفزيون|قناة|أنباء|تقارير|بيان|(?<!\w)(?:وفق|بحسب|حسب|نقلا|نقلاً)|(?<!\w)(?:[تي]?علن|أعلنت?|[تي]ؤكد|أكدت?|أفادت?|[تي]فيد|قالت?|[تي]قول|[تي]نعى|نعت?|[تي]نفي|نفت?)(?!\w)|ذكرى|محاولة')
+
+
+def unconfirmed(t):
+    m = BARE_DEATH.match(t)
+    if not m or SAID_BY.search(t) or not (m[1] or re.search(r'(?<!\w)' + OFFICIAL + r'(?!\w)', m[2])):
+        return t
+    return 'أنباء غير مؤكدة عن ' + m[2]
+
+
 def direct_arabic(x):
     """The source's own headline, trimmed by fixed rules, or None when it needs an editor. No model call."""
     raw = ownlines.clean(x['title'].strip()) or x['title'].strip()      # owner 2027-01-01: «تفاصيل أكثر مع مراسلنا …» is the source's line, not ours
@@ -1194,6 +1209,8 @@ def direct_arabic(x):
     for rx, new in SPELL:
         t = rx.sub(new, t)
     t = MEANWHILE.sub('', t)
+    t = unconfirmed(t)
+    t = re.sub(r'((?:ممثل|مستشار|مكتب) المرشد(?: الأعلى)?(?: الإيراني)?) علي خامنئي', r'\1', t)      # Ali Khamenei is dead, the office is Mojtaba Khamenei's
     if SAUDI.search(t):      # both sides in Yemen call themselves this; the one that counts Saudi raids is the Houthis
         t = YEMEN_ARMY.sub(lambda m: (m[1] or '') + ('الحوثيين' if m[1] else 'الحوثيون'), t)
     if in_gaza(t):
