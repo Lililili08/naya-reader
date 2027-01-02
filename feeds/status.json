@@ -1,15 +1,21 @@
 {
- "updated": "2027-01-02T08:10:10.154538+00:00",
+ "updated": "2027-01-02T08:11:15.326025+00:00",
  "channels": {
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
+   "member": true
+  },
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
    "member": true
   },
-  "idfarabic": {
+  "i24news_AR": {
    "ok": true,
-   "title": "IDFArabic",
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -28,12 +34,6 @@
   "AlMamlakaTV": {
    "ok": true,
    "title": "المملكة",
-   "items": 0,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -91,28 +91,22 @@
    "items": 6,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 1,
-   "member": true
-  },
   "IsraelMFA": {
    "ok": true,
    "title": "🇮🇱Israel Ministry of Foreign Affairs",
    "items": 0,
    "member": true
   },
+  "WhiteHouse": {
+   "ok": true,
+   "title": "The White House",
+   "items": 1,
+   "member": true
+  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
-   "member": true
-  },
-  "almanarnews": {
-   "ok": true,
-   "title": "قناة المنار - Al Manar TV",
-   "items": 6,
    "member": true
   },
   "petranews": {
@@ -127,9 +121,9 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
+  "almanarnews": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "قناة المنار - Al Manar TV",
    "items": 6,
    "member": true
   },
@@ -139,9 +133,9 @@
    "items": 0,
    "member": true
   },
-  "alakhbar_news": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -154,6 +148,12 @@
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -174,12 +174,6 @@
    "title": "قناة المسيرة الفضائية",
    "items": 6,
    "member": true
-  },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
   },
   "osint613": {
    "ok": true,
@@ -203,6 +197,12 @@
    "ok": true,
    "title": "خبرگزاری تسنیم",
    "items": 5,
+   "member": false
+  },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
    "member": false
   }
  }
