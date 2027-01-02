@@ -9791,7 +9791,17 @@
   "9ee7ceed82aa1b84fb73a33d16c05f30": 1798850204.84082,
   "1e8ed27ec896bdcef3473b6c511a3359": 1798850204.8408537,
   "10ee349622ff595c31dfebfd7579f70c": 1798850205.9053564,
-  "bec5b5e3126f547daad1c604c2b55c9b": 1798850205.935417
+  "bec5b5e3126f547daad1c604c2b55c9b": 1798850205.935417,
+  "d25b1cbd464cc53676d4d50640f89c38": 1798850239.44329,
+  "b77c205cb2eb3785aacde9aa1ceba1d7": 1798850239.443292,
+  "2bde32b0a60d69b7235888c6eb287ad5": 1798850268.637299,
+  "3cda386beecd76d47b51b3b308a38e09": 1798850268.638336,
+  "b3be77ce6e3b120905a1410ad6e192c9": 1798850268.6387463,
+  "80e69ca9238cad7519631fb62fe888fb": 1798850268.6388083,
+  "232dc6102ec90278430a88a64dd881ed": 1798850291.5526671,
+  "82a75036a0e17b7bc46357874dcfabbc": 1798850291.5526695,
+  "8c1fdea72fadc77ff9e5cdd42ad65269": 1798850291.5542076,
+  "a8ec1ba4305bb5a38332ed7dab9f06dc": 1798850291.5547273
  },
  "published": [
   {
@@ -52068,6 +52078,23 @@
    "text": "<b>🔴 الجيش الإسرائيلي: رفع الجاهزية في القيادة الشمالية وتعزيز القوات الدفاعية بشكل كبير</b>\n\nرئيس الأركان إيال زمير وجّه بتعزيز واسع للقوات تحسباً لسيناريوهات متعددة الجبهات، دفاعية وهجومية.\n\n@GlobeWireNews\n#إسرائيل #الجيش_الإسرائيلي #إيال_زمير",
    "sp": "",
    "message_id": 7803
+  },
+  {
+   "t": 1798850299.5213368,
+   "key": "uae missile threat alert jan 2",
+   "tok": [
+    "الإمارات",
+    "الإيراني",
+    "الدفاع",
+    "الهجوم",
+    "تحت",
+    "وزارة"
+   ],
+   "src": "OSINTtechnical",
+   "link": "https://x.com/Osinttechnical/status/2139157406517170576",
+   "text": "<b>🔴 وزارة الدفاع الإماراتية: الإمارات تتعرض لهجوم إيراني</b>\n\nأفادت حسابات رصد عسكري بذلك، ولم يتضمن المصدر تفاصيل عن الهجوم أو حصيلته.\n\n@GlobeWireNews\n#الإمارات #إيران",
+   "sp": "",
+   "message_id": 7804
   }
  ],
  "events": {
@@ -54091,7 +54118,10 @@
   "iraq commander four regions attacked jan 2": 1798850199.6469073,
   "iraq strike tuz khurmatu pmf logistics": 1798850204.839991,
   "us israel strikes karaj tabriz footage": 1798850204.839992,
-  "annahar analysis us israel resume iran strikes": 1798850204.839994
+  "annahar analysis us israel resume iran strikes": 1798850204.839994,
+  "iran snsc enemy renewed aggression jan 2": 1798850268.637645,
+  "iran snsc government continuity arrangements": 1798850268.6376483,
+  "tehran rallies enghelab square jan 2": 1798850291.5530145
  },
  "approved": {
   "5877": 1798249007.2867787,
@@ -55356,11 +55386,6 @@
  "tg_offset": 999937243,
  "mix": [
   [
-   1798842945.6464605,
-   "israel_palestine",
-   "Zeteobot"
-  ],
-  [
    1798843130.0034206,
    "iran",
    "Zeteobot"
@@ -55734,6 +55759,11 @@
    1798850030.620857,
    "israel_palestine",
    "idfofficial"
+  ],
+  [
+   1798850300.507521,
+   "gulf",
+   "OSINTtechnical"
   ]
  ],
  "chan_ids": {
@@ -64537,6 +64567,16 @@
    "lines": 0,
    "imp": 4.0,
    "video": false
+  },
+  {
+   "mid": 7804,
+   "chat": "7120232222",
+   "t": 1798850300.5075173,
+   "first": 1798850300.5075173,
+   "html": "<b>🔴 وزارة الدفاع الإماراتية: الإمارات تتعرض لهجوم إيراني</b>\n\nأفادت حسابات رصد عسكري بذلك، ولم يتضمن المصدر تفاصيل عن الهجوم أو حصيلته.\n\n@GlobeWireNews\n#الإمارات #إيران",
+   "lines": 0,
+   "imp": 4.0,
+   "video": false
   }
  ],
  "essays": [
@@ -67026,7 +67066,16 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7804",
+   "t": 1798850300.5073876,
+   "text": "🔴 وزارة الدفاع الإماراتية: الإمارات تتعرض لهجوم إيراني\n\nأفادت حسابات رصد عسكري بذلك، ولم يتضمن المصدر تفاصيل عن الهجوم أو حصيلته.\n\n@GlobeWireNews\n#الإمارات #إيران",
+   "kind": "urgent",
+   "red": true,
+   "key": "uae missile threat alert jan 2"
+  }
+ ],
  "tg_offset_tt": 215887073,
  "merge": {
   "7522": {
