@@ -562,8 +562,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 95,
-   "first": 91,
+   "items": 96,
+   "first": 92,
    "late_copies": 4,
    "late_min": 4.6,
    "posted": 2,
@@ -662,10 +662,11 @@
     4,
     1,
     10,
-    1
+    1,
+    5
    ],
    "median_delay_s": 2,
-   "average_delay_s": 180
+   "average_delay_s": 178
   }
  },
  "OSINTLive": {
@@ -3074,17 +3075,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1106,
-   "first": 1083,
+   "items": 1111,
+   "first": 1088,
    "late_copies": 23,
    "late_min": 112.4,
    "posted": 78,
    "delays_s": [
-    1,
-    0,
-    13,
-    16,
-    0,
     13,
     16,
     17,
@@ -3179,7 +3175,12 @@
     10,
     13,
     15,
-    18
+    18,
+    9,
+    12,
+    1,
+    3,
+    0
    ],
    "median_delay_s": 3,
    "average_delay_s": 8
@@ -4856,8 +4857,8 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 52,
-   "first": 52,
+   "items": 53,
+   "first": 53,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4913,10 +4914,11 @@
     180,
     1140,
     2040,
-    55
+    55,
+    104
    ],
-   "median_delay_s": 120,
-   "average_delay_s": 389
+   "median_delay_s": 104,
+   "average_delay_s": 384
   }
  },
  "Clarin": {
@@ -10093,14 +10095,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 140,
-   "first": 139,
+   "items": 142,
+   "first": 141,
    "late_copies": 1,
    "late_min": 8.4,
    "posted": 7,
    "delays_s": [
-    1,
-    54,
     1,
     4,
     1,
@@ -10198,7 +10198,9 @@
     26,
     64,
     13,
-    16
+    16,
+    1,
+    1
    ],
    "median_delay_s": 3,
    "average_delay_s": 8
@@ -10641,8 +10643,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 66,
-   "first": 65,
+   "items": 67,
+   "first": 66,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 5,
@@ -10712,10 +10714,11 @@
     32,
     8,
     42,
-    17
+    17,
+    11
    ],
    "median_delay_s": 9,
-   "average_delay_s": 77
+   "average_delay_s": 76
   }
  },
  "The National": {
@@ -15587,13 +15590,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 132,
-   "first": 132,
+   "items": 133,
+   "first": 133,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    47,
     3,
     3,
     2,
@@ -15692,10 +15694,11 @@
     1,
     1,
     1,
-    39
+    39,
+    2
    ],
    "median_delay_s": 5,
-   "average_delay_s": 12
+   "average_delay_s": 11
   }
  },
  "UN Press": {
