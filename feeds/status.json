@@ -1,12 +1,6 @@
 {
- "updated": "2027-01-02T09:49:40.005175+00:00",
+ "updated": "2027-01-02T09:50:41.485009+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -19,10 +13,22 @@
    "items": 6,
    "member": true
   },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
    "items": 6,
+   "member": true
+  },
+  "AlMamlakaTV": {
+   "ok": true,
+   "title": "المملكة",
+   "items": 0,
    "member": true
   },
   "i24news_AR": {
@@ -31,10 +37,10 @@
    "items": 0,
    "member": true
   },
-  "AlMamlakaTV": {
+  "farsna": {
    "ok": true,
-   "title": "المملكة",
-   "items": 0,
+   "title": "خبرگزاری فارس",
+   "items": 5,
    "member": true
   },
   "idfofficial": {
@@ -47,12 +53,6 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 6,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 5,
    "member": true
   },
   "KyivIndependent_official": {
@@ -79,12 +79,6 @@
    "items": 3,
    "member": true
   },
-  "IsraelMFA": {
-   "ok": true,
-   "title": "🇮🇱Israel Ministry of Foreign Affairs",
-   "items": 0,
-   "member": true
-  },
   "tass_world": {
    "ok": true,
    "title": "ТАСС / Мир",
@@ -95,6 +89,12 @@
    "ok": true,
    "title": "Ukraine NOW",
    "items": 4,
+   "member": true
+  },
+  "IsraelMFA": {
+   "ok": true,
+   "title": "🇮🇱Israel Ministry of Foreign Affairs",
+   "items": 0,
    "member": true
   },
   "WhiteHouse": {
@@ -127,22 +127,16 @@
    "items": 6,
    "member": true
   },
-  "iraqipmo": {
-   "ok": true,
-   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
-   "items": 0,
-   "member": true
-  },
   "N12_news_Israel": {
    "ok": true,
    "title": "חדשות N12",
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
+  "iraqipmo": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
-   "items": 6,
+   "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
+   "items": 0,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -154,6 +148,12 @@
   "France24_en": {
    "ok": true,
    "title": "FRANCE 24 English",
+   "items": 6,
+   "member": true
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -169,6 +169,12 @@
    "items": 5,
    "member": true
   },
+  "Zeteobot": {
+   "ok": true,
+   "title": "",
+   "items": 6,
+   "member": false
+  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -181,27 +187,21 @@
    "items": 6,
    "member": true
   },
-  "Zeteobot": {
-   "ok": true,
-   "title": "",
-   "items": 6,
-   "member": false
-  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
    "items": 6,
    "member": true
   },
-  "MenchOsint": {
-   "ok": true,
-   "title": "MenchOsint 📡",
-   "items": 6,
-   "member": true
-  },
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
+   "items": 6,
+   "member": true
+  },
+  "MenchOsint": {
+   "ok": true,
+   "title": "MenchOsint 📡",
    "items": 6,
    "member": true
   },
