@@ -9642,7 +9642,11 @@
   "9d57582e8bcecc3007df45719385f198": 1798849617.2427108,
   "6bb330095fcb873052acb6bce9f6a0a5": 1798849617.243236,
   "d399386a2ccce9b6bbff7208f2c5d258": 1798849617.2433486,
-  "acbd06600fa9a875ea21c42ac855b54c": 1798849642.0142756
+  "acbd06600fa9a875ea21c42ac855b54c": 1798849642.0142756,
+  "7f87dab3b1fe25af079c907f5f513c8c": 1798849652.190702,
+  "5ea6efcf2a71c524725027b2f99cded1": 1798849661.1722968,
+  "d4e9899185f794ba547a72402b27e172": 1798849661.1730192,
+  "48fb7564481b45be314c6d5e9925e189": 1798849661.1733758
  },
  "published": [
   {
@@ -51665,6 +51669,24 @@
    "text": "<b>🔴 أفادت حسابات رصد عسكري بأن إيران تشن ضربات على الإمارات</b>\n\nلم يصدر تأكيد رسمي لهذه المعلومة حتى الآن.\n\n@GlobeWireNews\n#إيران #الإمارات",
    "sp": "",
    "message_id": 7792
+  },
+  {
+   "t": 1798849678.1936224,
+   "key": "uk bases not used iran strikes",
+   "tok": [
+    "استفاده",
+    "ایران",
+    "بریتانیا",
+    "حملات",
+    "نشد",
+    "های",
+    "پایگاه"
+   ],
+   "src": "BBCPersian",
+   "link": "https://t.me/BBCPersian/299296",
+   "text": "<b>🔴 معلومات صحفية: عدم استخدام قواعد بريطانية في الضربات الأمريكية الليلة على إيران</b>\n\n@GlobeWireNews\n#إيران #بريطانيا #الولايات_المتحدة",
+   "sp": "",
+   "message_id": 7793
   }
  ],
  "events": {
@@ -53654,7 +53676,9 @@
   "eisenkot iran nuclear weapons justification": 1798849602.3228357,
   "iran missile sirens jerusalem samaria jan 2": 1798849617.242986,
   "iran missile sky jerusalem jan 2": 1798849617.2429876,
-  "iran snsc statement renewed us israeli aggression": 1798849642.0136843
+  "iran snsc statement renewed us israeli aggression": 1798849642.0136843,
+  "andy kim criticizes trump iran strikes": 1798849661.17256,
+  "uk bases not used iran strikes": 1798849661.1725614
  },
  "approved": {
   "5877": 1798249007.2867787,
@@ -54908,11 +54932,6 @@
  "tg_offset": 999937231,
  "mix": [
   [
-   1798842465.2600741,
-   "israel_palestine",
-   "Zeteobot"
-  ],
-  [
    1798842945.6464605,
    "israel_palestine",
    "Zeteobot"
@@ -55251,6 +55270,11 @@
    1798849573.5213833,
    "gulf",
    "MenchOsint"
+  ],
+  [
+   1798849679.6171293,
+   "iran",
+   "BBCPersian"
   ]
  ],
  "chan_ids": {
@@ -63973,6 +63997,16 @@
    "lines": 0,
    "imp": 4.0,
    "video": false
+  },
+  {
+   "mid": 7793,
+   "chat": "7120232222",
+   "t": 1798849679.617126,
+   "first": 1798849679.617126,
+   "html": "<b>🔴 معلومات صحفية: عدم استخدام قواعد بريطانية في الضربات الأمريكية الليلة على إيران</b>\n\n@GlobeWireNews\n#إيران #بريطانيا #الولايات_المتحدة",
+   "lines": 0,
+   "imp": 4.0,
+   "video": false
   }
  ],
  "essays": [
@@ -66352,7 +66386,16 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7793",
+   "t": 1798849679.6170096,
+   "text": "🔴 معلومات صحفية: عدم استخدام قواعد بريطانية في الضربات الأمريكية الليلة على إيران\n\n@GlobeWireNews\n#إيران #بريطانيا #الولايات_المتحدة",
+   "kind": "urgent",
+   "red": true,
+   "key": "uk bases not used iran strikes"
+  }
+ ],
  "tg_offset_tt": 215887073,
  "merge": {
   "7522": {
