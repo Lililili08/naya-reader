@@ -3083,17 +3083,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1214,
-   "first": 1190,
+   "items": 1219,
+   "first": 1195,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 81,
    "delays_s": [
-    4,
-    0,
-    25,
-    2,
-    4,
     7,
     9,
     0,
@@ -3188,7 +3183,12 @@
     7,
     21,
     23,
-    25
+    25,
+    3,
+    6,
+    8,
+    24,
+    0
    ],
    "median_delay_s": 4,
    "average_delay_s": 6
@@ -4002,14 +4002,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 178,
-   "first": 173,
+   "items": 180,
+   "first": 175,
    "late_copies": 5,
    "late_min": 25.2,
    "posted": 1,
    "delays_s": [
-    81,
-    55,
     89,
     74,
     20,
@@ -4107,7 +4105,9 @@
     53,
     99,
     116,
-    88
+    88,
+    63,
+    73
    ],
    "median_delay_s": 71,
    "average_delay_s": 148
@@ -12199,8 +12199,8 @@
    "average_delay_s": 710
   },
   "2027-01-01": {
-   "items": 6,
-   "first": 6,
+   "items": 7,
+   "first": 7,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12210,10 +12210,11 @@
     207,
     447,
     284,
-    1700
+    1700,
+    694
    ],
    "median_delay_s": 540,
-   "average_delay_s": 636
+   "average_delay_s": 644
   }
  },
  "UK Gov news": {
@@ -15676,13 +15677,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 154,
-   "first": 154,
+   "items": 155,
+   "first": 155,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    10,
     4,
     16,
     16,
@@ -15781,9 +15781,10 @@
     1,
     24,
     23,
-    23
+    23,
+    3
    ],
-   "median_delay_s": 5,
+   "median_delay_s": 4,
    "average_delay_s": 9
   }
  },
