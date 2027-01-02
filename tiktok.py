@@ -94,7 +94,35 @@ SWAP = {'الحوثيون': 'اليمن', 'الحوثيين': 'اليمن', 'ا�
         'حماس': 'فلسطين', 'حركة_حماس': 'فلسطين', 'كتائب_القسام': 'فلسطين', 'القسام': 'فلسطين', 'الجهاد_الإسلامي': 'فلسطين', 'سرايا_القدس': 'فلسطين',
         'الحرس_الثوري': 'إيران', 'الحرس_الثوري_الإيراني': 'إيران', 'فيلق_القدس': 'إيران', 'داعش': '', 'تنظيم_الدولة': '', 'القاعدة': '',
         'تنظيم_القاعدة': '', 'بوكو_حرام': '', 'حركة_الشباب': 'الصومال', 'طالبان': 'أفغانستان',
-        'انفجار': '', 'انفجارات': ''}      # TikTok took #انفجار off a live post (the owner's screenshot, 2027-01-01)
+        # TikTok took #انفجار off a live post (the owner's screenshot, 2027-01-01). The other words of violence are left out as a precaution
+        **dict.fromkeys('انفجار انفجارات تفجير تفجيرات مقتل قتل قتلى قتيل اغتيال اغتيالات إعدام إعدامات إرهاب مجزرة مجازر شهيد شهداء جثث ذبح سلاح أسلحة'.split(), '')}
+
+
+# Owner 2027-01-01 «make sure that tiktok posts follow the rules», after TikTok removed «تأكد مقتل سعيد جليلي …». TikTok's Community Guidelines keep
+# unverified claims about a crisis out of the For You feed, and do not allow misinformation that may cause panic, very gory content, or promotion of
+# violent groups (talking about them is allowed). Such news gets no TikTok card; Telegram and YouTube are not touched. Fixed rules, no AI.
+UNVERIFIED = re.compile(r'حساب(?:ات)? (?:رصد|«|مفتوحة)|رصد عسكري|أوسينت|OSINT|(?<!أخبار )غير مؤكد|أخبار غير مؤكدة (?=تفيد|تتحدث|عن مقتل)|(?<!وكالة )(?<!\w)أنباء (?:عن|غير|أولية|متضاربة)|تقارير (?:أولية|غير)|(?:أفادت|تفيد|تشير|تتحدث) (?:تقارير|أنباء)|'
+                        r'متداول|(?:دون|بدون|بلا|ولا|لا) تأكيد|لم (?:يتم|يجر|يجري) (?:التحقق|التأكد|تأكيد)|لم يتسن|لم تؤكد|يُ?عتقد أن|شائعات', re.I)
+KILLED = re.compile(r'(?<!محاولة )(?<!محاولات )(?<!مخطط )(?<!مخططات )(?<!ذكرى )(?<!\w)(?:مقتل|اغتيال|استشهاد|تصفية)(?!\w)')
+LEADER = re.compile(r'(?<!\w)(?:ال)?(?:قائد|قادة|وزير|رئيس|مرشد|ممثل|نائب|مستشار|قيادي|أمين|مسؤول|جنرال|لواء|عميد|سفير)(?!\w)')
+CONFIRMED = re.compile(r'(?<!\w)(?:الجيش|وزارة|الرئاسة|الحكومة|البيت الأبيض|البنتاغون|رسميا|رسميًا|رسمياً|بيان|[تي]?علن|أعلنت?|[تي]ؤكد|أكدت?|[تي]نعى|نعت?|[تي]نفي|نفت?)(?!\w)')
+GORE = re.compile(r'(?<!\w)(?:ال)?(?:أشلاء|جثث|جثة|ذبح|ذبحا|مذبوح|قطع رأس|مقطوع الرأس|تقطيع|متفحمة|تمثيل بالجثث)(?!\w)')
+GROUP_SAYS = re.compile(r'^(?:المتحدث باسم |الناطق باسم |المتحدث العسكري باسم )?(?:حركة |تنظيم |كتائب |جماعة )?(?:حماس|القسام|كتائب القسام|أبو عبيدة|الجهاد الإسلامي|سرايا القدس|حزب الله|كتائب حزب الله|الحوثيون|الحوثي|أنصار الله|'
+                        r'يحيى سريع|داعش|القاعدة|تنظيم الدولة|طالبان)\s*(?::|(?:[تي]علن|أعلنت?|[تي]توعد|[تي]هدد|[تي]تبنى|تبنت?|نفذنا|[تي]ؤكد))')
+
+
+def risky(text):
+    """Why TikTok's rules make this story a bad fit for a card there, or ''."""
+    head, body, _ = parts(text)
+    all_ = re.sub('[\u064b-\u0650\u0652]', '', head + '\n' + body)
+    head = re.sub('[\u064b-\u0652]', '', head)
+    if UNVERIFIED.search(all_):
+        return 'unconfirmed news'
+    if KILLED.search(head) and LEADER.search(head) and not CONFIRMED.search(head):
+        return 'a leader\'s killing, not confirmed'
+    if GORE.search(all_):
+        return 'graphic words'
+    return 'an armed group\'s own statement' if GROUP_SAYS.search(head) else ''
 
 
 # Owner 2026-12-31 «خمس هاشتاغ لكل بوست». A story with too few tags of its own gets the countries it names, then its region and subject, then
@@ -568,6 +596,11 @@ def tick(st, api, tok, chat, may_send, log):
             box[m]['status'] = 'replaced'
             through(box[m], api)('editMessageReplyMarkup', chat_id=chat, message_id=num(m), reply_markup=one('❌ Withdrawn, wrong text'))
             log('tiktok card withdrawn', m)
+    old = next((m for m, v in box.items() if v['status'] == 'draft' and now - v['t'] < 86400 and risky(v['text'])), None)      # cards sent before these rules, one a round
+    if old:
+        box[old]['status'] = 'replaced'
+        through(box[old], api)('editMessageReplyMarkup', chat_id=chat, message_id=num(old), reply_markup=one('⛔ Not for TikTok: ' + risky(box[old]['text'])))
+        log('tiktok card held, already sent:', old, risky(box[old]['text']))
     refresh(st, api, chat, log)
     mid = next((m for m in HAND_NOW if m in box and box[m]['status'] == 'draft'), None)
     if mid and OWN['ok']:
@@ -577,6 +610,10 @@ def tick(st, api, tok, chat, may_send, log):
     if not may_send or not q or now < st.get('tiktok_wait', 0) or (own and not OWN['ok']):      # its own bot is still being checked
         return
     item = next((i for i in q if i.get('again')), None) or min(q, key=lambda i: (not i.get('red'), i['t']))      # urgent news first, then the oldest
+    why = risky(item['text'])
+    if why:
+        q.remove(item)
+        return log('tiktok card held:', why, '|', card.clean_headline(item['text'])[:80])
     blob = render(item['kind'], item['text'], item['t'])
     if not blob:
         q.remove(item)
@@ -670,6 +707,10 @@ def click(q, st, api, sure, log, own=False):
         keys(one('❌ Rejected')); return say('Rejected')
     if what != 'tt_ok' and not by_hand:
         return say('')
+    why = risky(r['text'])
+    if why:
+        r['status'] = 'replaced'
+        keys(one('⛔ Not for TikTok: ' + why)); return say('Not posted, TikTok may remove it: ' + why)
     opens = next_place(st['tiktok'].values(), LIMIT)
     if by_hand or opens:
         say(f'Automatic posts are used up until {clock(opens)} New York. Sending you the video and text to post by hand' if opens else 'Sending you the video and its text')

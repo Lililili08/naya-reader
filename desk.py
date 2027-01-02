@@ -938,6 +938,8 @@ WRITE_SYSTEM = '\n'.join([
     'LENGTH (owner 2026-12-29 «المشكلة بطول الخبر» and «الشرح الزايد مو ضروري، بدي القارئ يقرأ الخبر ويعرف شو صاير بس»; this overrides every other rule on detail): the reader reads the headline and knows what happened, nothing more. Headline 7-12 words, one idea, complete by itself: who, what, where, and the toll or the key figure when there is one. '
     'Body: EMPTY by default. Write one only when the headline alone would mislead or leave the news itself unclear: the other side denies it, a toll or decisive figure that does not fit in the headline, what a warning asks people to do, or the day of an event that is not from today. Then ONE complete sentence of at most 14 words. '
     'NEVER a body that explains or fills: background, context («يأتي ذلك في ظل…», «جاء التصريح بعد…»), reasons and aims, who else commented, what may happen next, biography, a description of the place, or the same statement in other words. In doubt, EMPTY. Short never means a missing attribution or a missing place.',
+    'NO «ميليشيا» (owner 2027-01-01): never write «ميليشيا» or «ميليشيات»; write «فصائل» or the group\'s own name.',
+    'ONE EVENT: the second line is about the same event as the headline. Never add another story from the SOURCE (a headline on Lebanon is not followed by strikes in Iraq); leave the line empty.',
     'KILLED OFFICIALS: that a leader, commander or official was killed is a claim until the other side or an official body confirms it. Name who says so in the headline («إعلام إيراني: مقتل …»), and write «تأكد» or «تأكيد» only together with who confirmed it. Iran\'s Supreme Leader is Mojtaba Khamenei; Ali Khamenei is his late predecessor.',
     'DEAD OR INJURED (owner 2027-01-01, the Beirut post «مقتل شخص وإصابة العشرات في بيروت خلال ليلة رأس السنة» did not say what happened; this goes before the LENGTH rule): news of people killed or hurt says HOW it happened, in the headline, whenever the SOURCE says it: '
     'a strike, clashes and between whom, a shooting, a bomb, a crash, a fire. Take the cause from the SUMMARY when the TITLE leaves it out; the headline may then run to 16 words. A date or a holiday is not a cause. Keep the SOURCE\'s caution («على الأقل»), who gave the toll when it says so (وزارة الصحة، الإعلام الرسمي، «وسائل إعلام») and its attribution of blame. '
@@ -972,10 +974,21 @@ LABEL = re.compile(r'((?:ال)?(?:وزارة|مكتب الإعلامي|مكتب 
                    r'(?:،\s*|\s+)(?:(?:التابعة|التابع|الخاضعة|الخاضع)\s+' + _PARTY + r'|(?:التي|الذي)\s+(?:تديرها|تديره|يديرها|يديره|تسيطر عليها|تسيطر عليه)\s+' + _PARTY + r')(?!\w)(،?)')
 
 
+# owner 2027-01-01 «لا تحطلي كلمة ميليشيات»: never in a post, whoever the source is. The plural is «فصائل», the singular «جماعة» (both feminine, so the sentence still agrees)
+MILITIA = [(re.compile(r'مي?ليشياوي(ة|ين|ون)?(?!\w)'), lambda m: {'ة': 'مسلحة', 'ين': 'مسلحين', 'ون': 'مسلحون'}.get(m[1], 'مسلح')),
+           (re.compile(r'مي?ليشي(?:ات|يات)'), 'فصائل'), (re.compile(r'مي?ليشيا(?!\w)'), 'جماعة')]
+
+
+def no_militia(t):
+    for rx, new in MILITIA:
+        t = rx.sub(new, t)
+    return t
+
+
 def drop_labels(t):
     def cut(m):   # «الوزارة، التي تديرها حماس، أن» -> «الوزارة أن»: a comma that only closed the label goes with it
         return m.group(1) + ('' if '،' in m.group(0)[len(m.group(1)):][:2] else m.group(2))
-    return LABEL.sub(cut, t)
+    return no_militia(LABEL.sub(cut, t))
 
 
 # owner 2026-12-29 «you find out what is missing»: a US story about these places is not blocked by the US hourly limit
@@ -1396,8 +1409,8 @@ def write_article(x, outlet):
         return None
     by = c(j.get('writer'))
     if x.get('src') in RELAYS:   # a relay's own name never appears; articles from real outlets keep theirs (owner 2026-12-30 «مصدر للمقالات ماشي»)
-        return f'<b>🟠 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}' + (f'\n\n<i>{by}</i>' if by else '')
-    return f'<b>🟠 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
+        return no_militia(f'<b>🟠 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}') + (f'\n\n<i>{by}</i>' if by else '')
+    return no_militia(f'<b>🟠 مقال | {c(j["headline"])}</b>\n\n{c(j["body"])}') + f'\n\n<i>{c(outlet)}' + (f' — {by}' if by else '') + '</i>'
 
 
 MORNING_ON = False        # owner 2026-12-25: «الغي صباحات نايا» — cancelled
@@ -1521,7 +1534,7 @@ def to_html(ar, importance, category='other', tags=None):
     if body.strip() and not repeats(head, body.replace('**', '')):   # owner 2026-12-15: same as the headline -> headline only
         out += '\n\n' + re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(body.strip()))   # owner 2026-12-16: key facts in bold
     tagline = ' '.join('#' + t for t in (tags or []) if t)
-    return out + '\n\n' + SIGN + ('\n' + tagline if tagline else '')
+    return no_militia(out + '\n\n' + SIGN + ('\n' + tagline if tagline else ''))
 
 
 FILLER = set('''افاد افادت قال قالت ذكر ذكرت اشار اشارت اضاف اضافت اكد اكدت اوضح اوضحت تابع تابعت نقل نقلت مصادر المصادر مصدر وفق بحسب حسب ان بان انه انها الى في من على عن مع اضافه كما الذي التي هذا هذه ذلك تلك وقد قد كان كانت محافظه مدينه منطقه بلده تقارير انباء اليوم امس حيث بعد قبل خلال'''.split())
