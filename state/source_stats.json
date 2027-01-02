@@ -3109,16 +3109,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1428,
-   "first": 1398,
+   "items": 1432,
+   "first": 1402,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 97,
    "delays_s": [
-    1,
-    1,
-    15,
-    18,
     21,
     23,
     3,
@@ -3214,10 +3210,14 @@
     1,
     1,
     0,
-    0
+    0,
+    20,
+    22,
+    25,
+    28
    ],
-   "median_delay_s": 1,
-   "average_delay_s": 7
+   "median_delay_s": 2,
+   "average_delay_s": 8
   }
  },
  "OSINTtechnical": {
@@ -4051,13 +4051,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 236,
-   "first": 230,
+   "items": 237,
+   "first": 231,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    46,
     93,
     17,
     65,
@@ -4156,10 +4155,11 @@
     152,
     127,
     75,
-    0
+    0,
+    85
    ],
    "median_delay_s": 88,
-   "average_delay_s": 242
+   "average_delay_s": 243
   }
  },
  "Daily Mail US": {
@@ -6160,8 +6160,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 97,
-   "first": 97,
+   "items": 98,
+   "first": 98,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
@@ -6262,7 +6262,8 @@
     1,
     1,
     7,
-    2
+    2,
+    59
    ],
    "median_delay_s": 2,
    "average_delay_s": 97
@@ -7137,13 +7138,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 262,
-   "first": 258,
+   "items": 263,
+   "first": 259,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    89,
     51,
     1523,
     1707,
@@ -7242,7 +7242,8 @@
     32,
     54,
     71,
-    52
+    52,
+    42
    ],
    "median_delay_s": 82,
    "average_delay_s": 334
@@ -8840,13 +8841,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 175,
-   "first": 175,
+   "items": 176,
+   "first": 176,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    7,
     21,
     7,
     12,
@@ -8945,7 +8945,8 @@
     3,
     3,
     21,
-    21
+    21,
+    26
    ],
    "median_delay_s": 9,
    "average_delay_s": 12
@@ -10307,14 +10308,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 203,
-   "first": 200,
+   "items": 205,
+   "first": 202,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    3,
-    1,
     1,
     30,
     12,
@@ -10412,10 +10411,12 @@
     1,
     1,
     1,
-    1
+    1,
+    51,
+    59
    ],
    "median_delay_s": 2,
-   "average_delay_s": 7
+   "average_delay_s": 8
   }
  },
  "Folha Mundo": {
@@ -10865,8 +10866,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 89,
-   "first": 88,
+   "items": 90,
+   "first": 89,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 8,
@@ -10959,7 +10960,8 @@
     15,
     76,
     24,
-    9
+    9,
+    53
    ],
    "median_delay_s": 9,
    "average_delay_s": 61
@@ -14638,6 +14640,18 @@
    ],
    "median_delay_s": 1192,
    "average_delay_s": 1417
+  },
+  "2027-01-01": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1323
+   ],
+   "median_delay_s": 1323,
+   "average_delay_s": 1323
   }
  },
  "NPR": {
