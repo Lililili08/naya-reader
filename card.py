@@ -266,6 +266,25 @@ def _sky(shapes, t):
     return m
 
 
+def _behind(pic, kind):
+    """Where a missile may be seen on this header: everywhere but on its words, logo and flags."""
+    plain = _neon(STYLES.get(kind, STYLES['news'])).convert('RGB')
+    return ImageChops.difference(pic, plain).convert('L').point(lambda v: 255 if v > 26 else 0).filter(ImageFilter.GaussianBlur(5)).point(lambda v: 255 - min(255, int(v * 1.6)))
+
+
+def missile_header(kind, flag='', t=.3):
+    """Owner 2027-01-01 «خليها ثابته لكان بدون GIF»: the same faint missiles on a still header. PNG bytes, or None."""
+    png = render(kind, flag=flag)
+    if not png:
+        return None
+    pic = Image.open(io.BytesIO(png)).convert('RGB')
+    light = Image.new('RGB', (W, H), (255, 226, 214) if kind == 'urgent' else (214, 232, 255))
+    mask = ImageChops.multiply(_sky([_missile(m[2] * 1.15) for m in MISSILES], t), _behind(pic, kind)).point(lambda v: int(v * .38))
+    out = io.BytesIO()
+    Image.composite(light, pic, mask).save(out, 'PNG')
+    return out.getvalue()
+
+
 def flash(kind, flag='', fps=20, beat=1.2, beats=2, missiles=False):
     """Owner 2027-01-01 «make the 3ajel wl khabar flashing»: the same slim header with its label flashing, as a short silent MP4 that Telegram
     loops. Under one flash a second, so it is safe for people sensitive to flicker. None when it cannot be made (the still header is used)."""
@@ -287,8 +306,7 @@ def flash(kind, flag='', fps=20, beat=1.2, beats=2, missiles=False):
         frames.append(Image.blend(off, on, max(0, min(1, level))))
     if missiles:
         beats = 3
-        plain = _neon(STYLES.get(kind, STYLES['news'])).convert('RGB')
-        words = ImageChops.difference(on, plain).convert('L').point(lambda v: 255 if v > 26 else 0).filter(ImageFilter.GaussianBlur(5)).point(lambda v: 255 - min(255, int(v * 1.6)))   # missiles pass behind the words, never over them
+        words = _behind(on, kind)      # missiles pass behind the words, never over them
         shapes, light = [_missile(m[2] * 1.15) for m in MISSILES], Image.new('RGB', (W, H), (255, 226, 214) if kind == 'urgent' else (214, 232, 255))
         moving = []
         for i in range(n * beats):
