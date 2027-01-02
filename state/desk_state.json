@@ -10630,7 +10630,16 @@
   "6e3f83dfae3e6664f32669c2f10edad1": 1798856141.3929112,
   "f31acc80733c9bfe5bdefa8372df5b96": 1798856168.305024,
   "778fc3889b7eafc3a5d8afdca049963d": 1798856168.9644225,
-  "a52732247745b24fe5a89bb9f6eb2ab1": 1798856168.964971
+  "a52732247745b24fe5a89bb9f6eb2ab1": 1798856168.964971,
+  "4c16e51d4f2b1877eb605134692e86a2": 1798856208.2273078,
+  "d0d0882bcf34dbfaf151676ae4fdb1b5": 1798856208.22731,
+  "c13b05dcc6cad82c89d2ad2fce1eb87b": 1798856208.228313,
+  "cc833edd1ed9daceb5b694895e51b291": 1798856208.2288883,
+  "9b89859e368322994a943a363d5cfcb5": 1798856230.1908512,
+  "0d1619d4f2ef88b60d5618da9c0f105a": 1798856230.1919324,
+  "328885cc3335aeaec3374d15ff5b8cb7": 1798856230.1924565,
+  "e1da1a81916243c5dc4205df86b0b56a": 1798856231.580539,
+  "381d9f5c36a3b1dd0f2358590600454b": 1798856249.0957716
  },
  "published": [
   {
@@ -54656,6 +54665,27 @@
    "text": "<b>🌐 البنتاغون: إيران لم تعد لديها قوة بحرية وحاولت مرارا استخدام زوارق لزرع ألغام في مضيق هرمز</b>\n\n@GlobeWireNews\n#إيران #مضيق_هرمز",
    "sp": "",
    "message_id": 7882
+  },
+  {
+   "t": 1798856256.657562,
+   "key": "us worldwide caution iran targets americans",
+   "tok": [
+    "איראן",
+    "אמריקניים",
+    "ארה",
+    "באזהרה",
+    "ביעדים",
+    "ואחרים",
+    "כלל",
+    "לפגוע",
+    "עולמית",
+    "עלולים"
+   ],
+   "src": "ynetalerts",
+   "link": "https://t.me/ynetalerts/82053",
+   "text": "<b>🔴 الولايات المتحدة تصدر تحذيراً عالمياً: إيران وأطراف أخرى قد تستهدف مصالح أمريكية</b>\n\n@GlobeWireNews\n#الولايات_المتحدة #إيران",
+   "sp": "",
+   "message_id": 7883
   }
  ],
  "events": {
@@ -57061,7 +57091,11 @@
   "us official khamenei fate question": 1798856141.3912098,
   "mexico advises nationals middle east": 1798856141.3912122,
   "irgc warns aggressors will not escape": 1798856141.3912144,
-  "himes no imminent iran threat justifies attack": 1798856141.3912148
+  "himes no imminent iran threat justifies attack": 1798856141.3912148,
+  "iranian missiles fall southern syria jan 2": 1798856208.2275617,
+  "iran 27 provinces targeted jan 2": 1798856208.227563,
+  "us israeli strikes iran 27 provinces": 1798856230.1911142,
+  "us worldwide caution iran targets americans": 1798856249.095019
  },
  "approved": {
   "5877": 1798249007.2867787,
@@ -58396,16 +58430,6 @@
  "tg_offset": 999937324,
  "mix": [
   [
-   1798848997.6088152,
-   "gulf",
-   "Al Jadeed"
-  ],
-  [
-   1798848999.0444634,
-   "syria_iraq",
-   "Al Jadeed"
-  ],
-  [
    1798849255.0508971,
    "israel_palestine",
    "MenchOsint"
@@ -58769,6 +58793,11 @@
    1798856113.221567,
    "iran",
    "Zeteobot"
+  ],
+  [
+   1798856257.8656564,
+   "global",
+   "ynetalerts"
   ]
  ],
  "chan_ids": {
@@ -66784,26 +66813,6 @@
  "tg_offset_x": 95104155,
  "waves": [
   {
-   "mid": 7728,
-   "chat": "7120232222",
-   "t": 1798845360.8427665,
-   "first": 1798845360.8427665,
-   "html": "<b>🔴 وكالة «نور» للأنباء: القوات الإيرانية شنت هجوما على القواعد الأمريكية في المنطقة</b>\n\n@GlobeWireNews",
-   "lines": 0,
-   "imp": 5.0,
-   "video": false
-  },
-  {
-   "mid": 7729,
-   "chat": "7120232222",
-   "t": 1798845362.5624633,
-   "first": 1798845362.5624633,
-   "html": "<b>🌐 تشير تقارير غير مؤكدة إلى تحليق طائرات حربية فوق سوريا والعراق</b>\n\n@GlobeWireNews\n#سوريا #العراق",
-   "lines": 0,
-   "imp": 3.0,
-   "video": false
-  },
-  {
    "mid": 7731,
    "chat": "7120232222",
    "t": 1798845502.8771286,
@@ -67891,6 +67900,16 @@
    "html": "<b>🌐 البنتاغون: إيران لم تعد لديها قوة بحرية وحاولت مرارا استخدام زوارق لزرع ألغام في مضيق هرمز</b>\n\n@GlobeWireNews\n#إيران #مضيق_هرمز",
    "lines": 0,
    "imp": 3.0,
+   "video": false
+  },
+  {
+   "mid": 7883,
+   "chat": "7120232222",
+   "t": 1798856257.8656504,
+   "first": 1798856257.8656504,
+   "html": "<b>🔴 الولايات المتحدة تصدر تحذيراً عالمياً: إيران وأطراف أخرى قد تستهدف مصالح أمريكية</b>\n\n@GlobeWireNews\n#الولايات_المتحدة #إيران",
+   "lines": 0,
+   "imp": 4.0,
    "video": false
   }
  ],
@@ -71126,7 +71145,16 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7883",
+   "t": 1798856257.8655326,
+   "text": "🔴 الولايات المتحدة تصدر تحذيراً عالمياً: إيران وأطراف أخرى قد تستهدف مصالح أمريكية\n\n@GlobeWireNews\n#الولايات_المتحدة #إيران",
+   "kind": "urgent",
+   "red": true,
+   "key": "us worldwide caution iran targets americans"
+  }
+ ],
  "tg_offset_tt": 215887080,
  "merge": {
   "7522": {
