@@ -37,9 +37,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-01 23:19",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 4,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -75,7 +73,9 @@
   "url": "https://thehill.com/news/feed/",
   "checked": "01-01 23:19",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 15,
+  "newest_age_min": 41,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -91,9 +91,7 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "01-01 23:19",
   "access": "summary",
-  "http": 200,
-  "items": 45,
-  "newest_age_min": 17,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -123,7 +121,7 @@
   "access": "summary",
   "http": 200,
   "items": 16,
-  "newest_age_min": 34,
+  "newest_age_min": 35,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -191,7 +189,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 94,
+  "newest_age_min": 95,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -199,9 +197,7 @@
   "url": "https://www.cbsnews.com/latest/rss/main",
   "checked": "01-01 23:19",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 1,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -273,9 +269,7 @@
   "url": "https://www.ft.com/rss/home",
   "checked": "01-01 23:19",
   "access": "summary",
-  "http": 200,
-  "items": 8,
-  "newest_age_min": 26,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -283,7 +277,9 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "01-01 23:19",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 1100,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -299,11 +295,13 @@
  },
  "Arutz Sheva": {
   "url": "https://www.israelnationalnews.com/Rss.aspx",
-  "checked": "01-01 23:09",
+  "checked": "01-01 23:19",
   "access": "summary",
-  "http": 403,
-  "status": "blocked",
-  "fails_in_row": 1
+  "http": 200,
+  "items": 10,
+  "newest_age_min": 440,
+  "status": "ok",
+  "fails_in_row": 0
  },
  "Prensa Latina": {
   "url": "https://www.prensa-latina.cu/feed/",
@@ -355,7 +353,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -391,7 +389,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 128,
+  "newest_age_min": 129,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -553,7 +551,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 42,
+  "newest_age_min": 43,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -695,7 +693,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -869,7 +867,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -879,7 +877,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 19,
+  "newest_age_min": 20,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -897,7 +895,7 @@
   "access": "summary",
   "http": 200,
   "items": 17,
-  "newest_age_min": 1099,
+  "newest_age_min": 1100,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -962,7 +960,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -996,7 +994,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 50,
+  "newest_age_min": 51,
   "status": "ok",
   "fails_in_row": 0
  },
