@@ -562,8 +562,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 96,
-   "first": 92,
+   "items": 97,
+   "first": 93,
    "late_copies": 4,
    "late_min": 4.6,
    "posted": 2,
@@ -663,10 +663,11 @@
     1,
     10,
     1,
-    5
+    5,
+    7
    ],
    "median_delay_s": 2,
-   "average_delay_s": 178
+   "average_delay_s": 176
   }
  },
  "OSINTLive": {
@@ -3075,17 +3076,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1116,
-   "first": 1092,
+   "items": 1121,
+   "first": 1097,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 79,
    "delays_s": [
-    1,
-    2,
-    1,
-    1,
-    4,
     7,
     1,
     0,
@@ -3180,10 +3176,15 @@
     1,
     2,
     4,
-    0
+    0,
+    25,
+    2,
+    4,
+    7,
+    9
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 7
+   "median_delay_s": 3,
+   "average_delay_s": 8
   }
  },
  "OSINTtechnical": {
@@ -6973,13 +6974,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 197,
-   "first": 194,
+   "items": 198,
+   "first": 195,
    "late_copies": 3,
    "late_min": 21.8,
    "posted": 1,
    "delays_s": [
-    68,
     72,
     144,
     40,
@@ -7078,7 +7078,8 @@
     926,
     1930,
     75,
-    94
+    94,
+    28
    ],
    "median_delay_s": 74,
    "average_delay_s": 238
@@ -7729,16 +7730,12 @@
    "average_delay_s": 113
   },
   "2027-01-01": {
-   "items": 199,
-   "first": 199,
+   "items": 203,
+   "first": 203,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
    "delays_s": [
-    7,
-    1,
-    6,
-    10,
     11,
     12,
     13,
@@ -7834,7 +7831,11 @@
     29,
     30,
     29,
-    30
+    30,
+    1,
+    2,
+    1,
+    1
    ],
    "median_delay_s": 9,
    "average_delay_s": 11
@@ -8648,13 +8649,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 120,
-   "first": 120,
+   "items": 121,
+   "first": 121,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    8,
     8,
     6,
     3,
@@ -8753,7 +8753,8 @@
     26,
     8,
     8,
-    7
+    7,
+    8
    ],
    "median_delay_s": 8,
    "average_delay_s": 15
@@ -10097,13 +10098,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 144,
-   "first": 143,
+   "items": 145,
+   "first": 144,
    "late_copies": 1,
    "late_min": 8.4,
    "posted": 7,
    "delays_s": [
-    1,
     1,
     1,
     30,
@@ -10199,6 +10199,7 @@
     64,
     13,
     16,
+    1,
     1,
     1,
     1,
@@ -15018,8 +15019,8 @@
    "average_delay_s": 538
   },
   "2027-01-01": {
-   "items": 37,
-   "first": 35,
+   "items": 38,
+   "first": 36,
    "late_copies": 2,
    "late_min": 34.4,
    "posted": 0,
@@ -15060,10 +15061,11 @@
     561,
     405,
     705,
-    1065
+    1065,
+    828
    ],
-   "median_delay_s": 557,
-   "average_delay_s": 630
+   "median_delay_s": 561,
+   "average_delay_s": 635
   }
  },
  "Italian Government": {
@@ -15594,13 +15596,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 133,
-   "first": 133,
+   "items": 134,
+   "first": 134,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    3,
     3,
     2,
     2,
@@ -15699,7 +15700,8 @@
     1,
     1,
     39,
-    2
+    2,
+    5
    ],
    "median_delay_s": 5,
    "average_delay_s": 11
