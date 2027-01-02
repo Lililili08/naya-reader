@@ -1,12 +1,6 @@
 {
- "updated": "2027-01-02T01:23:56.989262+00:00",
+ "updated": "2027-01-02T01:24:28.160500+00:00",
  "channels": {
-  "ynetalerts": {
-   "ok": true,
-   "title": "ynet חדשות",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
@@ -19,9 +13,9 @@
    "items": 6,
    "member": true
   },
-  "AlMamlakaTV": {
+  "i24news_AR": {
    "ok": true,
-   "title": "المملكة",
+   "title": "i24NEWS Arabic",
    "items": 0,
    "member": true
   },
@@ -31,9 +25,15 @@
    "items": 6,
    "member": true
   },
-  "SafaPs": {
+  "AlMamlakaTV": {
    "ok": true,
-   "title": "وكالة صفا",
+   "title": "المملكة",
+   "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
    "items": 6,
    "member": true
   },
@@ -43,16 +43,16 @@
    "items": 6,
    "member": true
   },
+  "SafaPs": {
+   "ok": true,
+   "title": "وكالة صفا",
+   "items": 6,
+   "member": true
+  },
   "V_Zelenskiy_official": {
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 6,
-   "member": true
-  },
-  "i24news_AR": {
-   "ok": true,
-   "title": "i24NEWS Arabic",
-   "items": 0,
    "member": true
   },
   "KyivIndependent_official": {
@@ -73,6 +73,12 @@
    "items": 6,
    "member": true
   },
+  "UkraineNow": {
+   "ok": true,
+   "title": "Ukraine NOW",
+   "items": 4,
+   "member": true
+  },
   "ukrinform_news": {
    "ok": true,
    "title": "Укрінформ | Новини України",
@@ -83,12 +89,6 @@
    "ok": true,
    "title": "ТАСС / Мир",
    "items": 6,
-   "member": true
-  },
-  "UkraineNow": {
-   "ok": true,
-   "title": "Ukraine NOW",
-   "items": 4,
    "member": true
   },
   "IsraelMFA": {
@@ -127,21 +127,21 @@
    "items": 6,
    "member": true
   },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
-   "member": true
-  },
   "iraqipmo": {
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
    "member": true
   },
-  "France24_en": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "FRANCE 24 English",
+   "title": "חדשות N12",
+   "items": 6,
+   "member": true
+  },
+  "alakhbar_news": {
+   "ok": true,
+   "title": "Al-Akhbar -جريدة الأخبار",
    "items": 6,
    "member": true
   },
@@ -151,9 +151,9 @@
    "items": 6,
    "member": true
   },
-  "alakhbar_news": {
+  "France24_en": {
    "ok": true,
-   "title": "Al-Akhbar -جريدة الأخبار",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -175,17 +175,17 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
   "Zeteobot": {
    "ok": true,
    "title": "",
    "items": 6,
    "member": false
+  },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
   },
   "liveuamap": {
    "ok": true,
