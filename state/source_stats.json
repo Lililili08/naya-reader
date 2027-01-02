@@ -557,8 +557,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 89,
-   "first": 85,
+   "items": 90,
+   "first": 86,
    "late_copies": 4,
    "late_min": 4.6,
    "posted": 2,
@@ -651,10 +651,11 @@
     4,
     18,
     1,
-    27
+    27,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 191
+   "average_delay_s": 189
   }
  },
  "OSINTLive": {
@@ -3049,20 +3050,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 940,
-   "first": 922,
+   "items": 948,
+   "first": 930,
    "late_copies": 18,
    "late_min": 85.6,
    "posted": 64,
    "delays_s": [
-    2,
-    5,
-    9,
-    6,
-    8,
-    10,
-    12,
-    1,
     5,
     7,
     9,
@@ -3154,10 +3147,18 @@
     13,
     15,
     17,
-    20
+    20,
+    4,
+    7,
+    9,
+    11,
+    0,
+    1,
+    0,
+    1
    ],
-   "median_delay_s": 4,
-   "average_delay_s": 7
+   "median_delay_s": 3,
+   "average_delay_s": 6
   }
  },
  "OSINTtechnical": {
@@ -5109,8 +5110,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 65,
-   "first": 65,
+   "items": 66,
+   "first": 66,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -5179,10 +5180,11 @@
     6,
     14,
     22,
+    2,
     2
    ],
    "median_delay_s": 5,
-   "average_delay_s": 55
+   "average_delay_s": 54
   }
  },
  "The Hill": {
@@ -15390,13 +15392,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 105,
-   "first": 105,
+   "items": 106,
+   "first": 106,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
    "delays_s": [
-    1,
     63,
     3,
     2,
@@ -15495,7 +15496,8 @@
     5,
     2,
     1,
-    2
+    2,
+    5
    ],
    "median_delay_s": 5,
    "average_delay_s": 11
