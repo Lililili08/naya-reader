@@ -3095,15 +3095,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1297,
-   "first": 1271,
+   "items": 1300,
+   "first": 1274,
    "late_copies": 26,
    "late_min": 120.1,
    "posted": 88,
    "delays_s": [
-    2,
-    5,
-    7,
     4,
     7,
     9,
@@ -3200,9 +3197,12 @@
     2,
     1,
     2,
-    0
+    0,
+    1,
+    3,
+    5
    ],
-   "median_delay_s": 4,
+   "median_delay_s": 3,
    "average_delay_s": 7
   }
  },
@@ -7066,15 +7066,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 228,
-   "first": 225,
+   "items": 231,
+   "first": 228,
    "late_copies": 3,
    "late_min": 21.8,
    "posted": 2,
    "delays_s": [
-    45,
-    51,
-    61,
     47,
     96,
     17,
@@ -7171,10 +7168,13 @@
     56,
     28,
     43,
-    47
+    47,
+    45,
+    47,
+    87
    ],
    "median_delay_s": 78,
-   "average_delay_s": 309
+   "average_delay_s": 310
   }
  },
  "White House Briefings": {
@@ -10217,13 +10217,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 175,
-   "first": 172,
+   "items": 176,
+   "first": 173,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    18,
     1,
     5,
     1,
@@ -10320,6 +10319,7 @@
     1,
     25,
     4,
+    1,
     1,
     1,
     1
@@ -10770,8 +10770,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 79,
-   "first": 78,
+   "items": 80,
+   "first": 79,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 7,
@@ -10854,10 +10854,11 @@
     4,
     4,
     9,
-    8
+    8,
+    9
    ],
-   "median_delay_s": 8,
-   "average_delay_s": 66
+   "median_delay_s": 9,
+   "average_delay_s": 65
   }
  },
  "The National": {
@@ -15794,13 +15795,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 171,
-   "first": 171,
+   "items": 172,
+   "first": 172,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    13,
     56,
     15,
     9,
@@ -15899,9 +15899,10 @@
     2,
     23,
     52,
-    2
+    2,
+    1
    ],
-   "median_delay_s": 3,
+   "median_delay_s": 2,
    "average_delay_s": 8
   }
  },
