@@ -3110,16 +3110,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1454,
-   "first": 1424,
+   "items": 1458,
+   "first": 1428,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 98,
    "delays_s": [
-    6,
-    0,
-    1,
-    2,
     4,
     42,
     25,
@@ -3215,7 +3211,11 @@
     0,
     16,
     2,
-    5
+    5,
+    18,
+    0,
+    0,
+    0
    ],
    "median_delay_s": 3,
    "average_delay_s": 9
@@ -4054,13 +4054,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 242,
-   "first": 236,
+   "items": 243,
+   "first": 237,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    84,
     284,
     722,
     1392,
@@ -4159,10 +4158,11 @@
     2,
     34,
     97,
-    0
+    0,
+    20
    ],
    "median_delay_s": 88,
-   "average_delay_s": 243
+   "average_delay_s": 242
   }
  },
  "Daily Mail US": {
@@ -11631,8 +11631,8 @@
    "average_delay_s": 1106
   },
   "2027-01-01": {
-   "items": 14,
-   "first": 14,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11650,10 +11650,11 @@
     408,
     797,
     2174,
-    550
+    550,
+    509
    ],
-   "median_delay_s": 1088,
-   "average_delay_s": 1199
+   "median_delay_s": 1078,
+   "average_delay_s": 1153
   }
  },
  "Prensa Latina": {
@@ -14061,8 +14062,8 @@
    "average_delay_s": 330
   },
   "2027-01-01": {
-   "items": 8,
-   "first": 8,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -14074,10 +14075,13 @@
     284,
     1800,
     236,
-    328
+    328,
+    113,
+    113,
+    113
    ],
-   "median_delay_s": 328,
-   "average_delay_s": 629
+   "median_delay_s": 236,
+   "average_delay_s": 488
   }
  },
  "In-Cyprus": {
