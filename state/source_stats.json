@@ -3117,14 +3117,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1490,
-   "first": 1460,
+   "items": 1492,
+   "first": 1462,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 102,
    "delays_s": [
-    6,
-    8,
     2,
     1,
     0,
@@ -3222,9 +3220,11 @@
     1,
     1,
     1,
-    0
+    0,
+    1,
+    1
    ],
-   "median_delay_s": 3,
+   "median_delay_s": 2,
    "average_delay_s": 15
   }
  },
@@ -6353,8 +6353,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 67,
-   "first": 67,
+   "items": 68,
+   "first": 68,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6425,10 +6425,11 @@
     305,
     159,
     183,
-    331
+    331,
+    150
    ],
    "median_delay_s": 210,
-   "average_delay_s": 448
+   "average_delay_s": 444
   }
  },
  "France 24 ES": {
@@ -8860,13 +8861,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 190,
-   "first": 190,
+   "items": 191,
+   "first": 191,
    "late_copies": 0,
    "late_min": 0,
    "posted": 10,
    "delays_s": [
-    6,
     15,
     7,
     56,
@@ -8965,7 +8965,8 @@
     62,
     40,
     8,
-    7
+    7,
+    8
    ],
    "median_delay_s": 9,
    "average_delay_s": 14
@@ -11647,8 +11648,8 @@
    "average_delay_s": 1106
   },
   "2027-01-01": {
-   "items": 15,
-   "first": 15,
+   "items": 16,
+   "first": 16,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11667,10 +11668,11 @@
     797,
     2174,
     550,
-    509
+    509,
+    746
    ],
    "median_delay_s": 1078,
-   "average_delay_s": 1153
+   "average_delay_s": 1128
   }
  },
  "Prensa Latina": {
@@ -12895,8 +12897,8 @@
    "average_delay_s": 686
   },
   "2027-01-01": {
-   "items": 44,
-   "first": 44,
+   "items": 45,
+   "first": 45,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12944,10 +12946,11 @@
     664,
     724,
     89,
-    329
+    329,
+    459
    ],
-   "median_delay_s": 558,
-   "average_delay_s": 640
+   "median_delay_s": 549,
+   "average_delay_s": 636
   }
  },
  "France24_en": {
@@ -14559,13 +14562,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 140,
-   "first": 128,
+   "items": 141,
+   "first": 129,
    "late_copies": 12,
    "late_min": 49.6,
    "posted": 27,
    "delays_s": [
-    93,
     2838,
     193,
     54,
@@ -14664,10 +14666,11 @@
     90,
     62,
     123,
-    40
+    40,
+    51
    ],
    "median_delay_s": 112,
-   "average_delay_s": 200
+   "average_delay_s": 199
   }
  },
  "Defense Arabia": {
