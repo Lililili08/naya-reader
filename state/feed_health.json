@@ -39,7 +39,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 771,
+  "newest_age_min": 772,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -73,9 +73,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "01-01 19:51",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 39,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -184,7 +182,7 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
   "checked": "01-01 19:51",
   "access": "summary",
   "http": 304,
@@ -990,7 +988,9 @@
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
   "checked": "01-01 19:51",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1038,7 +1038,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 197,
+  "newest_age_min": 198,
   "status": "ok",
   "fails_in_row": 0
  },
