@@ -11,7 +11,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "01-01 20:47",
+  "checked": "01-01 20:48",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -47,7 +47,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "01-01 20:48",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -89,9 +91,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-01 20:48",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 8,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -227,7 +227,9 @@
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
   "checked": "01-01 20:48",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -269,16 +271,16 @@
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "01-01 20:47",
+  "checked": "01-01 20:48",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 138,
+  "newest_age_min": 140,
   "status": "ok",
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
   "checked": "01-01 20:48",
   "access": "summary",
   "http": 304,
@@ -484,12 +486,12 @@
   "fails_in_row": 2
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssChadashot",
   "checked": "01-01 20:48",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 0,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -519,7 +521,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 24,
+  "newest_age_min": 25,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -533,7 +535,7 @@
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "01-01 20:47",
+  "checked": "01-01 20:48",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -690,11 +692,11 @@
  },
  "Maariv News": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "01-01 20:47",
+  "checked": "01-01 20:48",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 5,
+  "newest_age_min": 6,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -704,7 +706,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 96,
+  "newest_age_min": 97,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -928,7 +930,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "01-01 20:47",
+  "checked": "01-01 20:48",
   "access": "summary",
   "http": 304,
   "status": "ok",
