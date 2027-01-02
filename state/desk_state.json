@@ -10909,7 +10909,16 @@
   "da3f88136bab96aed49b1c9b5564ee91": 1798858966.6934927,
   "927b299df541876faae356a02a162536": 1798858995.3247313,
   "a30dd87b2a90f92d09a0c263b1f5fbca": 1798858995.325315,
-  "d90e0b4c249e055837e098ab9e3dc58b": 1798858995.3261092
+  "d90e0b4c249e055837e098ab9e3dc58b": 1798858995.3261092,
+  "bf88e6a4ac60cdae6f942fcb921def30": 1798859007.6282022,
+  "5ecfa9bd543a9ac9174df75264c7feac": 1798859023.2865667,
+  "97d8d00482fcbbd60defb34acbcb165d": 1798859023.2865677,
+  "752be4bcf910398aec0066762bbb88a7": 1798859023.2877493,
+  "5b0803e5cfb677d17869cdb28cc608e8": 1798859053.9140832,
+  "cd14b993e72e01f6c62be7b9a658566f": 1798859053.915116,
+  "3584da7a6a517c9cf5faeb6b679d6453": 1798859053.9156823,
+  "9c79e1308df456d937a4cfa244ea4c4b": 1798859053.9164014,
+  "729d07fa47d53e60fda97bcd2ac94ac6": 1798859053.9169648
  },
  "published": [
   {
@@ -55623,6 +55632,40 @@
    "text": "<b>🔴 عبدول السيد غاضبًا: إذا لم ترغب إدارة ترامب في إنهاء هذه الحرب فسنضطر إلى إنهائها نيابة عنها</b>\n\n@GlobeWireNews\n#ترامب",
    "sp": "sayed",
    "message_id": 7917
+  },
+  {
+   "t": 1798859059.4872591,
+   "key": "idf strikes hundreds military targets western iran",
+   "tok": [
+    "additional",
+    "air",
+    "and",
+    "central",
+    "continuing",
+    "currently",
+    "during",
+    "footage",
+    "force",
+    "hundreds",
+    "idf",
+    "initial",
+    "iran",
+    "israeli",
+    "military",
+    "strike",
+    "strikes",
+    "targets",
+    "the",
+    "waves",
+    "wer",
+    "western",
+    "which"
+   ],
+   "src": "idfofficial",
+   "link": "https://t.me/idfofficial/19713",
+   "text": "<b>🔴 الجيش الإسرائيلي: موجات غارات جديدة على مئات الأهداف العسكرية في غرب إيران ووسطها</b>\n\n@GlobeWireNews\n#إيران #إسرائيل #الجيش_الإسرائيلي",
+   "sp": "",
+   "message_id": 7918
   }
  ],
  "events": {
@@ -58184,7 +58227,12 @@
   "iran ministry condemns us israeli attacks": 1798858966.6911938,
   "vance stance renewed iran strikes": 1798858966.6911952,
   "middle east airspace paralysis jan 2": 1798858995.3239095,
-  "threat end war trump administration": 1798858995.3239124
+  "threat end war trump administration": 1798858995.3239124,
+  "explosions central israel jan 2": 1798859023.2867525,
+  "baghdad us embassy militia attack jan 2": 1798859023.2867548,
+  "irgc targets king khalid base saudi": 1798859053.914303,
+  "irgc targets ali al salem kuwait radar": 1798859053.9143038,
+  "idf strikes hundreds military targets western iran": 1798859053.9143052
  },
  "approved": {
   "5908": 1798261961.4967694,
@@ -59527,11 +59575,6 @@
  "tg_offset": 999937350,
  "mix": [
   [
-   1798851836.1666992,
-   "yemen",
-   "almasirahnews"
-  ],
-  [
    1798851945.616961,
    "iran",
    "Zeteobot"
@@ -59850,6 +59893,11 @@
    1798858998.1208627,
    "iran",
    "Zeteobot"
+  ],
+  [
+   1798859088.6457694,
+   "iran",
+   "idfofficial"
   ]
  ],
  "chan_ids": {
@@ -67874,16 +67922,6 @@
  "tg_offset_x": 95104155,
  "waves": [
   {
-   "mid": 7907,
-   "chat": "7120232222",
-   "t": 1798858131.6962273,
-   "first": 1798848237.059888,
-   "html": "<b>🔴 نيويورك تايمز عن مسؤولين أمريكيين: الهجمات على إيران تستهدف منشآت نووية ومرافق يشتبه أنها لتطوير أسلحة كيميائية</b>\n\n🔹 لم نرصد محاولات إيرانية للوصول إلى المواد النووية الموجودة في مخزونها\n\n@GlobeWireNews\n#إيران",
-   "lines": 1,
-   "imp": 4.0,
-   "video": false
-  },
-  {
    "mid": 7777,
    "chat": "7120232222",
    "t": 1798848488.6062484,
@@ -68852,6 +68890,16 @@
    "lines": 0,
    "imp": 4.0,
    "video": false
+  },
+  {
+   "mid": 7918,
+   "chat": "7120232222",
+   "t": 1798859088.6457644,
+   "first": 1798859088.6457646,
+   "html": "<b>🔴 الجيش الإسرائيلي: موجات غارات جديدة على مئات الأهداف العسكرية في غرب إيران ووسطها</b>\n\n@GlobeWireNews\n#إيران #إسرائيل #الجيش_الإسرائيلي",
+   "lines": 0,
+   "imp": 5.0,
+   "video": true
   }
  ],
  "essays": [
@@ -72359,16 +72407,27 @@
    "shown": "فانس يتمنى التوفيق للقوات الأمريكية مع استئناف الضربات على إيران دون إعلان تأييدها\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #فانس #إيران #الولايات_المتحدة #الشرق_الأوسط",
    "key": "vance stance renewed iran strikes",
    "own": true
+  },
+  "t353": {
+   "status": "draft",
+   "t": 1798858998.207993,
+   "src": "7917",
+   "kind": "statement",
+   "text": "🔴 عبدول السيد غاضبًا: إذا لم ترغب إدارة ترامب في إنهاء هذه الحرب فسنضطر إلى إنهائها نيابة عنها\n\n@GlobeWireNews\n#ترامب",
+   "when": 1798858998.1207473,
+   "shown": "عبدول السيد غاضبًا: إذا لم ترغب إدارة ترامب في إنهاء هذه الحرب فسنضطر إلى إنهائها نيابة عنها\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #ترامب #الولايات_المتحدة #أخبار_العالم #أخبار",
+   "key": "threat end war trump administration",
+   "own": true
   }
  },
  "tiktok_queue": [
   {
-   "src": "7917",
-   "t": 1798858998.1207473,
-   "text": "🔴 عبدول السيد غاضبًا: إذا لم ترغب إدارة ترامب في إنهاء هذه الحرب فسنضطر إلى إنهائها نيابة عنها\n\n@GlobeWireNews\n#ترامب",
-   "kind": "statement",
+   "src": "7918",
+   "t": 1798859088.645637,
+   "text": "🔴 الجيش الإسرائيلي: موجات غارات جديدة على مئات الأهداف العسكرية في غرب إيران ووسطها\n\n@GlobeWireNews\n#إيران #إسرائيل #الجيش_الإسرائيلي",
+   "kind": "urgent",
    "red": true,
-   "key": "threat end war trump administration"
+   "key": "idf strikes hundreds military targets western iran"
   }
  ],
  "tg_offset_tt": 215887081,
