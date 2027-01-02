@@ -9866,7 +9866,13 @@
   "d0b7c369f27660db28675a54d9c7be18": 1798851490.4468584,
   "399b110615f7b041a904adc59fa20d45": 1798851490.4468608,
   "9883d54cd349ddf9f038a56a225a2e90": 1798851490.4476655,
-  "51b0d3e3dde5014c8b456ba1cb3123d1": 1798851490.447976
+  "51b0d3e3dde5014c8b456ba1cb3123d1": 1798851490.447976,
+  "8718f4a85a7529969d8f67b1cfd5ae05": 1798851515.0963676,
+  "b13335aca6bb0922b9416a1ec99b0667": 1798851515.0970366,
+  "af755cd75fd255f92c0cad48bd391ca2": 1798851515.0972953,
+  "b3b3bb5ecc9f0ca2e0c3fd01c0572cb9": 1798851515.0974665,
+  "8a8c6471187dc78e8474a9f16e0a7418": 1798851515.0978036,
+  "d57137e23b78fc4ee2f326f6679748cd": 1798851515.0979822
  },
  "published": [
   {
@@ -52542,6 +52548,19 @@
    "text": "<b>🌐 إسرائيل: أولى المرضى ينتقلون إلى مستشفى طوارئ في مركز إيخيلوف بتل أبيب</b>\n\n@GlobeWireNews\n#إسرائيل #إيخيلوف",
    "sp": "",
    "message_id": 7821
+  },
+  {
+   "t": 1798851521.4541907,
+   "key": "israel warns houthis join campaign",
+   "tok": [
+    "אברהם",
+    "ירון"
+   ],
+   "src": "N12_news_Israel",
+   "link": "https://t.me/N12_news_Israel/54328",
+   "text": "<b>🔴 إسرائيل تحذر الحوثيين من ثمن باهظ إذا انضموا إلى المواجهة، إضافة إلى تحذيرها حزب الله</b>\n\n@GlobeWireNews\n#إسرائيل #الحوثيون #حزب_الله",
+   "sp": "",
+   "message_id": 7822
   }
  ],
  "events": {
@@ -54634,7 +54653,12 @@
   "israel bomb disposal sites scoured jan 2": 1798851448.1678097,
   "idf brigades reinforced all commands jan 2": 1798851466.6922586,
   "iran missiles launched osint jan 2": 1798851466.6922603,
-  "ichilov hospital receives first patients jan 2": 1798851490.4469724
+  "ichilov hospital receives first patients jan 2": 1798851490.4469724,
+  "us avoids iran energy infrastructure strikes": 1798851515.096492,
+  "us strikes iran during talks third time": 1798851515.0964935,
+  "centcom footage fighter jets iran strikes": 1798851515.096495,
+  "israel warns houthis join campaign": 1798851515.0964954,
+  "jeffries schumer vow end iran war": 1798851515.096497
  },
  "approved": {
   "5877": 1798249007.2867787,
@@ -55912,11 +55936,6 @@
  "tg_offset": 999937257,
  "mix": [
   [
-   1798844307.405786,
-   "gulf",
-   "MenchOsint"
-  ],
-  [
    1798844369.448071,
    "israel_palestine",
    "idfofficial"
@@ -56294,6 +56313,11 @@
   [
    1798851500.9651117,
    "israel_palestine",
+   "N12_news_Israel"
+  ],
+  [
+   1798851522.4017103,
+   "yemen",
    "N12_news_Israel"
   ]
  ],
@@ -65141,6 +65165,16 @@
    "lines": 0,
    "imp": 3.0,
    "video": false
+  },
+  {
+   "mid": 7822,
+   "chat": "7120232222",
+   "t": 1798851522.4017067,
+   "first": 1798851522.4017067,
+   "html": "<b>🔴 إسرائيل تحذر الحوثيين من ثمن باهظ إذا انضموا إلى المواجهة، إضافة إلى تحذيرها حزب الله</b>\n\n@GlobeWireNews\n#إسرائيل #الحوثيون #حزب_الله",
+   "lines": 0,
+   "imp": 4.0,
+   "video": false
   }
  ],
  "essays": [
@@ -67725,15 +67759,27 @@
    "shown": "الحرس الثوري الإيراني يعلن بدء عملية الفتح المبين رداً على الهجوم الأميركي\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #إيران #الولايات_المتحدة #الشرق_الأوسط #أخبار_العالم",
    "key": "irgc launches fath al mubin operation",
    "own": true
+  },
+  "t282": {
+   "status": "draft",
+   "t": 1798851501.0201182,
+   "src": "7821",
+   "kind": "statement",
+   "text": "🌐 إسرائيل: أولى المرضى ينتقلون إلى مستشفى طوارئ في مركز إيخيلوف بتل أبيب\n\n@GlobeWireNews\n#إسرائيل #إيخيلوف",
+   "when": 1798851500.9650111,
+   "shown": "إسرائيل: أولى المرضى ينتقلون إلى مستشفى طوارئ في مركز إيخيلوف بتل أبيب\n\nالتفاصيل على تيليغرام: t.me/GlobeWireNews\n\n#خبر #إسرائيل #إيخيلوف #الشرق_الأوسط #أخبار_العالم",
+   "key": "ichilov hospital receives first patients jan 2",
+   "own": true
   }
  },
  "tiktok_queue": [
   {
-   "src": "7821",
-   "t": 1798851500.9650111,
-   "text": "🌐 إسرائيل: أولى المرضى ينتقلون إلى مستشفى طوارئ في مركز إيخيلوف بتل أبيب\n\n@GlobeWireNews\n#إسرائيل #إيخيلوف",
-   "kind": "statement",
-   "key": "ichilov hospital receives first patients jan 2"
+   "src": "7822",
+   "t": 1798851522.4016166,
+   "text": "🔴 إسرائيل تحذر الحوثيين من ثمن باهظ إذا انضموا إلى المواجهة، إضافة إلى تحذيرها حزب الله\n\n@GlobeWireNews\n#إسرائيل #الحوثيون #حزب_الله",
+   "kind": "urgent",
+   "red": true,
+   "key": "israel warns houthis join campaign"
   }
  ],
  "tg_offset_tt": 215887073,
