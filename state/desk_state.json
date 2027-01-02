@@ -9558,7 +9558,10 @@
   "8c018594c33110bc7bbf2c0d477cd046": 1798849205.0434194,
   "249a39d0a6f5a62f8e1c8cdf7bb74e80": 1798849205.043421,
   "12fa787a40b985fcedaaa66c8575bbc6": 1798849205.0441177,
-  "8bb74538c2375538f61ec638c8b1c497": 1798849205.0445225
+  "8bb74538c2375538f61ec638c8b1c497": 1798849205.0445225,
+  "9e4095c8fe93f4fdd88e780d4446297b": 1798849237.58472,
+  "ed34a107f0e81e7673686e1a9cc5a77a": 1798849237.5850184,
+  "3aaea645106ad30dfc0faf3f595c805d": 1798849237.5851798
  },
  "published": [
   {
@@ -51405,6 +51408,27 @@
    "link": "https://t.me/Zeteobot/1102687",
    "text": "🔴 عاجل | تضمنت المعلومات الاستخباراتية التي استشهد بها ترامب مخططات قاتلة تستهدف مسؤولين أمريكيين",
    "sp": "trump"
+  },
+  {
+   "t": 1798849254.0698102,
+   "key": "iran strike gas facility gaza coast",
+   "tok": [
+    "coast",
+    "facility",
+    "gas",
+    "gaza",
+    "iran",
+    "located",
+    "off",
+    "strip",
+    "targets",
+    "the"
+   ],
+   "src": "MenchOsint",
+   "link": "https://t.me/MenchOsint/1958",
+   "text": "<b>🔴 أفاد حساب الرصد «مينش أوسينت» بأن إيران استهدفت منشأة غاز قبالة سواحل قطاع غزة</b>\n\nلم يتوفر تأكيد من مصدر آخر للخبر.\n\n@GlobeWireNews\n#إيران #غزة #إسرائيل",
+   "sp": "",
+   "message_id": 7786
   }
  ],
  "events": {
@@ -53363,7 +53387,9 @@
   "white house iran assassination plot declassified": 1798849149.7071097,
   "ramallah explosions iranian missile interception": 1798849179.631322,
   "trump intelligence plots target us officials": 1798849205.0436502,
-  "eisenkot statement opens iran campaign": 1798849205.0436518
+  "eisenkot statement opens iran campaign": 1798849205.0436518,
+  "mojtaba khamenei targeted us strikes": 1798849237.5841262,
+  "iran strike gas facility gaza coast": 1798849237.584127
  },
  "approved": {
   "5877": 1798249007.2867787,
@@ -54609,21 +54635,6 @@
  "tg_offset": 999937223,
  "mix": [
   [
-   1798841885.5458586,
-   "yemen",
-   "Zeteobot"
-  ],
-  [
-   1798841981.2793648,
-   "usa",
-   "OSINTLive"
-  ],
-  [
-   1798842048.6256442,
-   "iran",
-   "OSINTtechnical"
-  ],
-  [
    1798842465.2600741,
    "israel_palestine",
    "Zeteobot"
@@ -54942,6 +54953,11 @@
    1798848999.0444634,
    "syria_iraq",
    "Al Jadeed"
+  ],
+  [
+   1798849255.0508971,
+   "israel_palestine",
+   "MenchOsint"
   ]
  ],
  "chan_ids": {
@@ -62868,16 +62884,6 @@
  "tg_offset_x": 95104155,
  "waves": [
   {
-   "mid": 7679,
-   "chat": "7120232222",
-   "t": 1798838384.6378343,
-   "first": 1798838384.6378343,
-   "html": "<b>🔴 أفادت حسابات رصد عسكري بأن ترامب رفض طلب أمير قطر تهدئة التوتر مع إيران</b>\n\nنقلت الحسابات عن ترامب قوله لأمير قطر تميم بن حمد آل ثاني إن «إيران يجب أن تُعاقب».\n\n@GlobeWireNews\n#ترامب #إيران #قطر",
-   "lines": 0,
-   "imp": 4.0,
-   "video": true
-  },
-  {
    "mid": 7680,
    "chat": "7120232222",
    "t": 1798838498.496863,
@@ -63623,6 +63629,16 @@
    "t": 1798848999.0444598,
    "first": 1798848999.0444598,
    "html": "<b>🔴 إعلام عراقي: دوي انفجارات في عدة محافظات من بينها بغداد وأنباء عن استهداف مواقع تابعة للحشد الشعبي</b>\n\n@GlobeWireNews",
+   "lines": 0,
+   "imp": 4.0,
+   "video": false
+  },
+  {
+   "mid": 7786,
+   "chat": "7120232222",
+   "t": 1798849255.050892,
+   "first": 1798849255.050892,
+   "html": "<b>🔴 أفاد حساب الرصد «مينش أوسينت» بأن إيران استهدفت منشأة غاز قبالة سواحل قطاع غزة</b>\n\nلم يتوفر تأكيد من مصدر آخر للخبر.\n\n@GlobeWireNews\n#إيران #غزة #إسرائيل",
    "lines": 0,
    "imp": 4.0,
    "video": false
@@ -65950,7 +65966,16 @@
    "own": true
   }
  },
- "tiktok_queue": [],
+ "tiktok_queue": [
+  {
+   "src": "7786",
+   "t": 1798849255.050772,
+   "text": "🔴 أفاد حساب الرصد «مينش أوسينت» بأن إيران استهدفت منشأة غاز قبالة سواحل قطاع غزة\n\nلم يتوفر تأكيد من مصدر آخر للخبر.\n\n@GlobeWireNews\n#إيران #غزة #إسرائيل",
+   "kind": "urgent",
+   "red": true,
+   "key": "iran strike gas facility gaza coast"
+  }
+ ],
  "tg_offset_tt": 215887072,
  "merge": {
   "7522": {
