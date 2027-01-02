@@ -3327,8 +3327,8 @@
    "average_delay_s": 12
   },
   "2027-01-02": {
-   "items": 64,
-   "first": 64,
+   "items": 67,
+   "first": 67,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -3396,9 +3396,12 @@
     54,
     9,
     11,
-    0
+    0,
+    8,
+    10,
+    12
    ],
-   "median_delay_s": 1,
+   "median_delay_s": 2,
    "average_delay_s": 6
   }
  },
@@ -5234,8 +5237,8 @@
    "average_delay_s": 454
   },
   "2027-01-02": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5248,10 +5251,12 @@
     70,
     499,
     619,
-    739
+    739,
+    704,
+    824
    ],
-   "median_delay_s": 499,
-   "average_delay_s": 473
+   "median_delay_s": 619,
+   "average_delay_s": 526
   }
  },
  "Clarin": {
@@ -5630,7 +5635,7 @@
    "first": 9,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 1,
+   "posted": 2,
    "delays_s": [
     1,
     25,
@@ -9374,8 +9379,8 @@
    "average_delay_s": 14
   },
   "2027-01-02": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
@@ -9396,10 +9401,11 @@
     9,
     10,
     75,
-    75
+    75,
+    7
    ],
    "median_delay_s": 9,
-   "average_delay_s": 17
+   "average_delay_s": 16
   }
  },
  "Jerusalem Post": {
@@ -10922,8 +10928,8 @@
    "average_delay_s": 11
   },
   "2027-01-02": {
-   "items": 34,
-   "first": 33,
+   "items": 35,
+   "first": 34,
    "late_copies": 1,
    "late_min": 8.8,
    "posted": 3,
@@ -10961,10 +10967,11 @@
     2,
     11,
     1,
-    1
+    1,
+    47
    ],
    "median_delay_s": 4,
-   "average_delay_s": 5
+   "average_delay_s": 7
   }
  },
  "Folha Mundo": {
@@ -11549,18 +11556,19 @@
    "average_delay_s": 17
   },
   "2027-01-02": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     7,
     7,
-    15
+    15,
+    8
    ],
-   "median_delay_s": 7,
-   "average_delay_s": 10
+   "median_delay_s": 8,
+   "average_delay_s": 9
   }
  },
  "The National": {
