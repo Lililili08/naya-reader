@@ -2717,11 +2717,11 @@
    "average_delay_s": 871
   },
   "2027-01-01": {
-   "items": 29,
-   "first": 29,
+   "items": 30,
+   "first": 30,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 2,
+   "posted": 3,
    "delays_s": [
     1126,
     437,
@@ -2751,10 +2751,11 @@
     303,
     437,
     454,
-    470
+    470,
+    633
    ],
-   "median_delay_s": 620,
-   "average_delay_s": 834
+   "median_delay_s": 633,
+   "average_delay_s": 827
   }
  },
  "Zeteobot": {
@@ -4017,18 +4018,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 198,
-   "first": 193,
+   "items": 204,
+   "first": 199,
    "late_copies": 5,
    "late_min": 25.2,
    "posted": 1,
    "delays_s": [
-    35,
-    31,
-    114,
-    71,
-    66,
-    0,
     86,
     0,
     0,
@@ -4122,10 +4117,16 @@
     3,
     0,
     0,
-    81
+    81,
+    136,
+    643,
+    815,
+    894,
+    1029,
+    1672
    ],
-   "median_delay_s": 71,
-   "average_delay_s": 199
+   "median_delay_s": 77,
+   "average_delay_s": 247
   }
  },
  "Daily Mail US": {
@@ -4882,8 +4883,8 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 69,
-   "first": 69,
+   "items": 71,
+   "first": 71,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -4956,10 +4957,12 @@
     490,
     1030,
     1390,
-    3130
+    3130,
+    676,
+    1576
    ],
-   "median_delay_s": 120,
-   "average_delay_s": 412
+   "median_delay_s": 124,
+   "average_delay_s": 432
   }
  },
  "Clarin": {
@@ -5206,8 +5209,8 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 94,
-   "first": 94,
+   "items": 95,
+   "first": 95,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -5305,7 +5308,8 @@
     6,
     6,
     2,
-    2
+    2,
+    16
    ],
    "median_delay_s": 5,
    "average_delay_s": 40
@@ -15764,13 +15768,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 165,
-   "first": 165,
+   "items": 166,
+   "first": 166,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    6,
     26,
     6,
     4,
@@ -15869,7 +15872,8 @@
     2,
     2,
     1,
-    1
+    1,
+    18
    ],
    "median_delay_s": 3,
    "average_delay_s": 9
