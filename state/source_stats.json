@@ -3089,15 +3089,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1252,
-   "first": 1228,
+   "items": 1255,
+   "first": 1231,
    "late_copies": 24,
    "late_min": 116.0,
-   "posted": 84,
+   "posted": 85,
    "delays_s": [
-    3,
-    6,
-    26,
     29,
     19,
     1,
@@ -3194,10 +3191,13 @@
     4,
     1,
     35,
-    39
+    39,
+    1,
+    0,
+    0
    ],
    "median_delay_s": 4,
-   "average_delay_s": 8
+   "average_delay_s": 7
   }
  },
  "OSINTtechnical": {
@@ -5715,8 +5715,8 @@
    "average_delay_s": 207
   },
   "2027-01-01": {
-   "items": 47,
-   "first": 46,
+   "items": 49,
+   "first": 48,
    "late_copies": 1,
    "late_min": 14.7,
    "posted": 2,
@@ -5767,10 +5767,12 @@
     24,
     99,
     12,
-    11
+    11,
+    2534,
+    3150
    ],
-   "median_delay_s": 26,
-   "average_delay_s": 193
+   "median_delay_s": 27,
+   "average_delay_s": 301
   }
  },
  "ABC News": {
@@ -7043,14 +7045,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 219,
-   "first": 216,
+   "items": 221,
+   "first": 218,
    "late_copies": 3,
    "late_min": 21.8,
    "posted": 1,
    "delays_s": [
-    1757,
-    110,
     66,
     68,
     67,
@@ -7148,10 +7148,12 @@
     949,
     1148,
     1419,
-    3588
+    3588,
+    88,
+    31
    ],
-   "median_delay_s": 78,
-   "average_delay_s": 308
+   "median_delay_s": 77,
+   "average_delay_s": 291
   }
  },
  "White House Briefings": {
@@ -8730,13 +8732,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 134,
-   "first": 134,
+   "items": 135,
+   "first": 135,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    8,
     8,
     8,
     169,
@@ -8835,7 +8836,8 @@
     8,
     8,
     11,
-    13
+    13,
+    11
    ],
    "median_delay_s": 8,
    "average_delay_s": 13
@@ -11478,8 +11480,8 @@
    "average_delay_s": 1106
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11496,10 +11498,11 @@
     1134,
     408,
     797,
-    2174
+    2174,
+    550
    ],
    "median_delay_s": 1088,
-   "average_delay_s": 1249
+   "average_delay_s": 1199
   }
  },
  "Prensa Latina": {
@@ -12898,8 +12901,8 @@
    "average_delay_s": 4
   },
   "2027-01-01": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12907,7 +12910,8 @@
     26,
     2,
     2,
-    7
+    7,
+    10
    ],
    "median_delay_s": 7,
    "average_delay_s": 9
