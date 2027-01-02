@@ -3268,8 +3268,8 @@
    "average_delay_s": 12
   },
   "2027-01-02": {
-   "items": 19,
-   "first": 19,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3292,9 +3292,11 @@
     0,
     0,
     1,
+    1,
+    1,
     1
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 1,
    "average_delay_s": 6
   }
  },
@@ -7404,8 +7406,8 @@
    "average_delay_s": 239
   },
   "2027-01-02": {
-   "items": 9,
-   "first": 9,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7418,10 +7420,12 @@
     75,
     70,
     57,
-    69
+    69,
+    30,
+    51
    ],
-   "median_delay_s": 69,
-   "average_delay_s": 65
+   "median_delay_s": 57,
+   "average_delay_s": 61
   }
  },
  "White House Briefings": {
@@ -10243,6 +10247,18 @@
    ],
    "median_delay_s": 476,
    "average_delay_s": 605
+  },
+  "2027-01-02": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    181
+   ],
+   "median_delay_s": 181,
+   "average_delay_s": 181
   }
  },
  "almasirahnews": {
@@ -15496,8 +15512,8 @@
    "average_delay_s": 111
   },
   "2027-01-02": {
-   "items": 4,
-   "first": 4,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -15505,7 +15521,8 @@
     1,
     1,
     1,
-    2
+    2,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 1
