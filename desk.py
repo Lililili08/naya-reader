@@ -2855,6 +2855,8 @@ IFTTT_EVENT = 'naya_x'
 X_HANDLE = 'LilyZ008'      # X posts go to this account through Buffer Free once it is connected there (owner 2026-12-31 «خلينا على buffer»). Empty = always IFTTT
 X_LIMIT_24H = 30           # posts on X in 24 hours through Buffer (owner 2026-12-31 «بدي ارفع العدد عن 15»). The most Buffer Free can carry beside TikTok: see tiktok.LOOKS_24H
 
+X_EXTRA_24H = 25           # past those 30, this many more in 24 hours go through her IFTTT applet (owner 2027-01-02 «i want easy posting on x»): 120 credits each, 93,640 left until January 29. 0 = off. X allows her verified account 100
+
 
 def ifttt_key():
     return os.environ.get('IFTTT_KEY', '').strip().rstrip('/').split('/')[-1]   # the bare key, or the whole maker.ifttt.com/use/... address
@@ -2938,11 +2940,27 @@ def handle_x_click(q, st):
             say('Not posted: this post announces footage and video is not supported on X yet. Edit the headline first.'); return
         if x_by_buffer(st):      # IFTTT is never tried as well, so nothing goes out twice
             import tiktok
-            free = tiktok.next_place(st['x'].values(), X_LIMIT_24H)
+            extra = [v for v in st['x'].values() if v.get('way') == 'ifttt']
+            free = tiktok.next_place([v for v in st['x'].values() if v.get('way') != 'ifttt'], X_LIMIT_24H)
+            over = bool(free and X_EXTRA_24H and ifttt_key())
+            if over:      # one way is chosen before anything is sent, and the other is never tried for the same post
+                more = tiktok.next_place(extra, X_EXTRA_24H)
+                over, free = not more, more and min(free, more)
             if free:
-                say(f'Not posted: {X_LIMIT_24H} posts went to X in the last 24 hours. The next place opens {free:%a} at {free:%I:%M %p} New York time.'); return
+                say(f'Not posted: all {X_LIMIT_24H + (X_EXTRA_24H if ifttt_key() else 0)} places on X for 24 hours are used. The next one opens {free:%a} at {free:%I:%M %p} New York time.'); return
             rec = st['x'].setdefault(str(mid), {'t': time.time(), 'text': text})
             rec['status'], rec['posted'] = 'sending', time.time()
+            rec.pop('way', None)
+            if over:
+                rec['way'] = 'ifttt'
+                res = post_to_x(text)
+                log('x post', mid, res, 'by ifttt')
+                rec['status'] = 'waiting' if res == 'refused' else res
+                if res == 'refused':
+                    rec.pop('way'); rec.pop('posted')
+                    say('Not posted to X: IFTTT did not take it. You can tap Approve again.'); return
+                api('editMessageReplyMarkup', chat_id=chat, message_id=mid, reply_markup=label('✅ Sent to X' if res == 'sent' else '⚠️ Check X: not confirmed'))
+                api('answerCallbackQuery', callback_query_id=q['id'], text='Sent to X ✅' if res == 'sent' else 'Check X before posting it again'); return
             try:
                 res, info = tiktok.post_x(st, X_HANDLE, text)
             except Exception as e:
