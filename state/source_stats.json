@@ -701,17 +701,18 @@
    "average_delay_s": 171
   },
   "2027-01-02": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 2,
    "delays_s": [
     24,
-    26
+    26,
+    12
    ],
-   "median_delay_s": 26,
-   "average_delay_s": 25
+   "median_delay_s": 24,
+   "average_delay_s": 21
   }
  },
  "OSINTLive": {
@@ -1634,7 +1635,7 @@
    "first": 2,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 4,
+   "posted": 5,
    "delays_s": [
     136,
     93
