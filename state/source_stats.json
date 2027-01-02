@@ -3070,14 +3070,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1070,
-   "first": 1048,
+   "items": 1072,
+   "first": 1050,
    "late_copies": 22,
    "late_min": 111.3,
-   "posted": 75,
+   "posted": 76,
    "delays_s": [
-    1,
-    1,
     8,
     22,
     2,
@@ -3175,7 +3173,9 @@
     0,
     0,
     1,
-    1
+    1,
+    8,
+    11
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -3233,8 +3233,8 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 38,
-   "first": 38,
+   "items": 39,
+   "first": 39,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
@@ -3276,10 +3276,11 @@
     92,
     392,
     752,
-    88
+    88,
+    51
    ],
-   "median_delay_s": 510,
-   "average_delay_s": 525
+   "median_delay_s": 489,
+   "average_delay_s": 513
   }
  },
  "Daily Mail": {
@@ -15430,8 +15431,8 @@
    "average_delay_s": 11
   },
   "2027-01-01": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -15444,7 +15445,8 @@
     22,
     5,
     2,
-    11
+    11,
+    2
    ],
    "median_delay_s": 4,
    "average_delay_s": 8
