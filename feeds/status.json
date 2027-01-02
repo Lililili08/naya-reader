@@ -1,10 +1,16 @@
 {
- "updated": "2027-01-02T12:48:33.699056+00:00",
+ "updated": "2027-01-02T12:49:36.775130+00:00",
  "channels": {
   "lebanondebate": {
    "ok": true,
    "title": "ليبانون ديبايت",
    "items": 6,
+   "member": true
+  },
+  "idfarabic": {
+   "ok": true,
+   "title": "IDFArabic",
+   "items": 0,
    "member": true
   },
   "ynetalerts": {
@@ -19,33 +25,21 @@
    "items": 0,
    "member": true
   },
-  "idfarabic": {
+  "farsna": {
    "ok": true,
-   "title": "IDFArabic",
-   "items": 0,
-   "member": true
-  },
-  "idfofficial": {
-   "ok": true,
-   "title": "Israel Defense Forces",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
   "SafaPs": {
    "ok": true,
    "title": "وكالة صفا",
-   "items": 0,
+   "items": 1,
    "member": true
   },
-  "V_Zelenskiy_official": {
+  "idfofficial": {
    "ok": true,
-   "title": "Zelenskiy / Official",
-   "items": 4,
-   "member": true
-  },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
+   "title": "Israel Defense Forces",
    "items": 6,
    "member": true
   },
@@ -61,10 +55,16 @@
    "items": 6,
    "member": true
   },
-  "UkraineNow": {
+  "V_Zelenskiy_official": {
    "ok": true,
-   "title": "Ukraine NOW",
-   "items": 3,
+   "title": "Zelenskiy / Official",
+   "items": 4,
+   "member": true
+  },
+  "tass_agency": {
+   "ok": true,
+   "title": "ТАСС",
+   "items": 6,
    "member": true
   },
   "ukrinform_news": {
@@ -73,9 +73,15 @@
    "items": 6,
    "member": true
   },
-  "tass_agency": {
+  "UkraineNow": {
    "ok": true,
-   "title": "ТАСС",
+   "title": "Ukraine NOW",
+   "items": 3,
+   "member": true
+  },
+  "tass_world": {
+   "ok": true,
+   "title": "ТАСС / Мир",
    "items": 6,
    "member": true
   },
@@ -85,10 +91,10 @@
    "items": 6,
    "member": true
   },
-  "tass_world": {
+  "WhiteHouse": {
    "ok": true,
-   "title": "ТАСС / Мир",
-   "items": 6,
+   "title": "The White House",
+   "items": 1,
    "member": true
   },
   "IsraelMFA": {
@@ -97,16 +103,16 @@
    "items": 0,
    "member": true
   },
-  "WhiteHouse": {
-   "ok": true,
-   "title": "The White House",
-   "items": 1,
-   "member": true
-  },
   "elysee": {
    "ok": true,
    "title": "Élysée – Présidence de la République",
    "items": 0,
+   "member": true
+  },
+  "financialjuice": {
+   "ok": true,
+   "title": "FinancialJuice",
+   "items": 6,
    "member": true
   },
   "petranews": {
@@ -121,9 +127,9 @@
    "items": 6,
    "member": true
   },
-  "financialjuice": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "FinancialJuice",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -131,12 +137,6 @@
    "ok": true,
    "title": "المكتب الاعلامي لرئيس الوزراء 🇮🇶",
    "items": 0,
-   "member": true
-  },
-  "N12_news_Israel": {
-   "ok": true,
-   "title": "חדשות N12",
-   "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
@@ -157,28 +157,10 @@
    "items": 6,
    "member": true
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 5,
-   "member": true
-  },
   "BBCPersian": {
    "ok": true,
    "title": "BBCPersian",
    "items": 6,
-   "member": true
-  },
-  "osint613": {
-   "ok": true,
-   "title": "Open Source Intel",
-   "items": 6,
-   "member": true
-  },
-  "OSINTLive": {
-   "ok": true,
-   "title": "OSINT",
-   "items": 5,
    "member": true
   },
   "Zeteobot": {
@@ -187,15 +169,27 @@
    "items": 6,
    "member": false
   },
-  "liveuamap": {
+  "almasirahnews": {
    "ok": true,
-   "title": "Liveuamap",
+   "title": "قناة المسيرة الفضائية",
+   "items": 5,
+   "member": true
+  },
+  "OSINTLive": {
+   "ok": true,
+   "title": "OSINT",
+   "items": 5,
+   "member": true
+  },
+  "osint613": {
+   "ok": true,
+   "title": "Open Source Intel",
    "items": 6,
    "member": true
   },
-  "iribnews": {
+  "liveuamap": {
    "ok": true,
-   "title": "خبرگزاری صداوسیما",
+   "title": "Liveuamap",
    "items": 6,
    "member": true
   },
@@ -208,7 +202,13 @@
   "Tasnimnews": {
    "ok": true,
    "title": "خبرگزاری تسنیم",
-   "items": 4,
+   "items": 0,
+   "member": true
+  },
+  "iribnews": {
+   "ok": true,
+   "title": "خبرگزاری صداوسیما",
+   "items": 6,
    "member": true
   }
  }
