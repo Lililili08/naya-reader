@@ -3324,8 +3324,8 @@
    "average_delay_s": 12
   },
   "2027-01-02": {
-   "items": 52,
-   "first": 52,
+   "items": 53,
+   "first": 53,
    "late_copies": 0,
    "late_min": 0,
    "posted": 4,
@@ -3381,7 +3381,8 @@
     16,
     13,
     4,
-    9
+    9,
+    1
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -9351,8 +9352,8 @@
    "average_delay_s": 14
   },
   "2027-01-02": {
-   "items": 11,
-   "first": 11,
+   "items": 13,
+   "first": 13,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -9367,7 +9368,9 @@
     11,
     12,
     11,
-    3
+    3,
+    8,
+    8
    ],
    "median_delay_s": 8,
    "average_delay_s": 9
@@ -13277,6 +13280,18 @@
    ],
    "median_delay_s": 1212,
    "average_delay_s": 1073
+  },
+  "2027-01-02": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1302
+   ],
+   "median_delay_s": 1302,
+   "average_delay_s": 1302
   }
  },
  "Japan Times": {
@@ -14485,18 +14500,19 @@
    "average_delay_s": 12
   },
   "2027-01-02": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
     1,
     5,
-    11
+    11,
+    1
    ],
    "median_delay_s": 5,
-   "average_delay_s": 6
+   "average_delay_s": 4
   }
  },
  "Ynet Opinions": {
