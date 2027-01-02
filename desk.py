@@ -3129,7 +3129,7 @@ async def post_essay(st, labels, md):
     last = next((ARTICLE_CAMP[o] for t, o in sorted(st.get('article_srcs', []), reverse=True) if o in ARTICLE_CAMP), '')
     answers = lambda e: 0 if not turn or not last or e['src'] not in ARTICLE_CAMP else 1 if ARTICLE_CAMP[e['src']] != last else -1
     arabic = lambda e: bool(re.search('[ء-ي]', e['title'])) and e['src'] not in RELAYS
-    for e in sorted(wait_now, key=lambda e: (turn and arabic(e), answers(e), e['score'] - used.count(e['src']), e['src'] in ANALYSIS_SOURCES, e['t']), reverse=True)[:3]:
+    for e in sorted(wait_now, key=lambda e: (turn and arabic(e) and answers(e) >= 0, answers(e), e['score'] - used.count(e['src']), e['src'] in ANALYSIS_SOURCES, e['t']), reverse=True)[:3]:
         wait.remove(e)
         if ARABIYA_ONLY.search(e['title'] + ' ' + (e.get('text') or '')):   # owner 2026-12-28: no Al Arabiya or Al Hadath exclusives, relayed ones included
             log('article skipped: rests on Al Arabiya or Al Hadath', e['src'], e['title'][:60]); continue
@@ -3238,6 +3238,7 @@ async def flush_groups(st, labels, md, client, force=False):
     return sent
 
 
+AHED_TEXT = {}       # Al-Ahed article pages already opened in this job
 FIRST_SEEN = {}      # item hash -> first time this desk saw it (latency measurement)
 KEY_SOURCES = {}     # event key -> {outlet: last seen time}; used to corroborate headline-only items
 
@@ -3594,6 +3595,11 @@ async def process(raw_items, st, labels, md, client):
     titles = [set(p['tok']) for p in recent]
     published_keys, published_titles = set(keys), list(titles)
     spare = {}   # chosen item -> other reports of the same story in this batch, used if the first one cannot be published
+    for x in [x for x in fresh if x['src'] == 'AlAhed' and not x.get('text')][:3]:   # its page lists bare titles; the sorter saw no text, and the first two articles were not queued (2027-01-01)
+        if x['h'] not in AHED_TEXT:
+            AHED_TEXT[x['h']] = page_article(x['link'])
+        x['full'] = AHED_TEXT[x['h']]
+        x['text'] = x['full'][:900]
     try:
         heads = [f"{p.get('key','')} | {re.sub('<[^>]+>', '', p['text']).split(chr(10))[0][:140]}" for p in recent][-60:]
         cls = classify(fresh, keys, heads)
