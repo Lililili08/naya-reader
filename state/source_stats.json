@@ -568,13 +568,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 103,
-   "first": 98,
+   "items": 104,
+   "first": 99,
    "late_copies": 5,
    "late_min": 8.1,
    "posted": 2,
    "delays_s": [
-    1,
     2,
     3,
     1,
@@ -673,7 +672,8 @@
     1,
     17,
     3,
-    1
+    1,
+    2
    ],
    "median_delay_s": 2,
    "average_delay_s": 171
@@ -3104,14 +3104,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1386,
-   "first": 1356,
+   "items": 1388,
+   "first": 1358,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 92,
    "delays_s": [
-    14,
-    54,
     8,
     2,
     4,
@@ -3209,10 +3207,12 @@
     1,
     0,
     0,
-    0
+    0,
+    1,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 7
+   "average_delay_s": 6
   }
  },
  "OSINTtechnical": {
@@ -5508,8 +5508,8 @@
    "average_delay_s": 1109
   },
   "2027-01-01": {
-   "items": 26,
-   "first": 26,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -5539,10 +5539,13 @@
     133,
     780,
     1134,
-    275
+    275,
+    108,
+    517,
+    830
    ],
-   "median_delay_s": 723,
-   "average_delay_s": 813
+   "median_delay_s": 721,
+   "average_delay_s": 779
   }
  },
  "SANA": {
@@ -7103,13 +7106,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 248,
-   "first": 244,
+   "items": 249,
+   "first": 245,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    78,
     38,
     77,
     98,
@@ -7208,7 +7210,8 @@
     96,
     85,
     33,
-    32
+    32,
+    41
    ],
    "median_delay_s": 82,
    "average_delay_s": 304
@@ -14458,13 +14461,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 126,
-   "first": 115,
+   "items": 127,
+   "first": 116,
    "late_copies": 11,
    "late_min": 47.5,
    "posted": 23,
    "delays_s": [
-    193,
     559,
     84,
     57,
@@ -14563,10 +14565,11 @@
     44,
     24,
     81,
-    104
+    104,
+    44
    ],
-   "median_delay_s": 121,
-   "average_delay_s": 207
+   "median_delay_s": 118,
+   "average_delay_s": 206
   }
  },
  "Defense Arabia": {
