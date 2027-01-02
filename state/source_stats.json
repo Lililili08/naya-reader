@@ -3268,8 +3268,8 @@
    "average_delay_s": 12
   },
   "2027-01-02": {
-   "items": 15,
-   "first": 15,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -3288,10 +3288,13 @@
     2,
     4,
     5,
+    1,
+    0,
+    0,
     1
    ],
-   "median_delay_s": 4,
-   "average_delay_s": 8
+   "median_delay_s": 3,
+   "average_delay_s": 7
   }
  },
  "OSINTtechnical": {
@@ -7386,8 +7389,8 @@
    "average_delay_s": 239
   },
   "2027-01-02": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7398,10 +7401,11 @@
     53,
     54,
     75,
-    70
+    70,
+    57
    ],
    "median_delay_s": 70,
-   "average_delay_s": 66
+   "average_delay_s": 65
   }
  },
  "White House Briefings": {
@@ -10737,6 +10741,18 @@
    ],
    "median_delay_s": 198,
    "average_delay_s": 431
+  },
+  "2027-01-02": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    236
+   ],
+   "median_delay_s": 236,
+   "average_delay_s": 236
   }
  },
  "OilPrice": {
@@ -14172,6 +14188,18 @@
    ],
    "median_delay_s": 4,
    "average_delay_s": 12
+  },
+  "2027-01-02": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1
+   ],
+   "median_delay_s": 1,
+   "average_delay_s": 1
   }
  },
  "Ynet Opinions": {
