@@ -150,7 +150,7 @@ def _neon(s):
     return img
 
 
-def render(kind, headline='', keyline='', flag=''):
+def render(kind, headline='', keyline='', flag='', lit=True):
     """Owner 2026-12-26: a slim header with the category only (عاجل / خبر / مقال); the news itself stays as normal text."""
     if not features.check('raqm'):
         return None
@@ -166,7 +166,9 @@ def render(kind, headline='', keyline='', flag=''):
     # category sit in the centre (they fill that square); GWN and the handle go to the sides
     CX = W // 2
     img = _lit(img, lambda q: q.rounded_rectangle((70, H // 2 - 70, 210, H // 2 + 70), 32, fill=255), s['glow'], 16)
-    img = _lit(img, lambda q: q.text((CX, 262 if flag else H // 2 - 8), s['label'], font=f_label, fill=255, anchor='mm', direction='rtl'), s['glow'], 14)
+    if lit:
+        for blur in ((14,) if lit is True else (30, 14)):      # 'flash': the bright half of the moving header glows wider
+            img = _lit(img, lambda q: q.text((CX, 262 if flag else H // 2 - 8), s['label'], font=f_label, fill=255, anchor='mm', direction='rtl'), s['glow'], blur)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((70, H // 2 - 70, 210, H // 2 + 70), 32, fill=(255, 255, 255))
     d.text((140, H // 2), 'GWN', font=f_logo, fill=s['accent'], anchor='mm')
@@ -197,10 +199,41 @@ def render(kind, headline='', keyline='', flag=''):
             img.paste(fl, (CX - fl.width // 2, 112 - fl.height // 2), fl)
             top = True
     CX = W // 2
-    d.text((CX, 262 if top else H // 2 - 8), s['label'], font=f_label, fill=(255, 255, 255), anchor='mm', direction='rtl')
+    d.text((CX, 262 if top else H // 2 - 8), s['label'], font=f_label, fill=(255, 255, 255) if lit else tuple(int(c + (255 - c) * .22) for c in s['mid']), anchor='mm', direction='rtl')
     out = io.BytesIO()
     img.save(out, 'PNG')
     return out.getvalue()
+
+
+def flash(kind, flag='', fps=20, beat=1.2, beats=2):
+    """Owner 2027-01-01 «make the 3ajel wl khabar flashing»: the same slim header with its label flashing, as a short silent MP4 that Telegram
+    loops. Under one flash a second, so it is safe for people sensitive to flicker. None when it cannot be made (the still header is used)."""
+    import subprocess
+    try:
+        import imageio_ffmpeg
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        exe = 'ffmpeg'
+    on, off = render(kind, flag=flag, lit='flash'), render(kind, flag=flag, lit=False)
+    if not on or not off:
+        return None
+    on, off = (Image.open(io.BytesIO(b)).convert('RGB') for b in (on, off))
+    n = round(fps * beat)
+    frames = []
+    for i in range(n):
+        t = i / n      # bright first, so a still preview shows the label; then a quick fall, a short dark and a quick rise
+        level = 1 if t < .5 else 1 - (t - .5) / .14 if t < .64 else 0 if t < .82 else (t - .82) / .18
+        frames.append(Image.blend(off, on, max(0, min(1, level))).tobytes())
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'h.mp4')
+        try:
+            subprocess.run([exe, '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-an', '-c:v', 'libx264',
+                            '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path], input=b''.join(frames * beats), check=True, timeout=20)
+            with open(path, 'rb') as f:
+                return f.read()
+        except Exception:
+            return None
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))

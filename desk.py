@@ -2266,6 +2266,9 @@ def sign_for(text, x):
     return way + ':' + x.get('country', '')
 
 
+FLASH = True     # owner 2027-01-01 «make the 3ajel wl khabar flashing»: the label on the red and blue headers flashes; False = still headers
+
+
 def send_card(text, x):
     """Owner 2026-12-26: posts without their own photo/video go out under a slim coloured header with the
     category only (red عاجل, blue خبر, orange مقال), like DAPHNE's cards. Falls back to plain text."""
@@ -2284,8 +2287,17 @@ def send_card(text, x):
             if png:
                 tok, chat = bot_token(), post_chat()
                 payload = {'chat_id': chat, 'caption': under_card(text) if on_card else text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
-                r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', data=payload,
-                                  files={'photo': ('card.jpg' if on_card else 'header.png', png)}, timeout=60)
+                moving = None
+                if FLASH and not on_card and kind in ('urgent', 'news'):
+                    try:
+                        moving = card.flash(kind, flag=flag)
+                    except Exception as e:
+                        log('flashing header failed', type(e).__name__)
+                r = requests.post(f'https://api.telegram.org/bot{tok}/sendAnimation', data={**payload, 'width': card.W, 'height': card.H, 'duration': 2},
+                                  files={'animation': ('header.mp4', moving, 'video/mp4')}, timeout=60) if moving else None
+                if r is None or 400 <= r.status_code < 500:      # the still header, as before
+                    r = requests.post(f'https://api.telegram.org/bot{tok}/sendPhoto', data=payload,
+                                      files={'photo': ('card.jpg' if on_card else 'header.png', png)}, timeout=60)
                 if r.status_code == 200 and r.json().get('ok'):
                     if on_card:
                         CARDS[str(r.json()['result']['message_id'])] = {'kind': kind, 'flag': flag, 'head': head, 'body': body_of(text), 'bare': True, 't': time.time()}
