@@ -2322,8 +2322,8 @@
    "average_delay_s": 516
   },
   "2027-01-01": {
-   "items": 35,
-   "first": 35,
+   "items": 36,
+   "first": 36,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2362,10 +2362,11 @@
     61,
     490,
     275,
-    70
+    70,
+    738
    ],
-   "median_delay_s": 468,
-   "average_delay_s": 502
+   "median_delay_s": 484,
+   "average_delay_s": 508
   }
  },
  "CiberCuba": {
@@ -3043,16 +3044,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 909,
-   "first": 894,
+   "items": 913,
+   "first": 898,
    "late_copies": 15,
    "late_min": 77.3,
    "posted": 64,
    "delays_s": [
-    0,
-    0,
-    1,
-    22,
     24,
     27,
     30,
@@ -3148,7 +3145,11 @@
     4,
     6,
     1,
-    1
+    1,
+    0,
+    1,
+    0,
+    6
    ],
    "median_delay_s": 4,
    "average_delay_s": 7
@@ -3944,13 +3945,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 141,
-   "first": 138,
+   "items": 142,
+   "first": 139,
    "late_copies": 3,
    "late_min": 10.0,
    "posted": 1,
    "delays_s": [
-    4,
     0,
     101,
     74,
@@ -4049,7 +4049,8 @@
     93,
     17,
     65,
-    0
+    0,
+    20
    ],
    "median_delay_s": 68,
    "average_delay_s": 136
@@ -5577,8 +5578,8 @@
    "average_delay_s": 207
   },
   "2027-01-01": {
-   "items": 41,
-   "first": 40,
+   "items": 42,
+   "first": 41,
    "late_copies": 1,
    "late_min": 14.7,
    "posted": 1,
@@ -5623,10 +5624,11 @@
     22,
     37,
     10,
-    23
+    23,
+    20
    ],
    "median_delay_s": 27,
-   "average_delay_s": 217
+   "average_delay_s": 212
   }
  },
  "ABC News": {
@@ -9939,14 +9941,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 100,
-   "first": 99,
+   "items": 102,
+   "first": 101,
    "late_copies": 1,
    "late_min": 8.4,
    "posted": 6,
    "delays_s": [
-    1,
-    2,
     1,
     1,
     1,
@@ -10044,7 +10044,9 @@
     7,
     11,
     6,
-    1
+    1,
+    1,
+    6
    ],
    "median_delay_s": 4,
    "average_delay_s": 132
@@ -13681,8 +13683,8 @@
    "average_delay_s": 7
   },
   "2027-01-01": {
-   "items": 8,
-   "first": 7,
+   "items": 9,
+   "first": 8,
    "late_copies": 1,
    "late_min": 18.8,
    "posted": 0,
@@ -13694,7 +13696,8 @@
     9,
     2,
     4,
-    7
+    7,
+    5
    ],
    "median_delay_s": 5,
    "average_delay_s": 5
@@ -14793,10 +14796,10 @@
    "average_delay_s": 538
   },
   "2027-01-01": {
-   "items": 16,
-   "first": 15,
-   "late_copies": 1,
-   "late_min": 2.1,
+   "items": 23,
+   "first": 21,
+   "late_copies": 2,
+   "late_min": 34.4,
    "posted": 0,
    "delays_s": [
     437,
@@ -14814,10 +14817,17 @@
     838,
     544,
     544,
-    604
+    604,
+    292,
+    412,
+    412,
+    412,
+    532,
+    592,
+    772
    ],
-   "median_delay_s": 743,
-   "average_delay_s": 765
+   "median_delay_s": 557,
+   "average_delay_s": 681
   }
  },
  "Italian Government": {
