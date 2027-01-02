@@ -939,6 +939,7 @@ WRITE_SYSTEM = '\n'.join([
     'LENGTH (owner 2026-12-29 «المشكلة بطول الخبر» and «الشرح الزايد مو ضروري، بدي القارئ يقرأ الخبر ويعرف شو صاير بس»; this overrides every other rule on detail): the reader reads the headline and knows what happened, nothing more. Headline 7-12 words, one idea, complete by itself: who, what, where, and the toll or the key figure when there is one. '
     'Body: EMPTY by default. Write one only when the headline alone would mislead or leave the news itself unclear: the other side denies it, a toll or decisive figure that does not fit in the headline, what a warning asks people to do, or the day of an event that is not from today. Then ONE complete sentence of at most 14 words. '
     'NEVER a body that explains or fills: background, context («يأتي ذلك في ظل…», «جاء التصريح بعد…»), reasons and aims, who else commented, what may happen next, biography, a description of the place, or the same statement in other words. In doubt, EMPTY. Short never means a missing attribution or a missing place.',
+    'HEBREW ALERTS: in rocket and siren news «ירי» and «שיגורים» are rocket or missile fire: «إطلاق صواريخ», never «إطلاق نار»; «ללא התרעה» means no siren sounded.',
     'NO «ميليشيا» (owner 2027-01-01): never write «ميليشيا» or «ميليشيات»; write «فصائل» or the group\'s own name.',
     'ONE EVENT: the second line is about the same event as the headline. Never add another story from the SOURCE (a headline on Lebanon is not followed by strikes in Iraq); leave the line empty.',
     'KILLED OFFICIALS: that a leader, commander or official was killed is a claim until the other side or an official body confirms it. Name who says so in the headline («إعلام إيراني: مقتل …»), and write «تأكد» or «تأكيد» only together with who confirmed it. Iran\'s Supreme Leader is Mojtaba Khamenei; Ali Khamenei is his late predecessor.',
@@ -1946,7 +1947,7 @@ def quiet_fill(x, c, st, waiting):
 # Owner 2027-01-01, 10:25 PM «نمت؟؟ … نزل زوفار لنعرف ضربات في المنطقة», area «اسرائيل ومنطقة الخليج والأردن وإيران»: from about 6:30 PM every new missile wave was
 # dropped as a repeat of the first one. An alert (sirens, launches, interceptions, blasts) in a place with no alert post in ALERT_GAP_S is a new event; until then the rest of that wave is one post.
 ALERT_GAP_S = 20 * 60
-ALERT = re.compile(r'صفارات|صافرات|صفّارات|(?:رصد|إطلاق|اطلاق).{0,40}(?:صواريخ|صاروخ|رشقة|مسي)|(?:تتصدى|يتصدى|التصدي|تصدي|تصدّي|اعتراض|تعترض).{0,60}(?:صواريخ|صاروخ|هجم|تهديد|مسي|أهداف)|الدفاعات الجوية|تهديد صاروخي|'
+ALERT = re.compile(r'صفارات|صافرات|صفّارات|(?:رصد|إطلاق|اطلاق).{0,40}(?:صواريخ|صاروخ|رشقة|مسي)|(?:تتصدى|يتصدى|التصدي|تصدي|تصدّي|اعتراض|تعترض).{0,60}(?:صواريخ|صاروخ|هجم|تهديد|مسي|أهداف)|(?:تدمير|دمرنا|دمرت|تعاملنا|التعامل|تعاملت).{0,25}(?:صواريخ|صاروخ|مسي)|الدفاعات الجوية|تهديد صاروخي|'
                    r'(?:دوي|سماع|أصوات|وقوع|صوت).{0,25}انفجار|انفجار(?:ات)? (?:جديدة |عنيفة |قوية )?(?:في|تهز)|\bsirens?\b|missile (?:alert|threat|warning|launch)|launch\w* .{0,30}missiles?|missiles? launch|intercept|air defen[cs]es?|'
                    r'explosions?|אזעק|צבע אדום|שיגור|יירוט|آژیر|پدافند|صدای (?:چند |مهیب )?انفجار', re.I)
 NOT_ALERT = re.compile(r'(?:بعد|عقب|إثر) (?:دوي |إطلاق )?(?:صفارات|صافرات)|لا بلاغات|إصاب|جرح|قتل|قتيل|شهيد|شهداء|حصيلة|أمس|الماضي|انتهاء|إلغاء|رفع |يتوعد|تتوعد|سنرد|يهدد|تهدد|يحذر من|مناور|تدريب|تجريبي|مقطع|فيديو|مشاهد|لقطات|استهدفنا|لماذا|كيف|[?؟]|'
@@ -2362,7 +2363,7 @@ def sign_for(text, x):
     return way + ':' + flags_for(head, x).split('+')[0]
 
 
-FLASH = True     # owner 2027-01-01 «make the 3ajel wl khabar flashing»: the label on the red and blue headers flashes; False = still headers
+FLASH = False    # owner 2027-01-01, 9:24 PM «flashing please», then 11:28 PM «خليها ثابته لكان بدون GIF» (Telegram puts a GIF mark on moving headers): still headers
 
 
 # owner 2027-01-01 «البوستات اللي فيها صواريخ او صافرات انذار فيها صواريخ متحركة متل خلفية خفيفة»; not on talks or plans about missile programmes
@@ -2388,10 +2389,16 @@ def send_card(text, x):
             if png:
                 tok, chat = bot_token(), post_chat()
                 payload = {'chat_id': chat, 'caption': under_card(text) if on_card else text, 'parse_mode': 'HTML', **({'reply_markup': KEYBOARD} if BUTTONS else {})}
+                missiles = not on_card and kind in ('urgent', 'news') and bool(MISSILE_NEWS.search(head)) and not MISSILE_TALK.search(head)
+                if missiles and not FLASH:
+                    try:
+                        png = card.missile_header(kind, flag=flag) or png
+                    except Exception as e:
+                        log('missile header failed', type(e).__name__)
                 moving = None
                 if FLASH and not on_card and kind in ('urgent', 'news'):
                     try:
-                        moving = card.flash(kind, flag=flag, missiles=bool(MISSILE_NEWS.search(head)) and not MISSILE_TALK.search(head))
+                        moving = card.flash(kind, flag=flag, missiles=missiles)
                     except Exception as e:
                         log('flashing header failed', type(e).__name__)
                 r = requests.post(f'https://api.telegram.org/bot{tok}/sendAnimation', data={**payload, 'width': card.W, 'height': card.H, 'duration': 2},
