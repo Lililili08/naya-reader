@@ -3096,14 +3096,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1311,
-   "first": 1284,
+   "items": 1313,
+   "first": 1286,
    "late_copies": 27,
    "late_min": 122.9,
    "posted": 89,
    "delays_s": [
-    21,
-    23,
     25,
     3,
     6,
@@ -3201,7 +3199,9 @@
     1,
     1,
     1,
-    7
+    7,
+    1,
+    1
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -6112,8 +6112,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 86,
-   "first": 86,
+   "items": 87,
+   "first": 87,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
@@ -6203,10 +6203,11 @@
     1,
     1,
     1,
-    28
+    28,
+    1
    ],
    "median_delay_s": 2,
-   "average_delay_s": 109
+   "average_delay_s": 107
   }
  },
  "NYT World": {
@@ -15632,8 +15633,8 @@
    "average_delay_s": 52
   },
   "2027-01-01": {
-   "items": 28,
-   "first": 28,
+   "items": 29,
+   "first": 29,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -15665,10 +15666,11 @@
     57,
     19,
     79,
-    31
+    31,
+    44
    ],
-   "median_delay_s": 62,
-   "average_delay_s": 215
+   "median_delay_s": 61,
+   "average_delay_s": 209
   }
  },
  "idfofficial": {
