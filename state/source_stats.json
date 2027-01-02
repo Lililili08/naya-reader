@@ -2132,18 +2132,19 @@
    "average_delay_s": 14166
   },
   "2027-01-01": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     21607,
     21607,
-    21607
+    21607,
+    229
    ],
    "median_delay_s": 21607,
-   "average_delay_s": 21607
+   "average_delay_s": 16262
   }
  },
  "Fox News": {
@@ -3102,14 +3103,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1365,
-   "first": 1336,
+   "items": 1367,
+   "first": 1338,
    "late_copies": 29,
    "late_min": 123.9,
    "posted": 92,
    "delays_s": [
-    5,
-    8,
     10,
     4,
     0,
@@ -3207,7 +3206,9 @@
     27,
     32,
     0,
-    0
+    0,
+    7,
+    9
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -5233,13 +5234,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 108,
-   "first": 108,
+   "items": 109,
+   "first": 109,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
    "delays_s": [
-    4,
     9,
     7,
     3,
@@ -5338,7 +5338,8 @@
     2,
     65,
     17,
-    7
+    7,
+    6
    ],
    "median_delay_s": 4,
    "average_delay_s": 8
@@ -8795,13 +8796,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 160,
-   "first": 160,
+   "items": 161,
+   "first": 161,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    8,
     7,
     6,
     25,
@@ -8900,7 +8900,8 @@
     5,
     8,
     52,
-    16
+    16,
+    9
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -10261,13 +10262,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 193,
-   "first": 190,
+   "items": 194,
+   "first": 191,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    1,
     11,
     4,
     7,
@@ -10365,6 +10365,7 @@
     9,
     4,
     6,
+    1,
     1,
     1
    ],
@@ -11850,13 +11851,12 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 103,
-   "first": 103,
+   "items": 104,
+   "first": 104,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
-    441,
     459,
     652,
     1310,
@@ -11955,7 +11955,8 @@
     265,
     146,
     175,
-    135
+    135,
+    366
    ],
    "median_delay_s": 256,
    "average_delay_s": 368
@@ -13504,8 +13505,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 64,
-   "first": 64,
+   "items": 65,
+   "first": 65,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
@@ -13573,10 +13574,11 @@
     43,
     9,
     2,
-    1
+    1,
+    9
    ],
    "median_delay_s": 2,
-   "average_delay_s": 113
+   "average_delay_s": 111
   }
  },
  "liveuamap": {
