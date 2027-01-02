@@ -3268,8 +3268,8 @@
    "average_delay_s": 12
   },
   "2027-01-02": {
-   "items": 23,
-   "first": 23,
+   "items": 26,
+   "first": 26,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -3296,7 +3296,10 @@
     1,
     1,
     0,
-    1
+    1,
+    1,
+    1,
+    7
    ],
    "median_delay_s": 1,
    "average_delay_s": 5
@@ -5482,18 +5485,20 @@
    "average_delay_s": 11
   },
   "2027-01-02": {
-   "items": 3,
-   "first": 3,
+   "items": 5,
+   "first": 5,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     1,
     25,
-    3
+    3,
+    3,
+    2
    ],
    "median_delay_s": 3,
-   "average_delay_s": 10
+   "average_delay_s": 7
   }
  },
  "The Hill": {
@@ -6413,6 +6418,18 @@
    ],
    "median_delay_s": 1,
    "average_delay_s": 11
+  },
+  "2027-01-02": {
+   "items": 1,
+   "first": 1,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    1
+   ],
+   "median_delay_s": 1,
+   "average_delay_s": 1
   }
  },
  "NYT World": {
@@ -7408,8 +7425,8 @@
    "average_delay_s": 239
   },
   "2027-01-02": {
-   "items": 13,
-   "first": 13,
+   "items": 14,
+   "first": 14,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -7426,10 +7443,11 @@
     30,
     51,
     42,
-    87
+    87,
+    42
    ],
    "median_delay_s": 57,
-   "average_delay_s": 61
+   "average_delay_s": 60
   }
  },
  "White House Briefings": {
@@ -9170,12 +9188,13 @@
    "average_delay_s": 14
   },
   "2027-01-02": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
+    8,
     8,
     8
    ],
@@ -10678,10 +10697,10 @@
    "average_delay_s": 11
   },
   "2027-01-02": {
-   "items": 8,
-   "first": 8,
-   "late_copies": 0,
-   "late_min": 0,
+   "items": 11,
+   "first": 10,
+   "late_copies": 1,
+   "late_min": 8.8,
    "posted": 1,
    "delays_s": [
     1,
@@ -10691,6 +10710,9 @@
     1,
     23,
     16,
+    1,
+    10,
+    5,
     1
    ],
    "median_delay_s": 1,
@@ -11279,12 +11301,13 @@
    "average_delay_s": 17
   },
   "2027-01-02": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
+    7,
     7
    ],
    "median_delay_s": 7,
@@ -14493,18 +14516,19 @@
    "average_delay_s": 454
   },
   "2027-01-02": {
-   "items": 3,
-   "first": 3,
+   "items": 4,
+   "first": 4,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     91,
     91,
-    214
+    214,
+    608
    ],
-   "median_delay_s": 91,
-   "average_delay_s": 132
+   "median_delay_s": 214,
+   "average_delay_s": 251
   }
  },
  "In-Cyprus": {
@@ -15091,17 +15115,18 @@
    "average_delay_s": 170
   },
   "2027-01-02": {
-   "items": 2,
-   "first": 2,
+   "items": 3,
+   "first": 3,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
    "delays_s": [
     49,
-    241
+    241,
+    168
    ],
-   "median_delay_s": 241,
-   "average_delay_s": 145
+   "median_delay_s": 168,
+   "average_delay_s": 153
   }
  },
  "Defense Arabia": {
