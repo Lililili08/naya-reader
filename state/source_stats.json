@@ -234,8 +234,8 @@
    "average_delay_s": 49
   },
   "2027-01-01": {
-   "items": 53,
-   "first": 51,
+   "items": 54,
+   "first": 52,
    "late_copies": 2,
    "late_min": 4.2,
    "posted": 2,
@@ -292,10 +292,11 @@
     9,
     2,
     6,
-    4
+    4,
+    2
    ],
    "median_delay_s": 4,
-   "average_delay_s": 55
+   "average_delay_s": 54
   }
  },
  "SafaPs": {
@@ -2365,8 +2366,8 @@
    "average_delay_s": 516
   },
   "2027-01-01": {
-   "items": 40,
-   "first": 40,
+   "items": 41,
+   "first": 41,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -2410,10 +2411,11 @@
     422,
     542,
     841,
-    656
+    656,
+    590
    ],
    "median_delay_s": 484,
-   "average_delay_s": 519
+   "average_delay_s": 521
   }
  },
  "CiberCuba": {
@@ -3100,17 +3102,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1360,
-   "first": 1331,
+   "items": 1365,
+   "first": 1336,
    "late_copies": 29,
    "late_min": 123.9,
    "posted": 92,
    "delays_s": [
-    0,
-    0,
-    13,
-    16,
-    0,
     5,
     8,
     10,
@@ -3205,7 +3202,12 @@
     1,
     2,
     4,
-    42
+    42,
+    25,
+    27,
+    32,
+    0,
+    0
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -5228,14 +5230,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 106,
-   "first": 106,
+   "items": 108,
+   "first": 108,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
    "delays_s": [
-    3,
-    5,
     4,
     9,
     7,
@@ -5333,7 +5333,9 @@
     1,
     24,
     2,
-    65
+    65,
+    17,
+    7
    ],
    "median_delay_s": 4,
    "average_delay_s": 8
@@ -6130,8 +6132,8 @@
    "average_delay_s": 143
   },
   "2027-01-01": {
-   "items": 91,
-   "first": 91,
+   "items": 92,
+   "first": 92,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
@@ -6226,10 +6228,11 @@
     1,
     1,
     1,
-    46
+    46,
+    16
    ],
    "median_delay_s": 2,
-   "average_delay_s": 103
+   "average_delay_s": 102
   }
  },
  "NYT World": {
@@ -7093,13 +7096,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 242,
-   "first": 238,
+   "items": 243,
+   "first": 239,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    46,
     8,
     23,
     37,
@@ -7198,7 +7200,8 @@
     453,
     52,
     67,
-    129
+    129,
+    74
    ],
    "median_delay_s": 82,
    "average_delay_s": 317
@@ -8789,13 +8792,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 159,
-   "first": 159,
+   "items": 160,
+   "first": 160,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    17,
     8,
     7,
     6,
@@ -8894,7 +8896,8 @@
     5,
     5,
     8,
-    52
+    52,
+    16
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -10255,13 +10258,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 192,
-   "first": 189,
+   "items": 193,
+   "first": 190,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    10,
     1,
     11,
     4,
@@ -10360,6 +10362,7 @@
     9,
     4,
     6,
+    1,
     1
    ],
    "median_delay_s": 3,
@@ -13068,8 +13071,8 @@
    "average_delay_s": 295
   },
   "2027-01-01": {
-   "items": 10,
-   "first": 10,
+   "items": 11,
+   "first": 11,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -13083,10 +13086,11 @@
     59,
     38,
     34,
-    15
+    15,
+    57
    ],
    "median_delay_s": 38,
-   "average_delay_s": 157
+   "average_delay_s": 148
   }
  },
  "ABC International": {
@@ -13720,8 +13724,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 21,
-   "first": 21,
+   "items": 22,
+   "first": 22,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -13746,10 +13750,11 @@
     11,
     5,
     2,
-    1
+    1,
+    35
    ],
    "median_delay_s": 4,
-   "average_delay_s": 12
+   "average_delay_s": 13
   }
  },
  "Ynet Opinions": {
@@ -14290,8 +14295,8 @@
    "average_delay_s": 299
   },
   "2027-01-01": {
-   "items": 33,
-   "first": 33,
+   "items": 34,
+   "first": 34,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -14328,10 +14333,11 @@
     66,
     47,
     49,
-    91
+    91,
+    65
    ],
    "median_delay_s": 65,
-   "average_delay_s": 315
+   "average_delay_s": 308
   }
  },
  "Al Jadeed": {
