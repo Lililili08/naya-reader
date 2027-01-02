@@ -3104,15 +3104,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1382,
-   "first": 1352,
+   "items": 1385,
+   "first": 1355,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 92,
    "delays_s": [
-    1,
-    2,
-    1,
     1,
     14,
     54,
@@ -3209,7 +3206,10 @@
     3,
     5,
     1,
-    1
+    1,
+    1,
+    0,
+    0
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -7103,13 +7103,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 247,
-   "first": 243,
+   "items": 248,
+   "first": 244,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    1300,
     78,
     38,
     77,
@@ -7208,10 +7207,11 @@
     46,
     96,
     85,
-    33
+    33,
+    32
    ],
    "median_delay_s": 82,
-   "average_delay_s": 317
+   "average_delay_s": 304
   }
  },
  "White House Briefings": {
@@ -8801,15 +8801,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 163,
-   "first": 163,
+   "items": 166,
+   "first": 166,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    25,
-    4,
-    24,
     18,
     23,
     8,
@@ -8906,7 +8903,10 @@
     16,
     9,
     15,
-    7
+    7,
+    21,
+    4,
+    13
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -11014,8 +11014,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 22,
-   "first": 22,
+   "items": 23,
+   "first": 23,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -11041,10 +11041,11 @@
     435,
     244,
     282,
-    110
+    110,
+    235
    ],
    "median_delay_s": 120,
-   "average_delay_s": 329
+   "average_delay_s": 325
   }
  },
  "WaPo Politics": {
@@ -12809,8 +12810,8 @@
    "average_delay_s": 686
   },
   "2027-01-01": {
-   "items": 39,
-   "first": 39,
+   "items": 40,
+   "first": 40,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12853,10 +12854,11 @@
     304,
     304,
     484,
-    97
+    97,
+    386
    ],
    "median_delay_s": 558,
-   "average_delay_s": 666
+   "average_delay_s": 659
   }
  },
  "France24_en": {
