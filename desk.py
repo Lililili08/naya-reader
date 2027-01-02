@@ -551,7 +551,7 @@ def add_cost(model, u):
 
 
 NO_PAUSE_DAYS = {'2026-12-27'}   # owner 2026-12-27 12:58 «لا توقف حتى لو استهلكت ال 2 دولارات»: today NAYA never pauses
-DAY_EXTRA = {'2026-12-27': 2.00, '2026-12-28': 5.00}   # one-off extras for that day only. 12-27: ran out at 5:43 AM. 12-28: owner «I APPROVE TO INCREASE THE CEILING», up to $10
+DAY_EXTRA = {'2026-12-27': 2.00, '2026-12-28': 5.00, '2027-01-01': 2.00}   # one-off extras for that day only. 12-27: ran out at 5:43 AM. 12-28: owner «I APPROVE TO INCREASE THE CEILING», up to $10. 2027-01-01: owner approved $7 for that day only (Iran strikes)
 
 
 def day_budget():
