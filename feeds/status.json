@@ -1,16 +1,22 @@
 {
- "updated": "2027-01-02T10:51:37.367992+00:00",
+ "updated": "2027-01-02T10:52:37.928365+00:00",
  "channels": {
-  "lebanondebate": {
-   "ok": true,
-   "title": "ليبانون ديبايت",
-   "items": 6,
-   "member": true
-  },
   "idfarabic": {
    "ok": true,
    "title": "IDFArabic",
    "items": 0,
+   "member": true
+  },
+  "ynetalerts": {
+   "ok": true,
+   "title": "ynet חדשות",
+   "items": 6,
+   "member": true
+  },
+  "lebanondebate": {
+   "ok": true,
+   "title": "ليبانون ديبايت",
+   "items": 6,
    "member": true
   },
   "i24news_AR": {
@@ -25,9 +31,9 @@
    "items": 0,
    "member": true
   },
-  "ynetalerts": {
+  "farsna": {
    "ok": true,
-   "title": "ynet חדשות",
+   "title": "خبرگزاری فارس",
    "items": 6,
    "member": true
   },
@@ -37,15 +43,15 @@
    "items": 6,
    "member": true
   },
-  "farsna": {
-   "ok": true,
-   "title": "خبرگزاری فارس",
-   "items": 6,
-   "member": true
-  },
   "idfofficial": {
    "ok": true,
    "title": "Israel Defense Forces",
+   "items": 6,
+   "member": true
+  },
+  "KyivIndependent_official": {
+   "ok": true,
+   "title": "The Kyiv Independent",
    "items": 6,
    "member": true
   },
@@ -53,12 +59,6 @@
    "ok": true,
    "title": "Zelenskiy / Official",
    "items": 3,
-   "member": true
-  },
-  "KyivIndependent_official": {
-   "ok": true,
-   "title": "The Kyiv Independent",
-   "items": 6,
    "member": true
   },
   "tass_agency": {
@@ -115,15 +115,21 @@
    "items": 0,
    "member": true
   },
+  "almanarnews": {
+   "ok": true,
+   "title": "قناة المنار - Al Manar TV",
+   "items": 6,
+   "member": true
+  },
   "financialjuice": {
    "ok": true,
    "title": "FinancialJuice",
    "items": 6,
    "member": true
   },
-  "almanarnews": {
+  "N12_news_Israel": {
    "ok": true,
-   "title": "قناة المنار - Al Manar TV",
+   "title": "חדשות N12",
    "items": 6,
    "member": true
   },
@@ -133,21 +139,15 @@
    "items": 0,
    "member": true
   },
-  "N12_news_Israel": {
+  "France24_en": {
    "ok": true,
-   "title": "חדשות N12",
+   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
   "TheTimesOfIsrael2022": {
    "ok": true,
    "title": "The Times of Israel",
-   "items": 6,
-   "member": true
-  },
-  "France24_en": {
-   "ok": true,
-   "title": "FRANCE 24 English",
    "items": 6,
    "member": true
   },
@@ -169,6 +169,12 @@
    "items": 6,
    "member": true
   },
+  "almasirahnews": {
+   "ok": true,
+   "title": "قناة المسيرة الفضائية",
+   "items": 6,
+   "member": true
+  },
   "osint613": {
    "ok": true,
    "title": "Open Source Intel",
@@ -181,15 +187,15 @@
    "items": 6,
    "member": false
   },
-  "almasirahnews": {
-   "ok": true,
-   "title": "قناة المسيرة الفضائية",
-   "items": 6,
-   "member": true
-  },
   "liveuamap": {
    "ok": true,
    "title": "Liveuamap",
+   "items": 6,
+   "member": true
+  },
+  "Tasnimnews": {
+   "ok": true,
+   "title": "خبرگزاری تسنیم",
    "items": 6,
    "member": true
   },
@@ -202,12 +208,6 @@
   "iribnews": {
    "ok": true,
    "title": "خبرگزاری صداوسیما",
-   "items": 6,
-   "member": true
-  },
-  "Tasnimnews": {
-   "ok": true,
-   "title": "خبرگزاری تسنیم",
    "items": 6,
    "member": true
   }
