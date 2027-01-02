@@ -3080,21 +3080,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1171,
-   "first": 1147,
+   "items": 1180,
+   "first": 1156,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 80,
    "delays_s": [
-    11,
-    20,
-    22,
-    20,
-    22,
-    24,
-    28,
-    0,
-    1,
     0,
     4,
     7,
@@ -3185,10 +3176,19 @@
     2,
     4,
     2,
-    1
+    1,
+    21,
+    23,
+    25,
+    1,
+    1,
+    0,
+    6,
+    8,
+    10
    ],
    "median_delay_s": 3,
-   "average_delay_s": 8
+   "average_delay_s": 7
   }
  },
  "OSINTtechnical": {
@@ -3243,8 +3243,8 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 41,
-   "first": 41,
+   "items": 42,
+   "first": 42,
    "late_copies": 0,
    "late_min": 0,
    "posted": 8,
@@ -3289,10 +3289,11 @@
     88,
     51,
     570,
-    299
+    299,
+    479
    ],
    "median_delay_s": 489,
-   "average_delay_s": 509
+   "average_delay_s": 508
   }
  },
  "Daily Mail": {
@@ -6205,8 +6206,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 64,
-   "first": 64,
+   "items": 65,
+   "first": 65,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -6274,10 +6275,11 @@
     226,
     256,
     236,
-    305
+    305,
+    159
    ],
-   "median_delay_s": 220,
-   "average_delay_s": 459
+   "median_delay_s": 210,
+   "average_delay_s": 454
   }
  },
  "France 24 ES": {
@@ -13316,8 +13318,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 50,
-   "first": 50,
+   "items": 51,
+   "first": 51,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -13371,10 +13373,11 @@
     15,
     24,
     2,
-    4
+    4,
+    6
    ],
    "median_delay_s": 2,
-   "average_delay_s": 142
+   "average_delay_s": 139
   }
  },
  "liveuamap": {
@@ -15643,13 +15646,12 @@
    "average_delay_s": 381
   },
   "2027-01-01": {
-   "items": 147,
-   "first": 147,
+   "items": 148,
+   "first": 148,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    26,
     16,
     5,
     44,
@@ -15748,6 +15750,7 @@
     1,
     1,
     1,
+    2,
     2
    ],
    "median_delay_s": 5,
