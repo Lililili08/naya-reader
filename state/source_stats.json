@@ -3089,15 +3089,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1259,
-   "first": 1234,
+   "items": 1262,
+   "first": 1237,
    "late_copies": 25,
    "late_min": 118.5,
    "posted": 85,
    "delays_s": [
-    3,
-    0,
-    3,
     0,
     0,
     0,
@@ -3194,7 +3191,10 @@
     0,
     1,
     1,
-    1
+    1,
+    1,
+    0,
+    0
    ],
    "median_delay_s": 4,
    "average_delay_s": 7
@@ -8734,14 +8734,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 135,
-   "first": 135,
+   "items": 137,
+   "first": 137,
    "late_copies": 0,
    "late_min": 0,
    "posted": 6,
    "delays_s": [
-    8,
-    8,
     169,
     10,
     8,
@@ -8839,7 +8837,9 @@
     8,
     11,
     13,
-    11
+    11,
+    2,
+    2
    ],
    "median_delay_s": 8,
    "average_delay_s": 13
@@ -10192,13 +10192,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 169,
-   "first": 166,
+   "items": 170,
+   "first": 167,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 8,
    "delays_s": [
-    4,
     22,
     4,
     5,
@@ -10297,10 +10296,11 @@
     8,
     1,
     32,
-    34
+    34,
+    1
    ],
    "median_delay_s": 4,
-   "average_delay_s": 8
+   "average_delay_s": 7
   }
  },
  "Folha Mundo": {
