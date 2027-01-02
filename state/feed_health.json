@@ -17,11 +17,11 @@
  },
  "CNBC World": {
   "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "checked": "01-01 19:09",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 2,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -29,7 +29,9 @@
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 17,
+  "newest_age_min": 131,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -37,7 +39,9 @@
   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 12,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -55,9 +59,7 @@
   "url": "https://www.cbsnews.com/latest/rss/main",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 200,
-  "items": 30,
-  "newest_age_min": 2,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -87,7 +89,7 @@
  },
  "UK Gov news": {
   "url": "https://www.gov.uk/search/news-and-communications.atom",
-  "checked": "01-01 19:08",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -97,9 +99,7 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 610,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -109,7 +109,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -135,11 +135,11 @@
  },
  "Politico Defense": {
   "url": "https://rss.politico.com/defense.xml",
-  "checked": "01-01 19:08",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 40,
+  "newest_age_min": 42,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -169,7 +169,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 3,
+  "newest_age_min": 4,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -179,7 +179,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 238,
+  "newest_age_min": 239,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -207,7 +207,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 10,
+  "newest_age_min": 11,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -285,7 +285,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 106,
+  "newest_age_min": 107,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -301,11 +301,11 @@
  },
  "Russian MFA site": {
   "url": "https://mid.ru/en/rss.php",
-  "checked": "01-01 19:09",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 200,
   "items": 10,
-  "newest_age_min": 1060,
+  "newest_age_min": 1061,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -315,7 +315,7 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 1,
+  "newest_age_min": 2,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -339,7 +339,7 @@
  },
  "Nakilat": {
   "url": "https://www.nakilat.com/rss",
-  "checked": "01-01 19:09",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -447,9 +447,7 @@
   "url": "https://nypost.com/news/feed/",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 200,
-  "items": 19,
-  "newest_age_min": 4,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -464,7 +462,7 @@
   "fails_in_row": 0
  },
  "Ynet": {
-  "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml",
+  "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",
   "checked": "01-01 19:10",
   "access": "summary",
   "http": 304,
@@ -477,13 +475,13 @@
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 6,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
  "Foreign Policy": {
   "url": "https://foreignpolicy.com/feed/",
-  "checked": "01-01 19:08",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -553,7 +551,7 @@
   "access": "summary",
   "http": 200,
   "items": 15,
-  "newest_age_min": 32,
+  "newest_age_min": 33,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -563,7 +561,7 @@
   "access": "summary",
   "http": 200,
   "items": 25,
-  "newest_age_min": 51,
+  "newest_age_min": 52,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -599,7 +597,7 @@
   "access": "summary",
   "http": 200,
   "items": 45,
-  "newest_age_min": 6,
+  "newest_age_min": 7,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -619,7 +617,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 17,
+  "newest_age_min": 18,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -649,7 +647,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 730,
+  "newest_age_min": 731,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -713,7 +711,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 0,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -747,7 +745,7 @@
  },
  "ProPublica": {
   "url": "https://www.propublica.org/feeds/propublica/main",
-  "checked": "01-01 19:08",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -793,9 +791,7 @@
   "url": "https://www.ft.com/rss/home",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 200,
-  "items": 9,
-  "newest_age_min": 55,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -859,9 +855,7 @@
   "url": "https://www.prensa-latina.cu/feed/",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 200,
-  "items": 10,
-  "newest_age_min": 2,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -871,7 +865,7 @@
   "access": "summary",
   "http": 200,
   "items": 41,
-  "newest_age_min": 27,
+  "newest_age_min": 28,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -932,7 +926,9 @@
   "url": "https://rss.politico.com/politics-news.xml",
   "checked": "01-01 19:10",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 30,
+  "newest_age_min": 851,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -952,7 +948,7 @@
   "access": "summary",
   "http": 200,
   "items": 50,
-  "newest_age_min": 5,
+  "newest_age_min": 1,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -978,7 +974,7 @@
  },
  "AeroTime": {
   "url": "https://www.aerotime.aero/feed",
-  "checked": "01-01 19:09",
+  "checked": "01-01 19:10",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -1026,7 +1022,7 @@
   "access": "summary",
   "http": 200,
   "items": 18,
-  "newest_age_min": 850,
+  "newest_age_min": 851,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1036,7 +1032,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 156,
+  "newest_age_min": 157,
   "status": "ok",
   "fails_in_row": 0
  },
