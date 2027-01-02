@@ -5669,11 +5669,11 @@
    "average_delay_s": 11
   },
   "2027-01-02": {
-   "items": 9,
-   "first": 9,
+   "items": 10,
+   "first": 10,
    "late_copies": 0,
    "late_min": 0,
-   "posted": 6,
+   "posted": 7,
    "delays_s": [
     1,
     25,
@@ -5683,9 +5683,10 @@
     2,
     4,
     2,
-    2
+    2,
+    7
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 3,
    "average_delay_s": 5
   }
  },
@@ -11012,8 +11013,8 @@
    "average_delay_s": 11
   },
   "2027-01-02": {
-   "items": 43,
-   "first": 42,
+   "items": 44,
+   "first": 43,
    "late_copies": 1,
    "late_min": 8.8,
    "posted": 4,
@@ -11060,9 +11061,10 @@
     13,
     17,
     11,
-    16
+    16,
+    17
    ],
-   "median_delay_s": 4,
+   "median_delay_s": 5,
    "average_delay_s": 7
   }
  },
@@ -13083,6 +13085,19 @@
    ],
    "median_delay_s": 10,
    "average_delay_s": 91
+  },
+  "2027-01-02": {
+   "items": 2,
+   "first": 2,
+   "late_copies": 0,
+   "late_min": 0,
+   "posted": 0,
+   "delays_s": [
+    33,
+    35
+   ],
+   "median_delay_s": 35,
+   "average_delay_s": 34
   }
  },
  "NBC News": {
@@ -14446,16 +14461,17 @@
    "average_delay_s": 103
   },
   "2027-01-02": {
-   "items": 1,
-   "first": 1,
+   "items": 2,
+   "first": 2,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
    "delays_s": [
-    2
+    2,
+    26
    ],
-   "median_delay_s": 2,
-   "average_delay_s": 2
+   "median_delay_s": 26,
+   "average_delay_s": 14
   }
  },
  "liveuamap": {
