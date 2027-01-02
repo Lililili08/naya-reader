@@ -89,7 +89,7 @@
  },
  "UN Press": {
   "url": "https://press.un.org/en/rss.xml",
-  "checked": "01-01 20:22",
+  "checked": "01-01 20:23",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -99,9 +99,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-01 20:23",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 15,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -132,12 +130,12 @@
   "fails_in_row": 0
  },
  "Maariv": {
-  "url": "https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot",
+  "url": "https://www.maariv.co.il/Rss/RssChadashot",
   "checked": "01-01 20:23",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 8,
+  "newest_age_min": 54,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -255,7 +253,7 @@
   "access": "summary",
   "http": 200,
   "items": 26,
-  "newest_age_min": 26,
+  "newest_age_min": 27,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -317,7 +315,7 @@
  },
  "White House Briefings": {
   "url": "https://www.whitehouse.gov/briefings-statements/feed/",
-  "checked": "01-01 20:22",
+  "checked": "01-01 20:23",
   "access": "summary",
   "http": 304,
   "status": "ok",
@@ -749,11 +747,11 @@
  },
  "Maariv News": {
   "url": "https://www.maariv.co.il/Rss/RssChadashot",
-  "checked": "01-01 20:22",
+  "checked": "01-01 20:23",
   "access": "summary",
   "http": 200,
   "items": 20,
-  "newest_age_min": 53,
+  "newest_age_min": 54,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -845,7 +843,7 @@
   "access": "summary",
   "http": 200,
   "items": 30,
-  "newest_age_min": 21,
+  "newest_age_min": 22,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -970,7 +968,9 @@
   "url": "https://www.aljadeed.tv/Rss/latest-news/ar",
   "checked": "01-01 20:23",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 3,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1018,7 +1018,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 229,
+  "newest_age_min": 230,
   "status": "ok",
   "fails_in_row": 0
  },

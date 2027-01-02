@@ -3070,15 +3070,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1067,
-   "first": 1045,
+   "items": 1070,
+   "first": 1048,
    "late_copies": 22,
    "late_min": 111.3,
    "posted": 75,
    "delays_s": [
-    11,
-    1,
-    0,
     1,
     1,
     8,
@@ -3175,7 +3172,10 @@
     1,
     0,
     0,
-    0
+    0,
+    0,
+    1,
+    1
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -10607,8 +10607,8 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 59,
-   "first": 58,
+   "items": 61,
+   "first": 60,
    "late_copies": 1,
    "late_min": 2.3,
    "posted": 5,
@@ -10671,10 +10671,12 @@
     7,
     8,
     70,
-    7
+    7,
+    6,
+    6
    ],
    "median_delay_s": 8,
-   "average_delay_s": 84
+   "average_delay_s": 82
   }
  },
  "The National": {
