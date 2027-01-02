@@ -3105,14 +3105,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1399,
-   "first": 1369,
+   "items": 1401,
+   "first": 1371,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 93,
    "delays_s": [
-    5,
-    9,
     11,
     17,
     12,
@@ -3210,9 +3208,11 @@
     3,
     5,
     1,
+    0,
+    0,
     0
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 1,
    "average_delay_s": 6
   }
  },
@@ -5896,8 +5896,8 @@
    "average_delay_s": 410
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -5908,10 +5908,11 @@
     226,
     938,
     94,
-    420
+    420,
+    834
    ],
-   "median_delay_s": 420,
-   "average_delay_s": 603
+   "median_delay_s": 689,
+   "average_delay_s": 632
   }
  },
  "tass_world": {
@@ -6619,8 +6620,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 37,
-   "first": 37,
+   "items": 38,
+   "first": 38,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6661,10 +6662,11 @@
     778,
     898,
     208,
-    448
+    448,
+    886
    ],
-   "median_delay_s": 715,
-   "average_delay_s": 728
+   "median_delay_s": 730,
+   "average_delay_s": 732
   }
  },
  "Arutz Sheva": {
@@ -7115,13 +7117,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 255,
-   "first": 251,
+   "items": 256,
+   "first": 252,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    67,
     78,
     41,
     35,
@@ -7220,10 +7221,11 @@
     1475,
     101,
     38,
-    56
+    56,
+    21
    ],
    "median_delay_s": 82,
-   "average_delay_s": 328
+   "average_delay_s": 327
   }
  },
  "White House Briefings": {
@@ -7478,8 +7480,8 @@
    "average_delay_s": 101
   },
   "2027-01-01": {
-   "items": 90,
-   "first": 90,
+   "items": 91,
+   "first": 91,
    "late_copies": 0,
    "late_min": 0,
    "posted": 3,
@@ -7573,10 +7575,11 @@
     47,
     24,
     27,
-    35
+    35,
+    30
    ],
-   "median_delay_s": 39,
-   "average_delay_s": 199
+   "median_delay_s": 38,
+   "average_delay_s": 197
   }
  },
  "N12_news_Israel": {
@@ -8816,13 +8819,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 166,
-   "first": 166,
+   "items": 167,
+   "first": 167,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    18,
     23,
     8,
     21,
@@ -8921,7 +8923,8 @@
     7,
     21,
     4,
-    13
+    13,
+    14
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
