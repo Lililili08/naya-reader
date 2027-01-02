@@ -4025,13 +4025,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 209,
-   "first": 204,
+   "items": 210,
+   "first": 205,
    "late_copies": 5,
    "late_min": 25.2,
    "posted": 1,
    "delays_s": [
-    43,
     64,
     0,
     82,
@@ -4130,7 +4129,8 @@
     50,
     62,
     75,
-    48
+    48,
+    60
    ],
    "median_delay_s": 76,
    "average_delay_s": 249
@@ -9070,8 +9070,8 @@
    "average_delay_s": 731
   },
   "2027-01-01": {
-   "items": 19,
-   "first": 19,
+   "items": 20,
+   "first": 20,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -9094,10 +9094,11 @@
     16,
     246,
     2621,
-    560
+    560,
+    576
    ],
-   "median_delay_s": 303,
-   "average_delay_s": 659
+   "median_delay_s": 452,
+   "average_delay_s": 655
   }
  },
  "NY Post": {
@@ -10400,8 +10401,8 @@
    "average_delay_s": 881
   },
   "2027-01-01": {
-   "items": 17,
-   "first": 17,
+   "items": 18,
+   "first": 18,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -10422,10 +10423,11 @@
     279,
     279,
     196,
-    136
+    136,
+    258
    ],
-   "median_delay_s": 198,
-   "average_delay_s": 322
+   "median_delay_s": 220,
+   "average_delay_s": 319
   }
  },
  "OilPrice": {
@@ -11811,8 +11813,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 99,
-   "first": 99,
+   "items": 100,
+   "first": 100,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11915,10 +11917,11 @@
     1104,
     1226,
     225,
-    276
+    276,
+    265
    ],
    "median_delay_s": 271,
-   "average_delay_s": 388
+   "average_delay_s": 387
   }
  },
  "Washington Post": {
@@ -12760,8 +12763,8 @@
    "average_delay_s": 686
   },
   "2027-01-01": {
-   "items": 35,
-   "first": 35,
+   "items": 38,
+   "first": 38,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12800,10 +12803,13 @@
     2050,
     2110,
     111,
-    411
+    411,
+    304,
+    304,
+    484
    ],
-   "median_delay_s": 658,
-   "average_delay_s": 709
+   "median_delay_s": 561,
+   "average_delay_s": 681
   }
  },
  "France24_en": {
@@ -13678,8 +13684,8 @@
    "average_delay_s": 6
   },
   "2027-01-01": {
-   "items": 20,
-   "first": 20,
+   "items": 21,
+   "first": 21,
    "late_copies": 0,
    "late_min": 0,
    "posted": 5,
@@ -13703,7 +13709,8 @@
     8,
     11,
     5,
-    2
+    2,
+    1
    ],
    "median_delay_s": 4,
    "average_delay_s": 12
