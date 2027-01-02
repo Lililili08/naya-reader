@@ -150,7 +150,8 @@ CARDS_UNTIL_H = 2      # owner 2027-01-01 «post untill 2 am on Daphne and 12 am
 def cards_only(now=None):
     """From midnight, when NAYA's chat closes, new stories are still written, but only as cards for the TikTok bot."""
     now = now or dt.datetime.now(ZoneInfo('America/New_York'))
-    return now.hour < CARDS_UNTIL_H
+    import tiktok, ytbot
+    return now.hour < CARDS_UNTIL_H and not (tiktok.paused() and ytbot.paused())      # with both paused, nothing is read or written: it would only cost money
 
 
 def shift(now=None):

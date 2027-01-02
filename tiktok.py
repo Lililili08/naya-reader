@@ -481,6 +481,22 @@ clock = lambda t: t.strftime('%I:%M %p').lstrip('0')
 
 
 # ---------- drafts ----------
+MODE = {'t': 0.0, 'text': ''}
+
+
+def paused():
+    """tiktok_mode.txt = ON | OFF. Owner 2027-01-02 «stop posting on dephne i reached my limit on tiktok»: with OFF no new cards come; the connection and
+    the cards already sent stay, and her correction of one still redraws it. Read from the newest main, so a change counts within a minute or two."""
+    if time.time() - MODE['t'] > 30:
+        MODE['t'] = time.time()
+        try:
+            got = subprocess.run(['git', 'show', 'origin/main:tiktok_mode.txt'], capture_output=True, text=True, timeout=10, cwd=HERE)
+            MODE['text'] = got.stdout if got.returncode == 0 else open(os.path.join(HERE, 'tiktok_mode.txt')).read()
+        except Exception:
+            pass      # the last answer stays
+    return MODE['text'].strip().upper() == 'OFF'
+
+
 def offer(st, mid, text, sp='', skip=None, key='', score=None, log=lambda *a: None):
     """A new draft in the NAYA chat: urgent 🔴 or regular 🌐 news (owner 2027-01-01 «All news to dephne not only urgent»). The card itself is sent by tick().
     A story that already has a card gets no second one; a real development of it does."""
@@ -496,7 +512,8 @@ def offer(st, mid, text, sp='', skip=None, key='', score=None, log=lambda *a: No
     if any(card.clean_headline(r.get('text')) == head or (key and r.get('key') == key and alike(card.clean_headline(r.get('text')))) for r in [*q, *st.get('tiktok', {}).values()] if r['src'] != str(mid)):
         return
     item = {'src': str(mid), 't': time.time(), 'text': text, 'kind': 'urgent' if red and not sp else 'statement', **({'red': True} if red else {}), **({'key': key} if key else {})}
-    st['tiktok_queue'] = q + [item]
+    if not paused():
+        st['tiktok_queue'] = q + [item]
     import ytbot
     ytbot.offer(st, item)      # the same card for YouTube, in its own bot
 
@@ -605,7 +622,7 @@ def tick(st, api, tok, chat, may_send, log):
     mid = next((m for m in HAND_NOW if m in box and box[m]['status'] == 'draft'), None)
     if mid and OWN['ok']:
         give(box[mid], through(box[mid], api), chat, num(mid), log)
-    q = st['tiktok_queue'] = [i for i in st.get('tiktok_queue', []) if now - i['t'] < FRESH_S]
+    q = st['tiktok_queue'] = [i for i in st.get('tiktok_queue', []) if now - i['t'] < FRESH_S and (i.get('again') or not paused())]
     own = bool(own_token()) and OWN['ok'] is not False
     if not may_send or not q or now < st.get('tiktok_wait', 0) or (own and not OWN['ok']):      # its own bot is still being checked
         return
