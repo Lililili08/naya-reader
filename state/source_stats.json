@@ -1006,23 +1006,12 @@
    "average_delay_s": 5
   },
   "2027-01-01": {
-   "items": 362,
-   "first": 362,
+   "items": 373,
+   "first": 373,
    "late_copies": 0,
    "late_min": 0,
    "posted": 20,
    "delays_s": [
-    12,
-    13,
-    14,
-    8,
-    9,
-    9,
-    11,
-    4,
-    5,
-    7,
-    8,
     11,
     12,
     13,
@@ -1111,10 +1100,21 @@
     23,
     2,
     2,
-    1
+    1,
+    11,
+    11,
+    13,
+    14,
+    16,
+    16,
+    19,
+    20,
+    20,
+    23,
+    24
    ],
-   "median_delay_s": 13,
-   "average_delay_s": 17
+   "median_delay_s": 15,
+   "average_delay_s": 18
   }
  },
  "Guardian World": {
@@ -3083,14 +3083,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1209,
-   "first": 1185,
+   "items": 1211,
+   "first": 1187,
    "late_copies": 24,
    "late_min": 116.0,
    "posted": 80,
    "delays_s": [
-    3,
-    0,
     1,
     1,
     2,
@@ -3188,7 +3186,9 @@
     10,
     12,
     5,
-    8
+    8,
+    4,
+    7
    ],
    "median_delay_s": 3,
    "average_delay_s": 6
@@ -10323,8 +10323,8 @@
    "average_delay_s": 881
   },
   "2027-01-01": {
-   "items": 13,
-   "first": 13,
+   "items": 15,
+   "first": 15,
    "late_copies": 0,
    "late_min": 0,
    "posted": 1,
@@ -10341,10 +10341,12 @@
     132,
     295,
     163,
-    198
+    198,
+    279,
+    279
    ],
-   "median_delay_s": 198,
-   "average_delay_s": 353
+   "median_delay_s": 220,
+   "average_delay_s": 343
   }
  },
  "OilPrice": {
@@ -11719,8 +11721,8 @@
    "average_delay_s": 367
   },
   "2027-01-01": {
-   "items": 87,
-   "first": 87,
+   "items": 88,
+   "first": 88,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -11811,10 +11813,11 @@
     174,
     536,
     222,
-    447
+    447,
+    65
    ],
    "median_delay_s": 256,
-   "average_delay_s": 381
+   "average_delay_s": 377
   }
  },
  "Washington Post": {
