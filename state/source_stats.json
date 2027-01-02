@@ -3041,15 +3041,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 897,
-   "first": 882,
+   "items": 900,
+   "first": 885,
    "late_copies": 15,
    "late_min": 77.3,
    "posted": 63,
    "delays_s": [
-    0,
-    18,
-    1,
     0,
     1,
     6,
@@ -3146,6 +3143,9 @@
     16,
     21,
     0,
+    1,
+    1,
+    2,
     1
    ],
    "median_delay_s": 4,
@@ -4807,8 +4807,8 @@
    "average_delay_s": 266
   },
   "2027-01-01": {
-   "items": 34,
-   "first": 34,
+   "items": 35,
+   "first": 35,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -4846,10 +4846,11 @@
     229,
     18,
     26,
-    55
+    55,
+    31
    ],
-   "median_delay_s": 124,
-   "average_delay_s": 438
+   "median_delay_s": 94,
+   "average_delay_s": 427
   }
  },
  "Clarin": {
@@ -6338,8 +6339,8 @@
    "average_delay_s": 805
   },
   "2027-01-01": {
-   "items": 35,
-   "first": 35,
+   "items": 37,
+   "first": 37,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -6378,10 +6379,12 @@
     656,
     715,
     778,
-    898
+    898,
+    208,
+    448
    ],
-   "median_delay_s": 730,
-   "average_delay_s": 751
+   "median_delay_s": 715,
+   "average_delay_s": 728
   }
  },
  "Arutz Sheva": {
