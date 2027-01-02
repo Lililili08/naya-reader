@@ -3132,14 +3132,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1525,
-   "first": 1495,
+   "items": 1527,
+   "first": 1497,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 106,
    "delays_s": [
-    1,
-    0,
     0,
     20,
     22,
@@ -3237,9 +3235,11 @@
     0,
     15,
     31,
-    2
+    2,
+    0,
+    4
    ],
-   "median_delay_s": 3,
+   "median_delay_s": 4,
    "average_delay_s": 15
   }
  },
@@ -3295,8 +3295,8 @@
    "average_delay_s": 614
   },
   "2027-01-01": {
-   "items": 62,
-   "first": 62,
+   "items": 63,
+   "first": 63,
    "late_copies": 0,
    "late_min": 0,
    "posted": 11,
@@ -3362,10 +3362,11 @@
     828,
     755,
     1655,
-    1022
+    1022,
+    587
    ],
    "median_delay_s": 546,
-   "average_delay_s": 637
+   "average_delay_s": 636
   }
  },
  "Daily Mail": {
@@ -4081,13 +4082,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 262,
-   "first": 256,
+   "items": 263,
+   "first": 257,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 2,
    "delays_s": [
-    103,
     0,
     143,
     160,
@@ -4186,10 +4186,11 @@
     314,
     79,
     94,
-    413
+    413,
+    37
    ],
-   "median_delay_s": 84,
-   "average_delay_s": 358
+   "median_delay_s": 83,
+   "average_delay_s": 357
   }
  },
  "Daily Mail US": {
@@ -5279,13 +5280,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 135,
-   "first": 135,
+   "items": 136,
+   "first": 136,
    "late_copies": 0,
    "late_min": 0,
    "posted": 7,
    "delays_s": [
-    9,
     9,
     35,
     2,
@@ -5384,7 +5384,8 @@
     23,
     55,
     55,
-    55
+    55,
+    2
    ],
    "median_delay_s": 5,
    "average_delay_s": 11
@@ -7187,14 +7188,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 298,
-   "first": 294,
+   "items": 300,
+   "first": 296,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    99,
-    36,
     77,
     82,
     94,
@@ -7292,7 +7291,9 @@
     64,
     359,
     651,
-    1560
+    1560,
+    76,
+    59
    ],
    "median_delay_s": 71,
    "average_delay_s": 240
@@ -10377,13 +10378,12 @@
    "average_delay_s": 28
   },
   "2027-01-01": {
-   "items": 223,
-   "first": 220,
+   "items": 224,
+   "first": 221,
    "late_copies": 3,
    "late_min": 15.7,
    "posted": 9,
    "delays_s": [
-    1,
     7,
     5,
     1,
@@ -10482,7 +10482,8 @@
     3,
     6,
     1,
-    34
+    34,
+    1
    ],
    "median_delay_s": 3,
    "average_delay_s": 11
