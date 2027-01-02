@@ -3103,14 +3103,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1378,
-   "first": 1348,
+   "items": 1380,
+   "first": 1350,
    "late_copies": 30,
    "late_min": 125.0,
    "posted": 92,
    "delays_s": [
-    19,
-    22,
     9,
     1,
     1,
@@ -3208,7 +3206,9 @@
     1,
     0,
     6,
-    1
+    1,
+    3,
+    5
    ],
    "median_delay_s": 2,
    "average_delay_s": 7
@@ -4038,14 +4038,12 @@
    "average_delay_s": 73
   },
   "2027-01-01": {
-   "items": 214,
-   "first": 208,
+   "items": 216,
+   "first": 210,
    "late_copies": 6,
    "late_min": 39.4,
    "posted": 1,
    "delays_s": [
-    242,
-    0,
     19,
     29,
     51,
@@ -4143,10 +4141,12 @@
     95,
     84,
     96,
-    102
+    102,
+    43,
+    73
    ],
-   "median_delay_s": 81,
-   "average_delay_s": 251
+   "median_delay_s": 78,
+   "average_delay_s": 250
   }
  },
  "Daily Mail US": {
@@ -7102,14 +7102,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 245,
-   "first": 241,
+   "items": 247,
+   "first": 243,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    37,
-    226,
     1300,
     78,
     38,
@@ -7207,10 +7205,12 @@
     129,
     74,
     46,
-    96
+    96,
+    85,
+    33
    ],
    "median_delay_s": 82,
-   "average_delay_s": 318
+   "average_delay_s": 317
   }
  },
  "White House Briefings": {
@@ -8799,13 +8799,12 @@
    "average_delay_s": 195
   },
   "2027-01-01": {
-   "items": 161,
-   "first": 161,
+   "items": 162,
+   "first": 162,
    "late_copies": 0,
    "late_min": 0,
    "posted": 9,
    "delays_s": [
-    7,
     6,
     25,
     4,
@@ -8904,7 +8903,8 @@
     8,
     52,
     16,
-    9
+    9,
+    15
    ],
    "median_delay_s": 8,
    "average_delay_s": 12
@@ -12343,8 +12343,8 @@
    "average_delay_s": 710
   },
   "2027-01-01": {
-   "items": 7,
-   "first": 7,
+   "items": 8,
+   "first": 8,
    "late_copies": 0,
    "late_min": 0,
    "posted": 0,
@@ -12355,10 +12355,11 @@
     447,
     284,
     1700,
-    694
+    694,
+    2490
    ],
-   "median_delay_s": 540,
-   "average_delay_s": 644
+   "median_delay_s": 637,
+   "average_delay_s": 875
   }
  },
  "UK Gov news": {
@@ -14452,13 +14453,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 124,
+   "items": 125,
    "first": 114,
-   "late_copies": 10,
-   "late_min": 44.0,
+   "late_copies": 11,
+   "late_min": 47.5,
    "posted": 23,
    "delays_s": [
-    677,
     40,
     193,
     559,
@@ -14557,10 +14557,11 @@
     59,
     133,
     44,
-    24
+    24,
+    81
    ],
-   "median_delay_s": 123,
-   "average_delay_s": 213
+   "median_delay_s": 121,
+   "average_delay_s": 207
   }
  },
  "Defense Arabia": {
