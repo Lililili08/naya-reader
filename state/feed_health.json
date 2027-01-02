@@ -35,7 +35,9 @@
   "url": "https://www.theguardian.com/world/ukraine/rss",
   "checked": "01-01 23:56",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 20,
+  "newest_age_min": 284,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -51,7 +53,9 @@
   "url": "https://www.theguardian.com/world/rss",
   "checked": "01-01 23:56",
   "access": "summary",
-  "http": 304,
+  "http": 200,
+  "items": 45,
+  "newest_age_min": 14,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -67,9 +71,7 @@
   "url": "https://www.theguardian.com/world/middleeast/rss",
   "checked": "01-01 23:56",
   "access": "summary",
-  "http": 200,
-  "items": 20,
-  "newest_age_min": 5,
+  "http": 304,
   "status": "ok",
   "fails_in_row": 0
  },
@@ -1006,7 +1008,7 @@
   "access": "summary",
   "http": 200,
   "items": 13,
-  "newest_age_min": 442,
+  "newest_age_min": 443,
   "status": "ok",
   "fails_in_row": 0
  },
