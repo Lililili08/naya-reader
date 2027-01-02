@@ -310,7 +310,7 @@ LEAVE = ('ALYEMENnet', 'inainaiq', 'Alibk3')   # owner 2026-12-29 «امسح و�
 
 async def find_origins(client, st, name='Alibk3'):
     """Once, owner 2027-01-02 «بدي المصادر»: where this channel's clips come from (forwards, credits, logos on the picture). Nothing is downloaded but a small still."""
-    path = f'state/origins_{name}.json'
+    path = f'state/origins2_{name}.json'
     if os.path.exists(path):
         return
     import base64, io
@@ -318,7 +318,7 @@ async def find_origins(client, st, name='Alibk3'):
     rows, stills = [], 0
     try:
         ent = await client.get_entity(name)
-        async for m in client.iter_messages(ent, limit=150):
+        async for m in client.iter_messages(ent, limit=250):
             fw, o = getattr(m, 'fwd_from', None), ''
             if fw:
                 o = getattr(fw, 'from_name', '') or ''
@@ -331,18 +331,18 @@ async def find_origins(client, st, name='Alibk3'):
             text, video = m.message or '', getattr(m, 'video', None) is not None
             credit = sorted(set(re.findall(r'@\w{4,}|(?:https?://)?(?:t\.me|x\.com|twitter\.com)/\S+', text)) | {e.url for e in (m.entities or []) if getattr(e, 'url', None)})
             logo = ''
-            if video and not o and stills < 45:
+            if video and not o and stills < 90:
                 try:
                     im = Image.open(io.BytesIO(await client.download_media(m, file=bytes, thumb=-1))).convert('RGB')
                     im.thumbnail((1024, 1024)); buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85); stills += 1
                     logo = await asyncio.to_thread(claude, 'One frame of a news clip. Name every TV channel, news agency, website or social media handle whose logo, watermark or name is '
                                                    'visible in it, separated by commas. Only what you can read or recognise for certain. If there is none, answer NONE.',
                                                    [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
-                                                    {'type': 'text', 'text': 'Which?'}], 40, None, None, 'check') or '?'
+                                                    {'type': 'text', 'text': 'Which?'}], 10, tag='check')   # 10: the one-word form, which leaves room for its thinking or '?'
                 except Exception as e:
                     logo = type(e).__name__
             if video or o or credit:
-                rows.append({'id': m.id, 'at': m.date.isoformat(), 'video': video, 'from': o, 'credit': credit[:5], 'logo': logo, 'text': text[:120]})
+                rows.append({'id': m.id, 'at': m.date.isoformat(), 'video': video, 'from': o, 'credit': credit[:5], 'logo': logo, 'file': str(getattr(getattr(m, 'file', None), 'name', '') or '')[:60], 'text': text[:120]})
         save_json(path, rows)
         log('origins read', name, len(rows), 'stills', stills)
     except Exception as e:
