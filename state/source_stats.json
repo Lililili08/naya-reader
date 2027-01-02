@@ -3103,17 +3103,12 @@
    "average_delay_s": 1
   },
   "2027-01-01": {
-   "items": 1372,
-   "first": 1343,
-   "late_copies": 29,
-   "late_min": 123.9,
+   "items": 1377,
+   "first": 1347,
+   "late_copies": 30,
+   "late_min": 125.0,
    "posted": 92,
    "delays_s": [
-    1,
-    1,
-    1,
-    1,
-    15,
     18,
     19,
     22,
@@ -3208,9 +3203,14 @@
     1,
     3,
     5,
-    7
+    7,
+    3,
+    0,
+    1,
+    0,
+    6
    ],
-   "median_delay_s": 2,
+   "median_delay_s": 3,
    "average_delay_s": 7
   }
  },
@@ -7100,14 +7100,12 @@
    "average_delay_s": 109
   },
   "2027-01-01": {
-   "items": 243,
-   "first": 239,
+   "items": 245,
+   "first": 241,
    "late_copies": 4,
    "late_min": 24.1,
    "posted": 2,
    "delays_s": [
-    8,
-    23,
     37,
     226,
     1300,
@@ -7205,10 +7203,12 @@
     52,
     67,
     129,
-    74
+    74,
+    46,
+    96
    ],
    "median_delay_s": 82,
-   "average_delay_s": 317
+   "average_delay_s": 318
   }
  },
  "White House Briefings": {
@@ -14450,13 +14450,12 @@
    "average_delay_s": 252
   },
   "2027-01-01": {
-   "items": 123,
-   "first": 113,
+   "items": 124,
+   "first": 114,
    "late_copies": 10,
    "late_min": 44.0,
    "posted": 23,
    "delays_s": [
-    472,
     677,
     40,
     193,
@@ -14555,10 +14554,11 @@
     55,
     59,
     133,
-    44
+    44,
+    24
    ],
-   "median_delay_s": 124,
-   "average_delay_s": 217
+   "median_delay_s": 123,
+   "average_delay_s": 213
   }
  },
  "Defense Arabia": {
